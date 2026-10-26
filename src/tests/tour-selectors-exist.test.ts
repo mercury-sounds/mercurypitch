@@ -16,6 +16,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { STUDIO_WORKSPACE_TOUR_STEPS } from '@/lib/studio-tour'
 import type { WalkthroughStep } from '@/stores/app-store'
 import { JAM_ROOM_TOUR_STEPS, PAGE_TOURS, PRACTICE_MODES_TOUR_STEPS, STEM_MIXER_TOUR_STEPS, VOICE_TOUR_STEPS, WALKTHROUGH_STEPS, } from '@/stores/app-store'
 
@@ -46,7 +47,11 @@ function hooksIn(selector: string): string[] {
 }
 
 /** Where selectors are declared rather than implemented. */
-const DEFINITION_FILES = new Set(['app-store.ts', 'walkthrough.ts'])
+const DEFINITION_FILES = new Set([
+  'app-store.ts',
+  'walkthrough.ts',
+  'studio-tour.ts',
+])
 
 function sourceText(): string {
   const chunks: string[] = []
@@ -100,6 +105,7 @@ const ALL_TOURS: Record<string, readonly WalkthroughStep[]> = {
   voice: VOICE_TOUR_STEPS,
   // The Jam tab's second tour: not in PAGE_TOURS, which holds one per tab.
   'jam-room': JAM_ROOM_TOUR_STEPS,
+  studio: STUDIO_WORKSPACE_TOUR_STEPS,
   ...Object.fromEntries(
     Object.entries(PAGE_TOURS).map(([tab, steps]) => [`page:${tab}`, steps]),
   ),
