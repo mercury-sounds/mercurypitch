@@ -2,6 +2,7 @@
 // ============================================================
 
 import { readUvrStemManifest } from '@/db/services/uvr-read-service'
+import { rethrowWithNoAnswerText } from '@/lib/no-answer-copy'
 import { getUvrSession, refreshUvrSessionFromDb } from '@/stores/uvr-store'
 import type { PlayAlongBandPreparationPort, PlayAlongBandPreparationResult, } from './band-preparation-port'
 import type { PlayAlongStemKind, PlayAlongTargetPolicy } from './song-port'
@@ -43,47 +44,55 @@ async function reusePreparedBand(
     : null
 }
 
+async function prepareBand(
+  sessionId: string,
+  options: Parameters<PlayAlongBandPreparationPort['prepareBand']>[1],
+  policy: PlayAlongTargetPolicy,
+): Promise<PlayAlongBandPreparationResult> {
+  // A paid result may already be durable even when the prior surface
+  // failed during refresh or restaging. Reuse it before any new job.
+  const reusable = await reusePreparedBand(sessionId, options.signal, policy)
+  if (reusable !== null) return reusable
+
+  const session = getUvrSession(sessionId)
+  const { startManagedStemSplit } = await import('@/lib/uvr-auto-resume')
+  throwIfAborted(options.signal)
+  await startManagedStemSplit(sessionId, {
+    reuseApiSessionId: session?.apiSessionId,
+    durationSeconds: session?.stemMeta?.instrumental?.duration,
+    signal: options.signal,
+    onProgress: (progress) =>
+      options.onUpdate({
+        phase: progress.phase,
+        progress: progress.pct,
+        detail:
+          progress.phase === 'saving' && progress.part !== undefined
+            ? `Saving ${progress.part}`
+            : undefined,
+      }),
+  })
+  throwIfAborted(options.signal)
+  const reconciledKinds = await readUvrStemManifest(sessionId)
+  if (!hasUsablePlayAlongParts(reconciledKinds, policy)) {
+    throw new Error(
+      'The full-band separation did not save every required part. Your original mix is still ready; try again.',
+    )
+  }
+  return { saved: savedPartKinds(reconciledKinds) }
+}
+
 export function createUvrPlayAlongBandPreparationPort(
   policy: PlayAlongTargetPolicy = GUITAR_PLAY_ALONG_POLICY,
 ): PlayAlongBandPreparationPort {
+  // The band controller shows a failure as its message reads, from Drum and
+  // Guitar Night's first paint, so a call our servers did not answer is put
+  // in words here, in the port loaded after the press.
   return {
     reusePreparedBand: (sessionId, options) =>
-      reusePreparedBand(sessionId, options.signal, policy),
-    prepareBand: async (sessionId, options) => {
-      // A paid result may already be durable even when the prior surface
-      // failed during refresh or restaging. Reuse it before any new job.
-      const reusable = await reusePreparedBand(
-        sessionId,
-        options.signal,
-        policy,
-      )
-      if (reusable !== null) return reusable
-
-      const session = getUvrSession(sessionId)
-      const { startManagedStemSplit } = await import('@/lib/uvr-auto-resume')
-      throwIfAborted(options.signal)
-      await startManagedStemSplit(sessionId, {
-        reuseApiSessionId: session?.apiSessionId,
-        durationSeconds: session?.stemMeta?.instrumental?.duration,
-        signal: options.signal,
-        onProgress: (progress) =>
-          options.onUpdate({
-            phase: progress.phase,
-            progress: progress.pct,
-            detail:
-              progress.phase === 'saving' && progress.part !== undefined
-                ? `Saving ${progress.part}`
-                : undefined,
-          }),
-      })
-      throwIfAborted(options.signal)
-      const reconciledKinds = await readUvrStemManifest(sessionId)
-      if (!hasUsablePlayAlongParts(reconciledKinds, policy)) {
-        throw new Error(
-          'The full-band separation did not save every required part. Your original mix is still ready; try again.',
-        )
-      }
-      return { saved: savedPartKinds(reconciledKinds) }
-    },
+      reusePreparedBand(sessionId, options.signal, policy).catch(
+        rethrowWithNoAnswerText,
+      ),
+    prepareBand: (sessionId, options) =>
+      prepareBand(sessionId, options, policy).catch(rethrowWithNoAnswerText),
   }
 }

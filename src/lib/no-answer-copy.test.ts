@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { ApiDeadlineError, ApiUnreachableError } from '@/db/api-fetch'
-import { failureText, isNoAnswer, NO_ANSWER_TEXT } from './no-answer-copy'
+import { failureText, isNoAnswer, NO_ANSWER_TEXT, rethrowWithNoAnswerText, } from './no-answer-copy'
 
 const URL = 'https://api.test/api/weekly/active?code=123'
 
@@ -47,5 +47,27 @@ describe('any other failure', () => {
     expect(failureText(new Error(''), 'Fallback.')).toBe('Fallback.')
     expect(failureText('not an error', 'Fallback.')).toBe('Fallback.')
     expect(isNoAnswer(new TypeError('Failed to fetch'))).toBe(false)
+  })
+})
+
+describe('a failure thrown on from a module loaded after a press', () => {
+  it('reads as plain copy when our servers did not answer, and keeps the original as its cause', () => {
+    const deadline = new ApiDeadlineError(URL, 8000)
+    let thrown: unknown
+    try {
+      rethrowWithNoAnswerText(deadline)
+    } catch (caught) {
+      thrown = caught
+    }
+    expect(thrown).toBeInstanceOf(Error)
+    expect((thrown as Error).message).toBe(NO_ANSWER_TEXT)
+    expect((thrown as Error).cause).toBe(deadline)
+  })
+
+  it('throws any other failure on as it was', () => {
+    const declined = new Error('Card declined.')
+    expect(() => rethrowWithNoAnswerText(declined)).toThrow(declined)
+    const aborted = new DOMException('Cancelled', 'AbortError')
+    expect(() => rethrowWithNoAnswerText(aborted)).toThrow(aborted)
   })
 })

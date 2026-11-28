@@ -1,19 +1,22 @@
 // Night action execution loads only after intent, checking source ownership before preparation and commit.
+import { rethrowWithNoAnswerText } from '@/lib/no-answer-copy'
 import type { NightMusicAction, NightMusicTask } from './night-music-import'
 
-export async function runNightMusicAction(
+interface NightMusicActionOptions {
+  audioMode?: 'local' | 'server'
+  signal: AbortSignal
+  isCurrent(): boolean
+  initialSourceKey: string
+  sourceKey(): string
+  blockedReason?: () => string | null
+  resolveAccess(section: 'account' | 'credits'): void
+  warn(message: string): void
+  report(message: string, progress?: number): void
+}
+
+async function runAction(
   action: NightMusicAction,
-  options: {
-    audioMode?: 'local' | 'server'
-    signal: AbortSignal
-    isCurrent(): boolean
-    initialSourceKey: string
-    sourceKey(): string
-    blockedReason?: () => string | null
-    resolveAccess(section: 'account' | 'credits'): void
-    warn(message: string): void
-    report(message: string, progress?: number): void
-  },
+  options: NightMusicActionOptions,
 ): Promise<void> {
   const assertCurrent = () => {
     if (!options.isCurrent()) throw new DOMException('Cancelled', 'AbortError')
@@ -48,4 +51,16 @@ export async function runNightMusicAction(
   }
   task.assertCurrent()
   await action.run(task)
+}
+
+/**
+ * Run a night music action. useNightMusicImport shows its failures as their
+ * messages read, from the rooms' first paint, so a call our servers did not
+ * answer is put in words here, in the module loaded after the press.
+ */
+export function runNightMusicAction(
+  action: NightMusicAction,
+  options: NightMusicActionOptions,
+): Promise<void> {
+  return runAction(action, options).catch(rethrowWithNoAnswerText)
 }
