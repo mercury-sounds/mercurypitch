@@ -2,7 +2,6 @@
 // ============================================================
 
 import { createSignal, onCleanup } from 'solid-js'
-import { isNoAnswer, NO_ANSWER_TEXT } from '@/lib/no-answer-copy'
 import type { CloudSplitBlocker } from '@/lib/uvr-cloud-preflight'
 import type { PlayAlongBandPreparationPhase, PlayAlongBandPreparationPort, } from './band-preparation-port'
 import { prepareBandWithPreflight } from './prepare-band'
@@ -177,12 +176,14 @@ export function usePlayAlongBandPreparationController(
         return
       }
       activeAbort = null
+      // A call our servers did not answer arrives already in words: the port
+      // (uvr-band-preparation-port.ts) and the pages' preflights put it so
+      // (no-answer-copy.ts), which keeps the copy off this first-paint hook.
       setState({
         kind: 'error',
         sessionId,
-        message: isNoAnswer(error)
-          ? NO_ANSWER_TEXT
-          : error instanceof Error && error.message.trim() !== ''
+        message:
+          error instanceof Error && error.message.trim() !== ''
             ? error.message
             : (options.failureMessage ??
               'The band could not be separated. Your current mix is still ready.'),

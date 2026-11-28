@@ -2,7 +2,9 @@
 // ============================================================
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ApiDeadlineError, ApiUnreachableError } from '@/db/api-fetch'
 import { readUvrStemManifest } from '@/db/services/uvr-read-service'
+import { NO_ANSWER_TEXT } from '@/lib/no-answer-copy'
 import { startManagedStemSplit } from '@/lib/uvr-auto-resume'
 import { getUvrSession, refreshUvrSessionFromDb } from '@/stores/uvr-store'
 import { DRUM_PLAY_ALONG_POLICY } from './song-port'
@@ -134,5 +136,34 @@ describe('Drum UVR band preparation', () => {
       port.prepareBand('session-1', prepareOptions()),
     ).rejects.toThrow('did not save every required part')
     expect(splitMock).toHaveBeenCalledOnce()
+  })
+
+  // The band controller shows a failure as its message reads, from first
+  // paint, so the port is where our servers' silence is put in words.
+  it('says plainly when our servers did not answer the split', async () => {
+    manifestMock.mockResolvedValue([])
+    const deadline = new ApiDeadlineError('https://api.test/api/uvr', 15000)
+    splitMock.mockRejectedValue(deadline)
+    const port = createUvrPlayAlongBandPreparationPort(DRUM_PLAY_ALONG_POLICY)
+
+    const failure = await port
+      .prepareBand('session-1', prepareOptions())
+      .catch((caught: unknown) => caught)
+    expect(failure).toBeInstanceOf(Error)
+    expect((failure as Error).message).toBe(NO_ANSWER_TEXT)
+    expect((failure as Error).cause).toBe(deadline)
+  })
+
+  it('says plainly when a reuse check was not sent for want of an answer', async () => {
+    refreshMock.mockRejectedValue(
+      new ApiUnreachableError('https://api.test/api/uvr'),
+    )
+    const port = createUvrPlayAlongBandPreparationPort(DRUM_PLAY_ALONG_POLICY)
+
+    await expect(
+      port.reusePreparedBand?.('session-1', {
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toThrow(NO_ANSWER_TEXT)
   })
 })

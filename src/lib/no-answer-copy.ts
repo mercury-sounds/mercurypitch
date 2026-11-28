@@ -37,3 +37,15 @@ export function failureText(error: unknown, fallback: string): string {
   if (error instanceof Error && error.message !== '') return error.message
   return fallback
 }
+
+/**
+ * Throw a failure on, with a call our servers did not answer put in the words
+ * of NO_ANSWER_TEXT (the original kept as its cause). For a module loaded
+ * after a press whose failures reach a surface that shows a message as it is:
+ * the surface then needs nothing from here, which keeps this module off that
+ * page's first paint (scripts/assert-drum-night-bundle.mjs).
+ */
+export function rethrowWithNoAnswerText(error: unknown): never {
+  if (isNoAnswer(error)) throw new Error(NO_ANSWER_TEXT, { cause: error })
+  throw error
+}
