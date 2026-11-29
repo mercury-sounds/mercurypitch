@@ -7,6 +7,7 @@ import { studioSongs } from '@/stores/studio-songs-store'
 import type * as BackupTarget from './backup/backup-target'
 import type { StudioBackupTarget } from './backup/backup-target'
 import { setStudioTakeRunning } from './record/take-running'
+import { setStudioRenderRunning } from './song-hold'
 import { StudioPage } from './StudioPage'
 
 const picker = vi.hoisted(() => ({ open: vi.fn(), sweep: vi.fn() }))
@@ -36,6 +37,7 @@ afterEach(() => {
   picker.sweep.mockReset()
   vi.useRealTimers()
   setStudioTakeRunning(false)
+  setStudioRenderRunning(null)
 })
 
 function song(id: string, title: string): StudioProjectSummary {
@@ -206,6 +208,57 @@ describe('Studio page banner', () => {
   })
 })
 
+describe('Studio page banner while the song is held', () => {
+  const TAKEN =
+    'This project is no longer editable in this tab. Reload, make a copy, or take over editing.'
+  const held = ['Edit in this tab', 'Make a copy', 'Reload']
+
+  it.each([
+    ['a take records', 'Stop the take to copy or reload this song.'],
+    [
+      'Export renders',
+      'Export is rendering this song. Let it finish, or cancel it.',
+    ],
+  ])(
+    'holds the takeover, the copy and the reload while %s, and says why',
+    (_, line) => {
+      // Arrange
+      const controller = mountPage(TAKEN, {
+        writable: () => false,
+        saveState: () => 'saved',
+      })
+
+      // Act
+      if (line.startsWith('Stop')) setStudioTakeRunning(true)
+      else setStudioRenderRunning('export')
+      for (const name of held)
+        fireEvent.click(screen.getByRole('button', { name }))
+
+      // Assert
+      for (const name of held)
+        expect(screen.getByRole('button', { name })).toBeDisabled()
+      expect(screen.getByRole('status')).toHaveTextContent(line)
+      expect(controller.takeOver).not.toHaveBeenCalled()
+      expect(controller.fork).not.toHaveBeenCalled()
+      expect(controller.discardAndReload).not.toHaveBeenCalled()
+    },
+  )
+
+  it('lets them go once the take is kept', () => {
+    // Arrange
+    mountPage(TAKEN, { writable: () => false, saveState: () => 'saved' })
+    setStudioTakeRunning(true)
+
+    // Act
+    setStudioTakeRunning(false)
+
+    // Assert
+    for (const name of held)
+      expect(screen.getByRole('button', { name })).toBeEnabled()
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+})
+
 describe('Studio page song switch for the sidebar', () => {
   it('lends its song list and open song while mounted, and takes them back when it unmounts', () => {
     mountPage()
@@ -279,6 +332,29 @@ describe('Studio page song switch for the sidebar', () => {
     expect(controller.canBackup).not.toHaveBeenCalled()
     expect(controller.openForBackup).not.toHaveBeenCalled()
   })
+
+  it.each([
+    ['export', 'Export is rendering this song. Let it finish, or cancel it.'],
+    ['compare', 'Compare is rendering this song. Let it finish, or cancel it.'],
+    [
+      'balance',
+      'Auto-balance is measuring this song. Let it finish, or cancel it.',
+    ],
+  ] as const)(
+    'holds the switch while the workspace renders for %s, which leaving would end',
+    async (render, line) => {
+      // Arrange
+      const controller = mountPage(null, { saveState: () => 'saved' })
+      setStudioRenderRunning(render)
+
+      // Act
+      await studioSongs()!.open('two')
+
+      // Assert
+      expect(studioSongs()!.hold()).toBe(line)
+      expect(controller.openForBackup).not.toHaveBeenCalled()
+    },
+  )
 
   it('names what else holds it: an import, a song task, or changes a save cannot keep', () => {
     let importing = true

@@ -8,7 +8,7 @@ import { lendStudioSongs } from '@/stores/studio-songs-store'
 import { createStudioClock, StudioClockContext } from './audio/studio-clock'
 import type { StudioBackupTarget } from './backup/backup-target'
 import { downloadStudioBackup, openStudioBackupTarget, studioBackupFileName, sweepStudioBackupCopies, } from './backup/backup-target'
-import { studioTakeRunning } from './record/take-running'
+import { studioSongHeld, studioSongHold } from './song-hold'
 import { createStudioStorageAsk } from './storage/studio-storage-ask'
 import { StudioStorageAsk } from './storage/StudioStorageAsk'
 import styles from './StudioPage.module.css'
@@ -68,14 +68,16 @@ export function StudioPage() {
   }
 
   // The sidebar's song list switches songs here (studio-songs-store), on
-  // the page's terms. A take holds the switch, as it holds leaving the tab;
-  // so do an import, a song task, and changes a save cannot keep. A save in
-  // flight does not: openForBackup lets it land first, as a backup from the
-  // list does, then opens through the same checks as the list's own rows,
-  // which refuse a take that started during the wait. Export, Compare and
-  // Auto-balance are the workspace's own state, which the page cannot see.
+  // the page's terms. A take holds the switch, as it holds leaving the tab,
+  // and so does an Export, Compare or Auto-balance, which the switch would
+  // end (song-hold.ts); so do an import, a song task, and changes a save
+  // cannot keep. A save in flight does not: openForBackup lets it land
+  // first, as a backup from the list does, then opens through the same
+  // checks as the list's own rows, which refuse a take that started during
+  // the wait.
   const switchHold = (): string | null => {
-    if (studioTakeRunning()) return 'Stop the take to switch songs.'
+    const held = studioSongHold('Stop the take to switch songs.')
+    if (held !== null) return held
     if (studio.importing())
       return 'Studio is adding audio to this song. Switch once it is in.'
     if (studio.editBlocked() && !studio.loading())
@@ -237,7 +239,7 @@ export function StudioPage() {
                   <button
                     type="button"
                     class={styles.button}
-                    disabled={studio.busy()}
+                    disabled={studio.busy() || studioSongHeld()}
                     onClick={() => void studio.takeOver()}
                   >
                     Edit in this tab
@@ -246,7 +248,7 @@ export function StudioPage() {
                 <button
                   type="button"
                   class={styles.button}
-                  disabled={studio.busy()}
+                  disabled={studio.busy() || studioSongHeld()}
                   onClick={() => void studio.fork()}
                 >
                   Make a copy
@@ -264,7 +266,7 @@ export function StudioPage() {
                 <button
                   type="button"
                   class={styles.button}
-                  disabled={studio.busy()}
+                  disabled={studio.busy() || studioSongHeld()}
                   onClick={() =>
                     workAtStake()
                       ? setConfirmation('discard')
@@ -275,6 +277,20 @@ export function StudioPage() {
                 </button>
               </Show>
             </div>
+            {/* The copy, the takeover and the reload each open a song, which
+                would cut off a take or end a render: they wait for it. */}
+            <Show
+              when={
+                studio.project() &&
+                studioSongHold('Stop the take to copy or reload this song.')
+              }
+            >
+              {(line) => (
+                <p class={styles.help} role="status" data-studio-song-hold="">
+                  {line()}
+                </p>
+              )}
+            </Show>
           </div>
         )}
       </Show>

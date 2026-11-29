@@ -333,6 +333,10 @@
   color: var(--studio-text);
   font-size: 12.5px;
 }
+/* The banner's hold line takes a row of its own under the buttons. */
+.notice > [data-studio-song-hold] {
+  flex-basis: 100%;
+}
 .notice[role='alert'] {
   background: var(--studio-danger-soft);
 }
@@ -1164,7 +1168,7 @@ button.laneAction {
   border-bottom: 0;
 }
 @media (hover: hover) {
-  .menuItem:hover:not(:disabled) {
+  .menuItem:hover:not(:disabled, [aria-disabled='true']) {
     background: var(--studio-hover);
   }
 }
@@ -1183,7 +1187,9 @@ button.laneAction {
   color: var(--studio-muted);
   transform: rotate(-90deg);
 }
-.menuItem:disabled {
+/* Held by a take or a render (song-hold.ts): aria-disabled keeps the focus. */
+.menuItem:disabled,
+.menuItem[aria-disabled='true'] {
   opacity: 0.45;
   cursor: default;
 }
