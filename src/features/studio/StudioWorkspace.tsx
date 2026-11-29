@@ -33,6 +33,7 @@ import { StudioTrackDetails } from './panels/StudioTrackDetails'
 import { StudioRecordButton } from './record/StudioRecordButton'
 import { StudioRecordSettings } from './record/StudioRecordSettings'
 import { useStudioRecorder } from './record/useStudioRecorder'
+import { reportStudioRenders } from './song-hold'
 import { StudioSoundPanel } from './sound/StudioSoundPanel'
 import { useStudioComparison } from './sound/useStudioComparison'
 import { useStudioSound } from './sound/useStudioSound'
@@ -227,7 +228,7 @@ export function StudioWorkspace(props: StudioWorkspaceProps) {
           }),
       )
   })
-  const finishing = () => sound.busy() || exporter.busy() || comparison.busy()
+  const finishing = reportStudioRenders(sound, exporter, comparison)
   const writable = () => baseWritable() && !finishing()
   const selectedClip = () =>
     project().clips.find((clip) => clip.id === selectedClipId())

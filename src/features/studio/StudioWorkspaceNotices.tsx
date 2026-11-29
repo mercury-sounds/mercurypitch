@@ -2,6 +2,7 @@
 import { Show } from 'solid-js'
 import { StudioRecordNotices } from './record/StudioRecordNotices'
 import type { StudioRecorderHandle } from './record/useStudioRecorder'
+import { studioSongHeld, studioSongHold } from './song-hold'
 import { StudioPlaybackNotice } from './sound/StudioPlaybackNotice'
 import { StudioEditRefusalDialog, useStudioFailureNotice, } from './StudioFailureNotices'
 import styles from './StudioPage.module.css'
@@ -59,11 +60,20 @@ export function StudioWorkspaceNotices(props: StudioWorkspaceNoticesProps) {
           <button
             type="button"
             class={styles.button}
-            disabled={props.studio.busy()}
+            disabled={props.studio.busy() || studioSongHeld()}
             onClick={() => void props.studio.takeOver()}
           >
             Edit in this tab
           </button>
+          {/* Taking over reopens the song, which would end an Export
+              running in this tab, or cut off a take. */}
+          <Show when={studioSongHold('Stop the take to edit in this tab.')}>
+            {(line) => (
+              <p class={styles.help} role="status" data-studio-song-hold="">
+                {line()}
+              </p>
+            )}
+          </Show>
         </div>
       </Show>
       <Show when={props.studio.importing()}>

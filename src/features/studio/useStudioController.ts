@@ -26,7 +26,7 @@ import { createStudioSaveQueue } from './controller/save-queue'
 import { prepareStudioSource } from './integration/prepare-source'
 import type { StudioSourceEntry } from './integration/source-catalog'
 import { listStudioSources, readStudioSourceBlob, } from './integration/source-catalog'
-import { studioTakeRunning } from './record/take-running'
+import { studioSongHeld, studioSongHold } from './song-hold'
 import { createStudioStorageImports } from './storage/storage-imports'
 import type { StudioPersistence } from './storage/studio-persistence'
 import { createStudioPersistence } from './storage/studio-persistence'
@@ -300,10 +300,12 @@ export function useStudioController(options: StudioControllerOptions = {}) {
   function canSwitch(waitsForSave = false): boolean {
     if (disposed() || loading() || working()) return false
     // Opening another song unmounts the workspace, and with it a take that
-    // is counting in or recording. Asked again after a wait for a save, so
-    // a take started during the wait refuses the switch too.
-    if (studioTakeRunning()) {
-      setProblem(SWITCH_WHILE_RECORDING)
+    // is counting in or recording, or an Export, Compare or Auto-balance
+    // (song-hold.ts). Asked again after a wait for a save, so a take started
+    // during the wait refuses the switch too.
+    const held = studioSongHold(SWITCH_WHILE_RECORDING)
+    if (held !== null) {
+      setProblem(held)
       return false
     }
     if (unsavedWork(waitsForSave)) {
@@ -574,9 +576,15 @@ export function useStudioController(options: StudioControllerOptions = {}) {
     await queue.retry()
   }
 
+  // Take over, Duplicate song and Reload open a song past canSwitch, whose
+  // refusal of unsaved work they exist to get round, and wait for a take or
+  // a render as it does: the open unmounts the workspace that runs them. The
+  // page holds their buttons and says why (StudioPage.tsx), so no problem is
+  // set here to replace the one that offered them. None needs to stay
+  // forced: a take stops and a render cancels, so the hold always ends.
   async function takeOver(): Promise<void> {
     const id = project()?.id
-    if (id === undefined || busy()) return
+    if (id === undefined || busy() || studioSongHeld()) return
     if (hasUnsavedChanges()) {
       setProblem(
         'Your changes are not saved. Make a copy or download a backup, or discard changes and reload before taking over editing.',
@@ -589,7 +597,7 @@ export function useStudioController(options: StudioControllerOptions = {}) {
 
   async function fork(): Promise<void> {
     const snapshot = project()
-    if (!snapshot || busy()) return
+    if (!snapshot || busy() || studioSongHeld()) return
     const prepared = queue?.preparedAssets() ?? []
     const epoch = generation
     setWorking(true)
@@ -674,7 +682,8 @@ export function useStudioController(options: StudioControllerOptions = {}) {
 
   async function discardAndReload(): Promise<void> {
     const id = project()?.id
-    if (id !== undefined && !working()) await openProject(id, true)
+    if (id !== undefined && !working() && !studioSongHeld())
+      await openProject(id, true)
   }
 
   async function deleteProject(): Promise<void> {
