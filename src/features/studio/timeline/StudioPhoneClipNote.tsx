@@ -1,8 +1,9 @@
 // Studio phone clip note — on a phone a clip is edited elsewhere, but its toolbar's Range lives here: Repeat and Punch work from a phone too. A MIDI clip's notes open here as well, and save as a MIDI file: a phone has no Clip details.
-import { Show } from 'solid-js'
+import { onCleanup, Show } from 'solid-js'
 import type { StudioCommand } from '@/lib/studio/model/commands'
 import type { StudioAsset, StudioClip } from '@/lib/studio/model/types'
 import type { StudioFrameRange } from '@/lib/studio/playback/loop-range'
+import { lendStudioRecordCardTakes } from '../record/record-card-takes'
 import { studioTakeRunning } from '../record/take-running'
 import { FileDown, InfoCircle, NoteBars, RangeBrackets } from '../studio-icons'
 import { StudioTakesButton } from './StudioTakesButton'
@@ -24,6 +25,16 @@ export function StudioPhoneClipNote(props: {
 }) {
   const midi = () =>
     props.clip?.midi !== undefined && props.onEditNotes !== undefined
+  // An armed lane's card covers this note: its Takes go on the card.
+  onCleanup(
+    lendStudioRecordCardTakes({
+      clip: () =>
+        props.clip?.takes !== undefined && props.onCommand ? props.clip : null,
+      assets: () => props.assets ?? new Map(),
+      writable: () => props.writable === true,
+      onCommand: (command) => props.onCommand?.(command) === true,
+    }),
+  )
   return (
     <p class={styles.phoneNote}>
       <InfoCircle size={16} />

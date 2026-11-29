@@ -138,6 +138,10 @@
 .status > button {
   flex: none;
 }
+/* A phone's armed card lists the selected clip's takes (StudioRecordCardTakes). */
+.cardTakes {
+  gap: 4px;
+}
 .statusText {
   display: flex;
   flex: 1 1 auto;

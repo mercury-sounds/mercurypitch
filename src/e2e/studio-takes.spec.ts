@@ -1,6 +1,7 @@
-// Studio takes: a take sung over a take on the armed lane becomes that clip's newest take instead of landing on a new lane; the newest take plays, the older one waits with its own volume, and a reload keeps both. The clip says which take plays, and its right-click menu, its bar's Takes list, a phone's clip note and T and Shift+T choose another. Show takes stands them in rows under the lane, where a click plays one. Crop and Explode from the bar's list leave the focus on the clip.
+// Studio takes: a take sung over a take on the armed lane becomes that clip's newest take instead of landing on a new lane; the newest take plays, the older one waits with its own volume, and a reload keeps both. The clip says which take plays, and its right-click menu, its bar's Takes list, a phone's clip note, a phone's armed lane card and T and Shift+T choose another. Show takes stands them in rows under the lane, where a click plays one. Crop and Explode from the bar's list leave the focus on the clip.
 import { expect, test } from '@playwright/test'
 import { readStudioProject, studioRegion, } from './helpers/dedicatedstudio-fixture'
+import { recordButton } from './helpers/studio-arming'
 import { firstClip, levelFromStart, recordTwoTakes, } from './helpers/studio-clip-takes'
 import { fakeMicArgs, TONE_HZ, writeToneWav } from './helpers/tone-wav'
 
@@ -127,6 +128,33 @@ test.describe('Studio takes', () => {
     await rows.nth(0).click()
     await expect(clip(1)).toHaveCount(1)
     await expect.poll(playing).toBe(one)
+  })
+
+  test("a phone's armed lane card lists the selected clip's takes, so a pick needs no disarm", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+    const { studio, lane, one } = await recordTwoTakes(page)
+    await page.setViewportSize({ width: 390, height: 844 })
+    const card = studio.locator('[data-studio-record-status="armed"]')
+    await expect(card).toBeVisible()
+
+    await studio
+      .getByRole('button', { name: /^Lane 2, Take 2\.wav, take 2 of 2, / })
+      .click()
+    await card.getByRole('button', { name: 'Takes', exact: true }).click()
+    const rows = page
+      .getByRole('menu', { name: 'Takes', exact: true })
+      .getByRole('menuitemradio')
+    await expect(rows).toHaveText(['Take 1', 'Take 2'])
+    await rows.nth(0).click()
+
+    await expect
+      .poll(async () => firstClip(await readStudioProject(page), lane)?.assetId)
+      .toBe(one)
+    // The lane is still armed: the card stays, and Record would start on it.
+    await expect(card).toBeVisible()
+    await expect(recordButton(page)).toHaveAttribute('data-phase', 'armed')
   })
 
   test('Show takes stands each take in a row under its lane, newest on top, moves the lane below down, and a click on a row plays its take', async ({
