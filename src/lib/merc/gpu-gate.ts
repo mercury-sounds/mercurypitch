@@ -2,9 +2,10 @@
 // GPU gate — can this device draw Merc live, or does he stay a still?
 // ============================================================
 //
-// The one answer the app gives: the lessons' Mercs (merc-duo.ts) and the
-// onboarding's MercPresence both ask it, so a device is never live on one
-// page and stalled on the next. They share how long they wait for him, too.
+// The one answer the app gives: the lessons' Mercs (merc-duo.ts), the
+// onboarding's MercPresence and the stage every room's Merc is mounted on
+// (stage.ts) all ask it, so a device is never live on one page and stalled
+// on the next. They share how long they wait for him, too.
 //
 // A WebGL drawn on the CPU names itself: Chrome's SwiftShader, Mesa's
 // llvmpipe and softpipe, Windows' Basic Render Driver. Asked to fail on a

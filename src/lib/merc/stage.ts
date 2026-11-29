@@ -10,8 +10,17 @@
 //
 // A lost context (iOS drops it when the app goes to the background) is not a
 // failure: the renderer rebuilds after the restore and ok stays true.
+//
+// A WebGL drawn on the CPU (SwiftShader, llvmpipe) is a Merc who cannot be
+// drawn too: the app's GPU gate (gpu-gate.ts) says so, and the stage asks it
+// before it asks for a context. There his first frame held a headless
+// Chrome's main thread for 3 to 4 s (up to 7 s with six browsers running),
+// and every later frame for about 55 ms, so the room under him stopped
+// answering. The rooms mount him through here (MercView), so the
+// gate covers them as it covers the lessons and MercPresence.
 
 import type { MercQuality, MercState, MercView, MercViewName, } from './constants'
+import { canRunLiveMerc } from './gpu-gate'
 import type { MercRenderer } from './renderer'
 import { mount } from './renderer'
 import type { MercVoice, SparkleSide } from './sim'
@@ -106,6 +115,11 @@ export function mountMercStage(
     } catch (cbErr) {
       console.warn('[merc] onReady threw:', cbErr)
     }
+  }
+
+  if (!canRunLiveMerc()) {
+    report(new Error('WebGL2 is drawn on the CPU here'))
+    return failedStage()
   }
 
   let renderer: MercRenderer
