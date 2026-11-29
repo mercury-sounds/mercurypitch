@@ -1,4 +1,4 @@
-// Studio record notices — what the recorder is doing (a card over the lanes' foot, every armed lane on it), a take the journal still holds, and why the last take did not go the usual way.
+// Studio record notices — what the recorder is doing (a card over the lanes' foot, every armed lane on it, and on a phone the selected clip's takes), a take the journal still holds, and why the last take did not go the usual way.
 import { For, Match, Show, Switch } from 'solid-js'
 import { channelPickLabel } from '@/lib/audio-input/input-choices'
 import { joinNames } from '@/lib/jam/jam-arrivals'
@@ -11,6 +11,7 @@ import { studioRecordCardAside } from './record-card-aside'
 import type { StudioArmedInput, StudioArmedRecords, } from './studio-lane-input-state'
 import { liveTakeSpan } from './StudioLaneTake'
 import styles from './StudioRecord.module.css'
+import { StudioRecordCardTakes } from './StudioRecordCardTakes'
 import type { StudioRecorderHandle } from './useStudioRecorder'
 
 export interface StudioRecordNoticesProps {
@@ -290,6 +291,7 @@ export function StudioRecordStatus(props: StudioRecordNoticesProps) {
                 </Show>
                 <ArmedHint recorder={recorder()} />
               </p>
+              <StudioRecordCardTakes />
               <button
                 type="button"
                 class={common.textButton}
