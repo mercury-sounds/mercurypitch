@@ -4,8 +4,9 @@
 //
 // The renderer (src/lib/merc) loads in a chunk of its own on first use, so
 // the room draws at once and Merc arrives when his shader is ready. Without
-// WebGL2 the stage is a no-op and the room carries on without him: the
-// exercise never depends on the picture.
+// WebGL2, or with one drawn on the CPU (the GPU gate, gpu-gate.ts), the
+// stage is a no-op and the room carries on without him: the exercise never
+// depends on the picture.
 //
 // One canvas, and the only WebGL context in a premium room: every room draws
 // its world in plates, sprites, SVG and canvas 2D around him.

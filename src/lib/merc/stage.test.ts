@@ -9,9 +9,18 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createFakeGl, frameQueue, stubContext } from './fake-gl.test-fixtures'
+import type * as GpuGateModule from './gpu-gate'
 import type { MercVoice } from './sim'
 import type { MercStage, MercStageOptions } from './stage'
 import { mountMercStage } from './stage'
+
+// The GPU gate's answer. Its own probe asks the browser for a context of its
+// own, which here is the one fake every test hands out, so it is set here.
+const gate = vi.hoisted(() => ({ live: true }))
+vi.mock('./gpu-gate', async (importOriginal) => ({
+  ...(await importOriginal<typeof GpuGateModule>()),
+  canRunLiveMerc: () => gate.live,
+}))
 
 // Listeners still attached anywhere, as (type, listener) pairs.
 function listenerLedger() {
@@ -69,6 +78,7 @@ beforeEach(() => {
 
 afterEach(() => {
   for (const stage of mounted.splice(0)) stage.destroy()
+  gate.live = true
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -95,6 +105,28 @@ describe('mountMercStage', () => {
       stage.setPaused(true)
       stage.destroy()
     }).not.toThrow()
+  })
+
+  it('draws nothing, and asks for no context, where WebGL2 is drawn on the CPU', () => {
+    // Arrange: a WebGL2 the browser would hand out, which the gate refuses.
+    const frames = frameQueue()
+    const fake = createFakeGl()
+    stubContext(fake.gl)
+    gate.live = false
+    const onFailure = vi.fn()
+
+    // Act
+    const stage = mountStage({ onFailure })
+    frames.run(1000)
+
+    // Assert
+    expect(stage.ok).toBe(false)
+    expect(HTMLCanvasElement.prototype.getContext).not.toHaveBeenCalled()
+    expect(host.querySelector('canvas')).toBeNull()
+    expect(fake.state.draws).toBe(0)
+    expect(frames.pending).toBe(0)
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(onFailure).toHaveBeenCalledWith(expect.stringMatching(/CPU/))
   })
 
   it('reports a shader the driver rejects and leaves no GL object behind', () => {

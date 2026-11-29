@@ -1393,6 +1393,13 @@ took about 0.38 seconds with pitch fixtures passing; keep bounded fail-safe queu
 **Rule:** set `startTime` to the moment the first keyframe is for, with `fill: 'both'` for a frame drawn before it. Keep a line on a second clock by changing its speed, and let it jump only forward.
 **See:** `src/features/studio/timeline/playhead-motion.ts`, `src/features/studio/timeline/playhead-motion.test.ts`
 
+### Mount every live Merc through the GPU gate
+
+**Symptom:** `exercise-rooms.spec.ts` failed 13 of 140 runs at six workers (Nov 2026): a room's page, its Back or its Next answered 5 to 11 s after the tap, past the default expect and the Warm-up test's 90 s. Opened alone, a room rendered 70 ms after the click.
+**Cause:** the rooms mounted Merc's WebGL stage through `MercView`, which never asked `canRunLiveMerc`; only `MercPresence` and the lessons did. In headless Chromium the context comes from SwiftShader, and the compositor reads the canvas back with a blocking `ReadPixels` on every frame: 3 to 4 s of main thread for his first frame with one browser (4.7 s median, 7.0 s worst with six), then about 55 ms a frame. A phone or PC whose WebGL is drawn on the CPU gets the same frozen room.
+**Rule:** a live Merc is mounted only where the gate says the GPU draws him; `mountMercStage` now asks it, so a new caller cannot skip it. Time an e2e step on Playwright's clock, not the page's: the page's own `performance.now()` said 70 ms while the test waited seconds.
+**See:** `src/lib/merc/stage.ts`, `src/lib/merc/gpu-gate.ts`, `src/lib/merc/stage.test.ts`
+
 ## Data and billing
 
 ### Share pending startup hydration, not just a ready flag

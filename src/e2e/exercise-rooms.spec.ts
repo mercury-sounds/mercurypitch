@@ -101,10 +101,12 @@ test.describe('on a phone', () => {
   test("the Warm-up opens a stop over its path, and the stop's Skip, Back and Escape come back to it", async ({
     page,
   }) => {
-    // Six screens one after another, each loading its own code, its art and
-    // Merc's renderer, with the path's card and the ring's pulse between
-    // them: 36 s on a four-core machine, measured, against the default 30.
-    test.setTimeout(90_000)
+    // Six screens one after another, each loading its own code and its art,
+    // with the path's card and the ring's pulse between them: 5.7 s with six
+    // browsers on a 24-core machine (Nov 2026), inside the default 30. Merc
+    // is not drawn here: headless Chromium's WebGL runs on the CPU, which the
+    // GPU gate turns down (gpu-gate.ts). Drawn, he held the page for seconds
+    // on every screen and the test ran past 90 s.
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await openExercises(page)
