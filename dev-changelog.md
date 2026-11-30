@@ -9,6 +9,85 @@ The short, user-facing summary rendered in the app's Changelog modal lives in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.34] - 2026-11-30
+
+26 commits since `v0.9.33` (3ce6ee387) before these notes, from four PRs
+merged after the tag: #1486, #1487, #1488 (rebase-merged) and #1489
+(squash-merged). No database migration, no feature switch changes, and no
+landing link changes.
+
+### Merc WebGL teardown freeze fix and session still fallback (#1489)
+
+- Deferred `dropBuild()` and `WEBGL_lose_context.loseContext()` behind
+  `COMPLETION_STATUS_KHR` polling (`releaseBuildsAndContext` in
+  `src/lib/merc/programs.ts`, 200 ms up to 60 s) when destroying mid-compile,
+  while detaching and clearing the canvas immediately. On Windows ANGLE D3D11
+  (RTX A1000), cold `/learn/01` mid-compile teardown dropped from 34,504 ms
+  to 2.9 ms.
+- Trimmed D3D11 shader compilation cost in `src/lib/merc/scene-shader*.ts`
+  and `programs.ts`: added `uZero` loop starts to SDF/surface/frame helper
+  loops (`gradAt`, `sdDrops`, `calcNormal`, `calcNormalBody`, `floorLight`,
+  `floorShade`, `applyFace`, `effects`), removed dead `uDebug`/`gDbg`
+  branches and uniforms, and unified `renderSample()` to a single call site
+  per quality branch and per helper (`calcNormal`, `shadeBody`, `shadeEye`).
+  Verified pixel-identical (`0/16384` diff across 8 `medium` poses) with cold
+  `medium` compile reduced from ~45 s to 13.88 s and `high_idle` recovered
+  from blank to full SSAA.
+- Added a session-scoped circuit breaker (`mp-merc-live-disabled` in
+  `sessionStorage` + in-memory fallback in `src/lib/merc/gpu-gate.ts`)
+  tripped on `waitForLiveMerc` timeout or runtime WebGL failure in
+  `stage.ts` and `merc-duo.ts`.
+- Wired `onFailure` from `MercView` to `MercPresence`'s `giveUp()` handler,
+  resetting `drawn` to `false` so post-ready failures restore
+  `data-presence="still"` instead of leaving `.still` hidden, and stopped
+  `MercView`'s voice rAF loop once `!stage.ok`.
+- Added visible `webglcontextlost` failure guards in `renderer.ts` (immediate
+  fail without `preventDefault()` on mid-compile loss or repeated visible
+  losses, `LIVE_MERC_WAIT_MS` timeout on unrecovered visible loss), yielded
+  one animation frame between `mercBlue` ready and `mercOrange` mount in
+  `merc-duo.ts` (checking `isLiveMercDisabled()` without re-probing WebGL2),
+  extracted bloom/post helpers to `programs.ts` and `projectScreenY` to
+  `gl.ts` to keep `renderer.ts` under 800 lines, and raised `learn/02.html`,
+  `learn/03.html`, and `learn/05.html` first-paint JS ceilings by 1 KB each.
+
+### Merc GPU gate in every room (#1487)
+
+- `mountMercStage` in `src/lib/merc/stage.ts` now checks `canRunLiveMerc()`
+  before requesting a WebGL2 context so rooms mounting Merc through
+  `MercView` skip CPU-drawn WebGL (SwiftShader/llvmpipe) just like Lessons
+  and `MercPresence`, eliminating 3-7 s main-thread stalls and flakiness in
+  `exercise-rooms.spec.ts`.
+
+### Studio song-switch hold and phone armed-lane takes (#1488)
+
+- Reported running Studio renders (Export, Compare, Auto-balance) via
+  `song-hold.ts` alongside live takes so every path that leaves the song
+  (sidebar switch, All songs, Duplicate, Save backup, Delete, Make a copy,
+  Reload, Edit in this tab, fork/takeover) holds with a plain explanation
+  until the render or take finishes.
+- On phones, surfaced a Takes button beside Disarm on the armed lane card
+  whenever the selected clip has more than one take (`StudioRecordCardTakes`),
+  so picking a take no longer requires disarming first.
+
+### Fail-fast API reachability gate and universal deadlines (#1486)
+
+- Added an in-memory per-page reachability window (`src/db/api-reachability.ts`)
+  that trips on the first unanswered or timed-out API call, refusing
+  background calls immediately (`ApiUnreachableError`, 30 s doubling up to
+  5 min, cleared on any answer, `online`, or tab return) while letting
+  explicit user presses (`userAction` on Try again, Check again, sign-in,
+  writes, Drive Back up/Restore token mints, native Restore purchase, and
+  admin tools) go through as probes.
+- Routed all server calls through `fetchWithDeadline` (with `siteWorker`
+  deadline-only mode for `/api/uvr`, `/api/og`, `/api/share`, and
+  `/api/guided-media`), enforced by `api-fetch-callers.test.ts`.
+- Replaced raw timeout/network error URLs across web, native, and admin UIs
+  with shared plain copy (`src/lib/no-answer-copy.ts`), kept Drum Night and
+  Guitar Night's first-paint bundles below boundary by throwing the copy from
+  lazy action modules, fixed unknown-account retry before Night room band
+  splits (`readMe`), and standardized "Mercury Pitch" copy spelling in
+  sign-in/sync/community strings.
+
 ## [0.9.33] - 2026-11-28
 
 8 commits since `v0.9.32` (e260ed1c2) before these notes, from two PRs

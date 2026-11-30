@@ -5,6 +5,30 @@ app, so every entry is one to three short sentences a stranger can follow — no
 PR numbers, no file names, no rationale. The full engineering history, at
 whatever length it needs, is in [`dev-changelog.md`](./dev-changelog.md).
 
+## [0.9.34] - 2026-11-30
+
+Lessons and onboarding stay responsive while Merc loads, Studio protects a
+running render or take, and offline retries answer at once.
+
+### Fixed
+
+- **Lessons and onboarding no longer freeze while Merc loads.** If live
+  animation takes too long or drops out, Merc stays a still picture for the
+  rest of your session.
+- **Practice rooms stay smooth without hardware graphics.** Rooms keep Merc
+  still on software graphics instead of stalling the page.
+- **Studio will not leave a song mid-render.** Switching, duplicating,
+  backing up or deleting a song waits while an export, comparison,
+  auto-balance or take runs.
+- **Pick clip takes on a phone without disarming.** When the selected clip
+  has more than one take, the armed lane's card shows Takes beside Disarm.
+- **Offline errors answer at once, in plain words.** Background checks stop
+  waiting once our servers are unreachable, while Try again, sign-in, save
+  and backup still try right away.
+- **Smaller things.** Drum Night and Guitar Night retry your account check
+  before a split if it timed out, and Restore purchase refreshes your songs
+  right away.
+
 ## [0.9.33] - 2026-11-28
 
 Studio fits a tablet held sideways, opens a new song ready for its first
