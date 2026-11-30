@@ -69,7 +69,6 @@ const SCENE_UNIFORMS = [
   'uSpeed',
   'uArrow',
   'uCamAz',
-  'uDebug',
   'uZero',
   'uLight[0]',
   'uGradH[0]',

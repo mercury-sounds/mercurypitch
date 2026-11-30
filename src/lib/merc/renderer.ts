@@ -29,6 +29,7 @@ import type { GradientStop, MercLight, MercLook, MercPalette, MercQuality, MercS
 import { BG, BLOOM, isMercQuality, isMercState, LIGHT, LOOK, PALETTE, QUALITY, RIM, SHAPE, VIEWS, } from './constants'
 import type { RenderTargets } from './gl'
 import { cameraFor, createRenderTargets, deleteRenderTargets, flat, lightUniforms, lookUniforms, paletteUniforms, srgbToLin, } from './gl'
+import { LIVE_MERC_WAIT_MS } from './gpu-gate'
 import type { PostProgram, PostPrograms, ProgramBuild, SceneProgram, } from './programs'
 import { buildDone, createPoller, deleteBuilt, deletePostPrograms, dropBuild, finishBuild, startBuild, } from './programs'
 import type { MercPose, MercVoice, MercVoiceSource, PoseBias, SimSnapshot, SparkleSide, } from './sim'
@@ -388,8 +389,6 @@ export function mount(
     gl.uniform4fv(loc.uLookK, lookU.k)
     gl.uniform3fv(loc.uLookT, lookU.tint)
     gl.uniform3fv(loc.uLookT2, lookU.tint2)
-    // The study's debug views are not carried over; 0 is the normal image.
-    gl.uniform1i(loc.uDebug, 0)
     gl.uniform1i(loc.uZero, 0)
     gl.uniform3fv(loc.uLight, lightU)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -490,8 +489,17 @@ export function mount(
   let paused = false
   let destroyed = false
   let failed: Error | null = null
+  let visibleLosses = 0
+  let lostTimer = 0
 
   const hidden = (): boolean => document.visibilityState === 'hidden'
+
+  const clearLostTimer = (): void => {
+    if (lostTimer) {
+      window.clearTimeout(lostTimer)
+      lostTimer = 0
+    }
+  }
 
   // Draws the current pose, unless the context is gone. Anything that throws
   // without a lost context stops Merc for good; a lost context waits for its
@@ -550,6 +558,7 @@ export function mount(
     failed = err instanceof Error ? err : new Error(String(err))
     stopLoop()
     poller.cancel()
+    clearLostTimer()
     if (!gl.isContextLost()) releaseAll()
     res = null
     building = null
@@ -561,17 +570,36 @@ export function mount(
   // ---------------------------------------------------------- context loss
 
   function onLost(e: Event): void {
-    e.preventDefault()
+    if (destroyed || failed) return
     stopLoop()
     poller.cancel()
+    clearLostTimer()
+    const wasCompiling = building !== null || switching !== null
     // Every handle died with the context; there is nothing to delete.
     res = null
     building = null
     switching = null
     needsDraw = true
+    if (live && !hidden()) {
+      visibleLosses += 1
+      if (wasCompiling || visibleLosses >= 2) {
+        fail(new Error('WebGL context lost while drawing Merc'))
+        return
+      }
+      e.preventDefault()
+      lostTimer = window.setTimeout(() => {
+        lostTimer = 0
+        if (!destroyed && !failed && gl.isContextLost()) {
+          fail(new Error('WebGL context did not restore in time'))
+        }
+      }, LIVE_MERC_WAIT_MS)
+      return
+    }
+    e.preventDefault()
   }
 
   function onRestored(): void {
+    clearLostTimer()
     if (destroyed || failed) return
     // A restored context starts with no extension enabled: ask again, or
     // every poll asks for a status it does not know, and he never returns.
@@ -780,18 +808,51 @@ export function mount(
       destroyed = true
       stopLoop()
       poller.cancel()
+      clearLostTimer()
       ro?.disconnect()
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)
       document.removeEventListener('visibilitychange', onVisibility)
-      if (!gl.isContextLost()) releaseAll()
+      const currentRes = res
+      const pendingBuilds = [building, switching].filter(
+        (b): b is ProgramBuild => b !== null,
+      )
       res = null
       building = null
       switching = null
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
       canvas.width = 0
       canvas.height = 0
       canvas.remove()
+      if (gl.isContextLost()) return
+      if (currentRes) releaseResources(currentRes)
+      // Calling WEBGL_lose_context.loseContext() while ANGLE's D3D11 worker
+      // threads are still compiling blocks the main thread until the compile
+      // ends (25-35 s on first load). Poll COMPLETION_STATUS_KHR first so the
+      // UI returns at once and the context slot is freed once the driver is done.
+      const stillCompiling =
+        parallel !== null &&
+        pendingBuilds.length > 0 &&
+        !pendingBuilds.every((b) => buildDone(gl, parallel, b))
+      if (!stillCompiling) {
+        for (const b of pendingBuilds) dropBuild(gl, b)
+        gl.getExtension('WEBGL_lose_context')?.loseContext()
+        return
+      }
+      let polls = 0
+      const finishDestroy = (): void => {
+        if (gl.isContextLost()) return
+        polls += 1
+        if (
+          polls < 300 &&
+          !pendingBuilds.every((b) => buildDone(gl, parallel, b))
+        ) {
+          window.setTimeout(finishDestroy, 200)
+          return
+        }
+        for (const b of pendingBuilds) dropBuild(gl, b)
+        gl.getExtension('WEBGL_lose_context')?.loseContext()
+      }
+      window.setTimeout(finishDestroy, 200)
     },
   }
 }

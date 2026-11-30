@@ -49,7 +49,7 @@ vec2 sphereHit(vec3 ro, vec3 rd, vec4 s) {
 // the stops, so a deep, saturated gradient shows no bands.
 vec3 gradAt(float h) {
   int i = 1;
-  for (int k = 1; k < GRAD_N - 1; k++) {
+  for (int k = uZero + 1; k < GRAD_N - 1; k++) {
     if (h > uGradH[k]) i = k + 1;
   }
   float t = clamp((h - uGradH[i - 1]) / (uGradH[i] - uGradH[i - 1]), 0.0, 1.0);
@@ -223,7 +223,7 @@ float sdEyesW(vec3 p, vec3 q) {
 
 float sdDrops(vec3 p) {
   float d = 1e3;
-  for (int i = 0; i < 6; i++) {
+  for (int i = uZero; i < 6; i++) {
     if (i >= uDropN) break;
     d = min(d, length(p - uDrops[i].xyz) - uDrops[i].w);
   }
@@ -256,16 +256,22 @@ vec3 map3(vec3 p) {
 vec2 map(vec3 p) { return map3(p).xy; }
 
 vec3 calcNormal(vec3 p) {
-  const vec2 k = vec2(1.0, -1.0);
   const float e = 0.0012;
-  return normalize(k.xyy * map(p + k.xyy * e).x + k.yyx * map(p + k.yyx * e).x +
-                   k.yxy * map(p + k.yxy * e).x + k.xxx * map(p + k.xxx * e).x);
+  vec3 n = vec3(0.0);
+  for (int i = uZero; i < 4; i++) {
+    vec3 k = 2.0 * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.0;
+    n += k * map(p + k * e).x;
+  }
+  return normalize(n);
 }
 
 vec3 calcNormalBody(vec3 p) {
-  const vec2 k = vec2(1.0, -1.0);
   const float e = 0.0012;
-  return normalize(k.xyy * mapBody(p + k.xyy * e) + k.yyx * mapBody(p + k.yyx * e) +
-                   k.yxy * mapBody(p + k.yxy * e) + k.xxx * mapBody(p + k.xxx * e));
+  vec3 n = vec3(0.0);
+  for (int i = uZero; i < 4; i++) {
+    vec3 k = 2.0 * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.0;
+    n += k * mapBody(p + k * e);
+  }
+  return normalize(n);
 }
 `

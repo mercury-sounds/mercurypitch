@@ -66,6 +66,8 @@ export interface MercViewProps {
    * does from the moment he is seen (the alley's welcome) starts there.
    */
   onReady?: () => void
+  /** Called once when the live stage fails after mount, so a host can fall back to its still. */
+  onFailure?: (reason: string) => void
 }
 
 export function MercView(props: MercViewProps): JSX.Element {
@@ -79,7 +81,7 @@ export function MercView(props: MercViewProps): JSX.Element {
   // The stage takes the voice pushed, so it is handed over once a frame.
   const feed = (): void => {
     frame = 0
-    if (disposed || stage === null) return
+    if (disposed || stage === null || !stage.ok) return
     stage.setVoice(props.voice())
     frame = requestAnimationFrame(feed)
   }
@@ -98,6 +100,7 @@ export function MercView(props: MercViewProps): JSX.Element {
         rings: untrack(() => props.rings),
         mouth: untrack(() => props.mouth),
         onReady: () => untrack(() => props.onReady)?.(),
+        onFailure: (reason) => untrack(() => props.onFailure)?.(reason),
       })
       if (!stage.ok) return
       if (untrack(() => props.paused?.() ?? false)) stage.setPaused(true)

@@ -57,19 +57,24 @@ export function MercPresence(props: MercPresenceProps): JSX.Element {
   const live = !prefersReducedMotion() && canRunLiveMerc()
   const [drawn, setDrawn] = createSignal(false)
   const [gaveUp, setGaveUp] = createSignal(false)
+  let stopWaiting: () => void = () => undefined
+  const giveUp = (): void => {
+    stopWaiting()
+    setDrawn(false)
+    setGaveUp(true)
+  }
   // Unmounting MercView destroys his stage, which frees the context.
-  const stopWaiting = live
-    ? waitForLiveMerc(() => setGaveUp(true))
-    : () => undefined
+  if (live) stopWaiting = waitForLiveMerc(giveUp)
 
   // MercView says ready once his first frame is drawn, so the still steps
   // aside onto a Merc who is already there.
   const stepAside = (): void => {
+    if (gaveUp()) return
     stopWaiting()
     setDrawn(true)
   }
 
-  onCleanup(stopWaiting)
+  onCleanup(() => stopWaiting())
 
   return (
     <div
@@ -80,7 +85,7 @@ export function MercPresence(props: MercPresenceProps): JSX.Element {
       }
       style={{ width: `${props.size}px`, height: `${props.size}px` }}
       data-testid={props.testId}
-      data-presence={drawn() ? 'live' : 'still'}
+      data-presence={drawn() && !gaveUp() ? 'live' : 'still'}
     >
       <img
         class={styles.still}
@@ -95,6 +100,7 @@ export function MercPresence(props: MercPresenceProps): JSX.Element {
           class={styles.live}
           testId={`${props.testId}-live`}
           onReady={stepAside}
+          onFailure={giveUp}
         />
       </Show>
     </div>

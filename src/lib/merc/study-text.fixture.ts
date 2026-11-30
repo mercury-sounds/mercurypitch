@@ -5,7 +5,10 @@
 // The shipped scene shader differs from the pass 4 study text in two
 // deliberate ways that draw the same pixels (scene-shader.ts): the loops
 // that call the distance field or a whole sample start at uZero, a uniform
-// the renderer sets to 0, and the colours of the light he casts are the
+// the renderer sets to 0 (extended across SDF/surface/frame helper loops so
+// Windows ANGLE D3D11 skips full unrolling without freezing, while stripping
+// dead uDebug/gDbg branches and keeping one renderSample call site in
+// SPP == 1), and the colours of the light he casts are the
 // uLight slots, which the renderer sets from a light set (constants.ts
 // LIGHT). asStudied() undoes exactly that, writing each slot out as the
 // set's colour, so scene-shader.test.ts still holds the shader to the

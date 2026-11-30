@@ -35,7 +35,7 @@ vec3 floorLight(vec3 P) {
   if (uRing.y > 0.001) { float g = (r - uRing.x) / 0.022; c += uLight[3] * 1.1 * uRing.y * exp(-g * g); }
   if (uRing.w > 0.001) { float g = (r - uRing.z) / 0.022; c += uLight[3] * 1.1 * uRing.w * exp(-g * g); }
   if (uStops.w > 0.001) {
-    for (int i = 0; i < 3; i++) {
+    for (int i = uZero; i < 3; i++) {
       float sx = i == 0 ? uStops.x : (i == 1 ? uStops.y : uStops.z);
       float d = length(P.xz - vec2(sx, 0.0));
       float g = (d - 0.15) / 0.01;
@@ -49,9 +49,11 @@ vec3 floorLight(vec3 P) {
 vec3 floorShade(vec3 P, out float shadow) {
   vec3 c = floorLight(P);
   float occ = 0.0;
-  occ += (0.03 - mapBody(P + vec3(0.0, 0.03, 0.0))) * 1.0;
-  occ += (0.09 - mapBody(P + vec3(0.0, 0.09, 0.0))) * 0.6;
-  occ += (0.2 - mapBody(P + vec3(0.0, 0.2, 0.0))) * 0.3;
+  for (int i = uZero; i < 3; i++) {
+    float h = i == 0 ? 0.03 : (i == 1 ? 0.09 : 0.2);
+    float w = i == 0 ? 1.0 : (i == 1 ? 0.6 : 0.3);
+    occ += (h - mapBody(P + vec3(0.0, h, 0.0))) * w;
+  }
   float ao = clamp(1.0 - occ * 3.0, 0.0, 1.0);
   shadow = (1.0 - ao) * 0.6;
   c *= mix(0.3, 1.0, ao);
@@ -156,7 +158,7 @@ vec3 applyFace(vec3 col, vec3 q, float pw) {
     hole = max(hole, c);
   }
   // Closed eyes: a happy arc (bent up) and a sleepy arc (bent down).
-  for (int i = 0; i < 2; i++) {
+  for (int i = uZero; i < 2; i++) {
     vec2 ec = uEyeC[i].xy;
     float up = i == 0 ? uEyeB.x : uEyeB.y;
     float dn = i == 0 ? uEyeB.z : uEyeB.w;
@@ -291,10 +293,8 @@ vec3 shadeBody(vec3 P, vec3 N, vec3 rd, float t, float pixA, out vec3 glow) {
     col += uLight[12] * smoothstep(0.72, 0.95, g) * foot * 0.12;
     col = mix(col, uLight[13], smoothstep(0.95, 0.985, g) * foot * 0.85);
   }
-  // Debug view 3: feet (r), body height (g, from 0.25), azimuth offset (b).
   col *= 1.0 - 0.6 * crease;
   glow *= 1.0 - 0.6 * crease;
-  if (uDebug == 3) gDbg = vec3(foot, 0.25 + 0.75 * h0, s);
   gFoot = foot;
   return applyFace(col, q, t * pixA);
 }

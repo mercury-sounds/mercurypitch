@@ -11,7 +11,7 @@ import { render, screen } from '@solidjs/testing-library'
 import { createSignal } from 'solid-js'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, } from 'vitest'
 import type { MercState } from '@/lib/merc/constants'
-import { LIVE_MERC_WAIT_MS } from '@/lib/merc/gpu-gate'
+import { LIVE_MERC_WAIT_MS, resetLiveMercSessionGate, } from '@/lib/merc/gpu-gate'
 import { MercPresence } from './MercPresence'
 import { SILENT_VOICE } from './room-constants'
 
@@ -24,6 +24,7 @@ const stage = vi.hoisted(() => ({
   states: [] as string[],
   voices: [] as unknown[],
   ready: [] as (() => void)[],
+  failure: [] as (((reason: string) => void) | undefined)[],
   destroyed: 0,
   ok: true,
 }))
@@ -31,12 +32,17 @@ const stage = vi.hoisted(() => ({
 vi.mock('@/lib/merc/stage', () => ({
   mountMercStage: (
     host: HTMLElement,
-    options: { state?: string; onReady?: () => void },
+    options: {
+      state?: string
+      onReady?: () => void
+      onFailure?: (reason: string) => void
+    },
   ) => {
     stage.mounts.push({ state: options.state })
     // The renderer puts his canvas in the host, unless he cannot be drawn.
     if (stage.ok) host.appendChild(document.createElement('canvas'))
     if (stage.ok && options.onReady) stage.ready.push(options.onReady)
+    if (stage.ok) stage.failure.push(options.onFailure)
     return {
       ok: stage.ok,
       setState: (name: string) => stage.states.push(name),
@@ -125,6 +131,7 @@ beforeEach(() => {
   stage.states = []
   stage.voices = []
   stage.ready = []
+  stage.failure = []
   stage.destroyed = 0
   stage.ok = true
   vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => {
@@ -142,6 +149,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers()
+  resetLiveMercSessionGate()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -260,6 +268,66 @@ describe('MercPresence on a GPU', () => {
     expect(screen.queryByTestId('plan-merc-live')).toBeNull()
     expect(host.querySelector('canvas')).toBeNull()
     expect(host.dataset.presence).toBe('still')
+    expect(screen.getByRole('img', { name: ALT })).toHaveAttribute('src', STILL)
+  })
+
+  it('unmounts MercView and keeps the still when the stage reports a runtime failure', async () => {
+    // Arrange
+    onAGpu()
+    presence()
+    await vi.waitFor(() => expect(stage.mounts).toHaveLength(1))
+    const host = screen.getByTestId('plan-merc')
+
+    // Act
+    stage.failure[0]?.('webglcontextlost-timeout')
+
+    // Assert
+    expect(stage.destroyed).toBe(1)
+    expect(screen.queryByTestId('plan-merc-live')).toBeNull()
+    expect(host.querySelector('canvas')).toBeNull()
+    expect(host.dataset.presence).toBe('still')
+    expect(screen.getByRole('img', { name: ALT })).toHaveAttribute('src', STILL)
+  })
+
+  it('restores the still when the stage fails after Merc was already live', async () => {
+    // Arrange
+    onAGpu()
+    presence()
+    await vi.waitFor(() => expect(stage.mounts).toHaveLength(1))
+    const host = screen.getByTestId('plan-merc')
+    firstFrameDrawn()
+    expect(host.dataset.presence).toBe('live')
+
+    // Act
+    stage.failure[0]?.('WebGL context did not restore in time')
+
+    // Assert
+    expect(stage.destroyed).toBe(1)
+    expect(screen.queryByTestId('plan-merc-live')).toBeNull()
+    expect(host.querySelector('canvas')).toBeNull()
+    expect(host.dataset.presence).toBe('still')
+    expect(screen.getByRole('img', { name: ALT })).toHaveAttribute('src', STILL)
+  })
+
+  it('stays on the still immediately on subsequent mounts once timeout trips the session gate', async () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    onAGpu()
+    const first = presence()
+    await vi.waitFor(() => expect(stage.mounts).toHaveLength(1))
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS)
+    first.unmount()
+    stage.mounts = []
+    vi.useRealTimers()
+
+    // Act
+    presence()
+    await settle()
+
+    // Assert
+    expect(stage.mounts).toHaveLength(0)
+    expect(screen.getByTestId('plan-merc').dataset.presence).toBe('still')
+    expect(screen.queryByTestId('plan-merc-live')).toBeNull()
     expect(screen.getByRole('img', { name: ALT })).toHaveAttribute('src', STILL)
   })
 

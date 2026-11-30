@@ -20,12 +20,13 @@ const QUALITIES: MercQuality[] = ['low', 'medium', 'high', 'ultra']
 // Tavi's shader text as the warm swaps wrote it into the pass 4 study text,
 // before the light set existed: the amber she was approved in. A change to
 // the study text changes these with scene-shader.test.ts's hashes, and on
-// purpose only.
+// purpose only (updated alongside scene-shader.test.ts for the D3D11
+// structural refactor, pixel-verified against main in Chrome).
 const WARM_APPROVED: Record<MercQuality, string> = {
-  low: '725563620b612f4c6b89d13696275da3eb237cf6f91077ee93e6c73e644b7186',
-  medium: 'a69e9e557a9772b0edbe325770ebe799c5bf8aa8d065fe6c1ae81750d559d02a',
-  high: '4cc1a004ffd231b1d983611e3d945c91abac51fe55a543fb6be815f449336fef',
-  ultra: 'a273046126424671271b9f651dfca14aa41c92b8bd4973b1390f55b6be9161a3',
+  low: 'a2da312380426c5ca7d09e91c20d92bae9e9e32061da8aaefea87974ee6f0dd5',
+  medium: '94376c4a2d281c5653d253a517a07f8c97158da310eafaa7f2625676141cbc15',
+  high: 'f571ffbc450597bcd44e3149b6f7c833b728cf5c56d5d0a15932cd2c1dc574bc',
+  ultra: 'b1c2176feba9ce5fa2a1a37d95e8887b025f57e25e6f1e57c0b0dfba5655611c',
 }
 
 afterEach(() => {
