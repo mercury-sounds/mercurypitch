@@ -28,10 +28,10 @@
 import type { GradientStop, MercLight, MercLook, MercPalette, MercQuality, MercState, MercView, MercViewName, } from './constants'
 import { BG, BLOOM, isMercQuality, isMercState, LIGHT, LOOK, PALETTE, QUALITY, RIM, SHAPE, VIEWS, } from './constants'
 import type { RenderTargets } from './gl'
-import { cameraFor, createRenderTargets, deleteRenderTargets, flat, lightUniforms, lookUniforms, paletteUniforms, srgbToLin, } from './gl'
+import { cameraFor, createRenderTargets, deleteRenderTargets, flat, lightUniforms, lookUniforms, paletteUniforms, projectScreenY, srgbToLin, } from './gl'
 import { LIVE_MERC_WAIT_MS } from './gpu-gate'
-import type { PostProgram, PostPrograms, ProgramBuild, SceneProgram, } from './programs'
-import { buildDone, createPoller, deleteBuilt, deletePostPrograms, dropBuild, finishBuild, startBuild, } from './programs'
+import type { PostPrograms, ProgramBuild, SceneProgram } from './programs'
+import { bindTexUnit, buildDone, createPoller, deleteBuilt, deletePostPrograms, drawBloomPasses, drawPostPass, dropBuild, finishBuild, releaseBuildsAndContext, startBuild, } from './programs'
 import type { MercPose, MercVoice, MercVoiceSource, PoseBias, SimSnapshot, SparkleSide, } from './sim'
 import { Sim, STEP } from './sim'
 import type { GlideMouth } from './sim-glide'
@@ -287,30 +287,6 @@ export function mount(
 
   // ---------------------------------------------------------- drawing
 
-  function pass(
-    prg: PostProgram,
-    fb: WebGLFramebuffer | null,
-    w: number,
-    h: number,
-    set: (l: PostProgram['loc']) => void,
-  ): void {
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
-    gl.viewport(0, 0, w, h)
-    gl.useProgram(prg.p)
-    set(prg.loc)
-    gl.drawArrays(gl.TRIANGLES, 0, 3)
-  }
-
-  function bindTex(
-    unit: number,
-    t: WebGLTexture,
-    loc: WebGLUniformLocation | null,
-  ): void {
-    gl.activeTexture(gl.TEXTURE0 + unit)
-    gl.bindTexture(gl.TEXTURE_2D, t)
-    gl.uniform1i(loc, unit)
-  }
-
   function drawScene(
     prg: SceneProgram,
     P: MercPose,
@@ -408,44 +384,12 @@ export function mount(
     // per unit; without this a small card got a halo several times wider.
     const ppu = (0.5 * T.h * cam.focal) / view.dist
     const bs = Math.min(2.5, Math.max(0.05, ppu / 455))
-    pass(post.down, T.fa0, T.aw, T.ah, (l) => {
-      bindTex(0, T.glow, l.uSrc)
-      gl.uniform2f(l.uSrcTexel, 1 / T.w, 1 / T.h)
-      gl.uniform2f(l.uDstRes, T.aw, T.ah)
-    })
-    pass(post.blur, T.fa1, T.aw, T.ah, (l) => {
-      bindTex(0, T.a0, l.uSrc)
-      gl.uniform2f(l.uDir, bs / T.aw, 0)
-      gl.uniform2f(l.uDstRes, T.aw, T.ah)
-    })
-    pass(post.blur, T.fa0, T.aw, T.ah, (l) => {
-      bindTex(0, T.a1, l.uSrc)
-      gl.uniform2f(l.uDir, 0, bs / T.ah)
-      gl.uniform2f(l.uDstRes, T.aw, T.ah)
-    })
-    pass(post.down, T.fb0, T.bw, T.bh, (l) => {
-      bindTex(0, T.a0, l.uSrc)
-      gl.uniform2f(l.uSrcTexel, 0.5 / T.aw, 0.5 / T.ah)
-      gl.uniform2f(l.uDstRes, T.bw, T.bh)
-    })
-    // The wide level is blurred twice, with a wider tap spacing the second time.
-    for (const k of [1, 1.6]) {
-      pass(post.blur, T.fb1, T.bw, T.bh, (l) => {
-        bindTex(0, T.b0, l.uSrc)
-        gl.uniform2f(l.uDir, (k * bs) / T.bw, 0)
-        gl.uniform2f(l.uDstRes, T.bw, T.bh)
-      })
-      pass(post.blur, T.fb0, T.bw, T.bh, (l) => {
-        bindTex(0, T.b1, l.uSrc)
-        gl.uniform2f(l.uDir, 0, (k * bs) / T.bh)
-        gl.uniform2f(l.uDstRes, T.bw, T.bh)
-      })
-    }
+    drawBloomPasses(gl, post, T, bs)
     const lift = 1 + 0.6 * P.color[2]
-    pass(post.comp, null, width, height, (l) => {
-      bindTex(0, T.scene, l.uScene)
-      bindTex(1, T.a0, l.uA)
-      bindTex(2, T.b0, l.uB)
+    drawPostPass(gl, post.comp, null, width, height, (l) => {
+      bindTexUnit(gl, 0, T.scene, l.uScene)
+      bindTexUnit(gl, 1, T.a0, l.uA)
+      bindTexUnit(gl, 2, T.b0, l.uB)
       gl.uniform2f(l.uRes, width, height)
       gl.uniform3fv(l.uBg, bgLin)
       gl.uniform1f(l.uOpaque, transparent ? 0 : 1)
@@ -456,27 +400,26 @@ export function mount(
         BLOOM.overBody,
         0,
       )
-      bindTex(3, T.glow, l.uCov)
+      bindTexUnit(gl, 3, T.glow, l.uCov)
       gl.uniform2f(
         l.uRim,
         Math.min(8, Math.max(0.9, RIM.width * ppu)),
         rimStrength,
       )
       // The body's base and crown tip on the screen, for the rim's height.
-      const yOf = (p: readonly number[]): number => {
-        const d = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]]
-        const z = d[0] * cam.fw[0] + d[1] * cam.fw[1] + d[2] * cam.fw[2]
-        const y =
-          ((d[0] * cam.up[0] + d[1] * cam.up[1] + d[2] * cam.up[2]) *
-            cam.focal) /
-          Math.max(z, 1e-3)
-        return 0.5 * height * (1 + y)
-      }
       const r0 = P.root
       gl.uniform2f(
         l.uRimY,
-        yOf([r0[0], r0[1] + SHAPE.flatY * P.shape[0], r0[2]]),
-        yOf([r0[0], r0[1] + SHAPE.restH * P.shape[0], r0[2]]),
+        projectScreenY(cam, height, [
+          r0[0],
+          r0[1] + SHAPE.flatY * P.shape[0],
+          r0[2],
+        ]),
+        projectScreenY(cam, height, [
+          r0[0],
+          r0[1] + SHAPE.restH * P.shape[0],
+          r0[2],
+        ]),
       )
     })
   }
@@ -825,34 +768,7 @@ export function mount(
       canvas.remove()
       if (gl.isContextLost()) return
       if (currentRes) releaseResources(currentRes)
-      // Calling WEBGL_lose_context.loseContext() while ANGLE's D3D11 worker
-      // threads are still compiling blocks the main thread until the compile
-      // ends (25-35 s on first load). Poll COMPLETION_STATUS_KHR first so the
-      // UI returns at once and the context slot is freed once the driver is done.
-      const stillCompiling =
-        parallel !== null &&
-        pendingBuilds.length > 0 &&
-        !pendingBuilds.every((b) => buildDone(gl, parallel, b))
-      if (!stillCompiling) {
-        for (const b of pendingBuilds) dropBuild(gl, b)
-        gl.getExtension('WEBGL_lose_context')?.loseContext()
-        return
-      }
-      let polls = 0
-      const finishDestroy = (): void => {
-        if (gl.isContextLost()) return
-        polls += 1
-        if (
-          polls < 300 &&
-          !pendingBuilds.every((b) => buildDone(gl, parallel, b))
-        ) {
-          window.setTimeout(finishDestroy, 200)
-          return
-        }
-        for (const b of pendingBuilds) dropBuild(gl, b)
-        gl.getExtension('WEBGL_lose_context')?.loseContext()
-      }
-      window.setTimeout(finishDestroy, 200)
+      releaseBuildsAndContext(gl, parallel, pendingBuilds)
     },
   }
 }
