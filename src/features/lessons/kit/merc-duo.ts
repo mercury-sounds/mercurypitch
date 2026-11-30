@@ -20,7 +20,7 @@
 // thread for seconds at a time, and the lesson under them stops answering.
 // The check is the app's one, lib/merc/gpu-gate.ts.
 
-import { canRunLiveMerc, waitForLiveMerc } from '@/lib/merc/gpu-gate'
+import { canRunLiveMerc, disableLiveMercForSession, isLiveMercDisabled, waitForLiveMerc, } from '@/lib/merc/gpu-gate'
 import type { MercMountOptions, MercRenderer } from '@/lib/merc/renderer'
 import type { SparkleSide } from '@/lib/merc/sim'
 import { q } from './dom'
@@ -60,6 +60,11 @@ function syncPause(): void {
   }
 }
 
+const nextFrame = (): Promise<void> =>
+  typeof requestAnimationFrame === 'function'
+    ? new Promise((resolve) => requestAnimationFrame(() => resolve()))
+    : Promise.resolve()
+
 // Settles once this Merc is live (true), or has failed or been given up on.
 function mountOne(
   which: Which,
@@ -84,6 +89,10 @@ function mountOne(
       host.textContent = ''
       resolve(false)
     }
+    const fail = (): void => {
+      disableLiveMercForSession()
+      giveUp()
+    }
     const stopWaiting = waitForLiveMerc(giveUp)
     let m: MercRenderer
     try {
@@ -99,7 +108,7 @@ function mountOne(
           el.classList.add('is-live')
           resolve(true)
         },
-        onFailure: giveUp,
+        onFailure: fail,
         ...(o.sparkles === undefined ? {} : { sparkles: o.sparkles }),
       })
       if (warm) m.setLook(WARM_LOOK)
@@ -108,7 +117,7 @@ function mountOne(
         warm ? { yaw: -0.32, lookX: -0.35 } : { yaw: 0.32, lookX: 0.35 },
       )
     } catch {
-      giveUp()
+      fail()
       return
     }
     mercs[which] = m
@@ -142,12 +151,15 @@ export async function initMercs(
     return
   }
   // Tavi once Merc is live: the same shader again, which the browser has
-  // then compiled and cached, where two at once would compile it twice. A
-  // Merc who failed or ran out of time leaves her a still too, since her
-  // shader is his and would only fail or keep the driver busy again.
-  const mounted = mountOne('blue', mount, o).then(
-    (live) => live && mountOne('orange', mount, o),
-  )
+  // then compiled and cached, where two at once would compile it twice. Wait
+  // one animation frame after Merc's first draw before creating her second
+  // WebGL2 context so the GPU process is not stalled mid-frame, and skip her
+  // if the session circuit breaker tripped.
+  const mounted = mountOne('blue', mount, o).then(async (live) => {
+    if (!live) return false
+    await nextFrame()
+    return !isLiveMercDisabled() && mountOne('orange', mount, o)
+  })
   new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {

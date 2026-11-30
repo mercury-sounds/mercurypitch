@@ -49,20 +49,24 @@ describe('fragSource', () => {
 // merc-sdf.js. A change here changes how Merc looks. If that is the intent,
 // render the before and after, get the new look approved, then update the
 // hash; never update it just to make this test pass. 16 Oct: a lip roll's
-// lips added (uMouth.w); while it is 0 every room draws as it did. The scene
-// shader is hashed as studied (study-text.fixture.ts): its loop starts read
-// uZero and its light colours are uniforms set from LIGHT, which draws the
-// same pixels, and nothing else may differ.
+// lips added (uMouth.w); while it is 0 every room draws as it did.
+// D3D11 freeze fix: dead uDebug/gDbg branches removed, helper loops also
+// start at uZero so ANGLE skips unrolling, and renderSample keeps one call
+// site per quality branch; verified at 0/16384 pixel diff against main
+// across all 8 medium poses in Chrome. The scene shader is hashed as studied
+// (study-text.fixture.ts): its loop starts read uZero and its light colours
+// are uniforms set from LIGHT, which draws the same pixels, and nothing else
+// may differ.
 describe('approved shader text', () => {
   const APPROVED: Record<string, string> = {
     'frag low':
-      '667d959eb6db1b4be14bfcefd537a9010806d0d9103bd299c47cadd22975020f',
+      '5579fb387e4a4dfdd30fb05abfb60a62e344462dd2210c2ba0b03445e7f57024',
     'frag medium':
-      'fbff42da41df85bbdcc11fe616b06ec4e30da2b1c0dae270d7bcd19a7998db06',
+      'dd209c8034e264f59e311f66db562ab684d120f6e818a95c171af219344ddd5f',
     'frag high':
-      '169340af862515af3d72e34c34357cb10b32ef7c0c00f00689b5668306cc8a17',
+      '68d9f26660a0a17fe94d8afca9bda0c3b3b7f2e76177719914a6c52fdfd1568b',
     'frag ultra':
-      'f1757848aa378e209c67b7be6e49ee01ee4f1f2307bf985bfe1ea0388272ace1',
+      '3f4cec9e917602394f591a975d624386c321257ca3ab2bfb2fba192008ce6158',
     VERT: '5e5cb7d301ae948a9e99926a0e5e040c73c9bb146c8875e1e91c6e34d71f50af',
     POST_DOWN:
       '0e261618781791184a851201fbd76cb167a7b97abfcdd89f3a7395b8e4ce6857',
@@ -106,25 +110,32 @@ describe('loops the compiler must keep', () => {
       // Act
       const heavy = glslLoops(src).filter((l) => HEAVY_CALL.test(l.body))
 
-      // Assert: the march, and the 4 and 9 sample loops around it.
+      // Assert: the helper, march, and 4/9 sample loops around the SDF.
       expect(
         heavy.map((l) => l.init),
         q,
-      ).toEqual(['int i = uZero', 'int i = uZero', 'int i = uZero'])
+      ).toEqual(Array.from({ length: 6 }, () => 'int i = uZero'))
       expect(occurrences(src, ZERO_UNIFORM), q).toBe(1)
     }
   })
 
-  it('finds no other loop start that reads uZero', () => {
+  it('starts all guarded loops at uZero and keeps SPP == 1 single-call without uDebug', () => {
     // Arrange
     const src = fragSource(QUALITY.ultra)
+    const spp1 = src.slice(
+      src.indexOf('#if SPP == 1'),
+      src.indexOf('#elif SPP == 4'),
+    )
 
     // Act
     const zeroStarts = glslLoops(src).filter((l) => l.init.includes('uZero'))
 
     // Assert
-    expect(zeroStarts).toHaveLength(3)
-    expect(occurrences(src, 'uZero')).toBe(4)
+    expect(zeroStarts).toHaveLength(16)
+    expect(occurrences(src, 'uZero')).toBe(17)
+    expect(occurrences(src, 'uDebug')).toBe(0)
+    expect(occurrences(src, 'gDbg')).toBe(0)
+    expect(occurrences(spp1, 'renderSample(')).toBe(1)
   })
 })
 

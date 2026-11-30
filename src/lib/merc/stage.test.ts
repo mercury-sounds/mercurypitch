@@ -10,6 +10,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createFakeGl, frameQueue, stubContext } from './fake-gl.test-fixtures'
 import type * as GpuGateModule from './gpu-gate'
+import { isLiveMercDisabled, LIVE_MERC_WAIT_MS, resetLiveMercSessionGate, } from './gpu-gate'
 import type { MercVoice } from './sim'
 import type { MercStage, MercStageOptions } from './stage'
 import { mountMercStage } from './stage'
@@ -79,6 +80,7 @@ beforeEach(() => {
 afterEach(() => {
   for (const stage of mounted.splice(0)) stage.destroy()
   gate.live = true
+  resetLiveMercSessionGate()
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -127,6 +129,7 @@ describe('mountMercStage', () => {
     expect(frames.pending).toBe(0)
     expect(onFailure).toHaveBeenCalledTimes(1)
     expect(onFailure).toHaveBeenCalledWith(expect.stringMatching(/CPU/))
+    expect(isLiveMercDisabled()).toBe(false)
   })
 
   it('reports a shader the driver rejects and leaves no GL object behind', () => {
@@ -397,20 +400,28 @@ describe('mountMercStage, while the driver compiles his shaders', () => {
     const onReady = vi.fn()
     const stage = mountStage({ onReady })
     frames.run(1000)
-    const asked = fake.waits.length
 
-    // Act
+    // Act: destroy mid-compile detaches canvas immediately and defers loseContext.
     stage.destroy()
+    expect(host.querySelector('canvas')).toBeNull()
+    expect(frames.pending).toBe(0)
+    expect(fake.loseContext).toHaveBeenCalledTimes(0)
+
+    const waitsAfterDestroy = fake.waits.length
     fake.state.done = true
+    vi.advanceTimersByTime(200)
+    const waitsAfterTeardown = fake.waits.length
     vi.advanceTimersByTime(1000)
     frames.run(2000)
 
     // Assert
-    expect(fake.waits.length).toBe(asked)
+    expect(waitsAfterTeardown).toBeGreaterThan(waitsAfterDestroy)
+    expect(fake.waits.length).toBe(waitsAfterTeardown)
+    expect(fake.count('link')).toBe(0)
+    expect(fake.count('compile')).toBe(0)
     expect([...fake.live]).toEqual([])
     expect(fake.loseContext).toHaveBeenCalledTimes(1)
-    expect(host.querySelector('canvas')).toBeNull()
-    expect(frames.pending).toBe(0)
+    expect(vi.getTimerCount()).toBe(0)
     expect(onReady).not.toHaveBeenCalled()
   })
 
@@ -504,7 +515,14 @@ describe('mountMercStage, mounted again and again', () => {
       stage.destroy()
     }
 
-    // Assert
+    // Assert: finished contexts release immediately; mid-compile waits for COMPLETION_STATUS_KHR.
+    expect(fakes.map((f) => f.loseContext.mock.calls.length)).toEqual(
+      Array.from({ length: 20 }, (_, i) => (i % 2 === 0 ? 1 : 0)),
+    )
+
+    for (const fake of fakes) fake.state.done = true
+    vi.advanceTimersByTime(200)
+
     expect(fakes.map((f) => f.loseContext.mock.calls.length)).toEqual(
       Array.from({ length: 20 }, () => 1),
     )
@@ -513,5 +531,113 @@ describe('mountMercStage, mounted again and again', () => {
     expect(frames.pending).toBe(0)
     expect(vi.getTimerCount()).toBe(0)
     expect(host.querySelector('canvas')).toBeNull()
+  })
+
+  it('fails immediately on visible mid-compile webglcontextlost', () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    frameQueue()
+    const fake = compilingGl()
+    const onFailure = vi.fn()
+    const stage = mountStage({ onFailure })
+    const canvas = host.querySelector('canvas')!
+    const lost = new Event('webglcontextlost', { cancelable: true })
+
+    // Act
+    fake.drop()
+    canvas.dispatchEvent(lost)
+
+    // Assert
+    expect(lost.defaultPrevented).toBe(false)
+    expect(stage.ok).toBe(false)
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(isLiveMercDisabled()).toBe(true)
+    expect([...fake.live]).toEqual([])
+  })
+
+  it('fails immediately on a second visible webglcontextlost', () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const frames = frameQueue()
+    const fake = createFakeGl()
+    stubContext(fake.gl)
+    const onFailure = vi.fn()
+    const stage = mountStage({ onFailure })
+    frames.run(1000)
+    const canvas = host.querySelector('canvas')!
+    fake.drop()
+    const first = new Event('webglcontextlost', { cancelable: true })
+    canvas.dispatchEvent(first)
+    fake.state.lost = false
+    canvas.dispatchEvent(new Event('webglcontextrestored'))
+    frames.run(2000)
+
+    // Act
+    fake.drop()
+    const second = new Event('webglcontextlost', { cancelable: true })
+    canvas.dispatchEvent(second)
+
+    // Assert
+    expect(first.defaultPrevented).toBe(true)
+    expect(second.defaultPrevented).toBe(false)
+    expect(stage.ok).toBe(false)
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(isLiveMercDisabled()).toBe(true)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('cancels the lost-context timer when restored before LIVE_MERC_WAIT_MS', () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const frames = frameQueue()
+    const fake = createFakeGl()
+    stubContext(fake.gl)
+    const onFailure = vi.fn()
+    const stage = mountStage({ onFailure })
+    frames.run(1000)
+    const canvas = host.querySelector('canvas')!
+
+    // Act
+    fake.drop()
+    canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS - 1)
+    fake.state.lost = false
+    canvas.dispatchEvent(new Event('webglcontextrestored'))
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS * 2)
+    frames.run(2000)
+
+    // Assert
+    expect(stage.ok).toBe(true)
+    expect(onFailure).not.toHaveBeenCalled()
+    expect(isLiveMercDisabled()).toBe(false)
+  })
+
+  it('fails after LIVE_MERC_WAIT_MS on unrecovered visible webglcontextlost', () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const frames = frameQueue()
+    const fake = createFakeGl()
+    fake.state.parallel = false
+    fake.state.done = true
+    stubContext(fake.gl)
+    const onFailure = vi.fn()
+    const stage = mountStage({ onFailure })
+    frames.run(1000)
+    const canvas = host.querySelector('canvas')!
+
+    // Act
+    fake.drop()
+    canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS - 1)
+    expect(onFailure).not.toHaveBeenCalled()
+    expect(stage.ok).toBe(true)
+
+    vi.advanceTimersByTime(1)
+
+    // Assert
+    expect(stage.ok).toBe(false)
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(isLiveMercDisabled()).toBe(true)
+    expect([...fake.live]).toEqual([])
   })
 })

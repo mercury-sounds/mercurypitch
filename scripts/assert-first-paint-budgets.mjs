@@ -183,7 +183,10 @@ export const FIRST_PAINT_BUDGETS_KB = {
   // loads the reveal but not the predict, as Lesson 25's shell did. With
   // Lesson 26's cold open loading the predict it is 178,435, still 259 over
   // 174.
-  'learn/02.html': 175,
+  // Raised to 176 for the Merc session circuit breaker (src/lib/merc/gpu-gate.ts)
+  // and one-frame yield before mounting Tavi (kit/merc-duo.ts), which ride
+  // every lesson page's static graph (~1 KB over the prior 175 KB ceiling).
+  'learn/02.html': 176,
 
   // Lesson 3, released on the owner's word on 7 November 2026 and built in
   // every mode like the rest: the site worker decides where it is live
@@ -297,7 +300,9 @@ export const FIRST_PAINT_BUDGETS_KB = {
   // Raised to 160 for Lesson 26's page shell, as on Lesson 2: 162,538
   // bytes before it, 162,906 with it, against 162,816 at 159. With Lesson
   // 26's cold open loading the predict it is 162,991, still 175 over 159.
-  'learn/03.html': 160,
+  // Raised to 161 for the Merc session circuit breaker (src/lib/merc/gpu-gate.ts)
+  // and one-frame yield before mounting Tavi (kit/merc-duo.ts), as on Lesson 2.
+  'learn/03.html': 161,
   // Lesson 5, a draft (src/features/lessons/kit/drafts.ts), built in every
   // mode as Lesson 3 is. Measured 122
   // with the lesson menu and the next-lesson card (109 before them), and 129
@@ -373,7 +378,9 @@ export const FIRST_PAINT_BUDGETS_KB = {
   // code differently around a shell that loads the reveal but not the
   // predict, as Lesson 25's shell did. With Lesson 27's cold open loading
   // the predict it is 152,739, still 163 over 149.
-  'learn/05.html': 150,
+  // Raised to 151 for the Merc session circuit breaker (src/lib/merc/gpu-gate.ts)
+  // and one-frame yield before mounting Tavi (kit/merc-duo.ts), as on Lesson 2.
+  'learn/05.html': 151,
 
   // Lesson 4, "The major scale and home": its own module on the same kit,
   // the staircase drawn on canvas. Measured 114 with the lesson menu and the

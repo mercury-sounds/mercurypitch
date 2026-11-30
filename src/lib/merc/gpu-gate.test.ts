@@ -7,7 +7,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RendererProbe } from './gpu-gate'
-import { canRunLiveMerc, probeWebGL2, SOFTWARE_RENDERER } from './gpu-gate'
+import { canRunLiveMerc, disableLiveMercForSession, LIVE_MERC_DISABLED_KEY, LIVE_MERC_WAIT_MS, probeWebGL2, resetLiveMercSessionGate, SOFTWARE_RENDERER, waitForLiveMerc, } from './gpu-gate'
 
 const SWIFTSHADER =
   'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))'
@@ -51,7 +51,88 @@ function browserGives(context: unknown) {
 }
 
 afterEach(() => {
+  vi.useRealTimers()
+  resetLiveMercSessionGate()
+  vi.unstubAllGlobals()
+  resetLiveMercSessionGate()
   vi.restoreAllMocks()
+})
+
+describe('session circuit breaker', () => {
+  function stubSessionStorage(): Map<string, string> {
+    const store = new Map<string, string>()
+    vi.stubGlobal('sessionStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value)
+      },
+      removeItem: (key: string) => {
+        store.delete(key)
+      },
+    })
+    return store
+  }
+
+  it('disables live Merc for the rest of the session without probing', () => {
+    const store = stubSessionStorage()
+    const probe = vi.fn(
+      (): RendererProbe => ({
+        webgl2: true,
+        renderer: 'ANGLE (NVIDIA, Direct3D11)',
+      }),
+    )
+
+    expect(canRunLiveMerc(probe)).toBe(true)
+    expect(probe).toHaveBeenCalledTimes(1)
+
+    disableLiveMercForSession()
+
+    expect(store.get(LIVE_MERC_DISABLED_KEY)).toBe('1')
+    expect(canRunLiveMerc(probe)).toBe(false)
+    expect(probe).toHaveBeenCalledTimes(1)
+
+    resetLiveMercSessionGate()
+    expect(canRunLiveMerc(probe)).toBe(true)
+    expect(probe).toHaveBeenCalledTimes(2)
+  })
+
+  it('trips the session circuit breaker when waitForLiveMerc expires', () => {
+    vi.useFakeTimers()
+    const store = stubSessionStorage()
+    const giveUp = vi.fn()
+    const probe = vi.fn(
+      (): RendererProbe => ({
+        webgl2: true,
+        renderer: 'ANGLE (NVIDIA, Direct3D11)',
+      }),
+    )
+
+    const cancel = waitForLiveMerc(giveUp)
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS - 1)
+    expect(giveUp).not.toHaveBeenCalled()
+    expect(canRunLiveMerc(probe)).toBe(true)
+
+    vi.advanceTimersByTime(1)
+    expect(giveUp).toHaveBeenCalledTimes(1)
+    expect(store.get(LIVE_MERC_DISABLED_KEY)).toBe('1')
+    expect(canRunLiveMerc(probe)).toBe(false)
+    expect(probe).toHaveBeenCalledTimes(1)
+    cancel()
+  })
+
+  it('does not trip the session circuit breaker when cancelled before timeout', () => {
+    vi.useFakeTimers()
+    const store = stubSessionStorage()
+    const giveUp = vi.fn()
+
+    const cancel = waitForLiveMerc(giveUp)
+    vi.advanceTimersByTime(LIVE_MERC_WAIT_MS - 10)
+    cancel()
+    vi.advanceTimersByTime(100)
+
+    expect(giveUp).not.toHaveBeenCalled()
+    expect(store.get(LIVE_MERC_DISABLED_KEY)).toBeUndefined()
+  })
 })
 
 describe('canRunLiveMerc', () => {

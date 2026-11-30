@@ -19,14 +19,17 @@
 // Change the text and Merc changes; do that on purpose or not at all.
 //
 // Two edits draw the same pixels and are undone before the hash is taken
-// (study-text.fixture.ts). Every loop that calls the distance field or a
-// whole sample starts at uZero, a uniform that is always 0, not at a literal
-// 0: a compiler that knows a loop's trip count may unroll it, and on Windows
-// Direct3D's compiler unrolls the march (and the samples around it) into
-// copies of the whole distance field, which can take minutes on a first
-// visit. And the colours of the light he casts are uniforms (uLight, set
-// from constants.ts LIGHT), so the lessons' warm Merc draws with this same
-// text and the browser compiles it once for both.
+// (study-text.fixture.ts). Every loop — including the raymarch, multi-sample
+// loops, tetrahedral normals, floor AO, gradient lookup, drops, closed eyes and
+// effects — starts at uZero, a uniform that is always 0, not at a literal 0:
+// a compiler that knows a loop's trip count may unroll it, and on Windows
+// Direct3D's FXC compiler unrolls loops and duplicates shared helpers into
+// massive HLSL that takes 45–80+ s to compile on a first visit and stalls
+// first draws. Dead uDebug branches are also omitted and renderSample() keeps
+// a single call site each for calcNormal, shadeBody and shadeEye. And the
+// colours of the light he casts are uniforms (uLight, set from constants.ts
+// LIGHT), so the lessons' warm Merc draws with this same text and the browser
+// compiles it once for both.
 //
 // The text is split across four files at blank lines between sections: the
 // header and the uniforms here, the distance field in scene-shader-sdf.ts,
@@ -142,7 +145,6 @@ uniform vec4 uLookE2;  // gradient shift up top, edge whitening low down, crown 
 uniform vec4 uLookK;   // crown streak, shoulder streak, edge whitening up top, left key
 uniform vec3 uLookT;   // streak colour, linear
 uniform vec3 uLookT2;  // the edge's tint low down, linear (white up top)
-uniform int uDebug;
 uniform int uZero;     // always 0: a loop start the compiler cannot fold
 uniform vec3 uLight[18]; // the light he casts, linear (constants.ts LIGHT_SLOTS)
 
@@ -151,7 +153,6 @@ const float PI = 3.14159265;
 // highlight and the sharp catchlight all come from the upper left.
 const vec3 SPEC_DIR = vec3(-0.42, 0.74, 0.53);
 
-vec3 gDbg = vec3(0.0);
 float gCov = 0.0; // this sample's object coverage for the rim: body, eyes and droplets 1, feet 0.75
 float gFoot = 0.0; // the last shaded body point's foot weight
 ${SDF_GLSL}${FLOOR_GLSL}${FACE_GLSL}${MATERIALS_GLSL}${EFFECTS_GLSL}${FRAME_GLSL}`

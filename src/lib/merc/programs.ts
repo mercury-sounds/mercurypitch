@@ -25,6 +25,7 @@
 
 import type { MercQuality, MercQualitySpec } from './constants'
 import { QUALITY } from './constants'
+import type { RenderTargets } from './gl'
 import { POST_BLUR, POST_COMPOSITE, POST_DOWN } from './post-shaders'
 import { fragSource, VERT } from './scene-shader'
 
@@ -69,7 +70,6 @@ const SCENE_UNIFORMS = [
   'uSpeed',
   'uArrow',
   'uCamAz',
-  'uDebug',
   'uZero',
   'uLight[0]',
   'uGradH[0]',
@@ -285,6 +285,113 @@ export function finishBuild(
 /** Releases a build that will never be read (destroy, a failure elsewhere). */
 export function dropBuild(gl: WebGL2RenderingContext, b: ProgramBuild): void {
   for (const x of [b.scene, ...b.post]) drop(gl, x)
+}
+
+/**
+ * Releases pending program builds and calls WEBGL_lose_context.loseContext().
+ * Calling loseContext() while ANGLE's D3D11 worker threads are still compiling
+ * blocks the main thread until the compile ends (25-35 s on first load), so
+ * poll COMPLETION_STATUS_KHR first when parallel builds are still in flight.
+ */
+export function releaseBuildsAndContext(
+  gl: WebGL2RenderingContext,
+  parallel: KHR_parallel_shader_compile | null,
+  pendingBuilds: readonly ProgramBuild[],
+): void {
+  const stillCompiling =
+    parallel !== null &&
+    pendingBuilds.length > 0 &&
+    !pendingBuilds.every((b) => buildDone(gl, parallel, b))
+  if (!stillCompiling) {
+    for (const b of pendingBuilds) dropBuild(gl, b)
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return
+  }
+  let polls = 0
+  const finishDestroy = (): void => {
+    if (gl.isContextLost()) return
+    polls += 1
+    if (
+      polls < 300 &&
+      !pendingBuilds.every((b) => buildDone(gl, parallel, b))
+    ) {
+      window.setTimeout(finishDestroy, 200)
+      return
+    }
+    for (const b of pendingBuilds) dropBuild(gl, b)
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  window.setTimeout(finishDestroy, 200)
+}
+
+/** Draws a full-screen triangle pass with a post-processing program. */
+export function drawPostPass(
+  gl: WebGL2RenderingContext,
+  prg: PostProgram,
+  fb: WebGLFramebuffer | null,
+  w: number,
+  h: number,
+  set: (l: PostProgram['loc']) => void,
+): void {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
+  gl.viewport(0, 0, w, h)
+  gl.useProgram(prg.p)
+  set(prg.loc)
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+
+/** Binds a 2D texture to a texture unit and assigns its sampler uniform. */
+export function bindTexUnit(
+  gl: WebGL2RenderingContext,
+  unit: number,
+  t: WebGLTexture,
+  loc: WebGLUniformLocation | null,
+): void {
+  gl.activeTexture(gl.TEXTURE0 + unit)
+  gl.bindTexture(gl.TEXTURE_2D, t)
+  gl.uniform1i(loc, unit)
+}
+
+/** Downsamples and blurs Merc's glow buffer across the quarter and eighth levels. */
+export function drawBloomPasses(
+  gl: WebGL2RenderingContext,
+  post: PostPrograms,
+  T: RenderTargets,
+  bs: number,
+): void {
+  drawPostPass(gl, post.down, T.fa0, T.aw, T.ah, (l) => {
+    bindTexUnit(gl, 0, T.glow, l.uSrc)
+    gl.uniform2f(l.uSrcTexel, 1 / T.w, 1 / T.h)
+    gl.uniform2f(l.uDstRes, T.aw, T.ah)
+  })
+  drawPostPass(gl, post.blur, T.fa1, T.aw, T.ah, (l) => {
+    bindTexUnit(gl, 0, T.a0, l.uSrc)
+    gl.uniform2f(l.uDir, bs / T.aw, 0)
+    gl.uniform2f(l.uDstRes, T.aw, T.ah)
+  })
+  drawPostPass(gl, post.blur, T.fa0, T.aw, T.ah, (l) => {
+    bindTexUnit(gl, 0, T.a1, l.uSrc)
+    gl.uniform2f(l.uDir, 0, bs / T.ah)
+    gl.uniform2f(l.uDstRes, T.aw, T.ah)
+  })
+  drawPostPass(gl, post.down, T.fb0, T.bw, T.bh, (l) => {
+    bindTexUnit(gl, 0, T.a0, l.uSrc)
+    gl.uniform2f(l.uSrcTexel, 0.5 / T.aw, 0.5 / T.ah)
+    gl.uniform2f(l.uDstRes, T.bw, T.bh)
+  })
+  // The wide level is blurred twice, with a wider tap spacing the second time.
+  for (const k of [1, 1.6]) {
+    drawPostPass(gl, post.blur, T.fb1, T.bw, T.bh, (l) => {
+      bindTexUnit(gl, 0, T.b0, l.uSrc)
+      gl.uniform2f(l.uDir, (k * bs) / T.bw, 0)
+      gl.uniform2f(l.uDstRes, T.bw, T.bh)
+    })
+    drawPostPass(gl, post.blur, T.fb0, T.bw, T.bh, (l) => {
+      bindTexUnit(gl, 0, T.b1, l.uSrc)
+      gl.uniform2f(l.uDir, 0, (k * bs) / T.bh)
+      gl.uniform2f(l.uDstRes, T.bw, T.bh)
+    })
+  }
 }
 
 /**

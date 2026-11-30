@@ -7,19 +7,30 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type * as GateModule from '@/lib/merc/gpu-gate'
-import { LIVE_MERC_WAIT_MS } from '@/lib/merc/gpu-gate'
+import { disableLiveMercForSession, LIVE_MERC_WAIT_MS, resetLiveMercSessionGate, } from '@/lib/merc/gpu-gate'
 import type { MercMountOptions } from '@/lib/merc/renderer'
 import type * as DuoModule from './merc-duo'
 
 const renderer = vi.hoisted(() => ({
   mounts: [] as { host: HTMLElement; opts: MercMountOptions }[],
   destroyed: [] as HTMLElement[],
+  probes: 0,
 }))
 
-vi.mock('@/lib/merc/gpu-gate', async (importActual) => ({
-  ...(await importActual<typeof GateModule>()),
-  canRunLiveMerc: () => true,
-}))
+vi.mock('@/lib/merc/gpu-gate', async (importActual) => {
+  const actual = await importActual<typeof GateModule>()
+  return {
+    ...actual,
+    canRunLiveMerc: () =>
+      actual.canRunLiveMerc(() => {
+        renderer.probes += 1
+        return {
+          webgl2: true,
+          renderer: 'ANGLE (NVIDIA GeForce RTX 3070)',
+        }
+      }),
+  }
+})
 
 vi.mock('@/lib/merc/renderer', () => ({
   mount: (host: HTMLElement, opts: MercMountOptions) => {
@@ -38,9 +49,17 @@ vi.mock('@/lib/merc/renderer', () => ({
   },
 }))
 
+const rafCallbacks: FrameRequestCallback[] = []
+
 /** The duo module, fresh: its Mercs and its mercsReady belong to one page. */
 async function duo(): Promise<typeof DuoModule> {
   vi.resetModules()
+  rafCallbacks.length = 0
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+    rafCallbacks.push(cb)
+    return rafCallbacks.length
+  })
+  vi.stubGlobal('cancelAnimationFrame', () => undefined)
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: false,
     media: query,
@@ -81,6 +100,11 @@ function mounted(id: string): MercMountOptions {
 async function flush(): Promise<void> {
   await vi.dynamicImportSettled()
   for (let turn = 0; turn < 5; turn++) await Promise.resolve()
+  while (rafCallbacks.length > 0) {
+    const due = rafCallbacks.splice(0)
+    for (const cb of due) cb(0)
+    for (let turn = 0; turn < 5; turn++) await Promise.resolve()
+  }
 }
 
 /** True once `p` has settled, checked after a flush. */
@@ -95,11 +119,16 @@ function settledFlag(p: Promise<void>): () => boolean {
 beforeEach(() => {
   renderer.mounts = []
   renderer.destroyed = []
+  renderer.probes = 0
   localStorage.clear()
+  sessionStorage.clear()
+  resetLiveMercSessionGate()
 })
 
 afterEach(() => {
   vi.useRealTimers()
+  sessionStorage.clear()
+  resetLiveMercSessionGate()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
   document.body.innerHTML = ''
@@ -141,6 +170,7 @@ describe('initMercs', () => {
 
     // Act
     mounted('mercBlue').onReady!()
+    const mountsSyncAfterReady = renderer.mounts.length
     await flush()
 
     // Assert
@@ -150,7 +180,9 @@ describe('initMercs', () => {
       onFailure: undefined,
     })
     expect(mountsBeforeReady).toBe(1)
+    expect(mountsSyncAfterReady).toBe(1)
     expect(renderer.mounts).toHaveLength(2)
+    expect(renderer.probes).toBe(1)
     expect(own(mounted('mercOrange'))).toEqual(own(mounted('mercBlue')))
   })
 
@@ -252,5 +284,38 @@ describe('initMercs', () => {
     expect(blue.classList.contains('is-live')).toBe(false)
     expect(blue.querySelector('canvas')).toBeNull()
     expect(renderer.destroyed).toEqual([blue.querySelector('.live')])
+  })
+
+  it('leaves mercOrange as a still if the session breaker trips while mercBlue warms', async () => {
+    // Arrange
+    const m = await duo()
+    void m.initMercs(stage())
+    const settled = settledFlag(m.mercsReady)
+    await flush()
+    disableLiveMercForSession()
+
+    // Act
+    mounted('mercBlue').onReady!()
+    await flush()
+
+    // Assert
+    expect(mercEl('mercBlue').classList.contains('is-live')).toBe(true)
+    expect(mercEl('mercOrange').classList.contains('is-live')).toBe(false)
+    expect(renderer.mounts).toHaveLength(1)
+    expect(settled()).toBe(true)
+  })
+
+  it('stays on stills without mounting when initMercs starts with the session breaker tripped', async () => {
+    // Arrange
+    disableLiveMercForSession()
+    const m = await duo()
+
+    // Act
+    await m.initMercs(stage())
+
+    // Assert
+    expect(renderer.mounts).toHaveLength(0)
+    expect(mercEl('mercBlue').classList.contains('is-live')).toBe(false)
+    expect(mercEl('mercOrange').classList.contains('is-live')).toBe(false)
   })
 })

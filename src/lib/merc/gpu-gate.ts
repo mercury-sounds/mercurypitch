@@ -32,6 +32,48 @@
 export const LIVE_MERC_WAIT_MS = 10_000
 
 /**
+ * Session-scoped circuit breaker key set when live Merc times out or fails so
+ * the rest of the session stays on crisp still PNGs without blocking.
+ */
+export const LIVE_MERC_DISABLED_KEY = 'mp-merc-live-disabled'
+
+let sessionDisabled = false
+
+/** True when the session circuit breaker has already tripped. */
+export function isLiveMercDisabled(): boolean {
+  if (sessionDisabled) return true
+  try {
+    if (window.sessionStorage.getItem(LIVE_MERC_DISABLED_KEY) === '1') {
+      sessionDisabled = true
+      return true
+    }
+  } catch {
+    // storage blocked — fall back to in-memory flag
+  }
+  return false
+}
+
+/** Trips the session circuit breaker so later screens stay on Merc's still. */
+export function disableLiveMercForSession(): void {
+  sessionDisabled = true
+  try {
+    window.sessionStorage.setItem(LIVE_MERC_DISABLED_KEY, '1')
+  } catch {
+    // ignore storage failures
+  }
+}
+
+/** Resets the session circuit breaker (intended for test isolation). */
+export function resetLiveMercSessionGate(): void {
+  sessionDisabled = false
+  try {
+    window.sessionStorage.removeItem(LIVE_MERC_DISABLED_KEY)
+  } catch {
+    // ignore storage failures
+  }
+}
+
+/**
  * Calls `giveUp` once the page has been on screen for LIVE_MERC_WAIT_MS with
  * no live Merc ready, and returns the cancel, which a ready Merc calls. A
  * hidden page draws no frame, so he cannot be ready there: its time does not
@@ -53,6 +95,7 @@ export function waitForLiveMerc(giveUp: () => void): () => void {
   }
   const expire = (): void => {
     cancel()
+    disableLiveMercForSession()
     giveUp()
   }
   document.addEventListener('visibilitychange', arm)
@@ -99,6 +142,7 @@ export function probeWebGL2(): RendererProbe {
 export function canRunLiveMerc(
   probe: () => RendererProbe = probeWebGL2,
 ): boolean {
+  if (isLiveMercDisabled()) return false
   try {
     const found = probe()
     return (

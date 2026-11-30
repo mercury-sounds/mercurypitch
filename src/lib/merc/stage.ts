@@ -20,7 +20,7 @@
 // gate covers them as it covers the lessons and MercPresence.
 
 import type { MercQuality, MercState, MercView, MercViewName, } from './constants'
-import { canRunLiveMerc } from './gpu-gate'
+import { canRunLiveMerc, disableLiveMercForSession } from './gpu-gate'
 import type { MercRenderer } from './renderer'
 import { mount } from './renderer'
 import type { MercVoice, SparkleSide } from './sim'
@@ -106,6 +106,10 @@ export function mountMercStage(
       console.warn('[merc] onFailure threw:', cbErr)
     }
   }
+  const reportRuntimeFailure = (err: unknown): void => {
+    disableLiveMercForSession()
+    report(err)
+  }
 
   let destroyed = false
   const ready = (): void => {
@@ -134,12 +138,12 @@ export function mountMercStage(
       still: opts.still,
       rings: opts.rings,
       glideMouth: opts.mouth,
-      onFailure: report,
+      onFailure: reportRuntimeFailure,
       onReady: ready,
     })
   } catch (err) {
     console.warn('[merc] cannot draw Merc:', reasonOf(err))
-    report(err)
+    reportRuntimeFailure(err)
     return failedStage()
   }
 
@@ -150,7 +154,7 @@ export function mountMercStage(
       fn(renderer)
     } catch (err) {
       console.warn('[merc] stage call failed:', reasonOf(err))
-      report(err)
+      reportRuntimeFailure(err)
       destroyed = true
       try {
         renderer.destroy()

@@ -105,6 +105,20 @@ export function cameraFor(view: MercView): Camera {
   return { pos, fw, right, up, focal: 1 / Math.tan((fov * Math.PI) / 180 / 2) }
 }
 
+/** Projects a world point to its vertical screen coordinate in pixels. */
+export function projectScreenY(
+  cam: Camera,
+  height: number,
+  p: readonly number[],
+): number {
+  const d = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]]
+  const z = d[0] * cam.fw[0] + d[1] * cam.fw[1] + d[2] * cam.fw[2]
+  const y =
+    ((d[0] * cam.up[0] + d[1] * cam.up[1] + d[2] * cam.up[2]) * cam.focal) /
+    Math.max(z, 1e-3)
+  return 0.5 * height * (1 + y)
+}
+
 // n entries of width floats each, packed for a uniform array.
 export const flat = (
   arr: readonly (readonly number[])[],

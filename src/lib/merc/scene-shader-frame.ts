@@ -45,7 +45,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
     float tp = (uRoot.z - ro.z) / rd.z;
     if (tp > 0.0 && tp < tLim) {
       vec2 X = (ro + rd * tp).xy;
-      for (int side = 0; side < 2; side++) {
+      for (int side = uZero; side < 2; side++) {
         if (side == 1 && uArcs2.z < 0.5) break;
         vec2 c = uArcs.xy;
         float ang = uArcs2.x;
@@ -55,7 +55,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
         float a = atan(l.y, l.x) - ang;
         a = mod(a + PI, 2.0 * PI) - PI;
         float am = smoothstep(uArcs2.y, uArcs2.y * 0.5, abs(a));
-        for (int i = 0; i < 3; i++) {
+        for (int i = uZero; i < 3; i++) {
           float fi = float(i) + fract(uArcs.w);
           float ri = uArcs2.w + fi * 0.075;
           float fade = smoothstep(0.0, 0.7, fi) * smoothstep(3.0, 1.7, fi);
@@ -66,7 +66,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
     }
   }
   // Sparkles: four-point stars, gold and white.
-  for (int i = 0; i < 8; i++) {
+  for (int i = uZero; i < 8; i++) {
     if (i >= uSparkN) break;
     vec4 s = uSparks[i];
     if (s.w <= 0.001) continue;
@@ -80,7 +80,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
     acc += sc * (star * 2.4 + glow);
   }
   // Motion-arc dots.
-  for (int i = 0; i < 12; i++) {
+  for (int i = uZero; i < 12; i++) {
     if (i >= uDotN) break;
     vec4 dd = uDots[i];
     float tp = (dd.z - ro.z) / rd.z;
@@ -95,7 +95,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
     if (tp > 0.0 && tp < tLim) {
       vec2 X = (ro + rd * tp).xy - uRoot.xy;
       float top = REST_H * uShape.x;
-      for (int i = 0; i < 4; i++) {
+      for (int i = uZero; i < 4; i++) {
         float fi = float(i);
         float lx = (fi - 1.5) * 0.17 + 0.03 * sin(fi * 7.1);
         float y0 = top * (0.62 + 0.1 * sin(fi * 3.7));
@@ -108,7 +108,7 @@ vec3 effects(vec3 ro, vec3 rd, float tLim, float pw) {
   }
   // Echo trail: copies of the body's contour behind him (x, y, scale,
   // strength), each one smaller and fainter, so the trail tapers away.
-  for (int i = 0; i < 3; i++) {
+  for (int i = uZero; i < 3; i++) {
     vec4 gh = uGhost[i];
     if (gh.w <= 0.001) continue;
     float tp = (uRoot.z - 0.05 - ro.z) / rd.z;
@@ -168,7 +168,7 @@ vec3 tonemap(vec3 x) {
 export const FRAME_GLSL = `
 // ---------------------------------------------------------------- frame
 
-vec4 renderSample(vec2 fc, out vec3 dbg, out vec3 glow) {
+vec4 renderSample(vec2 fc, out vec3 glow) {
   gFoot = 0.0;
   vec2 uv = (fc - 0.5 * uRes) / (0.5 * uRes.y);
   vec3 ro = uCamPos;
@@ -181,14 +181,12 @@ vec4 renderSample(vec2 fc, out vec3 dbg, out vec3 glow) {
   float minD = 1e9;
   vec3 minP = vec3(0.0);
   float minT = 0.0;
-  int steps = 0;
   if (tb.y > 0.0) {
     float t = max(tb.x, 0.0);
     float tEnd = min(tb.y, tFloor);
     for (int i = uZero; i < MAX_STEPS; i++) {
       vec3 p = ro + rd * t;
       vec3 h = map3(p);
-      steps = i + 1;
       if (h.x < minD) { minD = h.x; minP = p; minT = t; }
       if (h.x < 0.0004 * t) { tHit = t; mat = h.y; break; }
       t += h.x;
@@ -199,37 +197,40 @@ vec4 renderSample(vec2 fc, out vec3 dbg, out vec3 glow) {
   glow = vec3(0.0);
   float alpha = 0.0;
   float tLim = 1e9;
-  if (tHit > 0.0) {
-    vec3 P = ro + rd * tHit;
-    float pw = tHit * pixA;
-    vec3 q = toRest(P);
-    if (mat > 1.5) {
-      col = shadeEye(P, pw);
-      // Where the eye dome meets the body, blend across one pixel.
-      float dB = mapBody(P);
-      float cov = 0.5 + 0.5 * smoothstep(0.0, pw * 1.2, dB);
-      if (cov < 0.999) {
-        vec3 g2;
-        vec3 bc = shadeBody(P, calcNormalBody(P), rd, tHit, pixA, g2);
-        col = mix(bc, col, cov);
-        glow = g2 * (1.0 - cov);
-      }
-      if (uDebug == 2) gDbg = vec3(1.0, 0.0, 0.0);
-      if (uDebug == 3) gDbg = vec3(0.0, 0.1, 0.0);
-    } else {
-      vec3 N = calcNormal(P);
-      col = shadeBody(P, N, rd, tHit, pixA, glow);
-      float dE = sdEyesW(P, q);
-      if (dE < pw * 1.2) {
-        float cov = 0.5 * smoothstep(pw * 1.2, 0.0, dE);
-        col = mix(col, shadeEye(P, pw), cov);
-        glow *= 1.0 - cov;
-      }
-      if (uDebug == 2) gDbg = N * 0.5 + 0.5;
+  bool hit = tHit > 0.0;
+  bool hitEye = hit && mat > 1.5;
+  bool hitBody = hit && !hitEye;
+  vec3 hitP = ro + rd * tHit;
+  float hitPw = tHit * pixA;
+  vec3 hitQ = hit ? toRest(hitP) : vec3(0.0);
+  bool edgeHit = false;
+#if EDGE_AA
+  float edgePw = pixA * minT;
+  edgeHit = !hit && minD < edgePw * 0.5 && tb.y > 0.0;
+#endif
+  vec3 N = (hitBody || edgeHit) ? calcNormal(hit ? hitP : minP) : vec3(0.0);
+  bool doEye = hitEye;
+  vec3 eyeP = hitP;
+  float eyePw = hitPw;
+  bool doBody = hitBody;
+  vec3 bodyP = hitP;
+  vec3 bodyN = N;
+  float bodyT = tHit;
+  float eyeCov = 1.0;
+  float bodyCov = 0.0;
+  if (hitEye) {
+    float dB = mapBody(hitP);
+    eyeCov = 0.5 + 0.5 * smoothstep(0.0, hitPw * 1.2, dB);
+    if (eyeCov < 0.999) {
+      doBody = true;
+      bodyN = calcNormalBody(hitP);
     }
-    alpha = 1.0;
-    gCov = 1.0 - 0.25 * gFoot;
-    tLim = tHit;
+  } else if (hitBody) {
+    float dE = sdEyesW(hitP, hitQ);
+    if (dE < hitPw * 1.2) {
+      doEye = true;
+      bodyCov = 0.5 * smoothstep(hitPw * 1.2, 0.0, dE);
+    }
   } else {
     gCov = 0.0;
     if (tFloor < 1e8) {
@@ -240,58 +241,72 @@ vec4 renderSample(vec2 fc, out vec3 dbg, out vec3 glow) {
       tLim = tFloor;
     }
 #if EDGE_AA
-    float pw = pixA * minT;
-    if (minD < pw * 0.5 && tb.y > 0.0) {
-      vec3 N = calcNormal(minP);
+    if (edgeHit) {
       vec3 P = minP - N * minD;
       vec2 hm = map(P);
-      vec3 g2 = vec3(0.0);
-      vec3 ec = hm.y > 1.5 ? shadeEye(P, minT * pixA) : shadeBody(P, N, rd, minT, pixA, g2);
-      float cv = clamp(0.5 - minD / pw, 0.0, 0.5);
-      col = mix(col, ec, cv);
-      glow = mix(glow, g2, cv);
-      alpha = mix(alpha, 1.0, cv);
-      gCov = cv * 2.0 * (1.0 - 0.25 * gFoot);
+      if (hm.y > 1.5) {
+        doEye = true;
+        eyeP = P;
+        eyePw = minT * pixA;
+      } else {
+        doBody = true;
+        bodyP = P;
+        bodyN = N;
+        bodyT = minT;
+      }
     }
 #endif
   }
+  vec3 eyeCol = doEye ? shadeEye(eyeP, eyePw) : vec3(0.0);
+  vec3 bodyGlow = vec3(0.0);
+  vec3 bodyCol = doBody ? shadeBody(bodyP, bodyN, rd, bodyT, pixA, bodyGlow) : vec3(0.0);
+  if (hitEye) {
+    col = doBody ? mix(bodyCol, eyeCol, eyeCov) : eyeCol;
+    glow = doBody ? bodyGlow * (1.0 - eyeCov) : vec3(0.0);
+    alpha = 1.0;
+    gCov = 1.0 - 0.25 * gFoot;
+    tLim = tHit;
+  } else if (hitBody) {
+    col = doEye ? mix(bodyCol, eyeCol, bodyCov) : bodyCol;
+    glow = doEye ? bodyGlow * (1.0 - bodyCov) : bodyGlow;
+    alpha = 1.0;
+    gCov = 1.0 - 0.25 * gFoot;
+    tLim = tHit;
+  }
+#if EDGE_AA
+  else if (edgeHit) {
+    vec3 ec = doEye ? eyeCol : bodyCol;
+    vec3 g2 = doEye ? vec3(0.0) : bodyGlow;
+    float cv = clamp(0.5 - minD / edgePw, 0.0, 0.5);
+    col = mix(col, ec, cv);
+    glow = mix(glow, g2, cv);
+    alpha = mix(alpha, 1.0, cv);
+    gCov = cv * 2.0 * (1.0 - 0.25 * gFoot);
+  }
+#endif
   col += effects(ro, rd, tLim, pixA);
-  dbg = vec3(float(steps), 0.0, 0.0);
   return vec4(tonemap(col), alpha);
 }
 
 void main() {
   vec4 acc = vec4(0.0);
   vec3 gacc = vec3(0.0);
-  vec3 dbg = vec3(0.0);
   vec3 g = vec3(0.0);
-  if (uDebug == 1) {
-    renderSample(gl_FragCoord.xy, dbg, g);
-    fragColor = vec4(dbg / 255.0, 1.0);
-    glowColor = vec4(0.0);
-    return;
-  }
-  if (uDebug >= 2) {
-    renderSample(gl_FragCoord.xy, dbg, g);
-    fragColor = vec4(gDbg, 1.0);
-    glowColor = vec4(0.0);
-    return;
-  }
   float cacc = 0.0;
 #if SPP == 1
-  acc = renderSample(gl_FragCoord.xy, dbg, g);
+  acc = renderSample(gl_FragCoord.xy, g);
   gacc = g;
   cacc = gCov;
 #elif SPP == 4
   const vec2 o4[4] = vec2[4](vec2(0.125, 0.375), vec2(0.375, -0.125), vec2(-0.125, -0.375), vec2(-0.375, 0.125));
-  for (int i = uZero; i < 4; i++) { acc += renderSample(gl_FragCoord.xy + o4[i], dbg, g); gacc += g; cacc += gCov; }
+  for (int i = uZero; i < 4; i++) { acc += renderSample(gl_FragCoord.xy + o4[i], g); gacc += g; cacc += gCov; }
   acc *= 0.25;
   gacc *= 0.25;
   cacc *= 0.25;
 #else
   for (int i = uZero; i < SPP; i++) {
     vec2 o = (vec2(float(i % 3), float(i / 3)) - 1.0) / 3.0;
-    acc += renderSample(gl_FragCoord.xy + o, dbg, g);
+    acc += renderSample(gl_FragCoord.xy + o, g);
     gacc += g;
     cacc += gCov;
   }

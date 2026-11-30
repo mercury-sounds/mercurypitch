@@ -18,7 +18,9 @@ vi.mock('@/lib/merc/stage', () => ({
   mountMercStage: (_host: HTMLElement, options: unknown) => {
     merc.options.push(options)
     return {
-      ok: merc.ok,
+      get ok() {
+        return merc.ok
+      },
       setState: () => undefined,
       setVoice: () => undefined,
       setPaused: (paused: boolean) => merc.paused.push(paused),
@@ -189,5 +191,40 @@ describe('MercView', () => {
 
     // Assert
     expect(merc.options[0]).toMatchObject({ state: 'ride', rings: false })
+  })
+
+  it('forwards runtime failure and stops its voice loop once the stage is not ok', async () => {
+    // Arrange
+    const frames: FrameRequestCallback[] = []
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      frames.push(cb)
+      return frames.length
+    })
+    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    const onFailure = vi.fn()
+    render(() => (
+      <MercView
+        state={() => 'idle'}
+        voice={() => SILENT}
+        onFailure={onFailure}
+        testId="plan-merc-live"
+      />
+    ))
+    await vi.waitFor(() => expect(merc.options).toHaveLength(1))
+    expect(frames).toHaveLength(1)
+
+    // Act
+    ;(merc.options[0] as { onFailure: (reason: string) => void }).onFailure(
+      'WebGL context lost while drawing Merc',
+    )
+    merc.ok = false
+    frames.splice(0).forEach((cb) => cb(0))
+    vi.unstubAllGlobals()
+
+    // Assert
+    expect(onFailure).toHaveBeenCalledWith(
+      'WebGL context lost while drawing Merc',
+    )
+    expect(frames).toHaveLength(0)
   })
 })
