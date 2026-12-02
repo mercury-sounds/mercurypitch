@@ -3,6 +3,12 @@
 // ============================================================
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const showNotificationMock = vi.hoisted(() => vi.fn())
+vi.mock('@/stores/notifications-store', () => ({
+  showNotification: showNotificationMock,
+}))
+
 import { _reloadLibraryFromStorage, melodyStore, STORAGE_KEY_LIBRARY, } from '@/stores/melody-store'
 import { createRestItem, createScaleItem, createSession, } from '@/stores/session-store'
 import type { MelodyData, MelodyItem, MelodyNote, PlaybackSession, } from '@/types'
@@ -1171,6 +1177,23 @@ describe('Melody Library System', () => {
       const found = melodyStore.getSession(_session.id)
       expect(found).toBeDefined()
       expect(found?.items).toHaveLength(2)
+    })
+
+    it('warns the user instead of failing silently when localStorage hits QuotaExceededError', () => {
+      showNotificationMock.mockClear()
+      localStorageMock.setItem.mockImplementationOnce(() => {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError')
+      })
+
+      const s = createSession('Quota Session', [], 'beginner', 'vocal')
+      melodyStore.saveSession(s)
+      melodyStore.flushLibrarySave()
+
+      expect(showNotificationMock).toHaveBeenCalledWith(
+        expect.stringMatching(/storage is full/i),
+        'warning',
+        expect.objectContaining({ channel: 'melody-storage-quota' }),
+      )
     })
   })
 })
