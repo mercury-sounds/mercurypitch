@@ -139,7 +139,10 @@ export async function loadLyricsFromDbStrict(
   const db = await getDb()
   const repo = db.getRepository<UvrSessionLyrics>('uvrSessionLyrics')
   const entry = newestOf(
-    await repo.findAll({ where: { sessionId } as Record<string, unknown> }),
+    await repo.findAll({
+      where: { sessionId } as Record<string, unknown>,
+      throwOnError: true,
+    }),
   )
   if (entry === undefined) return null
 

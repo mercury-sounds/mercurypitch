@@ -61,6 +61,7 @@ export async function loadTranscriptionFromDbStrict(
   const results = await repo.findAll({
     where: { sessionId } as Record<string, unknown>,
     limit: 1,
+    throwOnError: true,
   })
   if (results.length === 0) return null
 

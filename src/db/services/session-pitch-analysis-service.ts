@@ -92,6 +92,7 @@ export async function loadPitchAnalysisFromDbStrict(
   const results = await repo.findAll({
     where: { fileHash: key } as Record<string, unknown>,
     limit: 1,
+    throwOnError: true,
   })
   if (results.length === 0) return null
 
@@ -131,6 +132,7 @@ export async function hasPitchAnalysisInDbStrict(
   const results = await repo.findAll({
     where: { fileHash: `session:${sessionId}` } as Record<string, unknown>,
     limit: 1,
+    throwOnError: true,
   })
   return results.length > 0
 }
