@@ -1287,14 +1287,7 @@ export async function resendVerificationEmail(): Promise<void> {
   )
   await handleAuthResponse(res)
   if (!res.ok) {
-    const detail = await res.text().catch(() => '')
-    let message = ''
-    try {
-      message = (JSON.parse(detail) as { error?: string }).error ?? ''
-    } catch {
-      /* not JSON */
-    }
-    throw new Error(message !== '' ? message : `Resend failed (${res.status})`)
+    throw new Error(await extractError(res, 'Resend failed'))
   }
 }
 
@@ -1457,16 +1450,7 @@ export async function deleteAccount(): Promise<void> {
   )
   await handleAuthResponse(res)
   if (!res.ok) {
-    const detail = await res.text().catch(() => '')
-    let message = ''
-    try {
-      message = (JSON.parse(detail) as { error?: string }).error ?? ''
-    } catch {
-      /* not JSON */
-    }
-    throw new Error(
-      message !== '' ? message : `Could not delete account (${res.status})`,
-    )
+    throw new Error(await extractError(res, 'Could not delete account'))
   }
   // The account is gone, so there is nothing to sign back into and no
   // upgraded identity to remember — clear the signed-out flag too, letting

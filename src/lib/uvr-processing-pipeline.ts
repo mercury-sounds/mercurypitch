@@ -5,7 +5,7 @@
 // ============================================================
 
 import { ensurePersistentStorage } from '@/db/persistent-storage'
-import { deleteStemBlobById, saveStemBlobDurable } from '@/db/services/uvr-service'
+import { deleteStemBlobById, saveStemBlobDurable, } from '@/db/services/uvr-service'
 import type { UvrProcessingMode, UvrSession } from '@/stores/uvr-store'
 import { clearUvrSessionApiId, setFinalizingUvrSession, setUvrModelError, setUvrModelStatus, setUvrSessionApiIdDurable, setUvrSessionChunkCount, setUvrSessionProvider, showUvrModelNotice, updateUvrSessionProgress, uvrForceWebGpu, } from '@/stores/uvr-store'
 import { computeChunkRanges, UVR_CHUNK_CONFIG } from './audio-chunker'
@@ -197,8 +197,12 @@ async function processLocal(
     ),
   ])
   if (!vocalRes.ok || !instrRes.ok) {
-    if (vocalRes.ok) await deleteStemBlobById(vocalRes.value)
-    if (instrRes.ok) await deleteStemBlobById(instrRes.value)
+    if (vocalRes.ok && vocalRes.value !== undefined) {
+      await deleteStemBlobById(vocalRes.value)
+    }
+    if (instrRes.ok && instrRes.value !== undefined) {
+      await deleteStemBlobById(instrRes.value)
+    }
     callbacks.onError(
       vocalRes.quotaExceeded || instrRes.quotaExceeded
         ? 'Storage is full — free up space and try again.'

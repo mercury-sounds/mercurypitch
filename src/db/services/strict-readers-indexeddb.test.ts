@@ -11,21 +11,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import 'fake-indexeddb/auto'
 import { DexieAdapter } from '@/db/adapters/dexie-adapter'
-import {
-  loadLyricsFromDbStrict,
-  saveLyricsToDbStrict,
-} from '@/db/services/lyrics-db-service'
+import { loadLyricsFromDbStrict, saveLyricsToDbStrict, } from '@/db/services/lyrics-db-service'
 import { buildPortableBundle } from '@/db/services/portable-bundle-service'
-import {
-  hasPitchAnalysisInDbStrict,
-  loadPitchAnalysisFromDbStrict,
-  savePitchAnalysisToDbStrict,
-} from '@/db/services/session-pitch-analysis-service'
+import { hasPitchAnalysisInDbStrict, loadPitchAnalysisFromDbStrict, savePitchAnalysisToDbStrict, } from '@/db/services/session-pitch-analysis-service'
 import { saveStemBlobDurable } from '@/db/services/uvr-service'
-import {
-  loadTranscriptionFromDbStrict,
-  saveTranscriptionToDbStrict,
-} from '@/db/services/whisper-transcription-db-service'
+import { loadTranscriptionFromDbStrict, saveTranscriptionToDbStrict, } from '@/db/services/whisper-transcription-db-service'
 import { importUvrSessionDurable, saveAllUvrSessions } from '@/stores/uvr-store'
 
 let adapter: DexieAdapter
@@ -100,7 +90,9 @@ describe('strict IndexedDB readers propagate storage errors', () => {
       },
     )
 
-    await expect(buildPortableBundle(sessionId)).rejects.toThrow(/Transaction aborted/)
+    await expect(buildPortableBundle(sessionId)).rejects.toThrow(
+      /Transaction aborted/,
+    )
   })
 
   it('propagates IndexedDB read failures across all four *Strict readers', async () => {
@@ -108,6 +100,7 @@ describe('strict IndexedDB readers propagate storage errors', () => {
     await saveLyricsToDbStrict(sessionId, {
       text: 'Line one',
       format: 'txt',
+      filename: 'lyrics.txt',
     })
     await savePitchAnalysisToDbStrict(sessionId, {
       mergedNotes: [],
@@ -115,7 +108,7 @@ describe('strict IndexedDB readers propagate storage errors', () => {
       pitchHistory: [],
     })
     await saveTranscriptionToDbStrict(sessionId, [
-      { start: 0, end: 1, text: 'hello' },
+      { timestamp: [0, 1], text: 'hello' },
     ])
 
     vi.spyOn(dexieTable('uvrSessionLyrics'), 'where').mockImplementationOnce(

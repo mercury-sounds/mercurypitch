@@ -282,8 +282,52 @@ export interface RunpodHandlerOutput {
 export interface RunpodStatus {
   id?: string
   status?: string
+  delayTime?: number
   output?: RunpodHandlerOutput
   error?: string
+}
+
+export interface RunpodEndpointHealth {
+  jobs?: {
+    completed?: number
+    failed?: number
+    inProgress?: number
+    inQueue?: number
+    retried?: number
+  }
+  workers?: {
+    idle?: number
+    initializing?: number
+    paused?: number
+    ready?: number
+    running?: number
+    throttled?: number
+    unhealthy?: number
+  }
+}
+
+/** Count of workers that are running, ready, idle, or currently initializing. */
+export function activeWorkerCount(health: RunpodEndpointHealth): number {
+  const w = health.workers
+  if (!w) return 0
+  return (
+    (w.idle ?? 0) + (w.initializing ?? 0) + (w.ready ?? 0) + (w.running ?? 0)
+  )
+}
+
+/** True when jobs are waiting (or the endpoint is paused/unhealthy) and zero
+ *  workers are running, ready, idle, or even spinning up. Distinguishes a
+ *  disabled (`maxWorkers = 0` / paused) endpoint from a healthy scale-to-zero
+ *  endpoint sitting idle with an empty queue. */
+export function isEndpointStalledZeroWorkers(
+  health: RunpodEndpointHealth,
+): boolean {
+  if (activeWorkerCount(health) > 0) return false
+  const queued = health.jobs?.inQueue ?? 0
+  const paused = health.workers?.paused ?? 0
+  const unhealthy = health.workers?.unhealthy ?? 0
+  const throttled = health.workers?.throttled ?? 0
+  return queued > 0 || paused > 0 || (unhealthy > 0 && throttled === 0)
 }
 
 export interface RunpodRunResponse {
@@ -476,6 +520,15 @@ export function jobExecutionTimeoutMs(
   return Math.min(1800, 600 + Math.round(declaredDurationSeconds)) * 1000
 }
 
+export class RunpodHttpError extends Error {
+  readonly status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.name = 'RunpodHttpError'
+    this.status = status
+  }
+}
+
 export async function submitJob(
   cfg: RunpodConfig,
   endpointId: string,
@@ -495,9 +548,29 @@ export async function submitJob(
     }),
   })
   if (!resp.ok) {
-    throw new Error(`RunPod submit failed: ${resp.status} ${resp.statusText}`)
+    throw new RunpodHttpError(
+      resp.status,
+      `RunPod submit failed: ${resp.status} ${resp.statusText}`,
+    )
   }
   return (await resp.json()) as RunpodRunResponse
+}
+
+export async function fetchEndpointHealth(
+  cfg: RunpodConfig,
+  endpointId: string,
+): Promise<RunpodEndpointHealth> {
+  const resp = await fetch(runpodEndpointUrl(cfg, endpointId, '/health'), {
+    headers: runpodHeaders(cfg),
+    signal: AbortSignal.timeout(8_000),
+  })
+  if (!resp.ok) {
+    throw new RunpodHttpError(
+      resp.status,
+      `RunPod health failed: ${resp.status} ${resp.statusText}`,
+    )
+  }
+  return (await resp.json()) as RunpodEndpointHealth
 }
 
 /** RunPod's 404 for a job: it has no record of it, so the job is gone. It is

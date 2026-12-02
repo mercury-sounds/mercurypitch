@@ -5,25 +5,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import 'fake-indexeddb/auto'
 import { DexieAdapter } from '@/db/adapters/dexie-adapter'
-import type {
-  OfflinePitchAnalysisRecord,
-  UvrStemBlob,
-  WhisperTranscriptionRecord,
-} from '@/db/entities'
+import type { OfflinePitchAnalysisRecord, UvrStemBlob, WhisperTranscriptionRecord, } from '@/db/entities'
 import { setSessionStem } from '@/db/services/manual-stem-service'
-import {
-  loadPitchAnalysisFromDbStrict,
-  savePitchAnalysisToDbStrict,
-} from '@/db/services/session-pitch-analysis-service'
-import {
-  getStemBlobStrict,
-  saveStemBlobDurable,
-} from '@/db/services/uvr-service'
-import {
-  loadTranscriptionFromDbStrict,
-  saveTranscriptionToDbStrict,
-} from '@/db/services/whisper-transcription-db-service'
-import { completeUvrSession, saveAllUvrSessions, startUvrSession } from '@/stores/uvr-store'
+import { loadPitchAnalysisFromDbStrict, savePitchAnalysisToDbStrict, } from '@/db/services/session-pitch-analysis-service'
+import { getStemBlobStrict, saveStemBlobDurable, } from '@/db/services/uvr-service'
+import { loadTranscriptionFromDbStrict, saveTranscriptionToDbStrict, } from '@/db/services/whisper-transcription-db-service'
+import { completeUvrSession, saveAllUvrSessions, startUvrSession, } from '@/stores/uvr-store'
 
 let adapter: DexieAdapter
 vi.mock('@/db', () => ({ getDb: async () => adapter }))
@@ -73,7 +60,7 @@ describe('local replace operations preserve existing data when write fails', () 
   it('preserves existing Whisper transcription when replacement hits QuotaExceededError', async () => {
     const sessionId = 'whisper-replace-song'
     await saveTranscriptionToDbStrict(sessionId, [
-      { start: 0, end: 2, text: 'Keep my lyrics' },
+      { timestamp: [0, 2], text: 'Keep my lyrics' },
     ])
 
     const repo = adapter.getRepository<WhisperTranscriptionRecord>(
@@ -85,12 +72,12 @@ describe('local replace operations preserve existing data when write fails', () 
 
     await expect(
       saveTranscriptionToDbStrict(sessionId, [
-        { start: 0, end: 3, text: 'Too large replacement' },
+        { timestamp: [0, 3], text: 'Too large replacement' },
       ]),
     ).rejects.toThrow(/Quota exceeded/)
 
     const preserved = await loadTranscriptionFromDbStrict(sessionId)
-    expect(preserved).toEqual([{ start: 0, end: 2, text: 'Keep my lyrics' }])
+    expect(preserved).toEqual([{ timestamp: [0, 2], text: 'Keep my lyrics' }])
   })
 
   it('preserves existing stem audio in setSessionStem when replacement hits QuotaExceededError', async () => {

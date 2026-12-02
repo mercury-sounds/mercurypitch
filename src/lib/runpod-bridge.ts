@@ -9,6 +9,7 @@
 
 import type { BridgeStatusResponse, RunpodConfig, RunpodStatus, RunpodTier, } from './runpod'
 import { base64ToBytes, buildJobInput, bytesToBase64, cancelJob, classifyStemFromFilename, contentTypeForFilename, endpointFor, fetchJobStatus, findStemOutput, mapStatusToResponse, parseSession, requestedRunpodTier, resolveTier, RUNPOD_ALLOWED_MODELS, RUNPOD_DEFAULT_MODEL, RUNPOD_STEM_NAMES, RunpodJobGoneError, submitJob, toSessionId, } from './runpod'
+import { abortStalledZeroWorkerJob, handleRunpodHealth, isInactiveEndpointError, studioInactive, } from './runpod-health'
 import type { UvrInputBucket } from './runpod-stem-storage'
 import { baseName, inlineStem, serveStemFromR2, statusFromR2, stemDir, } from './runpod-stem-storage'
 import type { MeteringConfig } from './uvr-metering'
@@ -74,6 +75,16 @@ export function rejectUnconfiguredRunpod(
 ): Response | null {
   const stripped = url.pathname.replace(/^\/api\/uvr/, '')
   if (
+    method === 'GET' &&
+    stripped === '/health' &&
+    requestedRunpodTier(request, url) !== null
+  ) {
+    return studioInactive(
+      'service_unconfigured',
+      'Cloud studio separation is temporarily offline (GPU service is not configured).',
+    )
+  }
+  if (
     method === 'POST' &&
     stripped === '/process' &&
     requestedRunpodTier(request, url) !== null
@@ -121,12 +132,16 @@ export async function handleRunpodRequest(
 ): Promise<Response | null> {
   const stripped = url.pathname.replace(/^\/api\/uvr/, '')
   const match = stripped.match(
-    /^\/(process|status|output|session)(?:\/([^/]+))?(?:\/(.*))?$/,
+    /^\/(health|process|status|output|session)(?:\/([^/]+))?(?:\/(.*))?$/,
   )
   if (!match) return null
   const route = match[1]
   const sessionId = match[2]
   const rest = match[3]
+
+  if (route === 'health' && method === 'GET' && sessionId === undefined) {
+    return handleRunpodHealth(request, url, cfg)
+  }
 
   // POST /process — only when the caller explicitly opts into RunPod. The
   // tier comes from the opt-in (gpu by default, cpu via `runpod-cpu`).
@@ -189,6 +204,18 @@ export async function handleRunpodRequest(
           await refundJob(meter, sessionId)
         }
         return json(mapped)
+      }
+      if (state === 'IN_QUEUE') {
+        const stalled = await abortStalledZeroWorkerJob(
+          url,
+          cfg,
+          endpointId,
+          sessionId,
+          parsed.jobId,
+          status,
+          meter,
+        )
+        if (stalled !== null) return stalled
       }
       // Trust RunPod's own live/terminal answers; only an unknown/empty state
       // (the job has been GC'd) falls through to the R2 recovery below.
@@ -559,6 +586,15 @@ async function startRunpodJob(
   try {
     res = await submitJob(cfg, endpointId, input)
   } catch (err) {
+    if (isInactiveEndpointError(err)) {
+      console.error(
+        `[runpod] submit rejected by inactive/misconfigured endpoint (tier=${tier} status=${err.status}): ${err.message}`,
+      )
+      return studioInactive(
+        'endpoint_inactive',
+        'Cloud studio separation is temporarily offline (GPU service is inactive). Nothing was charged.',
+      )
+    }
     return refused(err instanceof Error ? err.message : String(err))
   }
   if (res.id === undefined || res.id === '') {
@@ -691,7 +727,12 @@ export function decodeStemKey(
   rest: string | undefined,
   sessionId: string,
 ): string {
-  const raw = decodeURIComponent(rest ?? '')
+  let raw = rest ?? ''
+  try {
+    raw = decodeURIComponent(raw)
+  } catch {
+    /* keep literal segment when percent-encoding is malformed */
+  }
   const marker = `/api/uvr/output/${sessionId}/`
   const idx = raw.indexOf(marker)
   return idx >= 0 ? raw.slice(idx + marker.length) : raw

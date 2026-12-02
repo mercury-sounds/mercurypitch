@@ -160,6 +160,49 @@ async function withinSudoWindow(
   return Date.now() - started < SUDO_WINDOW_MS
 }
 
+async function verifySudoForPasskey(
+  env: Env,
+  userId: string,
+  sessionId: string | undefined,
+  proof: string,
+  respond: Respond,
+): Promise<Response | null> {
+  if (await withinSudoWindow(env, sessionId)) return null
+  const accepts = await acceptedProofs(env, userId)
+  const bucket = twofaBucket(userId)
+  if (proof !== '' && accepts.length > 0) {
+    const sudoRl = await checkRateLimit(env.DB, bucket, '2fa')
+    if (!sudoRl.allowed) return tooMany(respond, sudoRl)
+  }
+  // The cheap check first: a TOTP comparison is a hash, a password is 100k
+  // PBKDF2 rounds, and a six-digit code is never a password worth trying.
+  const validCode =
+    accepts.includes('code') && (await verifySecondFactor(env, userId, proof))
+  const validPassword =
+    !validCode &&
+    accepts.includes('password') &&
+    (await verifyAccountPassword(env, userId, proof))
+  if (proof === '' || (!validCode && !validPassword)) {
+    return respond(
+      {
+        // An account with neither — a Google identity that has not enrolled
+        // a second factor — genuinely cannot prove anything here. Saying so,
+        // with an empty `accepts`, lets the client offer the one thing that
+        // does work (sign in again) instead of an unfillable box.
+        error:
+          accepts.length === 0
+            ? 'Sign in again before adding a passkey'
+            : 'Confirm it is you before adding a passkey',
+        reauth: true,
+        accepts,
+      },
+      { status: 403 },
+    )
+  }
+  await clearRateLimit(env.DB, bucket, '2fa')
+  return null
+}
+
 // ── Registration ─────────────────────────────────────────────────────
 
 async function handleRegisterOptions(
@@ -198,40 +241,14 @@ async function handleRegisterOptions(
   // this button permanently unusable for them.
   const body = await readBody(request)
   const proof = stringField(body, 'proof')
-  if (!(await withinSudoWindow(env, auth.sessionId))) {
-    const accepts = await acceptedProofs(env, auth.userId)
-    const bucket = twofaBucket(auth.userId)
-    if (proof !== '' && accepts.length > 0) {
-      const sudoRl = await checkRateLimit(env.DB, bucket, '2fa')
-      if (!sudoRl.allowed) return tooMany(respond, sudoRl)
-    }
-    // The cheap check first: a TOTP comparison is a hash, a password is 100k
-    // PBKDF2 rounds, and a six-digit code is never a password worth trying.
-    const ok =
-      proof !== '' &&
-      ((accepts.includes('code') &&
-        (await verifySecondFactor(env, auth.userId, proof))) ||
-        (accepts.includes('password') &&
-          (await verifyAccountPassword(env, auth.userId, proof))))
-    if (!ok) {
-      return respond(
-        {
-          // An account with neither — a Google identity that has not enrolled
-          // a second factor — genuinely cannot prove anything here. Saying so,
-          // with an empty `accepts`, lets the client offer the one thing that
-          // does work (sign in again) instead of an unfillable box.
-          error:
-            accepts.length === 0
-              ? 'Sign in again before adding a passkey'
-              : 'Confirm it is you before adding a passkey',
-          reauth: true,
-          accepts,
-        },
-        { status: 403 },
-      )
-    }
-    await clearRateLimit(env.DB, bucket, '2fa')
-  }
+  const sudoRejected = await verifySudoForPasskey(
+    env,
+    auth.userId,
+    auth.sessionId,
+    proof,
+    respond,
+  )
+  if (sudoRejected !== null) return sudoRejected
 
   const options = await generateRegistrationOptions({
     rpName: RP_NAME,

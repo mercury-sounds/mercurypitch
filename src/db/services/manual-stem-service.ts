@@ -95,7 +95,9 @@ export async function setSessionStem(
         : 'Could not save the stem audio. Please try again.',
     )
   }
-  await deleteOtherStemBlobs(sessionId, stemType, saved.value)
+  if (saved.value !== undefined) {
+    await deleteOtherStemBlobs(sessionId, stemType, saved.value)
+  }
 
   const urls = await hydrateStemUrls(sessionId)
   const session = getUvrSession(sessionId)
