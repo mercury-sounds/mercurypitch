@@ -178,18 +178,18 @@ jobs:
       # goes wrong, restore to the pre-deploy timestamp instead:
       #   pnpm exec wrangler d1 time-travel restore <DB_NAME> --timestamp=<ISO>
       # PROD ONLY: capture two independent restore paths BEFORE migrations
-      # touch the database.
+      # touch either database.
       #
-      # 1. The Time Travel bookmark - D1's built-in point-in-time restore
-      #    (30 days). Printed to the job log so a rollback is one command:
+      # 1. Time Travel bookmarks - D1's built-in 30-day point-in-time restore
+      #    for BOTH mercurypitch-db and mercurypitch-perks. Printed to the job
+      #    log so a rollback is one command:
       #      wrangler d1 time-travel restore mercurypitch-db --bookmark=<id>
-      # 2. A full copy into the dedicated mercurypitch-db-backup database -
-      #    a live duplicate usable for debugging or forward repair. The SQL
-      #    dump exists only on this ephemeral runner and is NEVER uploaded
-      #    as an artifact (public repo: an exported database with emails and
-      #    password hashes must not be downloadable). The backup database is
-      #    dropped and recreated each release; the hardcoded -backup name
-      #    can never collide with the real database.
+      # 2. A full standby copy into a run-scoped mercurypitch-db-backup-<run>-<attempt>
+      #    database — staged, imported, and verified BEFORE any older standby
+      #    backup is pruned, so a mid-backup error never leaves prod without a
+      #    verified standby copy. The SQL dump exists only on this ephemeral
+      #    runner (always scrubbed via an EXIT trap) and is NEVER uploaded as
+      #    an artifact (public repo).
       - name: Back up prod database (bookmark + copy)
         if: env.DEPLOY_ENV == 'prod'
         env:
@@ -198,21 +198,43 @@ jobs:
         working-directory: workers/db-worker
         run: |
           set -euo pipefail
-          echo "== Time Travel bookmark (restore point) =="
-          pnpm exec wrangler d1 time-travel info "${DB_NAME}" --env "${DEPLOY_ENV}"
+          trap 'rm -f /tmp/prod-backup.sql' EXIT
 
-          echo "== Copying ${DB_NAME} into mercurypitch-db-backup =="
-          pnpm exec wrangler d1 export "${DB_NAME}" --remote --env "${DEPLOY_ENV}"             --output=/tmp/prod-backup.sql
-          pnpm exec wrangler d1 delete mercurypitch-db-backup --skip-confirmation || true
-          pnpm exec wrangler d1 create mercurypitch-db-backup --location eeur
-          backup_id=$(pnpm exec wrangler d1 list --json             | jq -r '.[] | select(.name == "mercurypitch-db-backup") | .uuid' | head -1)
+          echo "== Time Travel bookmarks (30-day restore points) =="
+          pnpm exec wrangler d1 time-travel info "${DB_NAME}" --env "${DEPLOY_ENV}"
+          pnpm exec wrangler d1 time-travel info mercurypitch-perks --env "${DEPLOY_ENV}"
+
+          backup_name="mercurypitch-db-backup-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "== Exporting ${DB_NAME} into ${backup_name} =="
+          pnpm exec wrangler d1 export "${DB_NAME}" --remote --env "${DEPLOY_ENV}" \
+            --output=/tmp/prod-backup.sql
+          pnpm exec wrangler d1 create "${backup_name}" --location eeur
+          backup_id=$(pnpm exec wrangler d1 list --json \
+            | jq -r --arg name "${backup_name}" '.[] | select(.name == $name) | .uuid' | head -1)
           if [ -z "$backup_id" ]; then
-            echo "Could not resolve the backup database id."
+            echo "Could not resolve the new backup database id for ${backup_name}."
             exit 1
           fi
-          pnpm exec wrangler d1 execute mercurypitch-db-backup --remote             --file=/tmp/prod-backup.sql -y
-          rm -f /tmp/prod-backup.sql
-          echo "Backup complete: mercurypitch-db-backup ($backup_id)"
+          if ! pnpm exec wrangler d1 execute "${backup_name}" --remote \
+            --file=/tmp/prod-backup.sql -y; then
+            echo "Import into ${backup_name} failed; removing broken staging DB and keeping previous backup intact."
+            pnpm exec wrangler d1 delete "${backup_name}" --skip-confirmation || true
+            exit 1
+          fi
+          if ! pnpm exec wrangler d1 execute "${backup_name}" --remote \
+            --command "SELECT COUNT(*) AS users FROM users" --json >/dev/null; then
+            echo "Verification query on ${backup_name} failed; removing broken staging DB and keeping previous backup intact."
+            pnpm exec wrangler d1 delete "${backup_name}" --skip-confirmation || true
+            exit 1
+          fi
+          echo "Verified new standby backup: ${backup_name} (${backup_id})"
+
+          old_backups=$(pnpm exec wrangler d1 list --json \
+            | jq -r --arg keep "${backup_name}" '.[] | select((.name == "mercurypitch-db-backup" or (.name | startswith("mercurypitch-db-backup-"))) and .name != $keep) | .name')
+          for old in $old_backups; do
+            echo "Pruning superseded standby backup: ${old}"
+            pnpm exec wrangler d1 delete "${old}" --skip-confirmation || true
+          done
 
       # The chain's one blind spot, closed automatically.
       #
@@ -250,6 +272,19 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/db-worker
           command: d1 migrations apply ${{ env.DB_NAME }} --remote --env ${{ env.DEPLOY_ENV }}
+          packageManager: 'pnpm'
+
+      # mercurypitch-perks is shared with prod by design, so dev deploys never
+      # mutate it. Prod releases capture its Time Travel bookmark above and
+      # apply pending migrations-perks here before deploying the worker.
+      - name: Apply PERKS_DB migrations (prod only)
+        if: env.DEPLOY_ENV == 'prod'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/db-worker
+          command: d1 migrations apply mercurypitch-perks --remote --env prod
           packageManager: 'pnpm'
 
       - name: Deploy worker
