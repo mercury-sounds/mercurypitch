@@ -22,18 +22,24 @@ WORKDIR /app
 # Use the distro python3 (3.10 on ubuntu22.04) consistently: python3-pip
 # targets the distro interpreter, so pairing it with a separate python3.11
 # splits pip's site-packages from the `python` that runs — imports vanish.
+# Explicitly install/upgrade ca-certificates so the OS trust store drops
+# revoked roots (Oct 2026 eMudhra/emSign CA compromise).
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 python3-pip python3-dev ffmpeg \
+    ca-certificates python3 python3-pip python3-dev ffmpeg \
+    && update-ca-certificates --fresh \
     && ln -sf /usr/bin/python3 /usr/bin/python \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 
-# Torch + onnxruntime from CUDA wheels, then the rest of the deps. A smaller
-# image pulls faster onto a fresh worker, which shortens (billable) cold
-# starts — so install lean and strip caches afterwards. `python -m pip`
+# Torch + torchvision + torchaudio + onnxruntime from CUDA wheels, then the
+# rest of the deps. Installing torchvision from the same cu124 index keeps
+# pip from pulling newer PyPI torchvision/torch (cu13) wheels and backtracking
+# when audio-separator's onnx2torch dependency asks for torchvision>=0.9.0.
+# A smaller image pulls faster onto a fresh worker, which shortens (billable)
+# cold starts — so install lean and strip caches afterwards. `python -m pip`
 # guarantees packages land in the same interpreter that runs the handler.
-RUN python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124 \
+RUN python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124 \
     && python -m pip install onnxruntime-gpu \
     && python -m pip install -r requirements.txt \
     && (find /usr/local/lib -name "__pycache__" -type d -prune -exec rm -rf {} + 2>/dev/null || true) \
@@ -50,21 +56,19 @@ RUN python -m pip install torch torchaudio --index-url https://download.pytorch.
 # Demucs model — that is also why its credit multiplier is the highest.)
 # Baked BEFORE the handler COPY on purpose: a handler-only change must not
 # invalidate this layer (each re-bake re-downloads ~2.5 GB of weights).
-RUN python -c "from audio_separator.separator import Separator; \
-import os; os.makedirs('/models', exist_ok=True); \
-s = Separator(model_file_dir='/models'); \
-[s.load_model(model_filename=m) for m in ( \
-    'model_bs_roformer_ep_317_sdr_12.9755.ckpt', \
-    'UVR-MDX-NET-Inst_HQ_3.onnx', \
-    'mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt', \
-    'vocals_mel_band_roformer.ckpt', \
-    'htdemucs.yaml', \
-    'htdemucs_ft.yaml', \
-    'htdemucs_6s.yaml', \
-)]"
+# bake_models.py adds atomic .part writes and HTTP Range resume so a single
+# upstream TCP reset on a Demucs/RoFormer checkpoint does not fail the build.
+COPY bake_models.py .
+RUN python bake_models.py
 
 COPY handler.py .
 COPY test_input.json .
+
+# Route Python ssl, requests, and boto3/botocore through the refreshed OS CA
+# bundle so even the winding-down emSign Root CA - G1 in certifi is excluded.
+ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
+    REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
+    AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
 # The handler pre-loads this model at startup (UVR_EAGER_LOAD=1) so FlashBoot
 # can snapshot the warmed worker and restore it in ~2s on later cold starts.
