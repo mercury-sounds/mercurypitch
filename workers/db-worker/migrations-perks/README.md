@@ -10,7 +10,7 @@ bookmark for `mercurypitch-perks` and apply pending migrations via:
 wrangler d1 migrations apply mercurypitch-perks --remote --env prod
 ```
 
-If you need a new `migrations-perks` column on dev *before* cutting a release
+If you need a new `migrations-perks` column on dev _before_ cutting a release
 tag, apply it deliberately by hand first using the command below.
 
 ## Applying a new migration

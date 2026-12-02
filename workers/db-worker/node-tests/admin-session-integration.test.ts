@@ -35,7 +35,11 @@ function mintAccessJwt(email: string): string {
       exp: now + 300,
     }),
   )
-  const sig = sign('RSA-SHA256', Buffer.from(`${header}.${payload}`), privateKeyPem)
+  const sig = sign(
+    'RSA-SHA256',
+    Buffer.from(`${header}.${payload}`),
+    privateKeyPem,
+  )
   return `${header}.${payload}.${b64u(sig)}`
 }
 

@@ -176,7 +176,6 @@ export async function buildGoneRunpodResponse(
     session_id: sessionId,
     status: 'error',
     files: [],
-    error:
-      'Your separated stems have expired. Please separate the song again.',
+    error: 'Your separated stems have expired. Please separate the song again.',
   } satisfies BridgeStatusResponse)
 }

@@ -8,7 +8,6 @@
 
 import { deadlineForBytes, fetchWithDeadline } from '@/db/api-fetch'
 import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, isAccessSessionKey, } from '@/lib/admin-api'
-import { API_BASE_URL } from '@/lib/defaults'
 import { failureText } from '@/lib/no-answer-copy'
 import { isE2ETestMode } from '@/lib/test-utils'
 import type { ZenExampleAudio, ZenExerciseDefinition } from './types'
@@ -116,10 +115,6 @@ interface ErrorBody {
 }
 
 const MAX_GUIDED_MEDIA_BYTES = 2 * 1024 * 1024
-
-function base(): string {
-  return API_BASE_URL ?? ''
-}
 
 function adminHeaders(key: string): Record<string, string> {
   return adminAuthHeaders(key)
@@ -394,7 +389,10 @@ export async function downloadAdminGuidedExerciseMedia(
   }
   try {
     const response = await fetchWithDeadline(
-      adminApiUrl(`/api/admin/guided-media/${encodeURIComponent(mediaId)}`, key),
+      adminApiUrl(
+        `/api/admin/guided-media/${encodeURIComponent(mediaId)}`,
+        key,
+      ),
       adminFetchInit(key, { headers: adminHeaders(key) }),
       // The whole recording comes back, up to the 2 MiB the worker takes, so
       // it is given that size's time rather than a read's 8 s. The owner's

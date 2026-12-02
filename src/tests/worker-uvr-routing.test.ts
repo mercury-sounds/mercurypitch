@@ -163,7 +163,9 @@ describe('UVR worker routing protections', () => {
     const upstream = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
       if (url.endsWith('/api/auth/me')) return Response.json({})
-      throw new Error(`Should not dispatch upstream without service key: ${url}`)
+      throw new Error(
+        `Should not dispatch upstream without service key: ${url}`,
+      )
     })
     vi.stubGlobal('fetch', upstream)
 
@@ -191,7 +193,9 @@ describe('UVR worker routing protections', () => {
 
   it('reports metering_unconfigured on GET /api/uvr/health when BILLING_SERVICE_KEY is missing', async () => {
     const upstream = vi.fn(async () => {
-      throw new Error('Should not probe RunPod when billing service key is missing')
+      throw new Error(
+        'Should not probe RunPod when billing service key is missing',
+      )
     })
     vi.stubGlobal('fetch', upstream)
 

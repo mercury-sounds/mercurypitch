@@ -143,6 +143,36 @@ export async function admitUvrJob(
   }
 }
 
+function logDebitOutcome(jobRef: string, body: Record<string, unknown>): void {
+  const debited = typeof body.debited === 'number' ? body.debited : 0
+  if (debited <= 0) {
+    console.log(`[metering] ${jobRef} unmetered (tier cost unset)`)
+    return
+  }
+  const balance =
+    typeof body.balance === 'number' ? ` (balance ${body.balance})` : ''
+  const dup = body.duplicate === true ? ' [duplicate]' : ''
+  console.log(
+    `[metering] ${jobRef} debited ${debited} credit(s)${balance}${dup}`,
+  )
+}
+
+function buildDebitRefusal(
+  res: Response,
+  details: MeteringError['details'],
+): DebitVerdict {
+  const verdict: DebitVerdict = {
+    allowed: false,
+    status: res.status,
+    ...details,
+  }
+  const retryAfter = Number(res.headers?.get('Retry-After'))
+  if (Number.isFinite(retryAfter) && retryAfter > 0) {
+    verdict.retryAfter = retryAfter
+  }
+  return verdict
+}
+
 /** Debit the tier's credit cost for a job, authenticating this worker with
  *  X-Service-Key (BILLING_SERVICE_KEY) and forwarding the caller's app JWT
  *  (the db-worker resolves the user from it — the debit is service-authorized
@@ -171,17 +201,18 @@ export async function debitForJob(
   if (authorization !== null && authorization !== '') {
     headers.Authorization = authorization
   }
+  const payload = JSON.stringify({
+    tier,
+    jobRef,
+    ...(model !== undefined ? { model } : {}),
+    ...(durationSeconds !== undefined ? { durationSeconds } : {}),
+    ...(cfg.forApp === true ? { from: 'app' } : {}),
+  })
   const ask = (): Promise<Response> =>
     fetch(`${cfg.baseUrl}/api/billing/debit`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({
-        tier,
-        jobRef,
-        ...(model !== undefined ? { model } : {}),
-        ...(durationSeconds !== undefined ? { durationSeconds } : {}),
-        ...(cfg.forApp === true ? { from: 'app' } : {}),
-      }),
+      body: payload,
     })
   try {
     let res = await ask()
@@ -199,31 +230,9 @@ export async function debitForJob(
             'Server processing billing is unavailable',
           )
     }
-    if (failure !== null) {
-      const verdict: DebitVerdict = {
-        allowed: false,
-        status: res.status,
-        ...failure.details,
-      }
-      const retryAfter = Number(res.headers?.get('Retry-After'))
-      if (Number.isFinite(retryAfter) && retryAfter > 0) {
-        verdict.retryAfter = retryAfter
-      }
-      return verdict
-    }
-    // Log the outcome — the ledger row is the durable audit; this is the
-    // tail-time breadcrumb next to the job's other [runpod] lines.
+    if (failure !== null) return buildDebitRefusal(res, failure.details)
     const body = (await res.json().catch(() => ({}))) as Record<string, unknown>
-    const debited = typeof body.debited === 'number' ? body.debited : 0
-    if (debited > 0) {
-      console.log(
-        `[metering] ${jobRef} debited ${debited} credit(s)${
-          typeof body.balance === 'number' ? ` (balance ${body.balance})` : ''
-        }${body.duplicate === true ? ' [duplicate]' : ''}`,
-      )
-    } else {
-      console.log(`[metering] ${jobRef} unmetered (tier cost unset)`)
-    }
+    logDebitOutcome(jobRef, body)
     return { allowed: true, status: res.status }
   } catch (err) {
     console.error(`[metering] ${jobRef} debit unreachable:`, err)

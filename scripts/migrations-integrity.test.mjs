@@ -10,10 +10,7 @@ const PERKS_MIGRATIONS_DIR = resolve(
   REPO_ROOT,
   'workers/db-worker/migrations-perks',
 )
-const DEPLOY_DB_WORKFLOW = resolve(
-  REPO_ROOT,
-  '.github/workflows/deploy-db.yml',
-)
+const DEPLOY_DB_WORKFLOW = resolve(REPO_ROOT, '.github/workflows/deploy-db.yml')
 
 // Historical duplicate prefixes that shipped before this guard existed.
 // Never add new entries here — always pick the next unused 4-digit prefix.
@@ -69,7 +66,11 @@ test('deploy-db.yml backs up prod non-destructively (stage-and-verify before pru
     'name: Reconcile schema',
     backupBlockStart,
   )
-  assert.notEqual(nextStepStart, -1, 'Expected Reconcile schema step after backup')
+  assert.notEqual(
+    nextStepStart,
+    -1,
+    'Expected Reconcile schema step after backup',
+  )
   const backupBlock = workflow.slice(backupBlockStart, nextStepStart)
 
   // Captures Time Travel restore points for BOTH main DB and shared PERKS_DB.

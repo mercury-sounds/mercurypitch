@@ -24,11 +24,16 @@ afterEach(() => {
 describe('site worker /api/admin-proxy/* for Cloudflare Access', () => {
   it('forwards Cf-Access-Jwt-Assertion as CF_Authorization cookie to DB_API_URL without caching', async () => {
     let forwardedUrl = ''
-    let forwardedHeaders: Headers | null = null
+    let forwardedHeaders = new Headers()
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-        forwardedUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url
+        forwardedUrl =
+          typeof input === 'string'
+            ? input
+            : input instanceof URL
+              ? input.toString()
+              : input.url
         forwardedHeaders = new Headers(
           input instanceof Request ? input.headers : init?.headers,
         )
@@ -61,10 +66,10 @@ describe('site worker /api/admin-proxy/* for Cloudflare Access', () => {
     expect(forwardedUrl).toBe(
       'https://api.mercurypitch.com/api/admin/session?check=1',
     )
-    expect(forwardedHeaders?.get('Cookie')).toBe(
+    expect(forwardedHeaders.get('Cookie')).toBe(
       'CF_Authorization=header.payload.sig',
     )
-    expect(forwardedHeaders?.get('Origin')).toBe('https://mercurypitch.com')
+    expect(forwardedHeaders.get('Origin')).toBe('https://mercurypitch.com')
   })
 
   it('rejects cross-origin requests to /api/admin-proxy/* with 403', async () => {
@@ -133,7 +138,9 @@ describe('admin-api Cloudflare Access transport helpers', () => {
     expect(adminApiUrl('/api/admin/features', ADMIN_ACCESS_SENTINEL)).toBe(
       '/api/admin-proxy/admin/features',
     )
-    expect(adminAuthHeaders(ADMIN_ACCESS_SENTINEL, { Accept: 'application/json' })).toEqual({
+    expect(
+      adminAuthHeaders(ADMIN_ACCESS_SENTINEL, { Accept: 'application/json' }),
+    ).toEqual({
       Accept: 'application/json',
     })
     expect(adminFetchInit(ADMIN_ACCESS_SENTINEL, { method: 'PUT' })).toEqual({
@@ -142,7 +149,9 @@ describe('admin-api Cloudflare Access transport helpers', () => {
       redirect: 'manual',
     })
 
-    expect(adminAuthHeaders('owner-key')).toEqual({ 'X-Admin-Key': 'owner-key' })
+    expect(adminAuthHeaders('owner-key')).toEqual({
+      'X-Admin-Key': 'owner-key',
+    })
     expect(adminFetchInit('owner-key', { method: 'PUT' })).toEqual({
       method: 'PUT',
     })
@@ -164,10 +173,7 @@ describe('admin-api Cloudflare Access transport helpers', () => {
     })
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      Response.json(
-        { authorized: false, accessStrict: true },
-        { status: 403 },
-      ),
+      Response.json({ authorized: false, accessStrict: true }, { status: 403 }),
     )
     await expect(probeAdminAccessSession()).resolves.toEqual({
       state: 'access-login-required',

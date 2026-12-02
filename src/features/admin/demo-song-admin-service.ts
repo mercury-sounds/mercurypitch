@@ -10,7 +10,6 @@
 
 import { fetchWithDeadline } from '@/db/api-fetch'
 import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, } from '@/lib/admin-api'
-import { API_BASE_URL } from '@/lib/defaults'
 import { isNoAnswer, NO_ANSWER_TEXT } from '@/lib/no-answer-copy'
 
 /** The slug the shipped manifest and every pre-list row carry. */
@@ -68,10 +67,6 @@ export interface DemoSongDraft {
   lyricsText: string
   durationSec: number | null
   active: boolean
-}
-
-function base(): string {
-  return API_BASE_URL ?? ''
 }
 
 /** Kept identical to the runtime's test in `karaoke-night/demo-song.ts`. */
