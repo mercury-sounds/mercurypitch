@@ -36,16 +36,15 @@ export async function savePitchAnalysisToDbStrict(
     'offlinePitchAnalysis',
   )
 
-  // Upsert: delete existing entries for this session key
+  // Upsert as create-then-delete so a QuotaExceededError on write never wipes
+  // existing pitch analysis and manual pitch edits.
   const key = `session:${sessionId}`
   const existing = await repo.findAll({
     where: { fileHash: key } as Record<string, unknown>,
+    throwOnError: true,
   })
-  for (const entry of existing) {
-    await repo.delete(entry.id)
-  }
 
-  await repo.create({
+  const created = await repo.create({
     fileHash: key,
     analysisResultsJson: JSON.stringify(data.mergedNotes),
     lrcLinesJson: JSON.stringify(data.pitchHistory),
@@ -57,6 +56,9 @@ export async function savePitchAnalysisToDbStrict(
         ? JSON.stringify(data.keyRegions)
         : undefined,
   })
+  for (const entry of existing) {
+    if (entry.id !== created.id) await repo.delete(entry.id)
+  }
 
   if (IS_DEV)
     console.log(
@@ -91,12 +93,11 @@ export async function loadPitchAnalysisFromDbStrict(
   const key = `session:${sessionId}`
   const results = await repo.findAll({
     where: { fileHash: key } as Record<string, unknown>,
-    limit: 1,
     throwOnError: true,
   })
   if (results.length === 0) return null
 
-  const entry = results[0]
+  const entry = results[results.length - 1]
   const mergedNotes = JSON.parse(entry.analysisResultsJson) as MergedNote[]
   const pitchHistory = JSON.parse(entry.lrcLinesJson) as PitchNote[]
   const segmentedNotes = JSON.parse(entry.segmentedNotesJson) as MergedNote[]

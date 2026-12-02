@@ -116,6 +116,23 @@ export async function deleteStemBlobById(id: string): Promise<void> {
   }
 }
 
+/** Delete older stem blobs of the same stemType after a replacement row is durable. */
+export async function deleteOtherStemBlobs(
+  sessionId: string,
+  stemType: UvrStemType,
+  keepId: string,
+): Promise<void> {
+  const db = await getDb()
+  const repo = db.getRepository<UvrStemBlob>('uvrStemBlobs')
+  const existing = await repo.findAll({
+    where: { sessionId, stemType },
+    throwOnError: true,
+  })
+  for (const row of existing) {
+    if (row.id !== keepId) await repo.delete(row.id)
+  }
+}
+
 /** How many stem blobs exist for a session — used to reconcile a session whose
  *  completion persist may have failed, and to prune orphaned "completed" rows. */
 export async function countStemBlobs(sessionId: string): Promise<number> {

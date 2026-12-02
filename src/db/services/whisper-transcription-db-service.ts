@@ -19,20 +19,21 @@ export async function saveTranscriptionToDbStrict(
     'whisperTranscriptions',
   )
 
-  // Upsert: delete existing entry for this session
+  // Upsert as create-then-delete so a failed write never destroys existing
+  // Whisper transcription segments.
   const existing = await repo.findAll({
     where: { sessionId } as Record<string, unknown>,
-    limit: 1,
+    throwOnError: true,
   })
-  for (const entry of existing) {
-    await repo.delete(entry.id)
-  }
 
-  await repo.create({
+  const created = await repo.create({
     sessionId,
     segmentsJson: JSON.stringify(segments),
     segmentCount: segments.length,
   })
+  for (const entry of existing) {
+    if (entry.id !== created.id) await repo.delete(entry.id)
+  }
 }
 
 /** Save or update whisper transcription segments for a session. */
@@ -60,12 +61,11 @@ export async function loadTranscriptionFromDbStrict(
   )
   const results = await repo.findAll({
     where: { sessionId } as Record<string, unknown>,
-    limit: 1,
     throwOnError: true,
   })
   if (results.length === 0) return null
 
-  const entry = results[0]
+  const entry = results[results.length - 1]
   return JSON.parse(entry.segmentsJson) as WhisperSegment[]
 }
 
