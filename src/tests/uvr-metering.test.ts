@@ -53,12 +53,26 @@ describe('getMeteringConfig', () => {
 })
 
 describe('debitForJob', () => {
-  it('POSTs tier + jobRef with the forwarded Authorization', async () => {
+  it('fails closed with 503 without calling fetch when serviceKey is absent', async () => {
     const spy = mockFetch({ debited: 2, balance: 8 })
     const verdict = await debitForJob(CFG, 'Bearer tok', 'gpu', 'rp_gpu_j1')
+    expect(verdict).toEqual({
+      allowed: false,
+      status: 503,
+      error: 'Server processing billing is unavailable',
+    })
+    expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('POSTs tier + jobRef with X-Service-Key and forwarded Authorization', async () => {
+    const spy = mockFetch({ debited: 2, balance: 8 })
+    const verdict = await debitForJob(KEYED, 'Bearer tok', 'gpu', 'rp_gpu_j1')
     expect(verdict.allowed).toBe(true)
     const [url, init] = spy.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('https://db.test/api/billing/debit')
+    expect((init.headers as Record<string, string>)['X-Service-Key']).toBe(
+      'svc',
+    )
     expect((init.headers as Record<string, string>).Authorization).toBe(
       'Bearer tok',
     )
@@ -70,7 +84,7 @@ describe('debitForJob', () => {
 
   it('omits the Authorization header when absent', async () => {
     const spy = mockFetch({ debited: 0 })
-    await debitForJob(CFG, null, 'cpu', 'rp_cpu_j1')
+    await debitForJob(KEYED, null, 'cpu', 'rp_cpu_j1')
     const [, init] = spy.mock.calls[0] as [string, RequestInit]
     expect(
       (init.headers as Record<string, string>).Authorization,
@@ -83,7 +97,7 @@ describe('debitForJob', () => {
       false,
       402,
     )
-    const verdict = await debitForJob(CFG, 'Bearer tok', 'gpu', 'rp_gpu_j1')
+    const verdict = await debitForJob(KEYED, 'Bearer tok', 'gpu', 'rp_gpu_j1')
     expect(verdict).toEqual({
       allowed: false,
       status: 402,
@@ -95,7 +109,7 @@ describe('debitForJob', () => {
 
   it('fails closed on server errors', async () => {
     mockFetch({ error: 'boom' }, false, 500)
-    const verdict = await debitForJob(CFG, 'Bearer tok', 'gpu', 'rp_gpu_j1')
+    const verdict = await debitForJob(KEYED, 'Bearer tok', 'gpu', 'rp_gpu_j1')
     expect(verdict.allowed).toBe(false)
     expect(verdict.status).toBe(500)
   })
@@ -122,7 +136,7 @@ describe('debitForJob', () => {
       .spyOn(global, 'fetch')
       .mockImplementation(async () => answers.shift() as Response)
 
-    const verdict = await debitForJob(CFG, 'Bearer t', 'gpu', 'rp_gpu_busy')
+    const verdict = await debitForJob(KEYED, 'Bearer t', 'gpu', 'rp_gpu_busy')
 
     expect(verdict).toEqual({ allowed: true, status: 200 })
     expect(fetchMock).toHaveBeenCalledTimes(2)
@@ -131,7 +145,7 @@ describe('debitForJob', () => {
   it('asks only once more, and then fails closed', async () => {
     const fetchMock = mockFetch({ error: 'busy', retryable: true }, false, 503)
 
-    const verdict = await debitForJob(CFG, 'Bearer t', 'gpu', 'rp_gpu_busy2')
+    const verdict = await debitForJob(KEYED, 'Bearer t', 'gpu', 'rp_gpu_busy2')
 
     expect(verdict).toMatchObject({ allowed: false, status: 503 })
     expect(fetchMock).toHaveBeenCalledTimes(2)
@@ -140,14 +154,14 @@ describe('debitForJob', () => {
   it('never asks again for a refusal that is not a retry', async () => {
     const fetchMock = mockFetch({ error: 'down' }, false, 503)
 
-    await debitForJob(CFG, 'Bearer t', 'gpu', 'rp_gpu_down')
+    await debitForJob(KEYED, 'Bearer t', 'gpu', 'rp_gpu_down')
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
   it('fails closed when the db-worker is unreachable', async () => {
     vi.spyOn(global, 'fetch').mockRejectedValue(new Error('down'))
-    const verdict = await debitForJob(CFG, 'Bearer tok', 'gpu', 'rp_gpu_j1')
+    const verdict = await debitForJob(KEYED, 'Bearer tok', 'gpu', 'rp_gpu_j1')
     expect(verdict).toMatchObject({
       allowed: false,
       error: 'Server processing billing is unavailable',
@@ -226,7 +240,7 @@ describe('spending for the native app', () => {
   // says whose spend it is.
   it('tells the admission and the debit the spend is the app’s', async () => {
     const spy = mockFetch({ allowed: true, debited: 1 })
-    const forApp: MeteringConfig = { ...CFG, forApp: true }
+    const forApp: MeteringConfig = { ...KEYED, forApp: true }
 
     await admitUvrJob(forApp, 'Bearer tok', 'gpu')
     await debitForJob(forApp, 'Bearer tok', 'gpu', 'rp_gpu_j1')
@@ -243,8 +257,8 @@ describe('spending for the native app', () => {
   it('says nothing of the kind for the web', async () => {
     const spy = mockFetch({ allowed: true, debited: 1 })
 
-    await admitUvrJob(CFG, 'Bearer tok', 'gpu')
-    await debitForJob(CFG, 'Bearer tok', 'gpu', 'rp_gpu_j1')
+    await admitUvrJob(KEYED, 'Bearer tok', 'gpu')
+    await debitForJob(KEYED, 'Bearer tok', 'gpu', 'rp_gpu_j1')
 
     for (const [, init] of spy.mock.calls) {
       expect(JSON.parse(String((init as RequestInit).body))).not.toHaveProperty(

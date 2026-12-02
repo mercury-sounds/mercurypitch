@@ -240,11 +240,16 @@ async function routeUvr(
     const metering = getMeteringConfig(env)
     const meter =
       metering !== null && native ? { ...metering, forApp: true } : metering
-    // A configured GPU without its billing/admission service is an unsafe
-    // state: accepting jobs would bypass both credits and rate limits.
-    // Refuse new RunPod work, while keeping status/output reads available
-    // so already-paid jobs remain recoverable.
-    if (isProcessRequest && requestedTier !== null && meter === null) {
+    // A configured GPU without its billing/admission service AND shared
+    // BILLING_SERVICE_KEY is an unsafe state: accepting jobs would either
+    // bypass credits/rate limits or fail debits/refunds mid-flight. Refuse
+    // new RunPod work, while keeping status/output reads available so
+    // already-paid jobs remain recoverable.
+    const meteringReady =
+      meter !== null &&
+      meter.serviceKey !== undefined &&
+      meter.serviceKey !== ''
+    if (isProcessRequest && requestedTier !== null && !meteringReady) {
       return json(
         {
           error:
@@ -256,7 +261,7 @@ async function routeUvr(
     if (
       method === 'GET' &&
       url.pathname === '/api/uvr/health' &&
-      meter === null
+      !meteringReady
     ) {
       return json(
         {

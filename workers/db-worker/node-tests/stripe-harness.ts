@@ -88,6 +88,7 @@ export function openHarness(): Harness {
     JWT_SECRET: 'stripe-payment-tests-jwt',
     ALLOWED_ORIGINS: 'http://localhost',
     ADMIN_KEY: 'stripe-payment-tests-admin',
+    BILLING_SERVICE_KEY: 'stripe-payment-tests-service-key',
     STRIPE_SECRET_KEY: 'sk_test_stripe_payment_tests',
     STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
     // A key, so the alerts are written; the fetch stub is all they reach.
@@ -131,10 +132,16 @@ async function readAnswer(response: Response): Promise<Answer> {
 export async function call(
   h: Harness,
   path: string,
-  init: { body?: unknown; token?: string; method?: string } = {},
+  init: {
+    body?: unknown
+    token?: string
+    method?: string
+    headers?: Record<string, string>
+  } = {},
 ): Promise<Answer> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    ...init.headers,
   }
   if (init.token !== undefined) headers.Authorization = `Bearer ${init.token}`
   const response = await worker.fetch(
@@ -209,6 +216,7 @@ export async function spend(
 ): Promise<Answer> {
   return call(h, '/api/billing/debit', {
     token: singer.token,
+    headers: { 'X-Service-Key': h.env.BILLING_SERVICE_KEY ?? '' },
     body: { tier: 'gpu', jobRef },
   })
 }

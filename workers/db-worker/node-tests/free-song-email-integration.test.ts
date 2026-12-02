@@ -115,6 +115,7 @@ function debit(singer: Singer, jobRef: string): Promise<Response> {
   return call('/api/billing/debit', {
     token: singer.token,
     origin: IOS,
+    headers: { 'X-Service-Key': SERVICE_KEY },
     body: { tier: 'gpu', model: 'roformer', jobRef },
   })
 }

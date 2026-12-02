@@ -7,10 +7,11 @@
 // paid jobs"). The jobRef is the `rp_<tier>_<id>` session id, so debit and
 // refund stay idempotent per job with no session store.
 //
-// Paid dispatch fails closed: the main worker requires DB_API_URL, admission
-// requires an active non-zero tier price, and an accepted RunPod job must debit
-// successfully or it is cancelled. Refunds remain best-effort and require
-// BILLING_SERVICE_KEY.
+// Paid dispatch fails closed: the main worker requires DB_API_URL and
+// BILLING_SERVICE_KEY, admission requires an active non-zero tier price, and
+// an accepted RunPod job must debit successfully (authenticated with
+// X-Service-Key) or it is cancelled. Refunds remain best-effort and use the
+// same BILLING_SERVICE_KEY.
 //
 // A separation the native app asked for spends only the app's songs, never
 // credits bought on the web (plan S7 D9). The db-worker tells the app by its
@@ -28,7 +29,7 @@ export interface MeteringEnvLike {
 export interface MeteringConfig {
   /** db-worker base URL (no trailing slash). */
   baseUrl: string
-  /** Authorizes refunds (service-to-service); refunds no-op without it. */
+  /** Authorizes debits and refunds (service-to-service); paid dispatch and refunds fail closed without it. */
   serviceKey?: string
   /** The request is the native app's: admission and debit spend only the
    *  app's songs (the db-worker's app-songs.ts). */
@@ -142,11 +143,12 @@ export async function admitUvrJob(
   }
 }
 
-/** Debit the tier's credit cost for a job, forwarding the caller's app JWT
- *  (the db-worker resolves the user from it — the debit is user-authorized,
- *  the amount is server-decided). `model` scales the tier's base cost by
- *  the model's credit multiplier (heavier models cost more GPU time); the
- *  multiplier map lives server-side in billing-core. */
+/** Debit the tier's credit cost for a job, authenticating this worker with
+ *  X-Service-Key (BILLING_SERVICE_KEY) and forwarding the caller's app JWT
+ *  (the db-worker resolves the user from it — the debit is service-authorized
+ *  for that user, the amount is server-decided). `model` scales the tier's
+ *  base cost by the model's credit multiplier (heavier models cost more GPU
+ *  time); the multiplier map lives server-side in billing-core. */
 export async function debitForJob(
   cfg: MeteringConfig,
   authorization: string | null,
@@ -155,8 +157,16 @@ export async function debitForJob(
   model?: string,
   durationSeconds?: number,
 ): Promise<DebitVerdict> {
+  if (cfg.serviceKey === undefined || cfg.serviceKey === '') {
+    return {
+      allowed: false,
+      status: 503,
+      error: 'Server processing billing is unavailable',
+    }
+  }
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'X-Service-Key': cfg.serviceKey,
   }
   if (authorization !== null && authorization !== '') {
     headers.Authorization = authorization

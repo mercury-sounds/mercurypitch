@@ -164,6 +164,7 @@ async function confirmedSinger(email: string): Promise<Singer> {
 async function separate(singer: Singer, jobRef: string): Promise<void> {
   const res = await call('/api/billing/debit', {
     token: singer.token,
+    headers: { 'X-Service-Key': SERVICE_KEY },
     body: { tier: 'gpu', jobRef },
   })
   expect(res.status).toBe(200)

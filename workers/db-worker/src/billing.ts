@@ -836,8 +836,11 @@ async function handleUvrAdmission(
 
 /** Debit a server-side separation job against the user's credit balance.
  *
- *  Called by the main worker when a RunPod job is accepted (jobRef = the
- *  `rp_<tier>_<id>` session id). Idempotent per jobRef. While the tier's
+ *  Service-to-service + user auth (X-Service-Key must match
+ *  BILLING_SERVICE_KEY and Authorization carries the caller's user JWT):
+ *  called only by the main worker when a RunPod job is accepted (jobRef = the
+ *  `rp_<tier>_<id>` session id). A raw user JWT must not forge debits or
+ *  spend-triggered promos directly. Idempotent per jobRef. While the tier's
  *  credit cost is unset in pricingPlans the debit no-ops (debited 0), so the
  *  endpoint is safe to wire before pricing is decided. */
 async function handleDebit(
@@ -845,6 +848,18 @@ async function handleDebit(
   env: Env,
   respond: Respond,
 ): Promise<Response> {
+  const configured = env.BILLING_SERVICE_KEY
+  if (configured == null || configured === '') {
+    return respond(
+      { error: 'Billing service key not configured' },
+      { status: 503 },
+    )
+  }
+  const presented = request.headers.get('X-Service-Key') ?? ''
+  if (!timingSafeEqualStr(presented, configured)) {
+    return respond({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const auth = await getAuth(request, env)
   if (!auth) return respond({ error: 'Unauthorized' }, { status: 401 })
 

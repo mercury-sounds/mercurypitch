@@ -52,15 +52,18 @@ let signing: CryptoKeyPair
 let publicJwk: JsonWebKey
 const logged: string[] = []
 
+const SERVICE_KEY = 'app-gift-service-key'
+
 interface Call {
   method?: string
   token?: string
   origin?: string
   body?: unknown
+  headers?: Record<string, string>
 }
 
 function call(path: string, init: Call = {}): Promise<Response> {
-  const headers: Record<string, string> = {}
+  const headers: Record<string, string> = { ...init.headers }
   if (init.token !== undefined) headers.Authorization = `Bearer ${init.token}`
   if (init.origin !== undefined) headers.Origin = init.origin
   if (init.body !== undefined) headers['Content-Type'] = 'application/json'
@@ -273,6 +276,7 @@ function debitFromTheApp(token: string, jobRef: string): Promise<Response> {
   return call('/api/billing/debit', {
     token,
     origin: IOS,
+    headers: { 'X-Service-Key': SERVICE_KEY },
     body: { tier: 'gpu', model: 'roformer', jobRef },
   })
 }
@@ -317,6 +321,7 @@ function freshDatabase(overrides: Partial<Env> = {}): void {
     // As dev lists them: a local web origin (which also lets the Turnstile
     // gate by with no secret), and the app's two origins.
     ALLOWED_ORIGINS: `${WEB},${IOS},${ANDROID}`,
+    BILLING_SERVICE_KEY: SERVICE_KEY,
     FREE_SONG_EMAIL_SECRET: SECRET,
     APPLE_CLIENT_IDS: APPLE_CLIENT,
     GOOGLE_CLIENT_IDS: GOOGLE_CLIENT,

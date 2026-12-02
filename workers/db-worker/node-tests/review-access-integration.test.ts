@@ -134,6 +134,7 @@ function debit(who: Phone, jobRef: string): Promise<Response> {
   return call('/api/billing/debit', {
     token: who.token,
     origin: ANDROID,
+    headers: { 'X-Service-Key': SERVICE_KEY },
     body: { tier: 'gpu', model: 'roformer', jobRef },
   })
 }

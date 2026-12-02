@@ -157,6 +157,61 @@ describe('UVR worker routing protections', () => {
     })
   })
 
+  it('fails closed on POST /api/uvr/process when BILLING_SERVICE_KEY is missing', async () => {
+    const secret = 'test-secret'
+    const getByName = vi.fn()
+    const upstream = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.endsWith('/api/auth/me')) return Response.json({})
+      throw new Error(`Should not dispatch upstream without service key: ${url}`)
+    })
+    vi.stubGlobal('fetch', upstream)
+
+    const response = await worker.fetch(
+      new Request('https://app.test/api/uvr/process', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${await bearer(secret)}`,
+          'X-UVR-Provider': 'runpod',
+        },
+      }),
+      {
+        JWT_SECRET: secret,
+        DB_API_URL: 'https://db.test',
+        RUNPOD_API_KEY: 'runpod-key',
+        RUNPOD_ENDPOINT_ID_GPU: 'ep-gpu',
+        UVR_SERVICE: { getByName },
+      } as unknown as Env,
+    )
+
+    expect(response.status).toBe(503)
+    expect(upstream).toHaveBeenCalledTimes(1)
+    expect(getByName).not.toHaveBeenCalled()
+  })
+
+  it('reports metering_unconfigured on GET /api/uvr/health when BILLING_SERVICE_KEY is missing', async () => {
+    const upstream = vi.fn(async () => {
+      throw new Error('Should not probe RunPod when billing service key is missing')
+    })
+    vi.stubGlobal('fetch', upstream)
+
+    const response = await worker.fetch(
+      new Request('https://app.test/api/uvr/health', { method: 'GET' }),
+      {
+        DB_API_URL: 'https://db.test',
+        RUNPOD_API_KEY: 'runpod-key',
+        RUNPOD_ENDPOINT_ID_GPU: 'ep-gpu',
+      } as unknown as Env,
+    )
+
+    expect(response.status).toBe(503)
+    expect(upstream).not.toHaveBeenCalled()
+    await expect(response.json()).resolves.toMatchObject({
+      status: 'unavailable',
+      code: 'metering_unconfigured',
+    })
+  })
+
   it('blocks a suspended account before any UVR backend call', async () => {
     const secret = 'test-secret'
     const getByName = vi.fn()
@@ -408,6 +463,7 @@ describe('separation for the native app', () => {
         {
           JWT_SECRET: secret,
           DB_API_URL: 'https://db.test',
+          BILLING_SERVICE_KEY: 'test-service-key',
           RUNPOD_API_KEY: 'runpod-key',
           RUNPOD_ENDPOINT_ID_GPU: 'ep-gpu',
           UVR_SERVICE: { getByName: vi.fn() },

@@ -342,11 +342,16 @@ describe('billing endpoints', () => {
   }
 
   describe('debit — the UVR separation charge', () => {
+    const svcAuth = (): Record<string, string> => ({
+      Authorization: auth,
+      'X-Service-Key': SERVICE_KEY,
+    })
+
     it('charges once and leaves the balance short by the cost', async () => {
       grant(ALICE, 5, 'seed')
 
       const res = await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: svcAuth(),
         body: { tier: 'gpu', jobRef: JOB_REF },
       })
 
@@ -362,9 +367,9 @@ describe('billing endpoints', () => {
       grant(ALICE, 5, 'seed')
       const body = { tier: 'gpu', jobRef: JOB_REF }
 
-      await post('debit', env, { headers: { Authorization: auth }, body })
+      await post('debit', env, { headers: svcAuth(), body })
       const retry = await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: svcAuth(),
         body,
       })
 
@@ -376,7 +381,7 @@ describe('billing endpoints', () => {
 
     it('refuses with 402 when the balance will not cover the job', async () => {
       const res = await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: svcAuth(),
         body: { tier: 'gpu', jobRef: JOB_REF },
       })
 
@@ -392,11 +397,11 @@ describe('billing endpoints', () => {
 
       const [a, b] = await Promise.all([
         post('debit', env, {
-          headers: { Authorization: auth },
+          headers: svcAuth(),
           body: { tier: 'gpu', jobRef: 'rp_gpu_one' },
         }),
         post('debit', env, {
-          headers: { Authorization: auth },
+          headers: svcAuth(),
           body: { tier: 'gpu', jobRef: 'rp_gpu_two' },
         }),
       ])
@@ -410,7 +415,7 @@ describe('billing endpoints', () => {
       grant(ALICE, 5, 'seed')
 
       const res = await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: svcAuth(),
         body: { tier: 'gpu', jobRef: JOB_REF },
       })
 
@@ -418,8 +423,20 @@ describe('billing endpoints', () => {
       expect(db.balance(ALICE)).toBe(5)
     })
 
+    it('rejects a user token without X-Service-Key before touching the ledger', async () => {
+      grant(ALICE, 5, 'seed')
+      const res = await post('debit', env, {
+        headers: { Authorization: auth },
+        body: { tier: 'gpu', jobRef: JOB_REF },
+      })
+
+      expect(res.status).toBe(401)
+      expect(db.balance(ALICE)).toBe(5)
+    })
+
     it('rejects an unauthenticated caller before touching the ledger', async () => {
       const res = await post('debit', env, {
+        headers: { 'X-Service-Key': SERVICE_KEY },
         body: { tier: 'gpu', jobRef: JOB_REF },
       })
 
@@ -446,7 +463,7 @@ describe('billing endpoints', () => {
     ])('rejects %s with 400', async (_label, body) => {
       grant(ALICE, 5, 'seed')
       const res = await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: svcAuth(),
         body,
       })
 
@@ -459,7 +476,7 @@ describe('billing endpoints', () => {
     async function debitFirst(): Promise<void> {
       grant(ALICE, 5, 'seed')
       await post('debit', env, {
-        headers: { Authorization: auth },
+        headers: { Authorization: auth, 'X-Service-Key': SERVICE_KEY },
         body: { tier: 'gpu', jobRef: JOB_REF },
       })
     }

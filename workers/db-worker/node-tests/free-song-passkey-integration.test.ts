@@ -27,6 +27,8 @@ const WEB = 'http://localhost:3000'
 const DEVICE = '00000000-0000-4000-8000-00000000f5a1'
 const DEVICE_SECRET = 'fp1Aa2Bb3Cc4Dd5Ee6Ff7Gg8Hh9Ii0Jj1Kk2Ll3Mm4'
 
+const SERVICE_KEY = 'free-song-passkey-service-key'
+
 let sqlite: DatabaseSync
 let env: Env
 
@@ -35,10 +37,11 @@ interface Call {
   token?: string
   origin?: string
   body?: unknown
+  headers?: Record<string, string>
 }
 
 function call(path: string, init: Call = {}): Promise<Response> {
-  const headers: Record<string, string> = {}
+  const headers: Record<string, string> = { ...init.headers }
   if (init.token !== undefined) headers.Authorization = `Bearer ${init.token}`
   if (init.origin !== undefined) headers.Origin = init.origin
   if (init.body !== undefined) headers['Content-Type'] = 'application/json'
@@ -216,6 +219,7 @@ beforeEach(() => {
   env = {
     DB: new SqliteD1Database(sqlite) as unknown as D1Database,
     JWT_SECRET: 'free-song-passkey-jwt',
+    BILLING_SERVICE_KEY: SERVICE_KEY,
     PASSKEY_RP_ID: 'localhost',
     ALLOWED_ORIGINS: `${WEB},${IOS},${ANDROID}`,
   }
@@ -246,6 +250,7 @@ describe('a passkey on an anonymous identity', () => {
     const debit = await call('/api/billing/debit', {
       token,
       origin: IOS,
+      headers: { 'X-Service-Key': SERVICE_KEY },
       body: { tier: 'gpu', model: 'roformer', jobRef: 'rp_gpu_passkey-free' },
     })
 
