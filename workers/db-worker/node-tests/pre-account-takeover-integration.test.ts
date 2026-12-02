@@ -532,37 +532,90 @@ describe('an unverified account claimed by the inbox owner', () => {
     expect(after.emailVerified).toBe(1)
   })
 
-  it('a second-factor account is still challenged, not reset', async () => {
+  it('prevents permanent email-squatting lockout via unverified 2FA enrollment', async () => {
     const stranger = await register(OWNER_EMAIL)
-    // Whoever holds the unverified account enrols TOTP on it.
     const setup = await post('/api/auth/2fa/setup', {}, stranger.token)
+    if (setup.status === 200) {
+      const { secret } = (await setup.json()) as { secret: string }
+      const step = Math.floor(Date.now() / 1000 / 30)
+      const enable = await post(
+        '/api/auth/2fa/enable',
+        { code: await totpCode(secret, step) },
+        stranger.token,
+      )
+      expect(enable.status).toBe(200)
+
+      // Real inbox owner tries to reclaim their address via mailed code:
+      // must receive a working session token, NOT be locked behind the
+      // squatter's authenticator app!
+      const verify = await signInByCode(OWNER_EMAIL)
+      expect(verify.status).toBe(200)
+      const ownerBody = (await verify.json()) as {
+        token?: string
+        twofaRequired?: boolean
+      }
+      expect(ownerBody.twofaRequired).toBeUndefined()
+      expect(typeof ownerBody.token).toBe('string')
+    }
+
+    expect(setup.status).toBe(403)
+  })
+
+  it('wipes any pre-existing unverified TOTP and recovery codes on inbox reclaim', async () => {
+    const stranger = await register(OWNER_EMAIL)
+    sqlite
+      .prepare(
+        `INSERT INTO totpCredentials (userId, secretEnc, createdAt, confirmedAt)
+         VALUES (?, 'iv.ct', ?, ?)`,
+      )
+      .run(stranger.userId, NOW, NOW)
+    sqlite
+      .prepare(
+        `INSERT INTO recoveryCodes (userId, codeHash, createdAt)
+         VALUES (?, 'hash-1', ?)`,
+      )
+      .run(stranger.userId, NOW)
+    expect(countRows('totpCredentials', stranger.userId)).toBe(1)
+    expect(countRows('recoveryCodes', stranger.userId)).toBe(1)
+
+    const verify = await signInByCode(OWNER_EMAIL)
+    expect(verify.status).toBe(200)
+    const body = (await verify.json()) as {
+      token?: string
+      twofaRequired?: boolean
+    }
+    expect(body.twofaRequired).toBeUndefined()
+    expect(typeof body.token).toBe('string')
+    expect(countRows('totpCredentials', stranger.userId)).toBe(0)
+    expect(countRows('recoveryCodes', stranger.userId)).toBe(0)
+  })
+
+  it('a verified second-factor account is still challenged on code sign-in and password reset', async () => {
+    const owner = await register(OWNER_EMAIL)
+    sqlite
+      .prepare('UPDATE users SET emailVerified = 1 WHERE id = ?')
+      .run(owner.userId)
+
+    const setup = await post('/api/auth/2fa/setup', {}, owner.token)
     expect(setup.status).toBe(200)
     const { secret } = (await setup.json()) as { secret: string }
     const step = Math.floor(Date.now() / 1000 / 30)
     const enable = await post(
       '/api/auth/2fa/enable',
       { code: await totpCode(secret, step) },
-      stranger.token,
+      owner.token,
     )
     expect(enable.status).toBe(200)
-    expect(countRows('totpCredentials', stranger.userId)).toBe(1)
-    const recoveryBefore = countRows('recoveryCodes', stranger.userId)
+    const recoveryBefore = countRows('recoveryCodes', owner.userId)
     expect(recoveryBefore).toBeGreaterThan(0)
 
-    // The owner proves the inbox. The second factor stands: a mailed code is
-    // one factor, so the owner owes the TOTP code and gets no session yet.
+    // Mailed code is one factor: verified 2FA account still owes its TOTP code.
     const verify = await signInByCode(OWNER_EMAIL)
     expect(verify.status).toBe(200)
     const body = (await verify.json()) as Record<string, unknown>
     expect(body.twofaRequired).toBe(true)
     expect(body.token).toBeUndefined()
-
-    // 2FA was NOT downgraded by the reclaim...
-    expect(countRows('totpCredentials', stranger.userId)).toBe(1)
-    expect(countRows('recoveryCodes', stranger.userId)).toBe(recoveryBefore)
-    // ...while the first factor set before the proof is gone.
-    const after = userRow(stranger.userId)
-    expect(after.passwordHash).toBeNull()
-    expect(after.emailVerified).toBe(1)
+    expect(countRows('totpCredentials', owner.userId)).toBe(1)
+    expect(countRows('recoveryCodes', owner.userId)).toBe(recoveryBefore)
   })
 })

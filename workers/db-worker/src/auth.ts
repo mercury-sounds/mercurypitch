@@ -1775,6 +1775,12 @@ async function handleResetPassword(
           env.DB.prepare(
             'DELETE FROM webauthnCredentials WHERE userId = ?',
           ).bind(user.id),
+          env.DB.prepare('DELETE FROM totpCredentials WHERE userId = ?').bind(
+            user.id,
+          ),
+          env.DB.prepare('DELETE FROM recoveryCodes WHERE userId = ?').bind(
+            user.id,
+          ),
         ]
       : []),
   ])
@@ -2295,6 +2301,10 @@ async function handleEmailCodeVerify(
       env.DB.prepare('DELETE FROM webauthnCredentials WHERE userId = ?').bind(
         row.id,
       ),
+      env.DB.prepare('DELETE FROM totpCredentials WHERE userId = ?').bind(
+        row.id,
+      ),
+      env.DB.prepare('DELETE FROM recoveryCodes WHERE userId = ?').bind(row.id),
     ])
     row.emailVerified = 1
     row.passwordHash = null
@@ -3904,6 +3914,12 @@ async function handleVerifyEmail(
           env.DB.prepare(
             'DELETE FROM webauthnCredentials WHERE userId = ?',
           ).bind(row.userId),
+          env.DB.prepare('DELETE FROM totpCredentials WHERE userId = ?').bind(
+            row.userId,
+          ),
+          env.DB.prepare('DELETE FROM recoveryCodes WHERE userId = ?').bind(
+            row.userId,
+          ),
         ]
       : []),
   ])
