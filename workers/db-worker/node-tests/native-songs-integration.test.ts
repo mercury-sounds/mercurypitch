@@ -256,6 +256,7 @@ function debit(
 ): Promise<Response> {
   return call('/api/billing/debit', {
     token,
+    headers: { 'X-Service-Key': SERVICE_KEY },
     body: spendBody(spend, { jobRef }),
     ...(spend.origin === undefined ? {} : { origin: spend.origin }),
   })
