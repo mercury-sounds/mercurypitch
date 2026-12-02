@@ -25,6 +25,7 @@ const PASSWORD = 'Twofa123pass'
 const TOTP_KEK = 'twofa-integration-kek-value'
 
 let sqlite: DatabaseSync
+let perksSqlite: DatabaseSync
 let env: Env
 
 interface Account {
@@ -74,14 +75,20 @@ function authedPost(
   return authed(token, path, { method: 'POST', body: JSON.stringify(body) })
 }
 
-async function register(email: string): Promise<Account> {
+async function register(email: string, verified = true): Promise<Account> {
   const response = await post('/api/auth/register', {
     email,
     password: PASSWORD,
     displayName: 'Twofa Singer',
   })
   expect(response.status).toBe(200)
-  return (await response.json()) as Account
+  const account = (await response.json()) as Account
+  if (verified) {
+    sqlite
+      .prepare('UPDATE users SET emailVerified = 1 WHERE id = ?')
+      .run(account.userId)
+  }
+  return account
 }
 
 // ── A virtual clock, because every code is single-use ────────────────
@@ -140,8 +147,13 @@ function freshDatabase(overrides: Partial<Env> = {}): void {
   sqlite = new DatabaseSync(':memory:')
   sqlite.exec('PRAGMA foreign_keys = ON')
   applyMigrations(sqlite)
+  perksSqlite = new DatabaseSync(':memory:')
+  perksSqlite.exec(
+    'CREATE TABLE perkGrants (email TEXT NOT NULL, perkId TEXT NOT NULL, grantedAt TEXT, revokedAt TEXT)',
+  )
   env = {
     DB: new SqliteD1Database(sqlite) as unknown as D1Database,
+    PERKS_DB: new SqliteD1Database(perksSqlite) as unknown as D1Database,
     JWT_SECRET: 'twofa-integration-secret',
     TOTP_KEK,
     ALLOWED_ORIGINS: 'http://localhost',
@@ -153,11 +165,31 @@ function freshDatabase(overrides: Partial<Env> = {}): void {
 afterEach(() => {
   Date.now = realNow
   sqlite.close()
+  perksSqlite.close()
 })
 
 describe('signing in with a second factor', () => {
   beforeEach(() => {
     freshDatabase()
+  })
+
+  it('refuses unverified email and anonymous accounts before setup or enable', async () => {
+    const unverified = await register('unverified-2fa@example.com', false)
+    for (const path of ['/api/auth/2fa/setup', '/api/auth/2fa/enable']) {
+      const res = await authedPost(unverified.token, path, { code: '000000' })
+      expect(res.status).toBe(403)
+      const body = (await res.json()) as { error: string }
+      expect(body.error).toContain('Confirm your email')
+    }
+
+    const anonRes = await post('/api/auth/anonymous', {
+      deviceId: '22222222-2222-4222-8222-222222222222',
+      deviceSecret: 'secret-for-anon-2fa-test-123456789012',
+    })
+    expect(anonRes.status).toBe(200)
+    const anon = (await anonRes.json()) as Account
+    const anonSetup = await authedPost(anon.token, '/api/auth/2fa/setup', {})
+    expect(anonSetup.status).toBe(403)
   })
 
   it('answers with a challenge instead of a session', async () => {

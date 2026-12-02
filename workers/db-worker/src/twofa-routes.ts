@@ -20,6 +20,31 @@ import { claimTotpStep, confirmTotp, consumeRecoveryCode, disableTotp, enrollTot
 type Respond = (body: object | null, init?: ResponseInit) => Response
 
 const TOTP_ISSUER = 'MercuryPitch'
+const UNVERIFIED_TWOFA_ERROR =
+  'Confirm your email address before turning on two-factor authentication'
+
+async function verifiedTwofaUser(
+  env: Env,
+  userId: string,
+): Promise<{ email: string | null } | null> {
+  const user = await env.DB.prepare(
+    'SELECT authProvider, email, emailVerified FROM users WHERE id = ?',
+  )
+    .bind(userId)
+    .first<{
+      authProvider: string
+      email: string | null
+      emailVerified: number
+    }>()
+  if (
+    user === null ||
+    user.authProvider === 'anonymous' ||
+    user.emailVerified !== 1
+  ) {
+    return null
+  }
+  return { email: user.email }
+}
 
 /**
  * One shared attempt budget for /2fa/verify AND /2fa/disable.
@@ -151,6 +176,10 @@ async function handleSetup(
   if (auth === null) return respond({ error: 'Unauthorized' }, { status: 401 })
   const rl = await checkRateLimit(env.DB, auth.userId, '2fa-setup')
   if (!rl.allowed) return tooMany(respond, rl)
+  const user = await verifiedTwofaUser(env, auth.userId)
+  if (user === null) {
+    return respond({ error: UNVERIFIED_TWOFA_ERROR }, { status: 403 })
+  }
   if ((await totpStatus(env, auth.userId)).enabled) {
     // Silently replacing a confirmed credential would let anyone holding a
     // live session swap the second factor for one of their own.
@@ -159,16 +188,13 @@ async function handleSetup(
       { status: 409 },
     )
   }
-  const user = await env.DB.prepare('SELECT email FROM users WHERE id = ?')
-    .bind(auth.userId)
-    .first<{ email: string | null }>()
   const secret = generateTotpSecret()
   await enrollTotp(env, auth.userId, secret)
   return respond({
     secret,
     otpauthUri: otpauthUri(
       secret,
-      user?.email ?? `singer-${auth.userId.slice(0, 8)}`,
+      user.email ?? `singer-${auth.userId.slice(0, 8)}`,
       TOTP_ISSUER,
     ),
   })
@@ -185,6 +211,9 @@ async function handleEnable(
   const bucket = twofaBucket(auth.userId)
   const rl = await checkRateLimit(env.DB, bucket, '2fa')
   if (!rl.allowed) return tooMany(respond, rl)
+  if ((await verifiedTwofaUser(env, auth.userId)) === null) {
+    return respond({ error: UNVERIFIED_TWOFA_ERROR }, { status: 403 })
+  }
 
   const secret = await getPendingTotpSecret(env, auth.userId)
   if (secret === null) {
