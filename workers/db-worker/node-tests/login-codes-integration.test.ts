@@ -341,6 +341,9 @@ describe('what a mailed code proves', () => {
 
   it('is one factor, so a 2FA account still owes a code', async () => {
     const account = await register('both@example.com')
+    sqlite
+      .prepare('UPDATE users SET emailVerified = 1 WHERE id = ?')
+      .run(account.userId)
     const setup = await authedPost(account.token, '/api/auth/2fa/setup', {})
     const { secret } = (await setup.json()) as { secret: string }
     const step = Math.floor(Date.now() / 1000 / 30)
