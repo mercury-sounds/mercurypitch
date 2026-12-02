@@ -1527,4 +1527,40 @@ describe('handleCloudSessionRejected', () => {
     expect(getAuthToken()).toBeNull()
     expect(needsSignIn()).toBe(true)
   })
+
+  it('restoreAuth() notifies and marks needsSignIn when a registered JWT expired locally', async () => {
+    setAuthToken(makeToken(-100, 'password'))
+
+    await expect(restoreAuth()).resolves.toBe(false)
+    expect(getAuthToken()).toBeNull()
+    expect(needsSignIn()).toBe(true)
+    expect(showNotificationMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('logout() still clears the session token and marks needsSignIn when localStorage throws QuotaExceededError', () => {
+    setAuthToken(makeToken(3600, 'google'))
+    const realStorage = window.localStorage
+    const backing = new Map<string, string>()
+    for (let i = 0; i < realStorage.length; i += 1) {
+      const k = realStorage.key(i)!
+      backing.set(k, realStorage.getItem(k)!)
+    }
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => backing.get(k) ?? null,
+      setItem: () => {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError')
+      },
+      removeItem: (k: string) => {
+        backing.delete(k)
+      },
+      clear: () => backing.clear(),
+    })
+    try {
+      expect(() => logout()).not.toThrow()
+      expect(getAuthToken()).toBeNull()
+      expect(needsSignIn()).toBe(true)
+    } finally {
+      vi.stubGlobal('localStorage', realStorage)
+    }
+  })
 })

@@ -455,9 +455,15 @@ async function postSignIn(
 // of retrying a doomed anonymous handshake on every startup.
 
 const REQUIRES_LOGIN_KEY = 'mp:requiresLogin'
+let quotaFallbackRequiresLogin = false
 
 function requiresLogin(): boolean {
-  return localStorage.getItem(REQUIRES_LOGIN_KEY) === '1'
+  try {
+    if (localStorage.getItem(REQUIRES_LOGIN_KEY) === '1') return true
+  } catch {
+    // Storage unreadable
+  }
+  return quotaFallbackRequiresLogin
 }
 
 /**
@@ -479,9 +485,19 @@ export function needsSignIn(): boolean {
 
 function setRequiresLogin(value: boolean): void {
   if (value) {
-    localStorage.setItem(REQUIRES_LOGIN_KEY, '1')
+    try {
+      localStorage.setItem(REQUIRES_LOGIN_KEY, '1')
+      quotaFallbackRequiresLogin = false
+    } catch {
+      quotaFallbackRequiresLogin = true
+    }
   } else {
-    localStorage.removeItem(REQUIRES_LOGIN_KEY)
+    quotaFallbackRequiresLogin = false
+    try {
+      localStorage.removeItem(REQUIRES_LOGIN_KEY)
+    } catch {
+      // Storage unavailable
+    }
   }
 }
 
@@ -582,7 +598,13 @@ async function askServerAboutSession(
  */
 export async function restoreAuth(): Promise<boolean> {
   if (API_BASE_URL == null || API_BASE_URL === '') return false
-  return hasValidToken() && (await verifyTokenWithServer())
+  if (!hasValidToken()) {
+    if (getAuthToken() != null && getAuthToken() !== '') {
+      handleCloudSessionRejected()
+    }
+    return false
+  }
+  return verifyTokenWithServer()
 }
 
 // Concurrent first writes (a session save racing a settings push) must not
@@ -1370,13 +1392,13 @@ export function logout(): void {
     grants.discardPendingGrants()
   })
 
-  // Clear token immediately so the UI reflects signed-out state.
+  // Clear token first so the credential is gone even if storage is at quota.
   // An upgraded device can't fall back to anonymous auth — remember
   // that so requireAuth() doesn't retry a doomed handshake on the next write.
+  setAuthToken(null)
   if (payload != null && payload.provider !== 'anonymous') {
     setRequiresLogin(true)
   }
-  setAuthToken(null)
   serverVerifiedToken = null
   authChanged()
 
