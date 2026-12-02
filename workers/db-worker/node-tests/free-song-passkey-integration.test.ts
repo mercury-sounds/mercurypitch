@@ -2,11 +2,13 @@
 //
 // ── The month's free song goes by the account, never the token ──
 //
-// An anonymous identity can add a passkey, and then signs in with it: its
-// token says "passkey", while the account is still anonymous, with no email
-// (passkey-routes.ts). The free song is for signed-in singers only (owner,
-// 28 Sep: S7 D5), so it asks the account (app-songs.ts), and a passkey on an
-// anonymous identity gets none (review of PR 880, finding 1).
+// New anonymous identities cannot register passkeys (passkey-routes.ts requires
+// a verified account so an attacker cannot pre-plant a passkey before an email
+// upgrade). This suite still guards the app-songs.ts invariant for any legacy
+// anonymous identity that already holds a passkey row in D1: its token says
+// "passkey", while the account is still anonymous, with no email — and the free
+// song is for signed-in singers only (owner, 28 Sep: S7 D5), so it asks the
+// account (app-songs.ts), and gets none (review of PR 880, finding 1).
 //
 // The ceremony is real: a software authenticator with one P-256 key and
 // attestation "none", through the worker's own routes and real SQLite.
@@ -76,6 +78,8 @@ function authenticator() {
       JSON.stringify({ type, challenge, origin: WEB, crossOrigin: false }),
     )
   return {
+    credId: b64u(credId),
+    publicKey: b64u(coseBytes),
     register(challenge: string) {
       const length = Buffer.alloc(2)
       length.writeUInt16BE(credId.length)
@@ -139,7 +143,8 @@ function authenticator() {
   }
 }
 
-/** The phone's anonymous identity adds a passkey, then signs in with it. */
+/** An anonymous identity cannot enroll a new passkey, and a legacy anonymous
+ *  identity with a pre-existing passkey row still signs in via WebAuthn. */
 async function passkeyOnAnAnonymousIdentity(): Promise<string> {
   const anonymous = await call('/api/auth/anonymous', {
     body: { deviceId: DEVICE, deviceSecret: DEVICE_SECRET },
@@ -148,23 +153,22 @@ async function passkeyOnAnAnonymousIdentity(): Promise<string> {
   const { token } = (await anonymous.json()) as { token: string }
 
   const key = authenticator()
+  // Anonymous enrollment is now refused at the registration boundary.
   const registration = await call('/api/auth/passkey/register/options', {
     token,
     body: {},
   })
-  expect(registration.status).toBe(200)
-  const reg = (await registration.json()) as {
-    options: { challenge: string }
-    ceremony: string
-  }
-  const registered = await call('/api/auth/passkey/register/verify', {
-    token,
-    body: {
-      ceremony: reg.ceremony,
-      response: key.register(reg.options.challenge),
-    },
-  })
-  expect(registered.status).toBe(200)
+  expect(registration.status).toBe(403)
+
+  // Seed a pre-existing passkey row as an anonymous identity that enrolled
+  // before the verified-account gate was added, then verify login + billing.
+  sqlite
+    .prepare(
+      `INSERT INTO webauthnCredentials
+         (id, userId, publicKey, counter, transports, deviceName, backedUp, createdAt)
+       VALUES (?, ?, ?, 0, '["internal"]', 'Legacy Phone', 0, datetime('now'))`,
+    )
+    .run(key.credId, DEVICE, key.publicKey)
 
   const loginOptions = await call('/api/auth/passkey/login/options', {
     body: {},
