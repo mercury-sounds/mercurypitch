@@ -133,11 +133,15 @@ export async function addPasskey(proof = ''): Promise<Passkey[]> {
     const body = (await start.json().catch(() => ({}))) as {
       error?: string
       accepts?: PasskeyProof[]
+      reauth?: boolean
     }
-    throw new PasskeyReauthRequired(
-      body.error ?? 'Confirm it is you before adding a passkey',
-      body.accepts ?? [],
-    )
+    if (body.reauth === true) {
+      throw new PasskeyReauthRequired(
+        body.error ?? 'Confirm it is you before adding a passkey',
+        body.accepts ?? [],
+      )
+    }
+    throw new Error(body.error ?? 'Could not start passkey setup')
   }
   if (!start.ok) {
     throw new Error(await messageOf(start, 'Could not start passkey setup'))

@@ -1693,7 +1693,7 @@ async function handleForgotPassword(
       // makes a known address answer hundreds of ms slower than an unknown
       // one — a timing oracle that defeats the uniform { ok: true } body.
       const work = sendPasswordResetEmail(request, env, user)
-      if (ctx !== undefined) ctx.waitUntil(work)
+      if (typeof ctx?.waitUntil === 'function') ctx.waitUntil(work)
       else await work // tests / non-CF runtimes
     }
   }
@@ -1760,14 +1760,24 @@ async function handleResetPassword(
   }
   const passwordHash = await hashPassword(body.password)
   // Set the password, mark the address verified (they just proved control of
-  // it), and bump tokenVersion so every previously issued session is revoked.
-  // For a Google-linked account this adds email+password as a login method —
-  // same trust as the verified-email auto-link in resolveGoogleUser.
-  await env.DB.prepare(
-    'UPDATE users SET passwordHash = ?, emailVerified = 1, tokenVersion = tokenVersion + 1, updatedAt = ? WHERE id = ?',
-  )
-    .bind(passwordHash, nowIso(), user.id)
-    .run()
+  // it), and bump tokenVersion + clear authSessions so every previously issued
+  // session is revoked. When this is the 0 -> 1 verification transition, also
+  // drop any passkeys that predated mailbox proof so a pre-registration
+  // squatter cannot retain a persistent backdoor.
+  const now = nowIso()
+  await env.DB.batch([
+    env.DB.prepare(
+      'UPDATE users SET passwordHash = ?, emailVerified = 1, tokenVersion = tokenVersion + 1, updatedAt = ? WHERE id = ?',
+    ).bind(passwordHash, now, user.id),
+    env.DB.prepare('DELETE FROM authSessions WHERE userId = ?').bind(user.id),
+    ...(user.emailVerified !== 1
+      ? [
+          env.DB.prepare(
+            'DELETE FROM webauthnCredentials WHERE userId = ?',
+          ).bind(user.id),
+        ]
+      : []),
+  ])
   if (user.emailVerified !== 1) await claimLaunchGift(env, user.id)
   return respond({ ok: true })
 }
@@ -3885,11 +3895,18 @@ async function handleVerifyEmail(
   // The link has just proved the inbox, which is all the launch gift asks
   // (launch-offer.ts), so it is claimed on that proof, ahead of the flag.
   await claimLaunchGift(env, row.userId, { provenEmail: row.email })
-  await env.DB.prepare(
-    'UPDATE users SET emailVerified = 1, updatedAt = ? WHERE id = ?',
-  )
-    .bind(nowIso(), row.userId)
-    .run()
+  await env.DB.batch([
+    env.DB.prepare(
+      'UPDATE users SET emailVerified = 1, updatedAt = ? WHERE id = ?',
+    ).bind(nowIso(), row.userId),
+    ...(user.emailVerified !== 1
+      ? [
+          env.DB.prepare(
+            'DELETE FROM webauthnCredentials WHERE userId = ?',
+          ).bind(row.userId),
+        ]
+      : []),
+  ])
   // A fresh confirm link (confirm-reminders.ts) worked if its account
   // confirms afterwards, whichever link did it. Only that account's row, and
   // only once. A measurement, so a failure here must never cost anybody
