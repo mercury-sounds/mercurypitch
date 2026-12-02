@@ -263,15 +263,18 @@
         // identify the account. Set them per environment with
         // `wrangler secret put`.
         //
-        // `resolveAdmin` is STAGED, and the stages are easy to misread:
+        // `resolveAdmin` is STAGED:
         //   - team domain + aud set, ACCESS_STRICT unset — a verified
-        //     Access token grants admin, and X-Admin-Key STILL WORKS. This
-        //     is the safe default and the only one usable today.
-        //   - ACCESS_STRICT=1 — the key stops working and a token is
-        //     required. Do not set this yet: the browser studio is served
-        //     from dev.mercurypitch.com and calls this worker
-        //     cross-origin, so it cannot carry the Access cookie
-        //     (third-party) and would 403 on every write.
+        //     Access token grants admin, and X-Admin-Key still works. Use
+        //     this to verify `/admin` unlocks via Cloudflare Access before
+        //     retiring the static key.
+        //   - ACCESS_STRICT=1 — X-Admin-Key stops working and a verified
+        //     Access token is required everywhere. Content Studio reaches
+        //     this worker same-origin via `/api/admin-proxy/*` on the site
+        //     worker, which forwards the first-party Access JWT. Protect
+        //     `dev.mercurypitch.com/admin`, `dev.mercurypitch.com/admin/*`,
+        //     `dev.mercurypitch.com/api/admin-proxy/*`, and
+        //     `studio-dev.mercurypitch.com` under the dev Access app.
         //   - neither set — the key is the only gate (local, previews).
       },
       "d1_databases": [
@@ -412,10 +415,13 @@
         // Which is the point worth being blunt about: api.mercurypitch.com
         // is NOT behind Access and must not be — the public app calls it.
         // So while ACCESS_STRICT is unset, the admin key remains a way in
-        // that bypasses the Access gate entirely. Access is defence in
-        // depth here, not yet the gate. ACCESS_STRICT=1 is what closes it,
-        // and that needs the studio talking to studio.mercurypitch.com
-        // first.
+        // that bypasses the Access gate entirely. Setting ACCESS_STRICT=1
+        // closes that path: Content Studio uses the site worker's same-origin
+        // `/api/admin-proxy/*` proxy with first-party Access cookies, and
+        // scripts/CLI tools call `studio.mercurypitch.com` with an Access
+        // service token. Protect `mercurypitch.com/admin`,
+        // `mercurypitch.com/admin/*`, `mercurypitch.com/api/admin-proxy/*`,
+        // and `studio.mercurypitch.com` under the prod Access app first.
       },
       "d1_databases": [
         {

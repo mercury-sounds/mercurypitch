@@ -22,6 +22,7 @@
 // know yet; the page says so beside it.
 
 import { fetchWithDeadline } from '@/db/api-fetch'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 import { ADMIN_FEATURES_PATH } from '@/lib/experimental-features'
 import type { AdminEnvironment } from '../admin-environment'
@@ -129,10 +130,14 @@ async function call<T>(
   path: string,
   init: RequestInit,
   read: (body: unknown) => T | null,
+  adminKey?: string,
 ): Promise<FeatureApiResult<T>> {
   let response: Response
   try {
-    response = await fetcher(url(path), init)
+    response = await fetcher(
+      adminKey !== undefined ? adminApiUrl(path, adminKey) : url(path),
+      adminKey !== undefined ? adminFetchInit(adminKey, init) : init,
+    )
   } catch {
     return { ok: false, error: OFFLINE }
   }
@@ -177,8 +182,9 @@ export function fetchFeatureSwitches(
   return call(
     fetcher,
     ADMIN_FEATURES_PATH,
-    { headers: { 'X-Admin-Key': adminKey }, cache: 'no-store' },
+    { headers: adminAuthHeaders(adminKey), cache: 'no-store' },
     readList,
+    adminKey,
   )
 }
 
@@ -198,12 +204,12 @@ export function saveFeatureSwitch(
     `${ADMIN_FEATURES_PATH}/${encodeURIComponent(name)}`,
     {
       method: 'PUT',
-      headers: {
-        'X-Admin-Key': adminKey,
+      headers: adminAuthHeaders(adminKey, {
         'Content-Type': 'application/json',
-      },
+      }),
       body: JSON.stringify({ enabled }),
     },
     readSave,
+    adminKey,
   )
 }

@@ -12,6 +12,7 @@
 
 import { fetchWithDeadline } from '@/db/api-fetch'
 import type { Achievement, AchievementCategory } from '@/db/entities'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 
 /** Everything an author supplies; the server fills id/createdAt/updatedAt. */
@@ -31,7 +32,7 @@ function base(): string {
 }
 
 function adminHeaders(adminKey: string): HeadersInit {
-  return { 'Content-Type': 'application/json', 'X-Admin-Key': adminKey }
+  return adminAuthHeaders(adminKey, { 'Content-Type': 'application/json' })
 }
 
 /**
@@ -66,12 +67,12 @@ export async function createAchievement(
 ): Promise<Achievement | null> {
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/achievements`,
-      {
+      adminApiUrl('/api/achievements', adminKey),
+      adminFetchInit(adminKey, {
         method: 'POST',
         headers: adminHeaders(adminKey),
         body: JSON.stringify(draft),
-      },
+      }),
       { userAction: true },
     )
     if (!res.ok) return null
@@ -88,12 +89,12 @@ export async function updateAchievement(
 ): Promise<Achievement | null> {
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/achievements/${encodeURIComponent(id)}`,
-      {
+      adminApiUrl(`/api/achievements/${encodeURIComponent(id)}`, adminKey),
+      adminFetchInit(adminKey, {
         method: 'PATCH',
         headers: adminHeaders(adminKey),
         body: JSON.stringify(draft),
-      },
+      }),
       { userAction: true },
     )
     if (!res.ok) return null
@@ -114,8 +115,11 @@ export async function deleteAchievement(
 ): Promise<boolean> {
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/achievements/${encodeURIComponent(id)}`,
-      { method: 'DELETE', headers: { 'X-Admin-Key': adminKey } },
+      adminApiUrl(`/api/achievements/${encodeURIComponent(id)}`, adminKey),
+      adminFetchInit(adminKey, {
+        method: 'DELETE',
+        headers: adminAuthHeaders(adminKey),
+      }),
       { userAction: true },
     )
     return res.ok

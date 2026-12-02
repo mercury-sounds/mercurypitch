@@ -9,6 +9,7 @@
 // authoring page needs belongs there.
 
 import { fetchWithDeadline } from '@/db/api-fetch'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 import { isNoAnswer, NO_ANSWER_TEXT } from '@/lib/no-answer-copy'
 
@@ -121,13 +122,13 @@ export async function loadDemoSongs(
 ): Promise<
   { ok: true; songs: DemoSongRecord[] } | { ok: false; error: string }
 > {
-  if (base() === '') return { ok: false, error: 'No API configured' }
+  if (!hasAdminApi(adminKey)) return { ok: false, error: 'No API configured' }
   try {
     // The owner's request, like every admin call: it goes even while the API
     // is out of reach (api-reachability.ts).
     const res = await fetchWithDeadline(
-      `${base()}/api/demo-songs`,
-      { headers: { 'X-Admin-Key': adminKey } },
+      adminApiUrl('/api/demo-songs', adminKey),
+      adminFetchInit(adminKey, { headers: adminAuthHeaders(adminKey) }),
       { userAction: true },
     )
     if (!res.ok) return { ok: false, error: `Request failed (${res.status})` }
@@ -145,18 +146,17 @@ export async function saveDemoSong(
 ): Promise<
   { ok: true; song: DemoSongRecord | null } | { ok: false; error: string }
 > {
-  if (base() === '') return { ok: false, error: 'No API configured' }
+  if (!hasAdminApi(adminKey)) return { ok: false, error: 'No API configured' }
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/demo-song?slug=${encodeURIComponent(slug)}`,
-      {
+      adminApiUrl(`/api/demo-song?slug=${encodeURIComponent(slug)}`, adminKey),
+      adminFetchInit(adminKey, {
         method: 'PUT',
-        headers: {
+        headers: adminAuthHeaders(adminKey, {
           'Content-Type': 'application/json',
-          'X-Admin-Key': adminKey,
-        },
+        }),
         body: JSON.stringify(draft),
-      },
+      }),
       { userAction: true },
     )
     const data = (await res.json().catch(() => ({}))) as {

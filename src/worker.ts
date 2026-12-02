@@ -2,6 +2,7 @@ import { ContainerProxy } from '@cloudflare/containers'
 import type { KVNamespace, R2Bucket } from '@cloudflare/workers-types'
 import type { WaitUntil } from './lesson-gate'
 import { handleLessonRequest } from './lesson-gate'
+import { ADMIN_PROXY_PREFIX, handleAdminProxyRequest } from './lib/admin-proxy'
 import { CAST_RECEIVER_PATH } from './lib/cast-receiver/cast-config'
 import { withCastReceiverHeaders } from './lib/cast-receiver/receiver-headers'
 import { VOICEPRINT_PARAM } from './lib/mirror/shared-voiceprint'
@@ -437,6 +438,13 @@ export default {
         await routeUvr(request, env, url, method, true),
         nativeOrigin,
       )
+    }
+
+    // Same-origin Content Studio proxy for Cloudflare Access. Keeps
+    // CF_Authorization first-party on the app origin and forwards the verified
+    // Access JWT to db-worker without third-party cookies or X-Admin-Key.
+    if (url.pathname.startsWith(ADMIN_PROXY_PREFIX)) {
+      return handleAdminProxyRequest(request, url, env.DB_API_URL)
     }
 
     // Shared voiceprint cards — /api/og/card/*  →  KV-backed
