@@ -455,7 +455,10 @@ async function runSync(ownerId: string): Promise<number> {
     const db = await getDb()
     if (getUserId() !== ownerId) return 0
     const repo = db.getRepository<Voiceprint>('voiceprints')
-    const rows = await repo.findAll({ where: { userId: ownerId } })
+    const rows = await repo.findAll({
+      where: { userId: ownerId },
+      throwOnError: true,
+    })
     if (getUserId() !== ownerId) return 0
     const known = new Set(rows.map((row) => row.takenAt))
     const missing = local.filter((record) => !known.has(record.takenAt))
@@ -603,7 +606,10 @@ export async function adoptDeviceVoiceprints(): Promise<number> {
     const db = await getDb()
     if (getUserId() !== me) return 0
     const repo = db.getRepository<Voiceprint>('voiceprints')
-    const rows = await repo.findAll({ where: { userId: me } })
+    const rows = await repo.findAll({
+      where: { userId: me },
+      throwOnError: true,
+    })
     if (getUserId() !== me) return 0
     const known = new Set(rows.map((row) => row.takenAt))
     await pushToCloud(

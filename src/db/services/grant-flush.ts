@@ -272,7 +272,10 @@ async function writeLocal(
 
   if (achievements.length > 0) {
     const repo = db.getRepository<UserAchievement>('userAchievements')
-    const existing = await repo.findAll({ where: { userId } })
+    const existing = await repo.findAll({
+      where: { userId },
+      throwOnError: true,
+    })
     const byDef = new Map(existing.map((r) => [r.achievementId, r]))
     for (const row of achievements) {
       const found = byDef.get(row.achievementId)
