@@ -1,20 +1,17 @@
-# migrations-perks — APPLIED BY HAND, not by CI
+# migrations-perks — prod-release automated, never mutated by dev CI
 
-This chain belongs to the shared `mercurypitch-perks` database. **Nothing
-applies it automatically.** `deploy-db.yml` runs
+This chain belongs to the shared `mercurypitch-perks` database. **Dev deploys
+never apply it automatically** because dev and prod share this single database,
+so mutating it on a `main` push would touch prod. **Production releases**
+(`deploy-db.yml` with `DEPLOY_ENV == 'prod'`) capture a D1 Time Travel restore
+bookmark for `mercurypitch-perks` and apply pending migrations via:
 
 ```
-wrangler d1 migrations apply ${{ env.DB_NAME }} --remote --env <env>
+wrangler d1 migrations apply mercurypitch-perks --remote --env prod
 ```
 
-which names the _main_ database only. Adding a file here and merging will
-deploy a worker that expects a schema the database does not have.
-
-That is worth stating loudly because it is exactly the failure the tracked
-migrations system was introduced to end: `deploy-db.yml`'s own header
-describes the era when schema changes "silently did nothing" and every
-change had to be remembered and run by hand. For this one database, that
-era is still on.
+If you need a new `migrations-perks` column on dev *before* cutting a release
+tag, apply it deliberately by hand first using the command below.
 
 ## Applying a new migration
 
