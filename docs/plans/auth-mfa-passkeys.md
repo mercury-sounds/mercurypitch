@@ -1,6 +1,6 @@
 # Passkeys, TOTP 2FA and email-code sign-in
 
-**Status:** design approved 2026-08-31, implementation not started
+**Status:** shipped (`0038`–`0041`, `auth-sessions.ts`, `twofa*.ts`, `login-codes.ts`, `passkey*.ts`); hardened for `v1.0.0` (verified-email enrollment gate, sudo rate-limit sharing, single-use login challenge)
 **Worker:** `mercury-pitch-db` (`workers/db-worker`)
 **Shape:** one PR, four commits (sessions → 2FA → email-code → passkeys)
 

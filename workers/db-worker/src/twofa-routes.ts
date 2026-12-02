@@ -53,7 +53,7 @@ async function verifiedTwofaUser(
  * guessing budget simply by attacking the disable path instead of the
  * challenge. Ten is generous for fat fingers and useless against 10^6 codes.
  */
-function twofaBucket(userId: string): string {
+export function twofaBucket(userId: string): string {
   return `2fa:${userId}`
 }
 

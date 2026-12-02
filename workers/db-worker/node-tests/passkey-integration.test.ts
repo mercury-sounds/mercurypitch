@@ -268,6 +268,36 @@ describe('who may add one', () => {
     expect(response.status).toBe(403)
   })
 
+  it('shares the 10-attempt 2fa rate-limit budget for stale-session proof guesses', async () => {
+    const account = await register('sudo-budget@example.com')
+    ageSession(account.userId)
+
+    // Initial empty probe asks what proof is accepted and must not burn a guess.
+    const probe = await post(
+      '/api/auth/passkey/register/options',
+      {},
+      account.token,
+    )
+    expect(probe.status).toBe(403)
+
+    // 10 wrong proof guesses are refused with 403; the 11th must hit 429
+    // instead of riding the 30/5m passkey endpoint bucket.
+    for (let i = 0; i < 10; i += 1) {
+      const attempt = await post(
+        '/api/auth/passkey/register/options',
+        { proof: `WrongPassword${i}A` },
+        account.token,
+      )
+      expect(attempt.status).toBe(403)
+    }
+    const eleventh = await post(
+      '/api/auth/passkey/register/options',
+      { proof: 'WrongPassword10A' },
+      account.token,
+    )
+    expect(eleventh.status).toBe(429)
+  })
+
   it('says an account with nothing to present must sign in again', async () => {
     // A Google identity that never enrolled a second factor. It genuinely
     // cannot prove anything here, and an empty `accepts` is what lets the
@@ -370,6 +400,129 @@ describe('signing in with one', () => {
       response: { id: 'no-such-credential' },
     })
     expect(response.status).toBe(401)
+  })
+
+  it('refuses a replayed login assertion on a counter=0 synced passkey', async () => {
+    const account = await register('replay-passkey@example.com')
+    const keyPair = (await crypto.subtle.generateKey(
+      { name: 'ECDSA', namedCurve: 'P-256' },
+      true,
+      ['sign', 'verify'],
+    )) as CryptoKeyPair
+    const jwk = (await crypto.subtle.exportKey(
+      'jwk',
+      keyPair.publicKey,
+    )) as JsonWebKey
+    const x = new Uint8Array(Buffer.from(jwk.x!, 'base64url'))
+    const y = new Uint8Array(Buffer.from(jwk.y!, 'base64url'))
+    const cose = Buffer.concat([
+      Buffer.from([0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20]),
+      Buffer.from(x),
+      Buffer.from([0x22, 0x58, 0x20]),
+      Buffer.from(y),
+    ]).toString('base64url')
+    const credId = Buffer.from('synced-cred-zero').toString('base64url')
+    sqlite
+      .prepare(
+        `INSERT INTO webauthnCredentials
+           (id, userId, publicKey, counter, deviceName, backedUp, createdAt)
+         VALUES (?, ?, ?, 0, 'Synced Passkey', 1, datetime('now'))`,
+      )
+      .run(credId, account.userId, cose)
+
+    const start = await workerRequest('/api/auth/passkey/login/options', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'http://localhost:3000',
+      },
+      body: '{}',
+    })
+    const { options, ceremony } = (await start.json()) as {
+      options: { challenge: string }
+      ceremony: string
+    }
+
+    const rpIdHash = new Uint8Array(
+      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(RP_ID)),
+    )
+    const authData = Buffer.concat([
+      Buffer.from(rpIdHash),
+      Buffer.from([0x05, 0x00, 0x00, 0x00, 0x00]), // UP|UV, counter=0
+    ])
+    const clientDataJSON = Buffer.from(
+      JSON.stringify({
+        type: 'webauthn.get',
+        challenge: options.challenge,
+        origin: 'http://localhost:3000',
+        crossOrigin: false,
+      }),
+    )
+    const clientHash = new Uint8Array(
+      await crypto.subtle.digest('SHA-256', clientDataJSON),
+    )
+    const rawSig = new Uint8Array(
+      await crypto.subtle.sign(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        keyPair.privateKey,
+        Buffer.concat([authData, Buffer.from(clientHash)]),
+      ),
+    )
+    const derInt = (part: Uint8Array): Buffer => {
+      let idx = 0
+      while (idx < part.length - 1 && part[idx] === 0) idx += 1
+      const trimmed = part.slice(idx)
+      const body =
+        (trimmed[0]! & 0x80) !== 0
+          ? Buffer.concat([Buffer.from([0x00]), Buffer.from(trimmed)])
+          : Buffer.from(trimmed)
+      return Buffer.concat([Buffer.from([0x02, body.length]), body])
+    }
+    const r = derInt(rawSig.slice(0, 32))
+    const s = derInt(rawSig.slice(32, 64))
+    const derSig = Buffer.concat([
+      Buffer.from([0x30, r.length + s.length]),
+      r,
+      s,
+    ])
+
+    const payload = {
+      ceremony,
+      response: {
+        id: credId,
+        rawId: credId,
+        type: 'public-key',
+        authenticatorAttachment: 'platform',
+        clientExtensionResults: {},
+        response: {
+          authenticatorData: authData.toString('base64url'),
+          clientDataJSON: clientDataJSON.toString('base64url'),
+          signature: derSig.toString('base64url'),
+          userHandle: Buffer.from(account.userId).toString('base64url'),
+        },
+      },
+    }
+
+    const first = await workerRequest('/api/auth/passkey/login/verify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'http://localhost:3000',
+      },
+      body: JSON.stringify(payload),
+    })
+    expect(first.status).toBe(200)
+
+    // Replay the identical captured payload within the 5-minute TTL.
+    const replay = await workerRequest('/api/auth/passkey/login/verify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'http://localhost:3000',
+      },
+      body: JSON.stringify(payload),
+    })
+    expect(replay.status).toBe(401)
   })
 })
 

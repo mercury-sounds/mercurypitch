@@ -17,10 +17,10 @@
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse, } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON, } from '@simplewebauthn/server'
 import type { Env } from './auth'
-import { checkRateLimit, getAuth, ipRateLimitKey, issueSessionFor, sessionOrigin, verifyAccountPassword, } from './auth'
+import { checkRateLimit, clearRateLimit, getAuth, ipRateLimitKey, issueSessionFor, sessionOrigin, verifyAccountPassword, } from './auth'
 import { issueCeremony, readCeremony } from './auth-ceremony'
 import { deletePasskey, expectedOrigins, findPasskey, listPasskeys, MAX_PASSKEYS_PER_USER, passkeyName, passkeysConfigured, passkeySummary, rpIdFor, savePasskey, SUDO_WINDOW_MS, touchPasskey, transportsOf, } from './passkeys'
-import { verifySecondFactor } from './twofa-routes'
+import { twofaBucket, verifySecondFactor } from './twofa-routes'
 
 type Respond = (body: object | null, init?: ResponseInit) => Response
 
@@ -200,6 +200,11 @@ async function handleRegisterOptions(
   const proof = stringField(body, 'proof')
   if (!(await withinSudoWindow(env, auth.sessionId))) {
     const accepts = await acceptedProofs(env, auth.userId)
+    const bucket = twofaBucket(auth.userId)
+    if (proof !== '' && accepts.length > 0) {
+      const sudoRl = await checkRateLimit(env.DB, bucket, '2fa')
+      if (!sudoRl.allowed) return tooMany(respond, sudoRl)
+    }
     // The cheap check first: a TOTP comparison is a hash, a password is 100k
     // PBKDF2 rounds, and a six-digit code is never a password worth trying.
     const ok =
@@ -225,6 +230,7 @@ async function handleRegisterOptions(
         { status: 403 },
       )
     }
+    await clearRateLimit(env.DB, bucket, '2fa')
   }
 
   const options = await generateRegistrationOptions({
@@ -401,6 +407,18 @@ async function handleLoginVerify(
     return respond(dead, { status: 401 })
   }
   if (!verification.verified) return respond(dead, { status: 401 })
+
+  // Burn the WebAuthn challenge single-use (WebAuthn §7.2): synced platform
+  // passkeys report counter=0 on every assertion, so without consuming the
+  // challenge a captured (ceremony, response) pair replays for CEREMONY_TTL.
+  // Stored in auth_ratelimit so the 6-hourly retention sweep cleans it up.
+  const consumed = await env.DB.prepare(
+    `INSERT OR IGNORE INTO auth_ratelimit (ip, endpoint, count, windowStart)
+     VALUES (?, 'webauthn-challenge', 1, ?)`,
+  )
+    .bind(`challenge:${claims.challenge as string}`, Date.now())
+    .run()
+  if (consumed.meta.changes === 0) return respond(dead, { status: 401 })
 
   await touchPasskey(env.DB, row, verification.authenticationInfo.newCounter)
 

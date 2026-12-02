@@ -82,12 +82,15 @@ interface VirtualPasskey {
 
 /** Real P-256 ECDSA WebAuthn authenticator speaking CBOR/COSE + DER over HTTP. */
 async function createVirtualPasskey(): Promise<VirtualPasskey> {
-  const keyPair = await crypto.subtle.generateKey(
+  const keyPair = (await crypto.subtle.generateKey(
     { name: 'ECDSA', namedCurve: 'P-256' },
     true,
     ['sign', 'verify'],
-  )
-  const jwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey)
+  )) as CryptoKeyPair
+  const jwk = (await crypto.subtle.exportKey(
+    'jwk',
+    keyPair.publicKey,
+  )) as JsonWebKey
   const x = fromB64url(jwk.x!)
   const y = fromB64url(jwk.y!)
   const credIdBytes = crypto.getRandomValues(new Uint8Array(16))
