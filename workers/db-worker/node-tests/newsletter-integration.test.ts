@@ -557,9 +557,46 @@ describe('sending an issue', () => {
       { intro: '' },
       { items: [] },
       { items: [{ title: 'No body' }] },
+      {
+        items: [
+          {
+            title: 'Bad link',
+            body: 'Should not allow javascript URLs',
+            href: 'javascript:alert(1)',
+          },
+        ],
+      },
     ]) {
       expect((await send(broken)).status).toBe(400)
     }
     expect(posted()).toHaveLength(0)
+  })
+
+  it('uses PUBLIC_API_ORIGIN for unsubscribe links even when sent via studio.mercurypitch.com', async () => {
+    await subscriber('studio-origin@example.com')
+    env.PUBLIC_API_ORIGIN = 'https://api.mercurypitch.com'
+    const res = await worker.fetch(
+      new Request('https://studio.mercurypitch.com/api/newsletter/send', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'X-Admin-Key': ADMIN_KEY,
+        },
+        body: JSON.stringify({ ...ISSUE, dryRun: false }),
+      }),
+      env,
+      {} as ExecutionContext,
+    )
+    expect(res.status).toBe(200)
+    const sent = posted()[0]
+    const listUnsub = sent.headers?.['List-Unsubscribe'] ?? ''
+    expect(listUnsub).toContain(
+      'https://api.mercurypitch.com/api/newsletter/unsubscribe',
+    )
+    expect(listUnsub).not.toContain('studio.mercurypitch.com')
+    expect(sent.html).toContain(
+      'https://api.mercurypitch.com/api/newsletter/unsubscribe',
+    )
+    expect(sent.html).not.toContain('studio.mercurypitch.com')
   })
 })
