@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ADMIN_ENTRY_PATHS } from '@/lib/admin-entry-route'
 import { allEntryPaths } from '@/seo/entry-pages'
 import type { SwStaleBuildNotice } from './sw-runtime'
 import { BUILD_ID_MESSAGE, CACHE_PREFIX, createServiceWorkerRuntime, extensionOf, firstPaintAssets, htmlBelongsToBuild, isVersionedAssetPath, manifestRevision, SHELL_KEY, SKIP_WAITING_MESSAGE, STALE_BUILD_MESSAGE, STANDALONE_DOCUMENT_PATHS, } from './sw-runtime'
@@ -729,6 +730,30 @@ describe('navigation', () => {
     await app.runtime.install()
 
     expect(app.runtime.handleFetch(navigation('/api/session'))).toBeUndefined()
+  })
+
+  it('stays out of the way of Cloudflare Access admin and /cdn-cgi paths', async () => {
+    const app = harness({ routes: healthyRoutes() })
+    await app.runtime.install()
+
+    for (const path of [
+      ...ADMIN_ENTRY_PATHS,
+      '/admin/',
+      '/ADMIN',
+      '/ADMIN/WEEKLY',
+      '/cdn-cgi/access/logout',
+      '/cdn-cgi/access/login',
+    ]) {
+      expect(
+        app.runtime.handleFetch(navigation(path)),
+        `${path} must hit the network so Cloudflare Access can gate or log out the session`,
+      ).toBeUndefined()
+    }
+
+    // Only exact `/admin` or `/admin/*` bypasses the shell — a path merely
+    // starting with `/admin` as a word prefix still routes normally.
+    const sibling = await app.runtime.handleFetch(navigation('/administrator'))
+    expect(sibling?.status).toBe(200)
   })
 })
 

@@ -1,14 +1,25 @@
 import type { AdminSection } from '@/stores/ui-store'
 
+const ADMIN_SECTION_PATHS: Readonly<
+  Record<AdminSection, `/admin/${AdminSection}`>
+> = {
+  exercises: '/admin/exercises',
+  ascent: '/admin/ascent',
+  weekly: '/admin/weekly',
+  achievements: '/admin/achievements',
+  'demo-song': '/admin/demo-song',
+  'premium-perks': '/admin/premium-perks',
+  lessons: '/admin/lessons',
+  features: '/admin/features',
+}
+
 const ADMIN_PATHS: Readonly<Record<string, AdminSection>> = {
   '/admin': 'exercises',
-  '/admin/exercises': 'exercises',
-  '/admin/weekly': 'weekly',
-  '/admin/achievements': 'achievements',
-  '/admin/demo-song': 'demo-song',
-  '/admin/premium-perks': 'premium-perks',
-  '/admin/lessons': 'lessons',
-  '/admin/features': 'features',
+  ...Object.fromEntries(
+    (Object.entries(ADMIN_SECTION_PATHS) as [AdminSection, string][]).map(
+      ([section, path]) => [path, section],
+    ),
+  ),
 }
 
 /**

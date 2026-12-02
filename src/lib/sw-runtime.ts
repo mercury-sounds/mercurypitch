@@ -468,8 +468,25 @@ export function createServiceWorkerRuntime(
   )
   const cacheName = CACHE_PREFIX + manifestRevision(allowedPaths)
 
+  // Cloudflare Access gates `/admin` and `/admin/*` at the edge, and
+  // `/cdn-cgi/*` (notably `/cdn-cgi/access/logout`) is handled directly by
+  // Cloudflare before the origin. Serving the precached `/` shell here traps
+  // an unauthenticated visitor in a loop where the "Continue with Cloudflare
+  // Access" navigation never reaches the edge, and swallows Access logout.
+  const isEdgeGatedPath = (pathname: string): boolean => {
+    const lower = pathname.toLowerCase()
+    return (
+      lower === '/admin' ||
+      lower.startsWith('/admin/') ||
+      lower === '/cdn-cgi' ||
+      lower.startsWith('/cdn-cgi/')
+    )
+  }
+
   const servesShell = (pathname: string): boolean =>
-    !STANDALONE_DOCUMENT_PATHS.has(pathname) && !pathname.startsWith('/api/')
+    !STANDALONE_DOCUMENT_PATHS.has(pathname) &&
+    !pathname.startsWith('/api/') &&
+    !isEdgeGatedPath(pathname)
 
   /**
    * Cache work that must never fail the request it belongs to. Storage can
