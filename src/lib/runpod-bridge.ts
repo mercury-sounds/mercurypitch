@@ -9,9 +9,9 @@
 
 import type { BridgeStatusResponse, RunpodConfig, RunpodStatus, RunpodTier, } from './runpod'
 import { base64ToBytes, buildJobInput, bytesToBase64, cancelJob, classifyStemFromFilename, contentTypeForFilename, endpointFor, fetchJobStatus, findStemOutput, mapStatusToResponse, parseSession, requestedRunpodTier, resolveTier, RUNPOD_ALLOWED_MODELS, RUNPOD_DEFAULT_MODEL, RUNPOD_STEM_NAMES, RunpodJobGoneError, submitJob, toSessionId, } from './runpod'
-import { abortStalledZeroWorkerJob, handleRunpodHealth, isInactiveEndpointError, studioInactive, } from './runpod-health'
+import { abortStalledZeroWorkerJob, buildGoneRunpodResponse, handleRunpodHealth, isInactiveEndpointError, studioInactive, } from './runpod-health'
 import type { UvrInputBucket } from './runpod-stem-storage'
-import { baseName, inlineStem, serveStemFromR2, statusFromR2, stemDir, } from './runpod-stem-storage'
+import { baseName, inlineStem, markJobNonRefundable, serveStemFromR2, statusFromR2, stemDir, } from './runpod-stem-storage'
 import type { MeteringConfig } from './uvr-metering'
 import { admitUvrJob, debitForJob, refundJob } from './uvr-metering'
 
@@ -249,13 +249,13 @@ export async function handleRunpodRequest(
     // rather than killing a job, or refunding it, over a transient blip: a
     // RunPod that did not answer is reported as still working.
     if (gone) {
-      return json({
-        session_id: sessionId,
-        status: 'error',
-        files: [],
-        error:
-          'Your separated stems have expired. Please separate the song again.',
-      } satisfies BridgeStatusResponse)
+      return buildGoneRunpodResponse(
+        sessionId,
+        parsed.jobId,
+        stemPrefix,
+        meter,
+        bucket,
+      )
     }
     return json(mapStatusToResponse(sessionId, status ?? {}))
   }
@@ -296,6 +296,10 @@ export async function handleRunpodRequest(
       )
       if (refundable) {
         await refundJob(meter, sessionId)
+      } else if (bucket !== null) {
+        await markJobNonRefundable(bucket, stemPrefix, parsed.jobId).catch(
+          () => {},
+        )
       }
     } else {
       await cancelJob(cfg, endpointId, parsed.jobId)

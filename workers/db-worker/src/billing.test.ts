@@ -27,6 +27,7 @@ const JOB_REF = 'rp_gpu_abc123'
 
 interface LedgerRow {
   id: string
+  createdAt?: string
   userId: string
   delta: number
   reason: string
@@ -98,12 +99,18 @@ class FakeStatement {
       return row === undefined ? null : ({ delta: row.delta } as T)
     }
     if (
+      sql ===
+        'SELECT userId, delta, createdAt FROM creditLedger WHERE idempotencyKey = ?' ||
       sql === 'SELECT userId, delta FROM creditLedger WHERE idempotencyKey = ?'
     ) {
       const row = db.ledger.find((r) => r.idempotencyKey === values[0])
       return row === undefined
         ? null
-        : ({ userId: row.userId, delta: row.delta } as T)
+        : ({
+            userId: row.userId,
+            delta: row.delta,
+            createdAt: row.createdAt ?? new Date().toISOString(),
+          } as T)
     }
     if (sql.startsWith('SELECT id FROM billingEvents')) {
       return db.billingEvents.has(String(values[0]))
@@ -135,7 +142,8 @@ class FakeStatement {
       sql.startsWith('INSERT OR IGNORE INTO creditLedger') &&
       sql.includes("SELECT ?, ?, ?, ?, 'uvr-job', ?, ?")
     ) {
-      const [id, , userId, delta, jobRef, key, guardUserId, required] = values
+      const [id, createdAt, userId, delta, jobRef, key, guardUserId, required] =
+        values
       if (db.ledger.some((r) => r.idempotencyKey === key)) {
         return { meta: { changes: 0 } }
       }
@@ -144,6 +152,7 @@ class FakeStatement {
       }
       db.ledger.push({
         id: String(id),
+        createdAt: String(createdAt),
         userId: String(userId),
         delta: Number(delta),
         reason: 'uvr-job',

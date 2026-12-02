@@ -315,4 +315,162 @@ describe('RunPod 0-worker health, stall recovery, and preconditions', () => {
   it('does not throw URIError in decodeStemKey when percent-encoding is malformed', () => {
     expect(decodeStemKey('%E0%A4%A', 'rp_gpu_job-1')).toBe('%E0%A4%A')
   })
+
+  it('auto-refunds an orphaned RunPod job (404 + 0 stems in R2) within the 20h window with clear copy', async () => {
+    const calls: Array<{ url: string; body?: string }> = []
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const u = String(input)
+      calls.push({
+        url: u,
+        body: typeof init?.body === 'string' ? init.body : undefined,
+      })
+      if (u.endsWith('/status/job-orphan')) {
+        return new Response('Not Found', {
+          status: 404,
+          statusText: 'Not Found',
+        })
+      }
+      if (u.endsWith('/api/billing/refund')) {
+        return Response.json({ refunded: 1 })
+      }
+      throw new Error(`Unexpected fetch: ${u}`)
+    })
+
+    const bucket = {
+      put: vi.fn(async () => undefined),
+      list: vi.fn(async () => ({ objects: [] })),
+      get: vi.fn(async () => null),
+    }
+
+    const res = await handleRunpodRequest(
+      new Request('https://mercurypitch.com/api/uvr/status/rp_gpu_job-orphan'),
+      new URL('https://mercurypitch.com/api/uvr/status/rp_gpu_job-orphan'),
+      'GET',
+      CFG,
+      { baseUrl: 'https://db.test', serviceKey: 'svc-secret' },
+      bucket,
+      'runpod',
+    )
+
+    expect(res?.status).toBe(200)
+    const body = (await res?.json()) as { status: string; error: string }
+    expect(body.status).toBe('error')
+    expect(body.error).toMatch(/did not finish.*refunded/i)
+    const refundCall = calls.find(
+      (c) => c.url === 'https://db.test/api/billing/refund',
+    )
+    expect(refundCall).toBeDefined()
+    expect(JSON.parse(refundCall!.body!)).toEqual({
+      jobRef: 'rp_gpu_job-orphan',
+      maxAgeMs: 20 * 60 * 60 * 1000,
+    })
+  })
+
+  it('reports expired without claiming a refund when the refund service marks the debit expired (> 20h)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const u = String(input)
+      if (u.endsWith('/status/job-aged')) {
+        return new Response('Not Found', {
+          status: 404,
+          statusText: 'Not Found',
+        })
+      }
+      if (u.endsWith('/api/billing/refund')) {
+        return Response.json({ refunded: 0, expired: true })
+      }
+      throw new Error(`Unexpected fetch: ${u}`)
+    })
+
+    const bucket = {
+      put: vi.fn(async () => undefined),
+      list: vi.fn(async () => ({ objects: [] })),
+      get: vi.fn(async () => null),
+    }
+
+    const res = await handleRunpodRequest(
+      new Request('https://mercurypitch.com/api/uvr/status/rp_gpu_job-aged'),
+      new URL('https://mercurypitch.com/api/uvr/status/rp_gpu_job-aged'),
+      'GET',
+      CFG,
+      { baseUrl: 'https://db.test', serviceKey: 'svc-secret' },
+      bucket,
+      'runpod',
+    )
+
+    expect(res?.status).toBe(200)
+    const body = (await res?.json()) as { status: string; error: string }
+    expect(body.status).toBe('error')
+    expect(body.error).toMatch(/expired/i)
+    expect(body.error).not.toMatch(/refunded/i)
+  })
+
+  it('prevents a mid-processing user cancel from clawing back credits once RunPod later 404s', async () => {
+    const storedKeys = new Set<string>()
+    const bucket = {
+      put: vi.fn(async (key: string) => {
+        storedKeys.add(key)
+      }),
+      list: vi.fn(async (opts?: { prefix?: string }) => ({
+        objects: [...storedKeys]
+          .filter((k) => k.startsWith(opts?.prefix ?? ''))
+          .map((key) => ({ key, size: 0 })),
+      })),
+      get: vi.fn(async () => null),
+    }
+
+    let cancelled = false
+    const refundSpy = vi.fn(async () => Response.json({ refunded: 1 }))
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const u = String(input)
+      if (u.endsWith('/status/job-midcancel')) {
+        return cancelled
+          ? new Response('Not Found', { status: 404, statusText: 'Not Found' })
+          : Response.json({ id: 'job-midcancel', status: 'IN_PROGRESS' })
+      }
+      if (u.endsWith('/cancel/job-midcancel')) {
+        cancelled = true
+        return Response.json({ id: 'job-midcancel', status: 'CANCELLED' })
+      }
+      if (u.endsWith('/api/billing/refund')) {
+        return refundSpy()
+      }
+      throw new Error(`Unexpected fetch: ${u}`)
+    })
+
+    // 1. User cancels while IN_PROGRESS -> non-refundable, marker written to R2.
+    const delRes = await handleRunpodRequest(
+      new Request(
+        'https://mercurypitch.com/api/uvr/session/rp_gpu_job-midcancel',
+        {
+          method: 'DELETE',
+        },
+      ),
+      new URL('https://mercurypitch.com/api/uvr/session/rp_gpu_job-midcancel'),
+      'DELETE',
+      CFG,
+      { baseUrl: 'https://db.test', serviceKey: 'svc-secret' },
+      bucket,
+      'runpod',
+    )
+    expect(delRes?.status).toBe(200)
+    expect(refundSpy).not.toHaveBeenCalled()
+
+    // 2. 35 minutes later RunPod 404s -> status poll must NOT refund.
+    const statusRes = await handleRunpodRequest(
+      new Request(
+        'https://mercurypitch.com/api/uvr/status/rp_gpu_job-midcancel',
+      ),
+      new URL('https://mercurypitch.com/api/uvr/status/rp_gpu_job-midcancel'),
+      'GET',
+      CFG,
+      { baseUrl: 'https://db.test', serviceKey: 'svc-secret' },
+      bucket,
+      'runpod',
+    )
+    expect(statusRes?.status).toBe(200)
+    const body = (await statusRes?.json()) as { status: string; error: string }
+    expect(body.status).toBe('error')
+    expect(body.error).toMatch(/expired/i)
+    expect(refundSpy).not.toHaveBeenCalled()
+  })
 })

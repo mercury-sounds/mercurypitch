@@ -7,11 +7,19 @@
 
 import type { BridgeStatusResponse, RunpodConfig, RunpodStatus } from './runpod'
 import { activeWorkerCount, cancelJob, endpointFor, fetchEndpointHealth, isEndpointStalledZeroWorkers, requestedRunpodTier, resolveTier, RunpodHttpError, } from './runpod'
+import type { UvrInputBucket } from './runpod-stem-storage'
+import { isJobMarkedNonRefundable } from './runpod-stem-storage'
 import type { MeteringConfig } from './uvr-metering'
 import { refundJob } from './uvr-metering'
 
 /** Minimum IN_QUEUE wait before probing endpoint health for a 0-worker stall. */
 const QUEUED_STALL_CHECK_MS = 25_000
+
+/** Max debit age eligible for automatic orphan-job refund when RunPod 404s and
+ *  R2 has zero stems. Safely below R2's 24h stem TTL so expired completed
+ *  separations cannot be refunded, while covering RunPod's ~30-min GC of
+ *  failed jobs that the user never polled in time. */
+export const ORPHAN_REFUND_MAX_AGE_MS = 20 * 60 * 60 * 1000
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -125,5 +133,50 @@ export async function abortStalledZeroWorkerJob(
     files: [],
     error:
       'Cloud studio separation is temporarily offline (no GPU workers are active right now). Nothing was charged.',
+  } satisfies BridgeStatusResponse)
+}
+
+/** Build the terminal error response when RunPod 404s a job and R2 holds zero
+ *  stems. Auto-refunds recent failed/orphaned jobs (<= 20h, not marked
+ *  non-refundable by a mid-processing cancel) while keeping post-24h expired
+ *  separations non-refundable. */
+export async function buildGoneRunpodResponse(
+  sessionId: string,
+  jobId: string,
+  stemPrefix: string,
+  meter: MeteringConfig | null,
+  bucket: UvrInputBucket | null,
+): Promise<Response> {
+  if (meter !== null) {
+    const blocked =
+      bucket !== null
+        ? await isJobMarkedNonRefundable(bucket, stemPrefix, jobId).catch(
+            () => false,
+          )
+        : false
+    if (!blocked) {
+      const outcome = await refundJob(meter, sessionId, {
+        maxAgeMs: ORPHAN_REFUND_MAX_AGE_MS,
+      })
+      if (
+        outcome !== null &&
+        (outcome.refunded > 0 || outcome.freeSong === true)
+      ) {
+        return json({
+          session_id: sessionId,
+          status: 'error',
+          files: [],
+          error:
+            'That cloud separation did not finish and your credit was refunded. Please try again.',
+        } satisfies BridgeStatusResponse)
+      }
+    }
+  }
+  return json({
+    session_id: sessionId,
+    status: 'error',
+    files: [],
+    error:
+      'Your separated stems have expired. Please separate the song again.',
   } satisfies BridgeStatusResponse)
 }

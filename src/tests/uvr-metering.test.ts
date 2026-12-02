@@ -213,13 +213,15 @@ describe('admitUvrJob', () => {
 describe('refundJob', () => {
   it('no-ops without a service key', async () => {
     const spy = mockFetch({ refunded: 0 })
-    await refundJob(CFG, 'rp_gpu_j1')
+    await expect(refundJob(CFG, 'rp_gpu_j1')).resolves.toBeNull()
     expect(spy).not.toHaveBeenCalled()
   })
 
-  it('POSTs the jobRef with X-Service-Key', async () => {
+  it('POSTs the jobRef with X-Service-Key and returns the outcome', async () => {
     const spy = mockFetch({ refunded: 2 })
-    await refundJob(KEYED, 'rp_gpu_j1')
+    await expect(refundJob(KEYED, 'rp_gpu_j1')).resolves.toEqual({
+      refunded: 2,
+    })
     const [url, init] = spy.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('https://db.test/api/billing/refund')
     expect((init.headers as Record<string, string>)['X-Service-Key']).toBe(
@@ -228,9 +230,21 @@ describe('refundJob', () => {
     expect(JSON.parse(init.body as string)).toEqual({ jobRef: 'rp_gpu_j1' })
   })
 
+  it('forwards optional maxAgeMs and returns expired flag when refused by age', async () => {
+    const spy = mockFetch({ refunded: 0, expired: true })
+    await expect(
+      refundJob(KEYED, 'rp_gpu_old', { maxAgeMs: 72_000_000 }),
+    ).resolves.toEqual({ refunded: 0, expired: true })
+    const [, init] = spy.mock.calls[0] as [string, RequestInit]
+    expect(JSON.parse(init.body as string)).toEqual({
+      jobRef: 'rp_gpu_old',
+      maxAgeMs: 72_000_000,
+    })
+  })
+
   it('swallows transport errors', async () => {
     vi.spyOn(global, 'fetch').mockRejectedValue(new Error('down'))
-    await expect(refundJob(KEYED, 'rp_gpu_j1')).resolves.toBeUndefined()
+    await expect(refundJob(KEYED, 'rp_gpu_j1')).resolves.toBeNull()
   })
 })
 

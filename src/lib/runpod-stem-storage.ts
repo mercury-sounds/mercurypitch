@@ -30,6 +30,36 @@ export interface UvrInputBucket {
   get(key: string): Promise<{ body: ReadableStream; size: number } | null>
 }
 
+export const NO_REFUND_MARKER = '.no-refund'
+
+/** Record in R2 that a job was deliberately cancelled after GPU execution
+ *  started (or after completion), so a later 404 orphan status poll cannot
+ *  auto-refund its debit once RunPod drops the job record. */
+export async function markJobNonRefundable(
+  bucket: UvrInputBucket,
+  prefix: string,
+  jobId: string,
+): Promise<void> {
+  await bucket.put(
+    `${stemDir(prefix, jobId)}${NO_REFUND_MARKER}`,
+    new ArrayBuffer(0),
+    { httpMetadata: { contentType: 'application/octet-stream' } },
+  )
+}
+
+/** True when a job's R2 folder holds a non-refundable cancel marker. */
+export async function isJobMarkedNonRefundable(
+  bucket: UvrInputBucket,
+  prefix: string,
+  jobId: string,
+): Promise<boolean> {
+  const listed = await bucket.list({
+    prefix: `${stemDir(prefix, jobId)}${NO_REFUND_MARKER}`,
+    limit: 1,
+  })
+  return (listed.objects ?? []).length > 0
+}
+
 /** The R2 object key prefix the handler wrote a job's stems under, ending in a
  *  slash so a list scopes to exactly one job's stems. */
 export function stemDir(prefix: string, jobId: string): string {
