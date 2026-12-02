@@ -7,9 +7,9 @@
 // existing session + stem-blob plumbing so the result plays/exports like any
 // other separated session.
 
-import { deleteStemBlobs, hydrateStemUrls, saveStemBlob, } from '@/db/services/uvr-service'
+import { deleteOtherStemBlobs, hydrateStemUrls, saveStemBlobDurable, } from '@/db/services/uvr-service'
 import { stripAudioExtension } from '@/lib/audio-file-name'
-import { completeUvrSession, getUvrSession, setUvrSessionProvider, startUvrSession, } from '@/stores/app-store'
+import { completeUvrSession, deleteUvrSession, getUvrSession, setUvrSessionProvider, startUvrSession, } from '@/stores/app-store'
 
 type StemType = 'vocal' | 'instrumental'
 
@@ -58,7 +58,15 @@ export async function createManualStemSession(
 
   const stemMeta: Record<string, { duration?: number; size?: number }> = {}
   for (const { type, file } of stems) {
-    await saveStemBlob(sessionId, type, file, file.name)
+    const saved = await saveStemBlobDurable(sessionId, type, file, file.name)
+    if (!saved.ok) {
+      await deleteUvrSession(sessionId)
+      throw new Error(
+        saved.quotaExceeded
+          ? 'Storage is full — free up space and try again.'
+          : 'Could not save the uploaded stems. Please try again.',
+      )
+    }
     stemMeta[type] = { duration: await decodeDuration(file), size: file.size }
   }
 
@@ -71,15 +79,23 @@ export async function createManualStemSession(
 
 /**
  * Add or replace a single stem on an existing session and refresh its outputs.
- * Replacing drops the previous blob(s) for that stem first.
+ * Writes the new stem durably BEFORE dropping previous blobs so a quota failure
+ * preserves the existing playable stem.
  */
 export async function setSessionStem(
   sessionId: string,
   stemType: StemType,
   file: File,
 ): Promise<void> {
-  await deleteStemBlobs(sessionId, stemType)
-  await saveStemBlob(sessionId, stemType, file, file.name)
+  const saved = await saveStemBlobDurable(sessionId, stemType, file, file.name)
+  if (!saved.ok) {
+    throw new Error(
+      saved.quotaExceeded
+        ? 'Storage is full — free up space and try again.'
+        : 'Could not save the stem audio. Please try again.',
+    )
+  }
+  await deleteOtherStemBlobs(sessionId, stemType, saved.value)
 
   const urls = await hydrateStemUrls(sessionId)
   const session = getUvrSession(sessionId)

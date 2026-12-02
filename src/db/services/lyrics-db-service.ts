@@ -84,6 +84,7 @@ async function replaceLyrics(
   // lyrics (delete-then-create loses them if the create throws).
   const existing = await repo.findAll({
     where: { sessionId } as Record<string, unknown>,
+    throwOnError: true,
   })
   const created = await repo.create({
     sessionId,
