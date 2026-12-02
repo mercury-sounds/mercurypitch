@@ -164,6 +164,10 @@ describe('Try again on the Legend card, while its read is out', () => {
     const waiting = screen.getByTestId('legend-retry')
     expect(waiting).toBe(retry)
     expect(waiting.getAttribute('aria-disabled')).toBe('true')
+    expect(waiting.getAttribute('aria-busy')).toBe('true')
+    expect(waiting.querySelector('[data-testid="spinner"]')).not.toBeNull()
+    expect(waiting.textContent).toContain('Trying again')
+    expect(screen.queryByTestId('legend-retry-failed')).toBeNull()
     fireEvent.click(waiting)
     fireEvent.click(waiting)
     expect(reads).toBe(2)
@@ -174,7 +178,54 @@ describe('Try again on the Legend card, while its read is out', () => {
         screen.getByTestId('legend-retry').getAttribute('aria-disabled'),
       ).toBeNull(),
     )
+    expect(
+      screen
+        .getByTestId('legend-retry')
+        .querySelector('[data-testid="spinner"]'),
+    ).toBeNull()
+    expect(screen.getByTestId('legend-retry').textContent).toBe('Try again')
+    const failed = screen.getByTestId('legend-retry-failed')
+    expect(failed.getAttribute('role')).toBe('alert')
+    expect(failed.textContent).toContain("Still couldn't reach")
     expect(reads).toBe(2)
+  })
+
+  it('shows the spinner briefly and then a failure alert even when a blocked network fails immediately', async () => {
+    nextRead = () => Promise.resolve({ status: 'unreachable' })
+    render(() => <WeeklyLegendHero />)
+    const retry = await waitFor(() => screen.getByTestId('legend-retry'))
+    retry.focus()
+    expect(screen.queryByTestId('legend-retry-failed')).toBeNull()
+
+    fireEvent.click(retry)
+    // Immediate rejection still renders the spinner and keeps focus on the button.
+    expect(retry.getAttribute('aria-disabled')).toBe('true')
+    expect(retry.querySelector('[data-testid="spinner"]')).not.toBeNull()
+    expect(document.activeElement).toBe(retry)
+
+    // After the brief feedback floor, it settles and confirms the retry failed.
+    const failed = await waitFor(() =>
+      screen.getByTestId('legend-retry-failed'),
+    )
+    expect(failed.getAttribute('role')).toBe('alert')
+    expect(retry.getAttribute('aria-disabled')).toBeNull()
+    expect(retry.querySelector('[data-testid="spinner"]')).toBeNull()
+    expect(document.activeElement).toBe(retry)
+
+    // A second press clears the stale alert while the new attempt runs.
+    let resolveSecond: (read: ActiveWeeklyRead) => void = () => undefined
+    nextRead = () =>
+      new Promise<ActiveWeeklyRead>((resolve) => {
+        resolveSecond = resolve
+      })
+    fireEvent.click(retry)
+    await waitFor(() => expect(reads).toBe(3))
+    expect(screen.queryByTestId('legend-retry-failed')).toBeNull()
+    expect(retry.querySelector('[data-testid="spinner"]')).not.toBeNull()
+
+    resolveSecond({ status: 'ok', challenge: null })
+    await waitFor(() => screen.getByTestId('legend-none'))
+    expect(screen.queryByTestId('legend-retry-failed')).toBeNull()
   })
 })
 

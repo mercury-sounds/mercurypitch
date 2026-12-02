@@ -5,8 +5,10 @@
 // Glow textures hold sqrt-encoded colour in RGBA8, so the faint tail of the
 // glow does not band. The composite adds the bloom, draws the rim from the
 // coverage in the glow target's alpha, lays the background under an opaque
-// stage (or leaves premultiplied alpha for a transparent one) and dithers.
-// The GLSL is the approved pass 4 study text, byte for byte.
+// stage (or emits valid premultiplied alpha with rgb <= alpha for a
+// transparent stage so strict compositors and colour-managed pipelines such
+// as Windows 11 Edge / DirectComposition keep the floor glow and bloom
+// intact instead of clamping or quantising them) and dithers.
 
 export const POST_DOWN = `#version 300 es
 precision highp float;
@@ -96,6 +98,11 @@ void main() {
   }
   vec3 e = toSrgb(min(c, vec3(1.0)));
   float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  e += (n - 0.5) / 255.0;
+  if (uOpaque > 0.5) {
+    e += (n - 0.5) / 255.0;
+  } else {
+    e = clamp(e + step(vec3(1e-6), e) * ((n - 0.5) / 255.0), vec3(0.0), vec3(1.0));
+    alpha = clamp(max(alpha, max(e.r, max(e.g, e.b))), 0.0, 1.0);
+  }
   o = vec4(e, alpha);
 }`
