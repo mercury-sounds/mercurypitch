@@ -131,6 +131,8 @@ export type UvrStatus =
 /** UVR session interface */
 export interface UvrSession {
   sessionId: string
+  /** Account/device userId that created or imported this song locally. */
+  userId?: string
   apiSessionId?: string
   status: UvrStatus
   progress: number
@@ -615,7 +617,10 @@ function sessionToDbRecord(
 ): Omit<UvrSessionRecord, 'id' | 'createdAt' | 'updatedAt'> {
   return {
     appSessionId: session.sessionId,
-    userId: getUserId(),
+    userId:
+      session.userId !== undefined && session.userId !== ''
+        ? session.userId
+        : getUserId(),
     apiSessionId: session.apiSessionId,
     status: session.status,
     progress: session.progress,
@@ -653,6 +658,7 @@ function dbRecordToSession(rec: UvrSessionRecord): UvrSession {
   }
   return {
     sessionId: rec.appSessionId,
+    userId: rec.userId,
     apiSessionId: rec.apiSessionId,
     status: rec.status as UvrStatus,
     progress: rec.progress,
@@ -1206,8 +1212,18 @@ export function startUvrSession(
     now > lastMintedSessionMillis ? now : lastMintedSessionMillis + 1
   const sessionId = `uvr-session-${lastMintedSessionMillis}-${globalThis.crypto.randomUUID().slice(0, 8)}`
 
+  let safeUserId: string | undefined
+  try {
+    safeUserId = getUserId()
+  } catch {
+    safeUserId = undefined
+  }
+
   const newSession: UvrSession = {
     sessionId,
+    ...(safeUserId !== undefined && safeUserId !== ''
+      ? { userId: safeUserId }
+      : {}),
     status: 'idle',
     progress: 0,
     fileHash,
