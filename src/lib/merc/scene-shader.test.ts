@@ -53,10 +53,15 @@ describe('fragSource', () => {
 // D3D11 freeze fix: dead uDebug/gDbg branches removed, helper loops also
 // start at uZero so ANGLE skips unrolling, and renderSample keeps one call
 // site per quality branch; verified at 0/16384 pixel diff against main
-// across all 8 medium poses in Chrome. The scene shader is hashed as studied
-// (study-text.fixture.ts): its loop starts read uZero and its light colours
-// are uniforms set from LIGHT, which draws the same pixels, and nothing else
-// may differ.
+// across all 8 medium poses in Chrome.
+// Transparent premultiplied-alpha fix (POST_COMPOSITE): transparent stages
+// (`uOpaque <= 0.5`) now mask dither on zero channels and raise `alpha` to
+// `max(s.a, max(e.r, max(e.g, e.b)))` so every pixel obeys `0 <= rgb <= a <= 1`
+// under strict premultiplied compositors (Windows 11 Edge / DirectComposition
+// / colour-managed pipelines) while opaque stages remain 0-diff bit-for-bit.
+// The scene shader is hashed as studied (study-text.fixture.ts): its loop
+// starts read uZero and its light colours are uniforms set from LIGHT, which
+// draws the same pixels, and nothing else may differ.
 describe('approved shader text', () => {
   const APPROVED: Record<string, string> = {
     'frag low':
@@ -73,7 +78,7 @@ describe('approved shader text', () => {
     POST_BLUR:
       '706bbad74727a74e8504ba11ceeb72ce05062c5bd1651b854ce33904a0e975d6',
     POST_COMPOSITE:
-      '1d7f376dea4a0140bab1f37bd3ab0f5c00595ca874011b9c51e89c04568a3eb9',
+      '5dc05c8e200cbdfa193d584ba86e61571ba48dd185ed5f475e836787637853a8',
   }
 
   it('matches the approved pass 4 GLSL byte for byte', () => {
@@ -95,6 +100,18 @@ describe('approved shader text', () => {
 
     // Assert
     expect(hashes).toEqual(APPROVED)
+  })
+
+  it('keeps transparent composite output within valid premultiplied alpha bounds', () => {
+    // Transparent stages emit floor glow and bloom where surface coverage
+    // `s.a` is 0. Raising alpha to cover `e` prevents strict compositors
+    // (Edge/DirectComposition) from clipping or quantising the floor puddle.
+    expect(POST_COMPOSITE).toContain(
+      'alpha = clamp(max(alpha, max(e.r, max(e.g, e.b))), 0.0, 1.0);',
+    )
+    expect(POST_COMPOSITE).toContain(
+      'e = clamp(e + step(vec3(1e-6), e) * ((n - 0.5) / 255.0), vec3(0.0), vec3(1.0));',
+    )
   })
 })
 

@@ -18,10 +18,11 @@
 // reaches from Progress, so this ships in every build.
 
 import type { Component } from 'solid-js'
-import { createEffect, createResource, createSignal, For, Show } from 'solid-js'
+import { createEffect, createResource, createSignal, For, onCleanup, Show, } from 'solid-js'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { Trophy } from '@/components/icons'
 import { SingerMoreButton } from '@/components/moderation/SingerMoreButton'
+import { Spinner } from '@/components/shared/Spinner'
 import { getUserId } from '@/db/services/user-service'
 import { EXERCISE_SIGHT_SINGING } from '@/features/exercises/types'
 import { TAB_LEADERBOARD } from '@/features/tabs/constants'
@@ -44,6 +45,14 @@ function countdownLabel(endsAt: string): string {
 
 /** What Try again hands the read it starts again. */
 const TRY_AGAIN = 'try-again'
+
+/**
+ * Shortest time a failed retry keeps its spinner visible. On a corporate
+ * network that rejects requests immediately without CORS, a 20 ms failure
+ * otherwise flashes imperceptibly and makes Try again look dead. A retry
+ * that succeeds never waits for this floor.
+ */
+const MIN_RETRY_FEEDBACK_MS = 300
 
 interface WeeklyLegendHeroProps {
   /**
@@ -72,14 +81,54 @@ export const WeeklyLegendHero: Component<WeeklyLegendHeroProps> = (props) => {
     return read.status === 'ok' ? read.challenge : null
   }
   const unreachable = () => active()?.status === 'unreachable'
+  const [retrying, setRetrying] = createSignal(false)
+  const [retryFailed, setRetryFailed] = createSignal(false)
+  let retryHoldTimer: ReturnType<typeof setTimeout> | undefined
+  let disposed = false
+  onCleanup(() => {
+    disposed = true
+    if (retryHoldTimer !== undefined) clearTimeout(retryHoldTimer)
+  })
+  const retryPending = (): boolean => retrying() || active.loading
   /**
-   * Try again, once. Its read can take its whole deadline; meanwhile the
-   * button stays where it is and waits (aria-disabled, not `disabled`, which
-   * would drop the focus it has), and a further press sends nothing.
+   * Try again, once. Its read can take its whole deadline (or fail in
+   * milliseconds on a blocking corporate proxy); meanwhile the button stays
+   * where it is, keeps its focus (aria-disabled, not `disabled`), shows a
+   * spinner, and ignores further presses. A failed retry surfaces an inline
+   * alert so the press never looks silently ignored.
    */
   const tryAgain = (): void => {
-    if (active.loading) return
-    void refetchActive(TRY_AGAIN)
+    if (retryPending()) return
+    setRetrying(true)
+    setRetryFailed(false)
+    const startedAt = Date.now()
+    const settleFailure = (): void => {
+      const remaining = MIN_RETRY_FEEDBACK_MS - (Date.now() - startedAt)
+      const finish = (): void => {
+        retryHoldTimer = undefined
+        if (disposed) return
+        setRetrying(false)
+        setRetryFailed(true)
+      }
+      if (remaining > 0) {
+        retryHoldTimer = setTimeout(finish, remaining)
+      } else {
+        finish()
+      }
+    }
+    void Promise.resolve(refetchActive(TRY_AGAIN))
+      .then((result) => {
+        if (disposed) return
+        if (result?.status !== 'unreachable') {
+          setRetrying(false)
+          return
+        }
+        settleFailure()
+      })
+      .catch(() => {
+        if (disposed) return
+        settleFailure()
+      })
   }
   const [board, { refetch: refetchBoard }] = createResource(
     () => challenge()?.id,
@@ -249,13 +298,27 @@ export const WeeklyLegendHero: Component<WeeklyLegendHeroProps> = (props) => {
                 Pitch's servers.
               </p>
               <button
+                type="button"
                 class={styles.allLink}
-                aria-disabled={active.loading ? 'true' : undefined}
+                aria-disabled={retryPending() ? 'true' : undefined}
+                aria-busy={retryPending() ? 'true' : undefined}
                 onClick={tryAgain}
                 data-testid="legend-retry"
               >
-                Try again
+                <Show when={retryPending()}>
+                  <Spinner size={14} />
+                </Show>
+                <span>{retryPending() ? 'Trying again…' : 'Try again'}</span>
               </button>
+              <Show when={retryFailed()}>
+                <p
+                  class={styles.retryFailed}
+                  role="alert"
+                  data-testid="legend-retry-failed"
+                >
+                  Still couldn't reach Mercury Pitch's servers.
+                </p>
+              </Show>
             </Show>
           </Show>
         }
