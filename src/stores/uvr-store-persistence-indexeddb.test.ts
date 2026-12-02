@@ -218,7 +218,9 @@ describe('UVR IndexedDB persistence', () => {
     // Note: DexieRepository.findAll({}) swallows errors and returns [] unless
     // { throwOnError: true } is passed!
     const dexieDb = (
-      adapter as unknown as { db: { table: (n: string) => { toArray: () => Promise<unknown[]> } } }
+      adapter as unknown as {
+        db: { table: (n: string) => { toArray: () => Promise<unknown[]> } }
+      }
     ).db
     vi.spyOn(dexieDb.table('uvrSessions'), 'toArray').mockRejectedValueOnce(
       new DOMException('Transient IDB lock', 'UnknownError'),

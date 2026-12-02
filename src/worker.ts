@@ -27,7 +27,7 @@ export { UvrContainer } from './uvr-container'
 // Static assets are served by Cloudflare's assets feature.
 
 export interface Env {
-  UVR_SERVICE: { getByName(name: string): unknown }
+  UVR_SERVICE?: { getByName(name: string): unknown }
   ASSETS: { fetch(req: Request): Promise<Response> }
   SHARE_STORE: KVNamespace
   /** HMAC secret for verifying app JWTs (same value the db-worker signs with).
@@ -252,6 +252,22 @@ async function routeUvr(
         503,
       )
     }
+    if (
+      method === 'GET' &&
+      url.pathname === '/api/uvr/health' &&
+      meter === null
+    ) {
+      return json(
+        {
+          status: 'unavailable',
+          version: 'runpod-bridge',
+          code: 'metering_unconfigured',
+          error:
+            'Server processing protection is unavailable. Use Browser mode instead.',
+        },
+        503,
+      )
+    }
     try {
       const handled = await handleRunpodRequest(
         request,
@@ -297,6 +313,15 @@ async function routeUvr(
   }
 
   const stripped = url.pathname.replace(/^\/api\/uvr/, '')
+  if (env.UVR_SERVICE === undefined) {
+    return json(
+      {
+        status: 'unavailable',
+        error: 'Cloud separation service is not available in this environment.',
+      },
+      503,
+    )
+  }
   console.log(`[worker] proxying /api/uvr${stripped} → container`)
 
   try {

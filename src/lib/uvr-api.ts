@@ -555,6 +555,10 @@ export async function processAudio(
    *  Without it the request is the fetch the web has always made. */
   onUploadProgress?: UploadProgress,
 ): Promise<ProcessResponse> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new TypeError(offlineCloudSeparationMessage())
+  }
+
   const formData = new FormData()
   if (file !== null) formData.append('file', file)
   if (options.reuse_session !== undefined) {
@@ -684,8 +688,10 @@ export async function processAudio(
     // body — always name the status code so the user (and our logs) see
     // something actionable instead of a bare "Failed to process audio:".
     const error = new Error(
-      message ||
-        `The processing server could not be reached (HTTP ${response.status}). Please try again in a moment.`,
+      withBrowserModeFallbackHint(
+        message ||
+          `The processing server could not be reached (HTTP ${response.status}). Please try again in a moment.`,
+      ),
     ) as Error & { status?: number }
     // Callers branch on specific refusals (410 stem-expired → fall back to
     // uploading the stored blob) without parsing message strings.
@@ -696,15 +702,43 @@ export async function processAudio(
   return ProcessResponseSchema.parse(await response.json())
 }
 
+/** Clear offline copy for cloud separation, pointing web users at Browser mode. */
+export function offlineCloudSeparationMessage(): string {
+  return IS_NATIVE_BUILD
+    ? 'You appear to be offline — cloud studio separation needs an internet connection. Reconnect and try again.'
+    : 'You appear to be offline — cloud studio separation needs an internet connection. Switch to Browser mode to separate on this device.'
+}
+
+/** Append an on-device fallback hint to server disruption errors on the web. */
+export function withBrowserModeFallbackHint(message: string): string {
+  if (IS_NATIVE_BUILD) return message
+  if (/Browser mode/i.test(message)) return message
+  if (
+    /temporarily offline|no GPU workers|GPU service is inactive|cannot reach the GPU service/i.test(
+      message,
+    )
+  ) {
+    return `${message} Switch to Browser mode to separate on this device.`
+  }
+  return message
+}
+
+const QUEUED_HEALTH_HINT_THRESHOLD_MS = 25_000
+
 /**
  * Get processing status for a session
  */
 export async function getProcessStatus(
   sessionId: string,
   signal?: AbortSignal,
+  queuedMs?: number,
 ): Promise<ProcessStatusResponse> {
+  const query =
+    queuedMs !== undefined && queuedMs >= QUEUED_HEALTH_HINT_THRESHOLD_MS
+      ? `?queued_ms=${Math.round(queuedMs)}`
+      : ''
   const response = await fetchWithDeadline(
-    `${API_BASE}/status/${sessionId}`,
+    `${API_BASE}/status/${sessionId}${query}`,
     signal ? { signal } : undefined,
     { ...SITE_WORKER, deadlineMs: STATUS_FETCH_TIMEOUT_MS },
   )
@@ -827,6 +861,7 @@ export async function pollForCompletion(
   // before the GPU even started, and kept it frozen there through the real
   // run (a reload "fixed" it only because the clock restarted).
   let processingSince: number | null = null
+  let queuedSince: number | null = null
 
   return new Promise((resolve, reject) => {
     const poll = async () => {
@@ -844,7 +879,13 @@ export async function pollForCompletion(
       }
 
       try {
-        const status = await getProcessStatus(sessionId, signal)
+        const queuedElapsedMs =
+          queuedSince !== null ? Date.now() - queuedSince : undefined
+        const status = await getProcessStatus(
+          sessionId,
+          signal,
+          queuedElapsedMs,
+        )
         hadSuccess = true
         lastOkAt = Date.now()
 
@@ -883,7 +924,9 @@ export async function pollForCompletion(
         }
 
         if (status.status === 'error') {
-          const msg = status.error ?? 'Processing failed'
+          const msg = withBrowserModeFallbackHint(
+            status.error ?? 'Processing failed',
+          )
           onError(msg)
           reject(new TerminalPollError(msg))
           return
@@ -901,8 +944,11 @@ export async function pollForCompletion(
         // image pull) — surface that instead of pretending to estimate.
         const phase: 'queued' | 'processing' =
           status.message === 'Queued' ? 'queued' : 'processing'
-        if (phase === 'processing' && processingSince === null) {
-          processingSince = Date.now()
+        if (phase === 'queued') {
+          if (queuedSince === null) queuedSince = Date.now()
+        } else {
+          queuedSince = null
+          if (processingSince === null) processingSince = Date.now()
         }
 
         // Use server progress if available

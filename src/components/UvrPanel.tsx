@@ -32,7 +32,7 @@ import type { LivePitchContour, MatchCandidate } from '@/lib/shazam/types'
 import { createPersistedSignal } from '@/lib/storage'
 import { isE2ETestMode } from '@/lib/test-utils'
 import { isNarrow, isPhoneStage } from '@/lib/use-viewport'
-import { getProcessStatus, LOCAL_MAX_UPLOAD_BYTES, SERVER_MAX_UPLOAD_BYTES, UVR_DEFAULT_MULTI_STEM_MODEL, } from '@/lib/uvr-api'
+import { getProcessStatus, LOCAL_MAX_UPLOAD_BYTES, offlineCloudSeparationMessage, SERVER_MAX_UPLOAD_BYTES, UVR_DEFAULT_MULTI_STEM_MODEL, } from '@/lib/uvr-api'
 import { startManagedStemSplit } from '@/lib/uvr-auto-resume'
 import { deleteUvrSessionWithWarning } from '@/lib/uvr-delete'
 import type { ProcessingCallbacks } from '@/lib/uvr-processing-pipeline'
@@ -162,6 +162,7 @@ export const UvrPanel: Component<UvrPanelProps> = (props) => {
   const showError = (message: string) => {
     console.error(message)
     setOnError(message)
+    showNotification(message, 'error')
   }
 
   // Extract and index stem fingerprint from vocal stem audio
@@ -1049,6 +1050,18 @@ export const UvrPanel: Component<UvrPanelProps> = (props) => {
       })
       return true
     }
+    if (
+      !IS_NATIVE_BUILD &&
+      /temporarily offline|no GPU workers|not available right now|appear to be offline|Couldn't reach/i.test(
+        message,
+      )
+    ) {
+      showActionNotification(message, 'error', {
+        label: 'Use Browser mode',
+        onClick: () => setUvrProcessingMode('local'),
+      })
+      return true
+    }
     return false
   }
 
@@ -1258,6 +1271,19 @@ export const UvrPanel: Component<UvrPanelProps> = (props) => {
     }
 
     const processingMode = mode ?? getUvrProcessingMode()
+    if (
+      processingMode === 'server' &&
+      typeof navigator !== 'undefined' &&
+      navigator.onLine === false
+    ) {
+      const msg = offlineCloudSeparationMessage()
+      setErrorUvrSession(sessionId, msg)
+      if (options.focus ?? true) {
+        if (!notifyServerBillingError(msg)) showError(msg)
+      }
+      options.onError?.(msg)
+      return { status: 'error', message: msg }
+    }
 
     // Storage pre-flight: WARN (don't block) if the disk is likely too full to
     // hold the separated stems, so a paid job doesn't run only to fail to save

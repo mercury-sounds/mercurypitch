@@ -11,6 +11,7 @@ import { findSessionByFileHash, getOriginalFileBlob, saveStemBlobDurable, } from
 import { audioUploadValidationError, LOCAL_MAX_UPLOAD_BYTES, SERVER_MAX_UPLOAD_BYTES, } from '@/lib/audio-upload-contract'
 import { computeFileHash } from '@/lib/file-hash'
 import { failureText } from '@/lib/no-answer-copy'
+import { offlineCloudSeparationMessage } from '@/lib/uvr-api'
 import type { ProcessingResult } from '@/lib/uvr-processing-pipeline'
 import { cancelUvrPipeline, runUvrPipeline, } from '@/lib/uvr-processing-pipeline'
 import type { UvrProcessingMode, UvrSession } from '@/stores/uvr-store'
@@ -125,6 +126,14 @@ export function humanizeUvrPreparationError(
     : 'On-device processing hit an unexpected error. Reload and try again.'
 }
 
+function offlineInServerMode(mode: UvrProcessingMode): boolean {
+  return (
+    mode === 'server' &&
+    typeof navigator !== 'undefined' &&
+    navigator.onLine === false
+  )
+}
+
 function failSession(
   sessionId: string,
   message: string,
@@ -184,6 +193,9 @@ export async function runUvrSessionPreparation(
 
   if (cancelled()) return cancelRun()
   if (file === null) return failSession(sessionId, MISSING_FILE_MESSAGE)
+  if (offlineInServerMode(options.mode)) {
+    return failSession(sessionId, offlineCloudSeparationMessage())
+  }
 
   if (!(await hasRoomFor(file.size * 12))) {
     warn(options, {
@@ -385,6 +397,9 @@ export async function prepareUvrSong(
       return { status: 'in-flight', sessionId: inFlight.sessionId }
     }
     if (signalAborted(options.signal)) return { status: 'cancelled' }
+    if (offlineInServerMode(options.mode)) {
+      return { status: 'error', message: offlineCloudSeparationMessage() }
+    }
 
     const sessionId = startUvrSession(
       file.name,

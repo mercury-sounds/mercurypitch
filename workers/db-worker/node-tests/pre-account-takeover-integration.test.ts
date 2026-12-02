@@ -100,7 +100,9 @@ async function createVirtualPasskey(): Promise<VirtualPasskey> {
   )
 
   const coseKey = concatBytes(
-    new Uint8Array([0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20]),
+    new Uint8Array([
+      0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20,
+    ]),
     x,
     new Uint8Array([0x22, 0x58, 0x20]),
     y,
@@ -121,10 +123,35 @@ async function createVirtualPasskey(): Promise<VirtualPasskey> {
       const attestationObject = concatBytes(
         new Uint8Array([
           0xa3,
-          0x63, 0x66, 0x6d, 0x74, 0x64, 0x6e, 0x6f, 0x6e, 0x65, // "fmt": "none"
-          0x67, 0x61, 0x74, 0x74, 0x53, 0x74, 0x6d, 0x74, 0xa0, // "attStmt": {}
-          0x68, 0x61, 0x75, 0x74, 0x68, 0x44, 0x61, 0x74, 0x61, // "authData"
-          0x58, authData.length,
+          0x63,
+          0x66,
+          0x6d,
+          0x74,
+          0x64,
+          0x6e,
+          0x6f,
+          0x6e,
+          0x65, // "fmt": "none"
+          0x67,
+          0x61,
+          0x74,
+          0x74,
+          0x53,
+          0x74,
+          0x6d,
+          0x74,
+          0xa0, // "attStmt": {}
+          0x68,
+          0x61,
+          0x75,
+          0x74,
+          0x68,
+          0x44,
+          0x61,
+          0x74,
+          0x61, // "authData"
+          0x58,
+          authData.length,
         ]),
         authData,
       )
@@ -203,7 +230,9 @@ function post(path: string, body: unknown, token?: string): Promise<Response> {
       body: JSON.stringify(body),
     }),
     env,
-    { waitUntil: (p: Promise<unknown>) => pendingTasks.push(p) } as unknown as ExecutionContext,
+    {
+      waitUntil: (p: Promise<unknown>) => pendingTasks.push(p),
+    } as unknown as ExecutionContext,
   )
 }
 
@@ -275,7 +304,7 @@ function countRows(table: string, userId: string): number {
   ).n
 }
 
-  beforeEach(() => {
+beforeEach(() => {
   logged.length = 0
   pendingTasks.length = 0
   vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
