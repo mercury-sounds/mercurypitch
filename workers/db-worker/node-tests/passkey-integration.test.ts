@@ -25,6 +25,7 @@ const PASSWORD = 'Passkey123pass'
 const RP_ID = 'localhost'
 
 let sqlite: DatabaseSync
+let perksSqlite: DatabaseSync
 let env: Env
 
 function workerRequest(path: string, init?: RequestInit): Promise<Response> {
@@ -49,6 +50,7 @@ function post(path: string, body: unknown, token?: string): Promise<Response> {
 
 async function register(
   email: string,
+  verified = true,
 ): Promise<{ token: string; userId: string }> {
   const response = await post('/api/auth/register', {
     email,
@@ -56,7 +58,13 @@ async function register(
     displayName: 'Passkey Singer',
   })
   expect(response.status).toBe(200)
-  return (await response.json()) as { token: string; userId: string }
+  const account = (await response.json()) as { token: string; userId: string }
+  if (verified) {
+    sqlite
+      .prepare('UPDATE users SET emailVerified = 1 WHERE id = ?')
+      .run(account.userId)
+  }
+  return account
 }
 
 /** Write a credential straight in — the ceremony that would mint one needs
@@ -84,8 +92,13 @@ function freshDatabase(overrides: Partial<Env> = {}): void {
   sqlite = new DatabaseSync(':memory:')
   sqlite.exec('PRAGMA foreign_keys = ON')
   applyMigrations(sqlite)
+  perksSqlite = new DatabaseSync(':memory:')
+  perksSqlite.exec(
+    'CREATE TABLE perkGrants (email TEXT NOT NULL, perkId TEXT NOT NULL, grantedAt TEXT, revokedAt TEXT)',
+  )
   env = {
     DB: new SqliteD1Database(sqlite) as unknown as D1Database,
+    PERKS_DB: new SqliteD1Database(perksSqlite) as unknown as D1Database,
     JWT_SECRET: 'passkey-integration-secret',
     TOTP_KEK: 'passkey-integration-kek',
     PASSKEY_RP_ID: RP_ID,
@@ -101,6 +114,7 @@ beforeEach(() => {
 
 afterEach(() => {
   sqlite.close()
+  perksSqlite.close()
 })
 
 describe('an environment that cannot do passkeys', () => {
@@ -139,6 +153,38 @@ describe('who may add one', () => {
   it('turns away a request with no session', async () => {
     const response = await post('/api/auth/passkey/register/options', {})
     expect(response.status).toBe(401)
+  })
+
+  it('refuses an unverified email account without asking for reauth', async () => {
+    const unverified = await register('unverified@example.com', false)
+    for (const path of [
+      '/api/auth/passkey/register/options',
+      '/api/auth/passkey/register/verify',
+    ]) {
+      const response = await post(path, {}, unverified.token)
+      expect(response.status).toBe(403)
+      const body = (await response.json()) as {
+        error: string
+        reauth?: boolean
+      }
+      expect(body.error).toContain('Confirm your email')
+      expect(body.reauth).toBeUndefined()
+    }
+  })
+
+  it('refuses an anonymous session', async () => {
+    const anonRes = await post('/api/auth/anonymous', {
+      deviceId: '11111111-1111-4111-8111-111111111111',
+      deviceSecret: 'secret-for-anon-passkey-test-1234567890',
+    })
+    expect(anonRes.status).toBe(200)
+    const anon = (await anonRes.json()) as { token: string }
+    const response = await post(
+      '/api/auth/passkey/register/options',
+      {},
+      anon.token,
+    )
+    expect(response.status).toBe(403)
   })
 
   it('lets a session that just signed in add one directly', async () => {

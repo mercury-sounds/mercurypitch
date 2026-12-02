@@ -25,6 +25,31 @@ import { verifySecondFactor } from './twofa-routes'
 type Respond = (body: object | null, init?: ResponseInit) => Response
 
 const RP_NAME = 'MercuryPitch'
+const UNVERIFIED_PASSKEY_ERROR =
+  'Confirm your email address before adding a passkey'
+
+async function verifiedAccountUser(
+  env: Env,
+  userId: string,
+): Promise<{ email: string | null } | null> {
+  const row = await env.DB.prepare(
+    'SELECT authProvider, email, emailVerified FROM users WHERE id = ?',
+  )
+    .bind(userId)
+    .first<{
+      authProvider: string
+      email: string | null
+      emailVerified: number
+    }>()
+  if (
+    row === null ||
+    row.authProvider === 'anonymous' ||
+    row.emailVerified !== 1
+  ) {
+    return null
+  }
+  return { email: row.email }
+}
 
 function tooMany(respond: Respond, rl: { retryAfter?: number }): Response {
   const after = rl.retryAfter ?? 60
@@ -148,6 +173,15 @@ async function handleRegisterOptions(
   const rl = await checkRateLimit(env.DB, `passkey:${auth.userId}`, 'passkey')
   if (!rl.allowed) return tooMany(respond, rl)
 
+  // Password sign-up issues a session before mailbox ownership is proven.
+  // Allowing passkey enrollment while emailVerified === 0 lets an email
+  // squatter plant a credential that skips 2FA and survives a later password
+  // reset by the real inbox owner.
+  const user = await verifiedAccountUser(env, auth.userId)
+  if (user === null) {
+    return respond({ error: UNVERIFIED_PASSKEY_ERROR }, { status: 403 })
+  }
+
   const existing = await listPasskeys(env.DB, auth.userId)
   if (existing.length >= MAX_PASSKEYS_PER_USER) {
     return respond(
@@ -193,14 +227,10 @@ async function handleRegisterOptions(
     }
   }
 
-  const user = await env.DB.prepare('SELECT email FROM users WHERE id = ?')
-    .bind(auth.userId)
-    .first<{ email: string | null }>()
-
   const options = await generateRegistrationOptions({
     rpName: RP_NAME,
     rpID: rpIdFor(env) as string,
-    userName: user?.email ?? auth.userId,
+    userName: user.email ?? auth.userId,
     userID: bytes(auth.userId),
     // Every credential the account already holds, so an authenticator that
     // already has one says "you have this already" instead of quietly making
@@ -237,6 +267,10 @@ async function handleRegisterVerify(
 
   const rl = await checkRateLimit(env.DB, `passkey:${auth.userId}`, 'passkey')
   if (!rl.allowed) return tooMany(respond, rl)
+
+  if ((await verifiedAccountUser(env, auth.userId)) === null) {
+    return respond({ error: UNVERIFIED_PASSKEY_ERROR }, { status: 403 })
+  }
 
   const body = await readBody(request)
   const claims = await readCeremony(
