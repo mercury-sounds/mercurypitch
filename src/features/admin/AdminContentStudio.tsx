@@ -242,31 +242,40 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
     requestLeave({ type: 'change-key' })
   }
 
+  const applyAccessProbe = (
+    probe: Awaited<ReturnType<typeof probeAdminAccessSession>>,
+  ): boolean => {
+    if (probe.state === 'authorized') {
+      if (storedKey !== '') setAdminKey('')
+      setAccessIdentity(probe.identity)
+      setVerifiedKey(ADMIN_ACCESS_SENTINEL)
+      setAuthStatus('unlocked')
+      focusWorkspace()
+      return true
+    }
+    if (probe.state === 'access-login-required') {
+      if (storedKey !== '') setAdminKey('')
+      setAuthStatus('access-required')
+      return true
+    }
+    return false
+  }
+
   const bootstrapAuth = async (): Promise<void> => {
-    const request = ++authRequest
-    if (!(isE2ETestMode() && storedKey !== '')) {
+    authRequest += 1
+    const request = authRequest
+    const shouldProbeAccess = !(isE2ETestMode() && storedKey !== '')
+    if (shouldProbeAccess) {
       const probe = await probeAdminAccessSession()
       if (request !== authRequest) return
-      if (probe.state === 'authorized') {
-        if (storedKey !== '') setAdminKey('')
-        setAccessIdentity(probe.identity)
-        setVerifiedKey(ADMIN_ACCESS_SENTINEL)
-        setAuthStatus('unlocked')
-        focusWorkspace()
-        return
-      }
-      if (probe.state === 'access-login-required') {
-        if (storedKey !== '') setAdminKey('')
-        setAuthStatus('access-required')
-        return
-      }
+      if (applyAccessProbe(probe)) return
     }
     if (storedKey !== '') {
       await verifyKey(storedKey)
-    } else {
-      setAuthStatus('locked')
-      focusAuthInput()
+      return
     }
+    setAuthStatus('locked')
+    focusAuthInput()
   }
 
   const signInWithAccess = (): void => {

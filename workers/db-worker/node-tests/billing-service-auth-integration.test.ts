@@ -27,7 +27,11 @@ async function call(
   init: RequestInit = {},
   envOverride: Env = env,
 ): Promise<Response> {
-  return worker.fetch(new Request(`https://api.test${path}`, init), envOverride)
+  return worker.fetch(
+    new Request(`https://api.test${path}`, init),
+    envOverride,
+    {} as ExecutionContext,
+  )
 }
 
 function seedTierPricing(credits = 1): void {

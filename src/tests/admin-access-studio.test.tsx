@@ -76,8 +76,12 @@ describe('AdminContentStudio Cloudflare Access auth flow', () => {
     const stub = await screen.findByTestId('stub-exercises')
     expect(stub.textContent).toBe(ADMIN_ACCESS_SENTINEL)
     expect(setAdminKeyMock).toHaveBeenCalledWith('')
-    expect(screen.getByText(/Owner access · owner@mercurypitch\.com/)).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Sign out of Access' })).toBeTruthy()
+    expect(
+      screen.getByText(/Owner access · owner@mercurypitch\.com/),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Sign out of Access' }),
+    ).toBeTruthy()
   })
 
   it('shows Cloudflare Access login prompt and hides static key input when ACCESS_STRICT=1 rejects unauthenticated access', async () => {

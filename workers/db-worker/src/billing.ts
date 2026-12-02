@@ -834,6 +834,42 @@ async function handleUvrAdmission(
   return respond({ allowed: true, ...quote })
 }
 
+function requireBillingServiceKey(
+  request: Request,
+  env: Env,
+  respond: Respond,
+  unconfiguredMessage: string,
+): Response | null {
+  const configured = env.BILLING_SERVICE_KEY
+  if (configured == null || configured === '') {
+    return respond({ error: unconfiguredMessage }, { status: 503 })
+  }
+  const presented = request.headers.get('X-Service-Key') ?? ''
+  if (!timingSafeEqualStr(presented, configured)) {
+    return respond({ error: 'Unauthorized' }, { status: 401 })
+  }
+  return null
+}
+
+function isValidMaxAgeMs(value: unknown): boolean {
+  return (
+    value === undefined ||
+    (typeof value === 'number' && Number.isFinite(value) && value > 0)
+  )
+}
+
+function isDebitPastMaxAge(
+  createdAt: string | undefined,
+  maxAgeMs: number | undefined,
+): boolean {
+  if (maxAgeMs === undefined || typeof createdAt !== 'string') return false
+  const iso = createdAt.includes('T')
+    ? createdAt
+    : `${createdAt.replace(' ', 'T')}Z`
+  const debitMs = Date.parse(iso)
+  return Number.isFinite(debitMs) && Date.now() - debitMs > maxAgeMs
+}
+
 /** Debit a server-side separation job against the user's credit balance.
  *
  *  Service-to-service + user auth (X-Service-Key must match
@@ -848,17 +884,13 @@ async function handleDebit(
   env: Env,
   respond: Respond,
 ): Promise<Response> {
-  const configured = env.BILLING_SERVICE_KEY
-  if (configured == null || configured === '') {
-    return respond(
-      { error: 'Billing service key not configured' },
-      { status: 503 },
-    )
-  }
-  const presented = request.headers.get('X-Service-Key') ?? ''
-  if (!timingSafeEqualStr(presented, configured)) {
-    return respond({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const keyError = requireBillingServiceKey(
+    request,
+    env,
+    respond,
+    'Billing service key not configured',
+  )
+  if (keyError !== null) return keyError
 
   const auth = await getAuth(request, env)
   if (!auth) return respond({ error: 'Unauthorized' }, { status: 401 })
@@ -1032,14 +1064,13 @@ async function handleRefund(
   env: Env,
   respond: Respond,
 ): Promise<Response> {
-  const configured = env.BILLING_SERVICE_KEY
-  if (configured == null || configured === '') {
-    return respond({ error: 'Refunds not configured' }, { status: 503 })
-  }
-  const presented = request.headers.get('X-Service-Key') ?? ''
-  if (!timingSafeEqualStr(presented, configured)) {
-    return respond({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const keyError = requireBillingServiceKey(
+    request,
+    env,
+    respond,
+    'Refunds not configured',
+  )
+  if (keyError !== null) return keyError
 
   let body: { jobRef?: string; maxAgeMs?: number }
   try {
@@ -1050,12 +1081,7 @@ async function handleRefund(
   if (!isValidJobRef(body.jobRef)) {
     return respond({ error: 'jobRef required' }, { status: 400 })
   }
-  if (
-    body.maxAgeMs !== undefined &&
-    (typeof body.maxAgeMs !== 'number' ||
-      !Number.isFinite(body.maxAgeMs) ||
-      body.maxAgeMs <= 0)
-  ) {
+  if (!isValidMaxAgeMs(body.maxAgeMs)) {
     return respond({ error: 'Invalid maxAgeMs' }, { status: 400 })
   }
 
@@ -1068,14 +1094,8 @@ async function handleRefund(
     // Never debited (unmetered job or unknown ref) — nothing to refund.
     return respond({ refunded: 0 })
   }
-  if (body.maxAgeMs !== undefined && typeof debit.createdAt === 'string') {
-    const iso = debit.createdAt.includes('T')
-      ? debit.createdAt
-      : `${debit.createdAt.replace(' ', 'T')}Z`
-    const debitMs = Date.parse(iso)
-    if (Number.isFinite(debitMs) && Date.now() - debitMs > body.maxAgeMs) {
-      return respond({ refunded: 0, expired: true })
-    }
+  if (isDebitPastMaxAge(debit.createdAt, body.maxAgeMs)) {
+    return respond({ refunded: 0, expired: true })
   }
   if (debit.delta >= 0) {
     // No credits taken: the month's free song paid for all of it, in the

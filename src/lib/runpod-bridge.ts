@@ -7,7 +7,7 @@
 // this orchestration is unit-testable with a mocked global fetch — see
 // src/tests/runpod-bridge.test.ts.
 
-import type { BridgeStatusResponse, RunpodConfig, RunpodStatus, RunpodTier, } from './runpod'
+import type { RunpodConfig, RunpodStatus, RunpodTier } from './runpod'
 import { base64ToBytes, buildJobInput, bytesToBase64, cancelJob, classifyStemFromFilename, contentTypeForFilename, endpointFor, fetchJobStatus, findStemOutput, mapStatusToResponse, parseSession, requestedRunpodTier, resolveTier, RUNPOD_ALLOWED_MODELS, RUNPOD_DEFAULT_MODEL, RUNPOD_STEM_NAMES, RunpodJobGoneError, submitJob, toSessionId, } from './runpod'
 import { abortStalledZeroWorkerJob, buildGoneRunpodResponse, handleRunpodHealth, isInactiveEndpointError, studioInactive, } from './runpod-health'
 import type { UvrInputBucket } from './runpod-stem-storage'
