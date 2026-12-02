@@ -283,6 +283,30 @@ test('the mobile workflows still build on main, on their release tags and by han
   }
 })
 
+test('the mobile workflows skip web-only release version bumps on main, and build on lockfile or app changes', () => {
+  for (const path of [MERCURYPITCH, BESIDE_CUE]) {
+    const regex = new RegExp(
+      readYaml(path).jobs.build.with['changed-paths-regex'],
+    )
+    for (const releaseOnly of [
+      'CHANGELOG.md',
+      'dev-changelog.md',
+      'package.json',
+    ]) {
+      assert.equal(
+        regex.test(releaseOnly),
+        false,
+        `${path} unnecessarily triggers native builds on ${releaseOnly}`,
+      )
+    }
+    assert.equal(
+      regex.test('pnpm-lock.yaml'),
+      true,
+      `${path} must still build when dependencies change in pnpm-lock.yaml`,
+    )
+  }
+})
+
 test('Beside Cue Games Native runs only when dispatched', () => {
   assert.deepEqual(Object.keys(triggersOf(GAMES)), ['workflow_dispatch'])
 })

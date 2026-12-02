@@ -35,7 +35,8 @@ const SKIP_DIR = new Set(['node_modules', 'dist', '__tests__'])
  * No source lives under a dot-directory, so skip the lot.
  */
 const skipDir = (name) => SKIP_DIR.has(name) || name.startsWith('.')
-const isTest = (p) => /\.(test|spec)\.[tj]sx?$/.test(p) || p.includes('/e2e/')
+const isTest = (p) =>
+  /\.(test|spec)\.[tj]sx?$/.test(p) || p.replaceAll('\\', '/').includes('/e2e/')
 
 /** Every code file under `dir`, recursively, excluding tests and build output. */
 function walk(dir, acc = []) {
@@ -133,19 +134,21 @@ function entryOf(files, dirName) {
   // so without it a score-and-LOC tie picks a different entry point here
   // than on CI, and docs:index:check fails on a tree that is locally clean.
   return [...files].sort(
-    (a, b) => score(b) - score(a) || loc(b) - loc(a) || a.localeCompare(b),
+    (a, b) =>
+      score(b) - score(a) || loc(b) - loc(a) || rel(a).localeCompare(rel(b)),
   )[0]
 }
 
 /** Repo-root-relative path -- what we *show*, because it is what you grep for. */
-const rel = (f) => relative(ROOT, f)
+const rel = (f) => relative(ROOT, f).replaceAll('\\', '/')
 
 /**
  * Link target relative to the index file's own directory. INDEX.md lives in
  * docs/agent/, so a repo-root path like `src/lib/x.ts` would resolve to
  * `docs/agent/src/lib/x.ts` and 404 in GitHub and most editors.
  */
-const href = (relPath) => relative(OUT_DIR, join(ROOT, relPath))
+const href = (relPath) =>
+  relative(OUT_DIR, join(ROOT, relPath)).replaceAll('\\', '/')
 
 /** Markdown link: readable root-relative text, correctly resolving target. */
 const link = (text, relPath) => `[${text}](${href(relPath)})`
@@ -281,7 +284,7 @@ if (!existsSync(OUT)) {
   process.exit(1)
 }
 
-const before = readFileSync(OUT, 'utf8')
+const before = readFileSync(OUT, 'utf8').replaceAll('\r\n', '\n')
 let after = before
 for (const [key, content] of Object.entries(SECTIONS)) {
   const re = new RegExp(

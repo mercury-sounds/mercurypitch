@@ -67,7 +67,7 @@ function collectSourceFiles() {
         /\.(ts|tsx)$/.test(entry.name) &&
         !entry.name.endsWith('.d.ts')
       ) {
-        out.push(relative(ROOT, full))
+        out.push(relative(ROOT, full).replaceAll('\\', '/'))
       }
     }
   }
@@ -349,12 +349,20 @@ function testShapeMetrics(files) {
 // ------------------------------------------------------------
 
 function tryRun(cmd, cmdArgs, opts = {}) {
+  const isWin = process.platform === 'win32'
+  const resolvedCmd =
+    isWin &&
+    cmd.includes('node_modules') &&
+    !/\.(cmd|exe|cjs|mjs|js)$/i.test(cmd)
+      ? `${cmd}.cmd`
+      : cmd
   try {
-    return execFileSync(cmd, cmdArgs, {
+    return execFileSync(resolvedCmd, cmdArgs, {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
       maxBuffer: 256 * 1024 * 1024,
+      ...(isWin && resolvedCmd.endsWith('.cmd') ? { shell: true } : {}),
       ...opts,
     })
   } catch (error) {
@@ -366,7 +374,10 @@ function tryRun(cmd, cmdArgs, opts = {}) {
 }
 
 function hasLocalBin(name) {
-  return existsSync(join(ROOT, 'node_modules/.bin', name))
+  return (
+    existsSync(join(ROOT, 'node_modules/.bin', name)) ||
+    existsSync(join(ROOT, 'node_modules/.bin', `${name}.cmd`))
+  )
 }
 
 /**
@@ -405,7 +416,7 @@ function complexityMetrics() {
   const byRule = {}
   const perFileCognitive = {}
   for (const file of results) {
-    const rel = relative(ROOT, file.filePath)
+    const rel = relative(ROOT, file.filePath).replaceAll('\\', '/')
     for (const msg of file.messages) {
       const rule = msg.ruleId ?? '(none)'
       byRule[rule] = (byRule[rule] ?? 0) + 1

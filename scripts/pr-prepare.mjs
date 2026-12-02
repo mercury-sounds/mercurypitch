@@ -96,7 +96,15 @@ export function chunkPaths(paths, size = commandChunkSize) {
 }
 
 function run(command, args, options = {}) {
-  const result = spawnSync(command, args, {
+  const useNpmExecPath =
+    command === 'pnpm' &&
+    process.env.npm_execpath !== undefined &&
+    /\.[cm]?js$/iu.test(process.env.npm_execpath)
+  const resolvedCommand = useNpmExecPath ? process.execPath : command
+  const resolvedArgs = useNpmExecPath
+    ? [process.env.npm_execpath, ...args]
+    : args
+  const result = spawnSync(resolvedCommand, resolvedArgs, {
     cwd: repoRoot,
     encoding: 'utf8',
     maxBuffer: 16 * 1024 * 1024,
@@ -216,7 +224,8 @@ function validateWhitespace(mergeBase, untrackedFiles) {
       ['diff', '--no-index', '--check', '--', '/dev/null', path],
       { allowFailure: true, capture: true },
     )
-    const output = `${result.stdout}${result.stderr}`
+    const output =
+      result.status > 1 ? `${result.stdout}${result.stderr}` : result.stdout
 
     if (result.status > 1 || output.trim().length > 0) {
       if (output.length > 0) process.stderr.write(output)
