@@ -11,6 +11,7 @@ import { createSignal } from 'solid-js'
 import type { MidiTimeSignature } from '@/lib/midi-bars'
 import type { MidiSong, MidiSongTrack, MidiTempoChange } from '@/lib/midi-song'
 import { defaultScoreTrack, isPitchedMidiSongTrack, normalizeMidiSong, } from '@/lib/midi-song'
+import { showNotification } from './notifications-store'
 
 export interface SavedMidiSong {
   id: string
@@ -72,6 +73,11 @@ function persist(songs: SavedMidiSong[]): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(songs))
   } catch (err) {
     console.warn('[SavedMidiSongs] Failed to persist imported songs:', err)
+    showNotification(
+      'Browser storage is full — imported MIDI song could not be saved across reloads.',
+      'warning',
+      { channel: 'midi-storage-quota' },
+    )
   }
 }
 

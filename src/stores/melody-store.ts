@@ -7,6 +7,7 @@ import { recordActivity } from '@/db/services/user-activity-service'
 import { buildMultiOctaveScale } from '@/lib/scale-data'
 import type { MelodyData, MelodyItem, MelodyKind, MelodyNote, PlaybackSession, ScaleDegree, SessionItem, UnifiedLibrary, } from '@/types'
 import { addItemToSession, deleteSession as deleteSessionStore, deleteSessionItem, generateSessionItemId, getDefaultSession, getInternalSession, getItemsAtBeat, getSession, getSessionCount, getSessionItem, getSessionItems, getSessionItemsOrdered, getUserSessionCount, saveSession as saveSessionStore, updateSessionItem, } from './session-store'
+import { showNotification } from './notifications-store'
 import { VOCAL_RANGES, vocalRangePreset } from './settings-store'
 
 export const STORAGE_KEY_LIBRARY = 'pitchperfect_library'
@@ -126,8 +127,20 @@ function _writeLibraryNow(): void {
       STORAGE_KEY_LIBRARY,
       JSON.stringify(melodyLibrarySignal()),
     )
-  } catch {
-    // Fail silently
+  } catch (err) {
+    console.error('[MelodyStore] Failed to persist melody library:', err)
+    const quota =
+      (err instanceof DOMException &&
+        (err.name === 'QuotaExceededError' ||
+          err.name === 'NS_ERROR_DOM_QUOTA_REACHED')) ||
+      /quota/i.test(String(err))
+    showNotification(
+      quota
+        ? 'Browser storage is full — recent melody changes could not be saved. Free up space to keep your edits.'
+        : 'Could not save melody changes to browser storage.',
+      'warning',
+      { channel: 'melody-storage-quota' },
+    )
   }
 }
 
@@ -149,6 +162,7 @@ export function flushLibrarySave(): void {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', flushLibrarySave)
+  window.addEventListener('pagehide', flushLibrarySave)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushLibrarySave()
   })

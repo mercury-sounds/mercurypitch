@@ -101,7 +101,7 @@ function directRequests(): Record<string, number> {
   const found: Record<string, number> = {}
   for (const root of SCANNED) {
     for (const path of sourceFiles(resolve(ROOT, root))) {
-      const file = relative(ROOT, path)
+      const file = relative(ROOT, path).replaceAll('\\', '/')
       if (RUNS_IN_THE_SITE_WORKER.has(file)) continue
       const text = code(path)
       if (!NAMES_A_SERVER.test(text)) continue
