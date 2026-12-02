@@ -5,6 +5,33 @@ app, so every entry is one to three short sentences a stranger can follow — no
 PR numbers, no file names, no rationale. The full engineering history, at
 whatever length it needs, is in [`dev-changelog.md`](./dev-changelog.md).
 
+## [0.9.35] - 2026-12-02
+
+Account security, song storage, and cloud separation recovery are tighter across
+the board, Merc's floor glow renders cleanly on Windows Edge, and offline Legend
+retries show clear feedback.
+
+### Fixed
+
+- **Cloud separations refund automatically when servers stall or vanish.** If no
+  cloud workers are running or a job disappears without saving stems, your
+  credit is returned and you are told nothing was charged, with a quick switch
+  to on-device separation when offline.
+- **Saved songs and backups stay safe across tabs and tight storage.** Opening a
+  second tab or hitting a full-disk error no longer wipes other saved songs,
+  overwrites existing analyses before replacements finish, or exports blank
+  backups; each account on a shared browser sees only its own songs.
+- **Account sign-in and security checks are tighter.** Adding a passkey or
+  authenticator app now waits until your email is verified, expired web sessions
+  refresh automatically or ask you to sign in again, and signing out works even
+  when browser storage is full.
+- **Merc's floor glow renders cleanly on Windows 11 Edge.** The transparent
+  lesson stage no longer pixelates or clips the floor reflection under Edge's
+  compositor.
+- **Home's Legend retry button always answers.** Pressing Try again shows a
+  spinner right away and explains when Mercury Pitch's servers still cannot be
+  reached, even on networks that reject requests instantly.
+
 ## [0.9.34] - 2026-11-30
 
 Lessons and onboarding stay responsive while Merc loads, Studio protects a

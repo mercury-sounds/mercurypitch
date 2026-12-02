@@ -9,6 +9,86 @@ The short, user-facing summary rendered in the app's Changelog modal lives in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.35] - 2026-12-02
+
+22 commits since `v0.9.34` (a339e96f4) before these notes, from five PRs
+merged after the tag: #1491, #1492, #1493, #1494 and #1495 (all
+rebase-merged). No database migration, no feature switch changes, and no
+landing link changes.
+
+### Auth MFA, local/cloud persistence, and RunPod 0-worker recovery (#1491)
+
+- Blocked passkey (`passkey/register/options`, `passkey/register/verify`) and
+  TOTP (`2fa/setup`, `2fa/enable`) enrollment until `emailVerified === 1` on
+  non-anonymous accounts, purged pre-proof credentials and sessions on
+  `0 -> 1` mailbox verification transitions, shared the `2fa` rate-limit
+  bucket on passkey sudo proof guesses, and burned WebAuthn login challenges
+  single-use in `auth_ratelimit`.
+- Stopped `persistAllSessionsToDb` from deleting `uvrSessions` rows absent
+  from one tab's signal, propagated `throwOnError: true` through strict
+  IndexedDB readers (backup, sync, lyrics, pitch, transcription, voiceprints),
+  wrote replacement pitch/transcription/manual stems before deleting old rows,
+  rolled back partial local separation stems on write failure, isolated cloud
+  manifests and Google Drive sync per `userId`, mounted web foreground session
+  refresh (`installForegroundSessionRefresh`), made `logout()` quota-safe, and
+  surfaced `localStorage` quota warnings on melody/MIDI saves.
+- Wired `GET /api/uvr/health` through the RunPod bridge, added 0-worker
+  `IN_QUEUE` stall detection (`>= 25 s`) with automatic cancel and credit
+  refund, surfaced offline/service-disruption toasts with a Browser mode
+  switch in `UvrPanel`, skipped `mercurypitch-mobile.yml` on root
+  `package.json`-only web release bumps, and normalized Windows paths in
+  repo check scripts.
+
+### Cloudflare Access studio auth, billing service-key guard, orphan auto-refund, and safe prod backups (#1492)
+
+- Added same-origin `/api/admin-proxy/*` (`src/lib/admin-proxy.ts`),
+  `GET /api/admin/session` on `db-worker`, and `src/lib/admin-api.ts` so
+  Content Studio unlocks via first-party Cloudflare Access cookies with zero
+  static `X-Admin-Key` in `localStorage` under `ACCESS_STRICT=1` (keeping key
+  mode for local dev, previews, and E2E specs).
+- Required `X-Service-Key` matching `BILLING_SERVICE_KEY` on
+  `POST /api/billing/debit` and failed closed (`503`) in `src/worker.ts` and
+  `src/lib/uvr-metering.ts` when `BILLING_SERVICE_KEY` is missing.
+- Added `maxAgeMs` to `POST /api/billing/refund`, auto-refunded orphaned
+  failed RunPod jobs (`404` + zero R2 stems) within a 20 h window, and wrote
+  an R2 `.no-refund` marker on non-refundable mid-processing cancels.
+- Routed newsletter unsubscribe links through `PUBLIC_API_ORIGIN`, validated
+  `http:`/`https:` schemes on newsletter item links, switched prod D1
+  pre-migration backups to staged-and-verified standby databases with
+  `PERKS_DB` prod migrations, and added `scripts/migrations-integrity.test.mjs`.
+
+### Edge transparent floor puddle fix and Legend retry UX (#1493)
+
+- Updated `POST_COMPOSITE` in `src/lib/merc/post-shaders.ts` for transparent
+  stages (`uOpaque <= 0.5`) to mask dither on zero channels and raise `alpha`
+  to cover `max(e.r, e.g, e.b)` (`0 <= rgb <= a <= 1`), fixing pixelated floor
+  glow clipping under Windows 11 Edge / DirectComposition while keeping opaque
+  stages bit-identical.
+- Updated `WeeklyLegendHero` (`src/features/challenges/WeeklyLegendHero.tsx`)
+  to show the shared `<Spinner />` and `"Trying again…"` with a 300 ms minimum
+  feedback floor on fast failures and an inline `role="alert"` failure notice.
+
+### RunPod image CA refresh and resumable model bake (#1494)
+
+- Upgraded Ubuntu `ca-certificates` (`update-ca-certificates --fresh`), pinned
+  `certifi>=2026.10.19`, and routed `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`,
+  and `AWS_CA_BUNDLE` through `/etc/ssl/certs/ca-certificates.crt` in
+  `runpod/Dockerfile` so no revoked Oct 2026 eMudhra/emSign roots remain
+  trusted (built, verified, and pushed as
+  `maff707/mercurypitch-uvr-runpod:v0.3.4`).
+- Added `torchvision` to the `cu124` PyTorch wheel install to prevent `pip`
+  backtracking into CUDA 13 wheels via `onnx2torch-py313`, and extracted
+  model pre-baking into `runpod/bake_models.py` with atomic `.part` writes and
+  HTTP Range resume.
+
+### Service worker Cloudflare Access bypass and `/admin/ascent` route (#1495)
+
+- Excluded `/admin`, `/admin/*` (case-insensitively), and `/cdn-cgi/*` from
+  `servesShell()` in `src/lib/sw-runtime.ts` so Cloudflare Access login
+  navigations and `/cdn-cgi/access/logout` bypass the precached `/` shell.
+- Added the missing `/admin/ascent` entry in `src/lib/admin-entry-route.ts`
+  and typed `ADMIN_SECTION_PATHS` exhaustively against `AdminSection`.
+
 ## [0.9.34] - 2026-11-30
 
 26 commits since `v0.9.33` (3ce6ee387) before these notes, from four PRs
