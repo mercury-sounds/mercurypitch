@@ -5,6 +5,9 @@ import { X } from '@/components/icons'
 import { AdminWeeklyPage } from '@/features/challenges/AdminWeeklyPage'
 import { getAdminKey, listAllWeekly, setAdminKey, } from '@/features/challenges/weekly-service'
 import { refreshGuidedContent } from '@/features/zen/guided-content-store'
+import type { AdminAccessIdentity } from '@/lib/admin-api'
+import { ADMIN_ACCESS_SENTINEL, isAccessSessionKey, probeAdminAccessSession, } from '@/lib/admin-api'
+import { isE2ETestMode } from '@/lib/test-utils'
 import { useConfirm } from '@/lib/use-confirm'
 import { useFocusTrap } from '@/lib/use-focus-trap'
 import type { AdminContentLeaveIntent, AdminSection } from '@/stores/ui-store'
@@ -18,7 +21,12 @@ import { AdminFeaturesPage } from './AdminFeaturesPage'
 import { AdminLessonsPage } from './AdminLessonsPage'
 import { AdminPremiumPerksPage } from './AdminPremiumPerksPage'
 
-type AuthStatus = 'locked' | 'checking' | 'unlocked' | 'failed'
+type AuthStatus =
+  | 'locked'
+  | 'checking'
+  | 'unlocked'
+  | 'failed'
+  | 'access-required'
 
 interface AdminContentStudioProps {
   section: AdminSection
@@ -112,9 +120,9 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
   const storedKey = getAdminKey()
   const [keyInput, setKeyInput] = createSignal(storedKey)
   const [verifiedKey, setVerifiedKey] = createSignal('')
-  const [authStatus, setAuthStatus] = createSignal<AuthStatus>(
-    storedKey === '' ? 'locked' : 'checking',
-  )
+  const [accessIdentity, setAccessIdentity] =
+    createSignal<AdminAccessIdentity | null>(null)
+  const [authStatus, setAuthStatus] = createSignal<AuthStatus>('checking')
   const [authMessage, setAuthMessage] = createSignal('')
   const [contentDirty, setContentDirty] = createSignal(false)
   const discardConfirm = useConfirm()
@@ -138,8 +146,13 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
       return
     }
     ++authRequest
+    if (isAccessSessionKey(verifiedKey())) {
+      window.location.assign('/cdn-cgi/access/logout')
+      return
+    }
     setAdminKey('')
     setVerifiedKey('')
+    setAccessIdentity(null)
     setKeyInput('')
     setAuthMessage('')
     setAuthStatus('locked')
@@ -229,6 +242,37 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
     requestLeave({ type: 'change-key' })
   }
 
+  const bootstrapAuth = async (): Promise<void> => {
+    const request = ++authRequest
+    if (!(isE2ETestMode() && storedKey !== '')) {
+      const probe = await probeAdminAccessSession()
+      if (request !== authRequest) return
+      if (probe.state === 'authorized') {
+        if (storedKey !== '') setAdminKey('')
+        setAccessIdentity(probe.identity)
+        setVerifiedKey(ADMIN_ACCESS_SENTINEL)
+        setAuthStatus('unlocked')
+        focusWorkspace()
+        return
+      }
+      if (probe.state === 'access-login-required') {
+        if (storedKey !== '') setAdminKey('')
+        setAuthStatus('access-required')
+        return
+      }
+    }
+    if (storedKey !== '') {
+      await verifyKey(storedKey)
+    } else {
+      setAuthStatus('locked')
+      focusAuthInput()
+    }
+  }
+
+  const signInWithAccess = (): void => {
+    window.location.assign(`/admin/${props.section}`)
+  }
+
   onMount(() => {
     const unregisterCloseGuard =
       registerAdminContentCloseGuard(guardContentExit)
@@ -244,11 +288,7 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
     )
     previousBodyOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    if (storedKey !== '') {
-      void verifyKey(storedKey)
-    } else {
-      focusAuthInput()
-    }
+    void bootstrapAuth()
   })
 
   onCleanup(() => {
@@ -280,15 +320,21 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
             <Show when={authStatus() === 'unlocked'}>
               <span class={styles.verified}>
                 <span aria-hidden="true" />
-                Owner access
+                {accessIdentity() !== null
+                  ? `Owner access · ${accessIdentity()!.subject}`
+                  : 'Owner access'}
               </span>
               <button
                 type="button"
                 class={styles.mobileChangeKey}
                 onClick={changeKey}
-                aria-label="Change admin key"
+                aria-label={
+                  isAccessSessionKey(verifiedKey())
+                    ? 'Sign out of Cloudflare Access'
+                    : 'Change admin key'
+                }
               >
-                Key
+                {isAccessSessionKey(verifiedKey()) ? 'Sign out' : 'Key'}
               </button>
             </Show>
             <button
@@ -330,7 +376,9 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
                 class={styles.changeKey}
                 onClick={changeKey}
               >
-                Change admin key
+                {isAccessSessionKey(verifiedKey())
+                  ? 'Sign out of Access'
+                  : 'Change admin key'}
               </button>
             </Show>
           </nav>
@@ -345,54 +393,71 @@ export const AdminContentStudio: Component<AdminContentStudioProps> = (
                     <h2>
                       {authStatus() === 'checking'
                         ? 'Verifying access'
-                        : 'Unlock Content Studio'}
+                        : authStatus() === 'access-required'
+                          ? 'Sign in with Cloudflare Access'
+                          : 'Unlock Content Studio'}
                     </h2>
                     <p>
                       {authStatus() === 'checking'
-                        ? 'Checking the saved admin key before loading authoring data.'
-                        : 'Enter the admin key once to use every Content Studio section.'}
+                        ? 'Checking your owner session before loading authoring data.'
+                        : authStatus() === 'access-required'
+                          ? 'This environment requires Cloudflare Access authentication. Continue to sign in at the edge.'
+                          : 'Enter the admin key once to use every Content Studio section.'}
                     </p>
 
                     <Show
-                      when={authStatus() !== 'checking'}
+                      when={authStatus() === 'access-required'}
                       fallback={
-                        <div class={styles.checking} role="status">
-                          <span aria-hidden="true" />
-                          Verifying admin key…
-                        </div>
+                        <Show
+                          when={authStatus() !== 'checking'}
+                          fallback={
+                            <div class={styles.checking} role="status">
+                              <span aria-hidden="true" />
+                              Verifying owner access…
+                            </div>
+                          }
+                        >
+                          <form class={styles.authForm} onSubmit={submitKey}>
+                            <label for="content-studio-admin-key">
+                              Admin key
+                            </label>
+                            <div class={styles.authControls}>
+                              <input
+                                ref={authInput}
+                                id="content-studio-admin-key"
+                                type="password"
+                                autocomplete="current-password"
+                                value={keyInput()}
+                                onInput={(event) =>
+                                  setKeyInput(event.currentTarget.value)
+                                }
+                                aria-invalid={authStatus() === 'failed'}
+                                aria-describedby={
+                                  authStatus() === 'failed'
+                                    ? 'content-studio-auth-error'
+                                    : undefined
+                                }
+                              />
+                              <button type="submit">Unlock studio</button>
+                            </div>
+                            <Show when={authStatus() === 'failed'}>
+                              <p
+                                id="content-studio-auth-error"
+                                class={styles.authError}
+                                role="alert"
+                              >
+                                {authMessage()}
+                              </p>
+                            </Show>
+                          </form>
+                        </Show>
                       }
                     >
-                      <form class={styles.authForm} onSubmit={submitKey}>
-                        <label for="content-studio-admin-key">Admin key</label>
-                        <div class={styles.authControls}>
-                          <input
-                            ref={authInput}
-                            id="content-studio-admin-key"
-                            type="password"
-                            autocomplete="current-password"
-                            value={keyInput()}
-                            onInput={(event) =>
-                              setKeyInput(event.currentTarget.value)
-                            }
-                            aria-invalid={authStatus() === 'failed'}
-                            aria-describedby={
-                              authStatus() === 'failed'
-                                ? 'content-studio-auth-error'
-                                : undefined
-                            }
-                          />
-                          <button type="submit">Unlock studio</button>
-                        </div>
-                        <Show when={authStatus() === 'failed'}>
-                          <p
-                            id="content-studio-auth-error"
-                            class={styles.authError}
-                            role="alert"
-                          >
-                            {authMessage()}
-                          </p>
-                        </Show>
-                      </form>
+                      <div class={styles.authControls}>
+                        <button type="button" onClick={signInWithAccess}>
+                          Continue with Cloudflare Access
+                        </button>
+                      </div>
                     </Show>
                   </div>
                 </div>

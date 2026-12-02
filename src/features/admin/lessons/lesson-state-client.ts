@@ -17,6 +17,7 @@
 // console has to show what a save just did.
 
 import { fetchWithDeadline } from '@/db/api-fetch'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 import type { LessonOverride, LessonSave, LessonState, LessonStateChange, LessonStateField, LessonStateRow, } from '@/lib/lesson-state'
 import { LESSON_STATE_FIELDS, parseLessonState } from '@/lib/lesson-state'
@@ -104,10 +105,14 @@ async function call<T>(
   path: string,
   init: RequestInit,
   read: (body: unknown) => T | null,
+  adminKey?: string,
 ): Promise<LessonApiResult<T>> {
   let response: Response
   try {
-    response = await fetcher(url(path), init)
+    response = await fetcher(
+      adminKey !== undefined ? adminApiUrl(path, adminKey) : url(path),
+      adminKey !== undefined ? adminFetchInit(adminKey, init) : init,
+    )
   } catch {
     return { ok: false, error: OFFLINE }
   }
@@ -117,7 +122,7 @@ async function call<T>(
 }
 
 function adminHeaders(adminKey: string): Record<string, string> {
-  return { 'X-Admin-Key': adminKey }
+  return adminAuthHeaders(adminKey)
 }
 
 /** Every lesson's overrides, as the site reads them. */
@@ -180,6 +185,7 @@ export function saveLesson(
       body: JSON.stringify(patch),
     },
     readSave,
+    adminKey,
   )
 }
 
@@ -211,5 +217,6 @@ export function fetchLessonLog(
     `/api/admin/lessons/log?lesson=${n}`,
     { headers: adminHeaders(adminKey), cache: 'no-store' },
     readLog,
+    adminKey,
   )
 }

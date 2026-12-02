@@ -10,6 +10,7 @@
 
 import { fetchWithDeadline } from '@/db/api-fetch'
 import { authVersion, getAuthHeaders, getUserId, } from '@/db/services/user-service'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 import { midiToFrequency, midiToNoteName, noteToMidi, } from '@/lib/frequency-to-note'
 import { isNoAnswer, NO_ANSWER_TEXT } from '@/lib/no-answer-copy'
@@ -271,18 +272,17 @@ export async function createWeekly(
   payload: Record<string, unknown>,
   adminKey: string,
 ): Promise<{ id: string } | { error: string }> {
-  if (base() === '') return { error: 'No API configured' }
+  if (!hasAdminApi(adminKey)) return { error: 'No API configured' }
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/weekly`,
-      {
+      adminApiUrl('/api/weekly', adminKey),
+      adminFetchInit(adminKey, {
         method: 'POST',
-        headers: {
+        headers: adminAuthHeaders(adminKey, {
           'Content-Type': 'application/json',
-          'X-Admin-Key': adminKey,
-        },
+        }),
         body: JSON.stringify(payload),
-      },
+      }),
       { userAction: true },
     )
     return (await res.json()) as { id: string } | { error: string }
@@ -300,18 +300,19 @@ export async function updateWeekly(
   patch: Record<string, unknown>,
   adminKey: string,
 ): Promise<WeeklyUpdateResult> {
-  if (base() === '') return { ok: false, error: 'No API base is configured' }
+  if (!hasAdminApi(adminKey)) {
+    return { ok: false, error: 'No API base is configured' }
+  }
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/weekly/${encodeURIComponent(id)}`,
-      {
+      adminApiUrl(`/api/weekly/${encodeURIComponent(id)}`, adminKey),
+      adminFetchInit(adminKey, {
         method: 'PATCH',
-        headers: {
+        headers: adminAuthHeaders(adminKey, {
           'Content-Type': 'application/json',
-          'X-Admin-Key': adminKey,
-        },
+        }),
         body: JSON.stringify(patch),
-      },
+      }),
       { userAction: true },
     )
     if (res.ok) return { ok: true }
@@ -379,12 +380,15 @@ export function setAdminKey(key: string): void {
 export async function listAllWeekly(
   adminKey: string,
 ): Promise<WeeklyAdminRow[] | null> {
-  if (base() === '' && isE2ETestMode()) return []
-  if (base() === '') return null
+  if (!hasAdminApi(adminKey) && isE2ETestMode()) return []
+  if (!hasAdminApi(adminKey)) return null
   try {
-    const res = await fetchWithDeadline(`${base()}/api/weekly/all`, {
-      headers: { 'X-Admin-Key': adminKey },
-    })
+    const res = await fetchWithDeadline(
+      adminApiUrl('/api/weekly/all', adminKey),
+      adminFetchInit(adminKey, {
+        headers: adminAuthHeaders(adminKey),
+      }),
+    )
     if (!res.ok) return null
     const data = (await res.json()) as { challenges: WeeklyAdminRow[] }
     return data.challenges ?? []
@@ -397,11 +401,14 @@ export async function deleteWeekly(
   id: string,
   adminKey: string,
 ): Promise<boolean> {
-  if (base() === '') return false
+  if (!hasAdminApi(adminKey)) return false
   try {
     const res = await fetchWithDeadline(
-      `${base()}/api/weekly/${encodeURIComponent(id)}`,
-      { method: 'DELETE', headers: { 'X-Admin-Key': adminKey } },
+      adminApiUrl(`/api/weekly/${encodeURIComponent(id)}`, adminKey),
+      adminFetchInit(adminKey, {
+        method: 'DELETE',
+        headers: adminAuthHeaders(adminKey),
+      }),
       { userAction: true },
     )
     return res.ok

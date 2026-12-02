@@ -16,7 +16,7 @@
 
 import { isRestrictedCountry } from '../../../src/lib/consent-regions'
 import { FUNNEL_EVENT_NAMES, LESSON_CLIENT_ID, } from '../../../src/lib/funnel-event-catalog'
-import { resolveAdmin, resolveAdminWithIdentity } from './access'
+import { accessConfigured, resolveAdmin, resolveAdminWithIdentity, } from './access'
 import { handleAccountNoticeRoute } from './account-notices'
 import { handleConfirmReminderRoute } from './confirm-reminders'
 import type { AuthUser, Env } from './auth'
@@ -319,6 +319,40 @@ function hasAdminKey(request: Request, env: Env): boolean {
  * Async because verification fetches (and caches) the team's signing
  * keys. Every caller is already in an async handler.
  */
+async function handleAdminSession(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  if (request.method !== 'GET') {
+    return respondNoStore({ error: 'Method not allowed' }, { status: 405 })
+  }
+  const resolution = await resolveAdminWithIdentity(
+    request,
+    env,
+    hasAdminKey(request, env),
+  )
+  const configured = accessConfigured(env)
+  const strict = configured && (env.ACCESS_STRICT ?? '') === '1'
+  if (!resolution.authorized) {
+    return respondNoStore(
+      {
+        authorized: false,
+        error: 'Admin authentication required',
+        accessConfigured: configured,
+        accessStrict: strict,
+      },
+      { status: 403 },
+    )
+  }
+  return respondNoStore({
+    authorized: true,
+    mode: resolution.accessIdentity !== null ? 'access' : 'key',
+    identity: resolution.accessIdentity,
+    accessConfigured: configured,
+    accessStrict: strict,
+  })
+}
+
 async function isAdmin(request: Request, env: Env): Promise<boolean> {
   return resolveAdmin(request, env, hasAdminKey(request, env))
 }
@@ -3052,6 +3086,10 @@ async function handleRequest(
       },
     )
     if (guidedResponse !== null) return guidedResponse
+  }
+
+  if (url.pathname === '/api/admin/session') {
+    return handleAdminSession(request, env)
   }
 
   // Find Your Pitch's runtime publish state: the public read the site and

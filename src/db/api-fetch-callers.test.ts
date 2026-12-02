@@ -38,6 +38,7 @@ const RUNS_IN_THE_SITE_WORKER = new Set([
   'src/og-card-handler.ts',
   'src/share-handler.ts',
   'src/uvr-container.ts',
+  'src/lib/admin-proxy.ts',
   'src/lib/runpod.ts',
   'src/lib/runpod-bridge.ts',
   'src/lib/runpod-stem-storage.ts',

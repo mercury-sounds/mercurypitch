@@ -8,6 +8,7 @@
 // and the X-Admin-Key header remain centralized here.
 
 import { deadlineForBytes, fetchWithDeadline } from '@/db/api-fetch'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, } from '@/lib/admin-api'
 import type { BackgroundPerkId, BackgroundSurface, } from '@/lib/backgrounds/background-catalog'
 import { getBackgroundDefinition } from '@/lib/backgrounds/background-catalog'
 import { API_BASE_URL } from '@/lib/defaults'
@@ -201,10 +202,10 @@ function base(): string {
 const LARGEST_VARIANT_BYTES = 16 * 1024 * 1024
 
 function adminHeaders(adminKey: string, json = false): HeadersInit {
-  return {
-    'X-Admin-Key': adminKey,
-    ...(json ? { 'Content-Type': 'application/json' } : {}),
-  }
+  return adminAuthHeaders(
+    adminKey,
+    json ? { 'Content-Type': 'application/json' } : {},
+  )
 }
 
 async function request<T>(
@@ -212,20 +213,20 @@ async function request<T>(
   adminKey: string,
   init: RequestInit = {},
 ): Promise<AdminApiResult<T>> {
-  if (base() === '') return { ok: false, error: 'No API configured.' }
+  if (!hasAdminApi(adminKey)) return { ok: false, error: 'No API configured.' }
   try {
     // Every admin call is the owner's request and goes even while the API is
     // out of reach (api-reachability.ts). An uploaded variant's deadline grows
     // with its size (deadlineFor), so a 16 MB picture is not cut off at 20 s.
     const response = await fetchWithDeadline(
-      `${base()}${path}`,
-      {
+      adminApiUrl(path, adminKey),
+      adminFetchInit(adminKey, {
         ...init,
         headers: {
           ...adminHeaders(adminKey),
           ...init.headers,
         },
-      },
+      }),
       { userAction: true },
     )
     const data = (await response.json().catch(() => null)) as
@@ -459,11 +460,14 @@ export async function loadBackgroundVariantPreview(
   revisionId: string,
   variant: PremiumBackgroundVariant,
 ): Promise<AdminApiResult<Blob>> {
-  if (base() === '') return { ok: false, error: 'No API configured.' }
+  if (!hasAdminApi(adminKey)) return { ok: false, error: 'No API configured.' }
   try {
     const response = await fetchWithDeadline(
-      `${base()}/api/admin/premium-backgrounds/${encode(backgroundId)}/revisions/${encode(revisionId)}/variants/${encode(variant)}/content`,
-      { headers: adminHeaders(adminKey) },
+      adminApiUrl(
+        `/api/admin/premium-backgrounds/${encode(backgroundId)}/revisions/${encode(revisionId)}/variants/${encode(variant)}/content`,
+        adminKey,
+      ),
+      adminFetchInit(adminKey, { headers: adminHeaders(adminKey) }),
       { deadlineMs: deadlineForBytes(LARGEST_VARIANT_BYTES), userAction: true },
     )
     if (!response.ok) {

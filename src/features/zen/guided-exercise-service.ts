@@ -7,6 +7,7 @@
 // catalogue as its offline and rollout fallback.
 
 import { deadlineForBytes, fetchWithDeadline } from '@/db/api-fetch'
+import { adminApiUrl, adminAuthHeaders, adminFetchInit, hasAdminApi, isAccessSessionKey, } from '@/lib/admin-api'
 import { API_BASE_URL } from '@/lib/defaults'
 import { failureText } from '@/lib/no-answer-copy'
 import { isE2ETestMode } from '@/lib/test-utils'
@@ -121,7 +122,7 @@ function base(): string {
 }
 
 function adminHeaders(key: string): Record<string, string> {
-  return { 'X-Admin-Key': key }
+  return adminAuthHeaders(key)
 }
 
 function validationIssues(value: unknown): ApiValidationIssue[] | undefined {
@@ -153,16 +154,22 @@ function validationIssues(value: unknown): ApiValidationIssue[] | undefined {
 async function apiRequest<T>(
   path: string,
   init?: RequestInit,
+  adminKey?: string,
 ): Promise<ApiResult<T>> {
-  if (base() === '') {
+  if (!hasAdminApi(adminKey)) {
     return { ok: false, error: 'No API configured', status: 0 }
   }
   try {
-    const response = await fetchWithDeadline(`${base()}${path}`, init, {
-      userAction:
-        (init?.method ?? 'GET') !== 'GET' ||
-        new Headers(init?.headers).has('X-Admin-Key'),
-    })
+    const response = await fetchWithDeadline(
+      adminApiUrl(path, adminKey),
+      adminKey !== undefined ? adminFetchInit(adminKey, init) : init,
+      {
+        userAction:
+          (init?.method ?? 'GET') !== 'GET' ||
+          (adminKey !== undefined && isAccessSessionKey(adminKey)) ||
+          new Headers(init?.headers).has('X-Admin-Key'),
+      },
+    )
     let body: unknown = null
     try {
       body = await response.json()
@@ -241,10 +248,11 @@ export async function getPublishedGuidedExercise(
 export async function listAdminGuidedExercises(
   key: string,
 ): Promise<ApiResult<AdminGuidedExercise[]>> {
-  if (base() === '' && isE2ETestMode()) return { ok: true, data: [] }
+  if (!hasAdminApi(key) && isE2ETestMode()) return { ok: true, data: [] }
   const result = await apiRequest<{ exercises: AdminGuidedExercise[] }>(
     '/api/admin/guided-exercises',
     { headers: adminHeaders(key) },
+    key,
   )
   return result.ok ? { ok: true, data: result.data.exercises } : result
 }
@@ -259,21 +267,25 @@ export async function createGuidedExercise(
     draft: AdminGuidedExerciseDraft
   }>
 > {
-  return apiRequest('/api/admin/guided-exercises', {
-    ...jsonInit(
-      'POST',
-      {
-        exercise,
-        ...(options.sortOrder === undefined
-          ? {}
-          : { sortOrder: options.sortOrder }),
-        ...(options.exampleMediaId === undefined
-          ? {}
-          : { exampleMediaId: options.exampleMediaId }),
-      },
-      key,
-    ),
-  })
+  return apiRequest(
+    '/api/admin/guided-exercises',
+    {
+      ...jsonInit(
+        'POST',
+        {
+          exercise,
+          ...(options.sortOrder === undefined
+            ? {}
+            : { sortOrder: options.sortOrder }),
+          ...(options.exampleMediaId === undefined
+            ? {}
+            : { exampleMediaId: options.exampleMediaId }),
+        },
+        key,
+      ),
+    },
+    key,
+  )
 }
 
 export async function saveGuidedExerciseDraft(
@@ -299,6 +311,7 @@ export async function saveGuidedExerciseDraft(
       },
       key,
     ),
+    key,
   )
 }
 
@@ -309,6 +322,7 @@ export async function cloneGuidedExerciseDraft(
   return apiRequest(
     `/api/admin/guided-exercises/${encodeURIComponent(exerciseId)}/draft`,
     jsonInit('POST', {}, key),
+    key,
   )
 }
 
@@ -325,6 +339,7 @@ export async function validateGuidedExerciseDraft(
   return apiRequest(
     `/api/admin/guided-exercises/${encodeURIComponent(exerciseId)}/validate`,
     jsonInit('POST', {}, key),
+    key,
   )
 }
 
@@ -343,6 +358,7 @@ export async function publishGuidedExercise(
   return apiRequest(
     `/api/admin/guided-exercises/${encodeURIComponent(exerciseId)}/publish`,
     jsonInit('POST', { expectedRevision }, key),
+    key,
   )
 }
 
@@ -353,6 +369,7 @@ export async function archiveGuidedExercise(
   return apiRequest(
     `/api/admin/guided-exercises/${encodeURIComponent(exerciseId)}/archive`,
     jsonInit('POST', {}, key),
+    key,
   )
 }
 
@@ -372,13 +389,13 @@ export async function downloadAdminGuidedExerciseMedia(
   mediaId: string,
   key: string,
 ): Promise<ApiResult<Blob>> {
-  if (base() === '') {
+  if (!hasAdminApi(key)) {
     return { ok: false, error: 'No API configured', status: 0 }
   }
   try {
     const response = await fetchWithDeadline(
-      `${base()}/api/admin/guided-media/${encodeURIComponent(mediaId)}`,
-      { headers: adminHeaders(key) },
+      adminApiUrl(`/api/admin/guided-media/${encodeURIComponent(mediaId)}`, key),
+      adminFetchInit(key, { headers: adminHeaders(key) }),
       // The whole recording comes back, up to the 2 MiB the worker takes, so
       // it is given that size's time rather than a read's 8 s. The owner's
       // request, made with the admin key.
@@ -435,6 +452,7 @@ export async function uploadGuidedExerciseMedia(
       },
       key,
     ),
+    key,
   )
   if (!reserved.ok) return reserved
   if (file.size > reserved.data.maxByteLength) {
@@ -454,6 +472,7 @@ export async function uploadGuidedExerciseMedia(
       },
       body: file,
     },
+    key,
   )
   return uploaded.ok
     ? {
@@ -474,6 +493,7 @@ export async function listGuidedPathAssignments(
   }>(
     `${prefix}/guided-paths/${encodeURIComponent(pathId)}/assignments`,
     key === undefined ? undefined : { headers: adminHeaders(key) },
+    key,
   )
   return result.ok ? { ok: true, data: result.data.assignments } : result
 }
@@ -486,6 +506,7 @@ export async function saveGuidedPathAssignment(
   const result = await apiRequest<{ assignment: GuidedPathAssignment }>(
     `/api/admin/guided-paths/${encodeURIComponent(pathId)}/assignments`,
     jsonInit('POST', { assignment }, key),
+    key,
   )
   return result.ok ? { ok: true, data: result.data.assignment } : result
 }
@@ -500,5 +521,6 @@ export async function deleteGuidedPathAssignment(
       method: 'DELETE',
       headers: adminHeaders(key),
     },
+    key,
   )
 }
