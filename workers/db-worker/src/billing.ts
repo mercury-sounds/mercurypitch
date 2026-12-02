@@ -1041,24 +1041,41 @@ async function handleRefund(
     return respond({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  let body: { jobRef?: string }
+  let body: { jobRef?: string; maxAgeMs?: number }
   try {
-    body = await request.json<{ jobRef?: string }>()
+    body = await request.json<{ jobRef?: string; maxAgeMs?: number }>()
   } catch {
     return respond({ error: 'Invalid JSON body' }, { status: 400 })
   }
   if (!isValidJobRef(body.jobRef)) {
     return respond({ error: 'jobRef required' }, { status: 400 })
   }
+  if (
+    body.maxAgeMs !== undefined &&
+    (typeof body.maxAgeMs !== 'number' ||
+      !Number.isFinite(body.maxAgeMs) ||
+      body.maxAgeMs <= 0)
+  ) {
+    return respond({ error: 'Invalid maxAgeMs' }, { status: 400 })
+  }
 
   const debit = await env.DB.prepare(
-    'SELECT userId, delta FROM creditLedger WHERE idempotencyKey = ?',
+    'SELECT userId, delta, createdAt FROM creditLedger WHERE idempotencyKey = ?',
   )
     .bind(uvrDebitKey(body.jobRef))
-    .first<{ userId: string; delta: number }>()
+    .first<{ userId: string; delta: number; createdAt?: string }>()
   if (!debit) {
     // Never debited (unmetered job or unknown ref) — nothing to refund.
     return respond({ refunded: 0 })
+  }
+  if (body.maxAgeMs !== undefined && typeof debit.createdAt === 'string') {
+    const iso = debit.createdAt.includes('T')
+      ? debit.createdAt
+      : `${debit.createdAt.replace(' ', 'T')}Z`
+    const debitMs = Date.parse(iso)
+    if (Number.isFinite(debitMs) && Date.now() - debitMs > body.maxAgeMs) {
+      return respond({ refunded: 0, expired: true })
+    }
   }
   if (debit.delta >= 0) {
     // No credits taken: the month's free song paid for all of it, in the

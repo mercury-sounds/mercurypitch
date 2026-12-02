@@ -181,3 +181,84 @@ describe('POST /api/billing/debit service-key enforcement', () => {
     expect(uvrJobCount(user.userId)).toBe(1)
   })
 })
+
+describe('POST /api/billing/refund maxAgeMs orphan-refund guard (Phase 3.2b)', () => {
+  const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000
+
+  it('refunds a recent orphaned debit (2 hours old <= 20h maxAgeMs)', async () => {
+    const user = await createFundedUser('orphan-recent@example.com', 5)
+    const debited = await call('/api/billing/debit', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${user.token}`,
+        'X-Service-Key': SERVICE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ tier: 'gpu', jobRef: 'rp_gpu_orphan2h' }),
+    })
+    expect(debited.status).toBe(200)
+    expect(ledgerBalance(user.userId)).toBe(4)
+
+    // Backdate the debit row by 2 hours (simulating RunPod GC after a silent failure).
+    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+    sqlite
+      .prepare('UPDATE creditLedger SET createdAt = ? WHERE jobRef = ?')
+      .run(twoHoursAgo, 'rp_gpu_orphan2h')
+
+    const refunded = await call('/api/billing/refund', {
+      method: 'POST',
+      headers: {
+        'X-Service-Key': SERVICE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        jobRef: 'rp_gpu_orphan2h',
+        maxAgeMs: TWENTY_HOURS_MS,
+      }),
+    })
+    expect(refunded.status).toBe(200)
+    await expect(refunded.json()).resolves.toMatchObject({ refunded: 1 })
+    expect(ledgerBalance(user.userId)).toBe(5)
+  })
+
+  it('refuses to refund a 25-hour-old debit when maxAgeMs is 20h (blocks post-24h R2-expiry abuse)', async () => {
+    const user = await createFundedUser('orphan-expired@example.com', 5)
+    const debited = await call('/api/billing/debit', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${user.token}`,
+        'X-Service-Key': SERVICE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ tier: 'gpu', jobRef: 'rp_gpu_expired25h' }),
+    })
+    expect(debited.status).toBe(200)
+    expect(ledgerBalance(user.userId)).toBe(4)
+
+    // Backdate the debit row by 25 hours (past R2's 24h stem TTL).
+    const twentyFiveHoursAgo = new Date(
+      Date.now() - 25 * 60 * 60 * 1000,
+    ).toISOString()
+    sqlite
+      .prepare('UPDATE creditLedger SET createdAt = ? WHERE jobRef = ?')
+      .run(twentyFiveHoursAgo, 'rp_gpu_expired25h')
+
+    const refunded = await call('/api/billing/refund', {
+      method: 'POST',
+      headers: {
+        'X-Service-Key': SERVICE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        jobRef: 'rp_gpu_expired25h',
+        maxAgeMs: TWENTY_HOURS_MS,
+      }),
+    })
+    expect(refunded.status).toBe(200)
+    await expect(refunded.json()).resolves.toEqual({
+      refunded: 0,
+      expired: true,
+    })
+    expect(ledgerBalance(user.userId)).toBe(4)
+  })
+})

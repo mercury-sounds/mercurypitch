@@ -234,14 +234,24 @@ export async function debitForJob(
   }
 }
 
+export interface RefundOutcome {
+  refunded: number
+  freeSong?: boolean
+  duplicate?: boolean
+  expired?: boolean
+}
+
 /** Refund a failed/cancelled job's debit. Idempotent server-side (at most
  *  one refund per jobRef), so calling it on every error-status poll is safe.
- *  Best-effort: failures are logged, never surfaced to the client. */
+ *  Best-effort: failures are logged, never surfaced to the client. Pass
+ *  `maxAgeMs` on orphaned-job recovery so completed stems that expired in R2
+ *  after 24h cannot be refunded. */
 export async function refundJob(
   cfg: MeteringConfig,
   jobRef: string,
-): Promise<void> {
-  if (cfg.serviceKey === undefined) return
+  options?: { maxAgeMs?: number },
+): Promise<RefundOutcome | null> {
+  if (cfg.serviceKey === undefined) return null
   try {
     const res = await fetch(`${cfg.baseUrl}/api/billing/refund`, {
       method: 'POST',
@@ -249,23 +259,32 @@ export async function refundJob(
         'Content-Type': 'application/json',
         'X-Service-Key': cfg.serviceKey,
       },
-      body: JSON.stringify({ jobRef }),
+      body: JSON.stringify({
+        jobRef,
+        ...(options?.maxAgeMs !== undefined
+          ? { maxAgeMs: options.maxAgeMs }
+          : {}),
+      }),
     })
     if (!res.ok) {
       console.error(`[metering] ${jobRef} refund failed:`, res.status)
-      return
+      return null
     }
     const body = (await res.json().catch(() => ({}))) as Record<string, unknown>
+    const refunded = typeof body.refunded === 'number' ? body.refunded : 0
     // Repeated error polls re-call this; only the first refund (not the
     // idempotent duplicates) is worth a line.
-    if (
-      typeof body.refunded === 'number' &&
-      body.refunded > 0 &&
-      body.duplicate !== true
-    ) {
-      console.log(`[metering] ${jobRef} refunded ${body.refunded} credit(s)`)
+    if (refunded > 0 && body.duplicate !== true) {
+      console.log(`[metering] ${jobRef} refunded ${refunded} credit(s)`)
+    }
+    return {
+      refunded,
+      ...(body.freeSong === true ? { freeSong: true } : {}),
+      ...(body.duplicate === true ? { duplicate: true } : {}),
+      ...(body.expired === true ? { expired: true } : {}),
     }
   } catch (err) {
     console.error(`[metering] ${jobRef} refund unreachable:`, err)
+    return null
   }
 }
