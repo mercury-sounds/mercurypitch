@@ -7,7 +7,7 @@
 // not erase the only ID a reload can use to recover it without another submit.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { UvrSessionRecord } from '@/db/entities'
+import type { UvrSessionRecord, UvrStemBlob } from '@/db/entities'
 import { InMemoryAdapter } from '@/tests/utils/in-memory-db'
 
 const adapter = new InMemoryAdapter()
@@ -26,6 +26,23 @@ vi.mock('@/db/persistent-storage', () => ({
 vi.mock('@/lib/uvr-api', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   pollForCompletion: boundary.poll,
+}))
+vi.mock('@/lib/vocal-separator', () => ({
+  VocalSeparator: class FakeVocalSeparator {
+    status = 'ready'
+    provider = 'wasm'
+    onNotice?: (msg: string) => void
+    onProgress?: (pct: number) => void
+    async initialize(): Promise<void> {}
+    async separate() {
+      return {
+        vocals: new Float32Array([0.1, -0.1, 0.2, -0.2]),
+        instrumental: new Float32Array([0.3, -0.3, 0.1, -0.1]),
+        sampleRate: 44100,
+        durationSec: 1,
+      }
+    }
+  },
 }))
 
 const API_SESSION = 'rp_gpu_cancel-race'
@@ -236,5 +253,54 @@ describe('server abort after accepted submission', () => {
     expect(fetchMock).not.toHaveBeenCalled()
     expect(boundary.poll).not.toHaveBeenCalled()
     expect(boundary.ensureStorage).not.toHaveBeenCalled()
+  })
+})
+
+describe('local separation partial quota failure', () => {
+  it('fails the separation and cleans up the partial stem when one stem hits QuotaExceededError', async () => {
+    vi.stubGlobal(
+      'AudioContext',
+      class FakeAudioContext {
+        async decodeAudioData() {
+          return {
+            length: 4,
+            numberOfChannels: 1,
+            sampleRate: 44100,
+            getChannelData: () => new Float32Array([0.1, -0.1, 0.2, -0.2]),
+          } as unknown as AudioBuffer
+        }
+        async close(): Promise<void> {}
+      },
+    )
+
+    const store = await import('@/stores/uvr-store')
+    const pipeline = await import('@/lib/uvr-processing-pipeline')
+    const sessionId = store.startUvrSession(
+      'local-song.wav',
+      100,
+      'audio/wav',
+      'separate',
+      'local',
+    )
+    const stemRepo = adapter.getRepository<UvrStemBlob>('uvrStemBlobs')
+    const origCreate = stemRepo.create.bind(stemRepo)
+    vi.spyOn(stemRepo, 'create').mockImplementation(async (data) => {
+      if (data.stemType === 'instrumental') {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError')
+      }
+      return origCreate(data)
+    })
+
+    const hooks = callbacks()
+    const localFile = Object.assign(file(), {
+      arrayBuffer: async () => new ArrayBuffer(8),
+    })
+    await pipeline.runUvrPipeline(localFile, sessionId, 'local', hooks)
+
+    expect(hooks.onComplete).not.toHaveBeenCalled()
+    expect(hooks.onError).toHaveBeenCalledWith(
+      'Storage is full — free up space and try again.',
+    )
+    expect(await stemRepo.findAll({ where: { sessionId } })).toEqual([])
   })
 })

@@ -5,7 +5,7 @@
 // ============================================================
 
 import { ensurePersistentStorage } from '@/db/persistent-storage'
-import { saveStemBlobDurable } from '@/db/services/uvr-service'
+import { deleteStemBlobById, saveStemBlobDurable } from '@/db/services/uvr-service'
 import type { UvrProcessingMode, UvrSession } from '@/stores/uvr-store'
 import { clearUvrSessionApiId, setFinalizingUvrSession, setUvrModelError, setUvrModelStatus, setUvrSessionApiIdDurable, setUvrSessionChunkCount, setUvrSessionProvider, showUvrModelNotice, updateUvrSessionProgress, uvrForceWebGpu, } from '@/stores/uvr-store'
 import { computeChunkRanges, UVR_CHUNK_CONFIG } from './audio-chunker'
@@ -196,7 +196,9 @@ async function processLocal(
       `${file.name}_instrumental.wav`,
     ),
   ])
-  if (!vocalRes.ok && !instrRes.ok) {
+  if (!vocalRes.ok || !instrRes.ok) {
+    if (vocalRes.ok) await deleteStemBlobById(vocalRes.value)
+    if (instrRes.ok) await deleteStemBlobById(instrRes.value)
     callbacks.onError(
       vocalRes.quotaExceeded || instrRes.quotaExceeded
         ? 'Storage is full — free up space and try again.'
