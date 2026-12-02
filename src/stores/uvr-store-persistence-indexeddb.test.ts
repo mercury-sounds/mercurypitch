@@ -4,7 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import 'fake-indexeddb/auto'
 import { DexieAdapter } from '@/db/adapters/dexie-adapter'
-import type { UvrSessionRecord } from '@/db/entities'
+import type { UvrSessionRecord, UvrStemBlob } from '@/db/entities'
 import type * as StoreModule from './uvr-store'
 
 let adapter: DexieAdapter
@@ -129,6 +129,131 @@ describe('UVR IndexedDB persistence', () => {
       apiSessionId: 'runpod-current',
       status: 'processing',
       error: undefined,
+    })
+  })
+
+  it('preserves a paid song saved by another tab when this tab runs saveAllUvrSessions', async () => {
+    // Tab A boots and saves Song A.
+    const tabA = await import('./uvr-store')
+    await tabA.initSessionStore()
+    const songAId = tabA.startUvrSession(
+      'SongA.wav',
+      120,
+      'audio/wav',
+      'separate',
+      'local',
+    )
+    expect(
+      await tabA.persistSessionDurable(requireSession(tabA, songAId)),
+    ).toBe(true)
+
+    // Meanwhile Tab B (or /karaoke) completes a paid cloud separation directly
+    // in the shared IndexedDB database.
+    const repo = adapter.getRepository<UvrSessionRecord>('uvrSessions')
+    await repo.create({
+      appSessionId: 'tab-b-paid-song',
+      userId: 'local-user',
+      apiSessionId: 'rp_gpu_paid_job',
+      status: 'completed',
+      progress: 100,
+      fileHash: 'hash-tab-b-paid',
+      originalFileName: 'PaidInOtherTab.mp3',
+      originalFileSize: 5_000_000,
+      originalFileType: 'audio/mpeg',
+      processingMode: 'server',
+      appCreatedAt: Date.now(),
+    })
+
+    // User clicks Song A in Tab A, which hydrates outputs and calls
+    // saveAllUvrSessions(all) (UvrPanel.tsx:1724).
+    tabA.saveAllUvrSessions(
+      tabA
+        .getAllUvrSessions()
+        .map((s) =>
+          s.sessionId === songAId
+            ? { ...s, outputs: { vocal: 'blob:vocal-a' } }
+            : s,
+        ),
+    )
+    // Drain the queued list write by awaiting a durable write behind the barrier.
+    expect(
+      await tabA.persistSessionDurable(requireSession(tabA, songAId)),
+    ).toBe(true)
+
+    // Tab B's paid song MUST still exist in IndexedDB!
+    const remaining = await repo.findAll({
+      where: { appSessionId: 'tab-b-paid-song' },
+      throwOnError: true,
+    })
+    expect(remaining).toHaveLength(1)
+    expect(remaining[0]?.originalFileName).toBe('PaidInOtherTab.mp3')
+  })
+
+  it('does not wipe existing IndexedDB songs when initSessionStore hits a transient read error', async () => {
+    const repo = adapter.getRepository<UvrSessionRecord>('uvrSessions')
+    const stems = adapter.getRepository<UvrStemBlob>('uvrStemBlobs')
+    await stems.create({
+      sessionId: 'existing-paid-library-song',
+      stemType: 'vocal',
+      mimeType: 'audio/mpeg',
+      data: new ArrayBuffer(16),
+      size: 16,
+      fileName: 'ExistingLibrarySong_vocal.mp3',
+    })
+    await repo.create({
+      appSessionId: 'existing-paid-library-song',
+      userId: 'local-user',
+      apiSessionId: 'rp_gpu_existing',
+      status: 'completed',
+      progress: 100,
+      fileHash: 'hash-existing-paid',
+      originalFileName: 'ExistingLibrarySong.mp3',
+      originalFileSize: 4_200_000,
+      originalFileType: 'audio/mpeg',
+      processingMode: 'server',
+      appCreatedAt: Date.now(),
+    })
+
+    // Simulate a single transient IndexedDB read failure during boot.
+    // Note: DexieRepository.findAll({}) swallows errors and returns [] unless
+    // { throwOnError: true } is passed!
+    const dexieDb = (
+      adapter as unknown as { db: { table: (n: string) => { toArray: () => Promise<unknown[]> } } }
+    ).db
+    vi.spyOn(dexieDb.table('uvrSessions'), 'toArray').mockRejectedValueOnce(
+      new DOMException('Transient IDB lock', 'UnknownError'),
+    )
+
+    const store = await import('./uvr-store')
+    await store.initSessionStore()
+
+    // User starts a new song in this session and triggers saveAllUvrSessions.
+    const freshId = store.startUvrSession(
+      'NewSongAfterBlip.wav',
+      120,
+      'audio/wav',
+      'separate',
+      'local',
+    )
+    store.saveAllUvrSessions(store.getAllUvrSessions())
+    expect(
+      await store.persistSessionDurable(requireSession(store, freshId)),
+    ).toBe(true)
+
+    // The pre-existing paid library song MUST survive in IndexedDB, and a
+    // subsequent initSessionStore() retry must recover the full library!
+    const existingRows = await repo.findAll({
+      where: { appSessionId: 'existing-paid-library-song' },
+      throwOnError: true,
+    })
+    expect(existingRows).toHaveLength(1)
+
+    await store.initSessionStore()
+    expect(store.getUvrSession('existing-paid-library-song')).toMatchObject({
+      status: 'completed',
+      originalFile: expect.objectContaining({
+        name: 'ExistingLibrarySong.mp3',
+      }),
     })
   })
 })

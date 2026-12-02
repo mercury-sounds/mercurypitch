@@ -598,14 +598,13 @@ export async function initGroupStore(): Promise<void> {
   try {
     const db = await getDb()
     const repo = db.getRepository<SessionGroupRecord>('sessionGroups')
-    const all = await repo.findAll({})
+    const all = await repo.findAll({ throwOnError: true })
     _setGroupsCache(all)
+    _groupStoreReady = true
+    await reconcileGroupMembershipIfReady()
   } catch (err) {
-    if (IS_DEV) console.warn('[SessionStore] initGroupStore failed:', err)
-    _setGroupsCache([])
+    console.error('[SessionStore] initGroupStore failed:', err)
   }
-  _groupStoreReady = true
-  await reconcileGroupMembershipIfReady()
 }
 
 // ── DB helpers ──────────────────────────────────────────────────────
@@ -795,21 +794,20 @@ export async function persistSessionDurable(
   }
 }
 
-/** Persist the entire sessions list to DB (replaces all). */
+/** Persist the given sessions list to DB without deleting rows owned by other tabs. */
 function persistAllSessionsToDb(sessions: UvrSession[]): void {
   void (async () => {
     const records = sessions.map(sessionToDbRecord)
+    if (records.length === 0) return
     await enqueueSessionListWrite(async () => {
       const db = await getDb()
       const repo = db.getRepository<UvrSessionRecord>('uvrSessions')
       const existing = await repo.findAll({ throwOnError: true })
       const existingByAppId = new Map<string, UvrSessionRecord[]>()
-      const activeIds = new Set(records.map((record) => record.appSessionId))
       for (const record of existing) {
         const rows = existingByAppId.get(record.appSessionId) ?? []
         rows.push(record)
         existingByAppId.set(record.appSessionId, rows)
-        if (!activeIds.has(record.appSessionId)) await repo.delete(record.id)
       }
       for (const record of records) {
         await upsertSessionRecord(
@@ -819,8 +817,9 @@ function persistAllSessionsToDb(sessions: UvrSession[]): void {
       }
     })
   })().catch((err) => {
-    if (IS_DEV)
-      console.warn('[SessionStore] persistAllSessionsToDb failed:', err)
+    if (typeof window !== 'undefined') {
+      console.error('[SessionStore] persistAllSessionsToDb failed:', err)
+    }
   })
 }
 
@@ -910,32 +909,49 @@ export function initSessionStore(): Promise<void> {
 }
 
 async function loadSessionStore(): Promise<void> {
+  let loaded = false
   try {
     const db = await getDb()
     const repo = db.getRepository<UvrSessionRecord>('uvrSessions')
 
-    // Load all sessions from DB into cache
-    const allRecords = await repo.findAll({})
+    // Propagate storage errors so a transient IndexedDB lock is never mistaken
+    // for an empty library.
+    const allRecords = await repo.findAll({ throwOnError: true })
 
     // Deduplicate records by appSessionId (keep latest by id if duplicates exist)
     const dedupedMap = new Map<string, UvrSessionRecord>()
     for (const rec of allRecords) {
+      if (deletedSessionIds.has(rec.appSessionId)) continue
       const existing = dedupedMap.get(rec.appSessionId)
       if (!existing || rec.id > existing.id) {
         dedupedMap.set(rec.appSessionId, rec)
       }
     }
 
-    const sessions = Array.from(dedupedMap.values()).map(dbRecordToSession)
-    _setSessionsCache(sessions)
+    const fromDb = Array.from(dedupedMap.values()).map(dbRecordToSession)
+    _setSessionsCache((inMemory) => {
+      if (inMemory.length === 0) return fromDb
+      const byId = new Map(fromDb.map((s) => [s.sessionId, s]))
+      for (const live of inMemory) {
+        if (!deletedSessionIds.has(live.sessionId)) {
+          byId.set(live.sessionId, live)
+        }
+      }
+      return Array.from(byId.values())
+    })
+    bumpSessions()
+    loaded = true
   } catch (err) {
-    if (IS_DEV) console.warn('[SessionStore] initSessionStore failed:', err)
-    _setSessionsCache([])
+    console.error('[SessionStore] initSessionStore failed:', err)
+    // Allow a later initSessionStore() call to retry once storage recovers.
+    sessionStoreInitialization = null
   }
 
-  _sessionStoreReady = true
+  _sessionStoreReady = loaded
   setSessionStoreReady(true)
   resolveSessionStoreReady?.()
+  if (!loaded) return
+
   await reconcileGroupMembershipIfReady()
 
   // Run stale-session cleanup on the loaded cache
