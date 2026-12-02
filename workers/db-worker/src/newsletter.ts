@@ -24,6 +24,7 @@
 
 import type { Env } from './auth'
 import { b64urlEncode, checkRateLimit, fallbackAppOrigin, getAuth, ipRateLimitKey, mailOrigins, } from './auth'
+import { publicApiOrigin } from './confirm-reminders'
 import type { NewsletterItem } from './email-newsletter'
 import { renderNewsletterIssue, sendNewsletterIssue } from './email-newsletter'
 import type { NewsletterConsent } from './newsletter-consent'
@@ -266,10 +267,21 @@ function readIssueContent(body: SendRequestBody): IssueContent | string {
     const title = str(item.title)
     const text = str(item.body)
     if (!title || !text) return 'every item needs a title and a body'
+    const href = str(item.href)
+    if (href !== '') {
+      try {
+        const parsed = new URL(href)
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          return 'every item href must be an http(s) URL'
+        }
+      } catch {
+        return 'every item href must be a valid URL'
+      }
+    }
     items.push({
       title,
       body: text,
-      ...(str(item.href) ? { href: str(item.href) } : {}),
+      ...(href ? { href } : {}),
       ...(str(item.cta) ? { cta: str(item.cta) } : {}),
     })
   }
@@ -358,7 +370,7 @@ export async function handleNewsletterRoute(
       limit: typeof body?.limit === 'number' ? body.limit : undefined,
     })
 
-    const origin = new URL(request.url).origin
+    const origin = publicApiOrigin(request, env)
     // The issue's links and pictures: this environment's own app.
     const origins = mailOrigins(fallbackAppOrigin(env), env)
     const outcomes: SendOutcome[] = []

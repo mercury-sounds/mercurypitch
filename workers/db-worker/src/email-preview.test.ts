@@ -135,4 +135,22 @@ describe('the mail preview route', () => {
   it('says so when the mail does not exist', () => {
     expect(get('?mail=no-such-mail')?.status).toBe(404)
   })
+
+  it('uses PUBLIC_API_ORIGIN for newsletter unsubscribe previews when requested via studio host', async () => {
+    const response = handleEmailPreview(
+      new Request(
+        'https://studio-dev.mercurypitch.com/api/email-preview?mail=newsletter&part=text',
+      ),
+      {
+        EMAIL_PREVIEW: '1',
+        PUBLIC_API_ORIGIN: 'https://api-dev.mercurypitch.com',
+      } as Env,
+      '/api/email-preview',
+    )
+    const text = (await response?.text()) ?? ''
+    expect(text).toContain(
+      'https://api-dev.mercurypitch.com/api/newsletter/unsubscribe',
+    )
+    expect(text).not.toContain('studio-dev.mercurypitch.com')
+  })
 })

@@ -90,7 +90,7 @@ interface MailLinks {
 
 /** The public origin, never the host the request came in on: the console
  *  calls through the Access-gated studio host (see Env.PUBLIC_API_ORIGIN). */
-function publicApiOrigin(request: Request, env: Env): string {
+export function publicApiOrigin(request: Request, env: Env): string {
   const configured = (env.PUBLIC_API_ORIGIN ?? '').trim()
   if (configured !== '') {
     try {

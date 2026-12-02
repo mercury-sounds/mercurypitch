@@ -21,6 +21,7 @@
 import type { Env } from './auth'
 import { fallbackAppOrigin, isAllowedReturnTo } from './auth'
 import { traderDetails } from './checkout-consent'
+import { publicApiOrigin } from './confirm-reminders'
 import { escapeHtml } from './email'
 import { renderLoginCode, renderSignUpCode } from './email-code'
 import type { MailOrigins } from './email-layout'
@@ -418,7 +419,7 @@ export function handleEmailPreview(
     appOrigin: app,
     assetOrigin: app,
     trader: traderDetails(env),
-    apiOrigin: url.origin,
+    apiOrigin: publicApiOrigin(request, env),
   })
   return url.searchParams.get('part') === 'text'
     ? page(
