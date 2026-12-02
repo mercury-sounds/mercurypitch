@@ -24,6 +24,7 @@ import { App } from './App'
 
 import { setupConsent } from '@/components/ConsentBanner'
 import { consumeEmailVerifyRedirect, consumeGoogleRedirect, } from '@/db/services/auth-service'
+import { installForegroundSessionRefresh } from '@/features/account/session-refresh'
 import { normalizeAdminEntryRoute } from '@/lib/admin-entry-route'
 import { installChunkLoadRecovery } from '@/lib/chunk-load-recovery'
 import { initDeviceTier } from '@/lib/device-tier'
@@ -113,6 +114,9 @@ setupConsent()
 consumeGoogleRedirect()
 // Likewise pick up the emailed confirm link's outcome (#everified=…).
 consumeEmailVerifyRedirect()
+// Renew a held session past 7 days on cold start and tab foreground so web/PWA
+// singers are not silently signed out on day 30.
+installForegroundSessionRefresh()
 // Friendly admin paths are canonicalized before App mounts so they open the
 // Content Studio directly instead of briefly booting the consumer surface.
 normalizeAdminEntryRoute()
