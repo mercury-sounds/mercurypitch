@@ -106,6 +106,16 @@ export function saveStemBlobDurable(
   )
 }
 
+/** Best-effort rollback of a partially saved stem row when a sibling stem fails. */
+export async function deleteStemBlobById(id: string): Promise<void> {
+  try {
+    const db = await getDb()
+    await db.getRepository<UvrStemBlob>('uvrStemBlobs').delete(id)
+  } catch (err) {
+    if (IS_DEV) console.warn('[UvrService] deleteStemBlobById failed:', err)
+  }
+}
+
 /** How many stem blobs exist for a session — used to reconcile a session whose
  *  completion persist may have failed, and to prune orphaned "completed" rows. */
 export async function countStemBlobs(sessionId: string): Promise<number> {
