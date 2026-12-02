@@ -38,6 +38,8 @@ import type { ParsedContainerHeader } from '@/lib/portable/portable-container'
 import { buildContainerBlob, CONTAINER_HEAD_FETCH_BYTES, containerPartRanges, parseContainerHead, } from '@/lib/portable/portable-container'
 import { showNotification } from '@/stores/notifications-store'
 import type { UvrSession } from '@/stores/uvr-store'
+import { sessionOwnedByUser } from '@/db/services/song-manifest-service'
+import { getUserId } from '@/db/services/user-service'
 import { getAllUvrSessions, whenSessionStoreReady } from '@/stores/uvr-store'
 
 export type DriveConnectionState = 'unknown' | 'disconnected' | 'connected'
@@ -252,9 +254,13 @@ function driveClient(): DriveClient {
  * list, for the same reason (REQ-SYNC-018).
  */
 function localSongs(): UvrSession[] {
+  const userId = getUserId()
   return getAllUvrSessions().filter(
     (s) =>
-      s.status === 'completed' && s.fileHash !== undefined && s.fileHash !== '',
+      s.status === 'completed' &&
+      s.fileHash !== undefined &&
+      s.fileHash !== '' &&
+      sessionOwnedByUser(s, userId),
   )
 }
 

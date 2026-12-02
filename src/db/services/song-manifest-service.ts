@@ -133,6 +133,18 @@ export function manifestFromSession(
   }
 }
 
+/** Whether a local UVR session belongs to the active identity (or is untagged). */
+export function sessionOwnedByUser(
+  session: Pick<UvrSession, 'userId'>,
+  userId: string,
+): boolean {
+  return (
+    session.userId === undefined ||
+    session.userId === '' ||
+    session.userId === userId
+  )
+}
+
 /**
  * Tell the account about the songs this device has.
  *
@@ -165,6 +177,7 @@ export async function publishLibraryManifests(
 
     let written = 0
     for (const session of sessions) {
+      if (!sessionOwnedByUser(session, userId)) continue
       const next = manifestFromSession(session, { userId })
       if (next === null) continue
       const prior = byHash.get(next.fileHash)
