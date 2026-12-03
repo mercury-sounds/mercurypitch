@@ -72,6 +72,7 @@ vi.mock('@/stores/uvr-store', async () => {
   const [mode, setMode] = createSignal<'local' | 'server'>('local')
   return {
     uvrProcessingMode: mode,
+    uvrProcessingModeKnown: () => true,
     setUvrProcessingMode: setMode,
     refreshUvrSessionFromDb: async () => true,
     getUvrSession: () => ({ stemMeta: { instrumental: { duration: 180 } } }),
