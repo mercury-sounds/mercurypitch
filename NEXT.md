@@ -6410,3 +6410,18 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NEXT: its hand-back -> the lead checks it -> STORYBOARD CRITIC 02, THE LAST (fresh
   motion-critic, (model) xhigh; given critic 01's report to mark FIXED/PARTLY/STILL PRESENT) ->
   the lead's calls -> the build, KIT-HYGIENE first (items 1-14).
+
+## 3 Dec 11:52 UTC: L7 FIX ROUND RESUMED after (model)'s 5-hour limit; the WEEKLY limit is at allowed_warning
+- The FIX ROUND (builder) stopped about 09:10 on "You've hit your 5-hour limit · resets
+  11:50am (UTC)". Worker restarts followed; check-ins at 09:50 and 10:50 queued unread until now.
+- On disk (its NOTES.md, "Storyboard v2, the fix round"): steps 1 to 3 done. tools/board-geom.py
+  checks 60 stills and 67 moves and pulses at 60 fps (7,011 frames) with 0 failures;
+  tools/board-sweep.py finds 137 landings (least 0.40 s), at most 20 words, and 0 holds left of
+  137 silences. STORYBOARD v2 is written through group A (1a to 4d); v1 is kept in
+  review/storyboard-01/before/.
+- 11:51: RESUMED with SendMessage, told to work lean and to keep NOTES.md current.
+- **get_session now reads rate_limit_info seven_day, status "allowed_warning"** (resets
+  1796864400, 10 Dec about 01:00 UTC). Per the trigger's rule: spend lean. No new agents beyond
+  the pipeline's next step, and critic 02 stays a single agent.
+- NEXT (unchanged): its hand-back -> the lead checks it -> STORYBOARD CRITIC 02, THE LAST ->
+  the lead's calls -> the build, KIT-HYGIENE first.
