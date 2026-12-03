@@ -6846,3 +6846,9 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Disk: 1.7 GB -> 6.4 GB free. Groups C to E of L7 no longer wait on disk; they start when A/B hand back
   (two builders at a time; the L6 final run also uses the heavy queue).
 - The hourly check-in's prompt (trig_01JGQdH9F56vCzkd9UvFFRJv) now carries the rule (step 5).
+
+## 3 Dec 23:14 UTC: b49 settled, it stays
+- The words check (wav2vec2, greedy CTC, no dictionary) heard b49 "Free: mercurypitch dot com" as "three mercury pitch god come". Its support (-0.39) is 6th lowest of 58 Merc lines, inside the range of accepted takes (b42 -1.54, b19 -1.24); weakest word "dot", not "Free".
+- Second check: ElevenLabs Scribe (eleven_scribe_v1) on the take already on the flow (node cSIfFkP7yhJuSzbTFJoQ), no new voice: heard EXACTLY the script, word times matching the take's 4.56 s. 0 credits. Record: `l6-voices/b49-scribe.json`. Flow 6dCD... gained a transcript node cweG58EHlN4ajj1TSc1A (and a parked estimate node sBd6G4K54UQmOrYquujK).
+- So no retake. DELIVERY.md's "what was measured" should name this check; b49 stays on the owner's listen list like every line.
+- Part B: run-B2.sh at the queue (shots, proof, touch done 23:05; S1-S11 proved the same), run-checks-B.sh waiting on its lock. A background waiter wakes me when run-checks-B's lock frees; then resume (builder) per lab/final-run/NOTES.md (B2 states, then B3 render-pieces, B4, B5).
