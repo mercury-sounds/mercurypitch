@@ -6605,3 +6605,29 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NEXT: its hand-back -> KIT CRITIC 02 (verification, the stage's last; a fresh motion-critic
   given the 01 report's path) -> the lead's calls -> scene group A (disk: the owner's word on the
   old scratch).
+
+## 3 Dec 20:55 UTC: L7 KIT FIX ROUND 01 DONE; lead's calls 120 to 126; KIT CRITIC 02 launched
+- FIX ROUND 01 (builder) handed back (done; not to be resumed).
+  - Re-renders: 7 chunks, 14,599 frames, 20:00 to 20:46 UTC, one queue, never restarted.
+  - Joins: 24 of 24 byte for byte. S6 is now three parts in one WebM. Its second part boundary
+    is 1 level off on 5 px, and the lead accepted it (120).
+  - Kit: calls 109, 111, 112, 114, 115 and 116 done with proofs; 1056 of 1056 probe rows pass;
+    root check 0 errors.
+  - Frame 0 with the hosts: within 3 px of Lesson 6's draft 03.
+  - The agent's backups of the files it changed: $S/tmp/l7-fix01/ (2 MB). The film's folder grew
+    5 MB.
+- LEAD-ANSWERS 120 to 126 (backups: $S/l7-*-pre120.md):
+  - 120: S6's part boundary accepted.
+  - 121: the hops' faint echo trail accepted as the renderer's nearest; a person item added.
+  - 122: the grown workbench is the small one at 2x. The board took the kit's numbers: the side
+    view keeps its place, the lips return at its right, and "partly closed" is over them.
+    HANDOFFS and STORYBOARD 6g and 6j were edited.
+  - 123: the STORYBOARD pass table's m01 row was corrected.
+  - 124: the corrected clearance tool is re-run on the 8 untouched pages in the fix pass after
+    critic 02.
+  - 125: DECISIONS 112 is superseded.
+- KIT CRITIC 02 (verification, the stage's last; motion-critic on (model) xhigh) = (builder),
+  brief $S/briefs/l7-critic-kit-02.md. Its report goes to l7film/review/critic-kit-02/REPORT.md.
+  If it returns text, save it with $S/tmp/crit-extract/save.py.
+- NEXT: critic 02's report -> the lead's calls (from 127) -> one fix pass, no third critic
+  (it includes call 124's re-run) -> scene group A (disk: the owner's word on the old scratch).
