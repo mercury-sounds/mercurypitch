@@ -6754,3 +6754,30 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Recommended to the owner: keep the exact voices (old workspace 59db...) and give it credits.
   Otherwise a new Merc in the new workspace, close but not identical (more rounds at about 190
   credits each, plus an A/B).
+
+## 3 Dec 22:11 UTC: voices in the new workspace (owner: "create the voices ... design is cheap")
+- The new workspace (73756a1b..., mcp__ElevenLabs__ = the full connector) holds Tavi's ORIGINAL
+  "Orange Merc" p2JfZCXWY245UrEylK7q. That is the voice the owner "shared"; Tavi (recreated) is
+  not there.
+- Merc: 5 design rounds of D's exact prompt (seeds 31072026, 20261203 to 20261206) gave 15
+  previews, about 955 credits. Ids and links: $S/l6-voices/merc-rebuild/rounds.tsv.
+  - Measured with $S/spk (sherpa-onnx 2.0.3 venv + WeSpeaker ResNet34 + TitaNet-small; 186 MB;
+    script $S/spk/measure.py) against L6's 53 D2 takes. The D2 takes' own leave-one-out:
+    WeSpeaker 0.935, TitaNet 0.866, median 202.5 Hz. The true D2 preview scores 0.931 and
+    0.899.
+  - Best by far: r0-p1 lflf5T329b8xrnQI1Vjq (seed 31072026, preview 2, the original D2's slot),
+    0.934 and 0.842. The next best has TitaNet 0.663.
+  - SAVED as "Merc D2 (recreated, candidate)", voice_id lflf5T329b8xrnQI1Vjq.
+  - Test lines on it (eleven_v3; flows eHA7oFmG1jbJlpJdNEAL and qVw4uOfrQUygKSqebVma; 148
+    credits):
+    - b45: WeSpeaker 0.934 (D2's own take 0.930), TitaNet 0.817 (0.867); f0 233.6 against
+      D2's 179.8 for the same line (+4.5 st).
+    - b47: WeSpeaker 0.948 (0.949), TitaNet 0.881 (0.872); f0 244.3 against 225.4 (+1.4 st).
+  - Verdict: the timbre matches at D2's own level, and the pitch may run higher. It goes to the
+    owner's ear: $S/merc-d2-vs-candidate-lines.mp3 (D2 b45, new b45, D2 b47, new b47).
+- Tavi: Orange Merc (original) against L6's 13 recreated takes: WeSpeaker 0.917 and TitaNet
+  0.789, against the takes' own 0.900 and 0.794. On the same 17 Oct text it is 0.4 st from the
+  recreated voice. So Orange Merc is fit for o14 and Lesson 7 (files in $S/l6-voices/tavi-check/).
+- NEXT: the owner's ear on Merc. If yes, the six L6 lines in the new workspace: Merc's 5 on
+  lflf5T329b8xrnQI1Vjq and o14 on p2JfZCXWY245UrEylK7q, one take each, ledger rows appended; then
+  rerun-six.sh -> Part B. If no, more design rounds.
