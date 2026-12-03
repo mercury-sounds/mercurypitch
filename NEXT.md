@@ -6146,3 +6146,20 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - When the credits come: the 6 lines, one NEW call each (the failed calls were refused for
   quota and never charged). Flow 7EY16QvGRpxvJAqAZuQ3; same voices; eleven_v3; ledger rows
   appended. Then rerun-six.sh is Part B's step 1.
+
+## 3 Dec 01:53 UTC: weekly limit RESET; FINAL RUN (builder) RESUMED for Part A's hand-back
+- The 75 queued hourly check-ins (28 Nov 21:50 to 3 Dec 01:50) were drained; none needed action while
+  the weekly limit held. rate_limit_info: allowed (five_hour).
+- On disk: Part A's queues all FINISHED before the agent stopped. run-checks-A.state "finished"
+  28 Nov 21:24:55: probes S3/S4/S10/S11 exit 0, seek S3/S4 exit 0, 11 clips at 60 fps, 11 measure
+  folders, contrast all pass (0 findings). No locks held, no render running; /dev/shm clear (only
+  rclone-vfscache, not ours); the extract cache holds only .hf-last-gc. Disk 2.7 GB free.
+- RESUMED (builder) by SendMessage: no queue restarts, no merc-shots; compare the holds with
+  draft 03's COMPARE.md, update NOTES.md and CHANGES.md, hand back Part A, then wait.
+- Next: its hand-back, then call 148 (the S8/S9 probe timing, the S4/S6 clearance, any hold over about
+  1 s per 30 s) and the fixes.
+- STILL WAITING ON THE OWNER: the ElevenLabs top-up (440 or more) or the quota's reset, for the six
+  lines; their listen to voices-final-listen.mp3; notes on draft 03; an explicit word on deleting
+  the six old scratch folders (about 3.3 GB); their Lesson 5 watch.
+- (model)'s limit reset at 01:00 too: NEW agents go on (model) xhigh again (the owner's rule of 18 Nov);
+  a resumed agent keeps its model.
