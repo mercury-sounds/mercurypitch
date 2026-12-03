@@ -6852,3 +6852,9 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Second check: ElevenLabs Scribe (eleven_scribe_v1) on the take already on the flow (node cSIfFkP7yhJuSzbTFJoQ), no new voice: heard EXACTLY the script, word times matching the take's 4.56 s. 0 credits. Record: `l6-voices/b49-scribe.json`. Flow 6dCD... gained a transcript node cweG58EHlN4ajj1TSc1A (and a parked estimate node sBd6G4K54UQmOrYquujK).
 - So no retake. DELIVERY.md's "what was measured" should name this check; b49 stays on the owner's listen list like every line.
 - Part B: run-B2.sh at the queue (shots, proof, touch done 23:05; S1-S11 proved the same), run-checks-B.sh waiting on its lock. A background waiter wakes me when run-checks-B's lock frees; then resume (builder) per lab/final-run/NOTES.md (B2 states, then B3 render-pieces, B4, B5).
+
+## 3 Dec 23:28 UTC: L7 groups A and B handed back; critics A-01, B-01 and group C start
+- A (s01-s04, 29 MB) and B (s05-s07, 92 MB): every proof passing (check 0 errors, clock-lint silent, merc-tags 0 stale, clearance 0 failures, seek 0 px, contrast). Calls 146-149 in LEAD-ANSWERS (backups `$S/l7-{HANDOFFS,LEAD-ANSWERS}-pre146.md`); HANDOFFS: pill check (902, 336), TITLE.arrive/flight confirmed and unmarked.
+- B ran `merc-tags.py --help` once (no help flag: it rewrote every scene's tags with its own values). Harmless: `--check` 28 tags, 0 stale, 0 problems. Briefs now say: scene ids only.
+- B's fix-pass items (after its critic): S6 "brrr"/lips up-fast exit; S7 upper bracket half on "guide,"; S6 soft light on "comparison". Kit pass list in call 148.
+- Started: critics A-01 and B-01 (motion-critic, (model) xhigh; briefs `briefs/l7-critic-common.md`, `-scenes-A-01.md`, `-scenes-B-01.md`; reports `review/critic-scenes-{A,B}-01/REPORT.md`), group C builder (`briefs/l7-film-scenes-C.md`). Group D waits for a critic to hand back (machine shared with L6's final render; weekly usage at warning).
