@@ -6550,3 +6550,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NEXT: its hand-back -> the lead's calls (LEAD-ANSWERS from 101) -> KIT CRITIC 01 ((model) xhigh:
   the kit and the passes together, brief from $S/briefs/l6-critic-kit-01.md), at most two
   rounds -> scene group A (needs the owner's word on the old scratch for disk).
+
+## 3 Dec 19:19 UTC: L7 HOSTS' PASSES HANDED BACK; lead's calls 101 to 107; KIT CRITIC 01 launched
+- The passes' finish agent (builder) ((model)) handed back, and is done.
+  - 28 passes, 32,848 frames at 30 fps; joins 24 of 24.
+  - Contact sheet: l7film/merc/review/contact-sheet.png. Guide for the scene builders:
+    l7film/merc/PASSES.md.
+  - About 94 MB in all. Nothing was re-rendered.
+- LEAD-ANSWERS 101 to 107 (backups: $S/l7-LEAD-ANSWERS-pre101.md, $S/l7-STORYBOARD-pre101.md):
+  - 101: frame 0 follows Lesson 6, so Merc starts turned to Tavi. m01-blue is re-rendered in the
+    fix round.
+  - 102: the sirens stay `ride`, and the board is reworded to a lean (not a rise). The lever, if
+    a critic wants more, is `rideLean`.
+  - 103: the sung breath is a small open o, with no rise.
+  - 104: `breathe` measures 3 to 5 px; accepted.
+  - 105: the lip trill gets `buzz`, a second S6 render in the fix round.
+  - 106: the rest of the hand-back is accepted as it is.
+  - 107: scripts.txt loads assets/merc/roots.js again. Root regenerated with
+    `MIX=voice python3 -I tools/gen-root.py`; check: 0 errors.
+- KIT CRITIC 01 (motion-critic, (model) xhigh) = (builder).
+  - Brief: $S/briefs/l7-critic-kit-01.md.
+  - Report: l7film/review/critic-kit-01/REPORT.md. If it returns text instead, save it with
+    $S/tmp/crit-extract/save.py.
+- NEXT: the critic's report -> the lead's calls (LEAD-ANSWERS from 108) -> ONE fix round ((model)
+  xhigh: the kit's findings plus calls 101 and 105's renders) -> critic 02 only if 01 says ONE
+  MORE PASS -> scene group A (disk: the owner's word on the old scratch).
