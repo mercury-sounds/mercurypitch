@@ -6537,3 +6537,16 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   verify, roots, extents, passes and the sheet, PASSES.md, the hand-back) and what is on disk.
   - If the queue dies with jobs left, restart it once (NOTES.md says how), never twice at once.
 - NEXT after that: KIT CRITIC 01 ((model) xhigh while (model) is out) -> scene group A.
+
+## 3 Dec 19:02 UTC: L7 HOSTS' RENDER QUEUE FINISHED; a FRESH (model) xhigh agent finishes the passes
+- The detached queue (pid 8954) finished at 19:01:52 UTC: 28 of 28 jobs done (m-blue and
+  m-orange s02 to s14, m01-blue, m01-orange), about 170 to 330 ms a frame. Passes in
+  l7film/assets/merc/ (57 MB); l7film/merc/ 41 MB. Disk 2.4 GB free.
+- HOSTS' PASSES FINISH ((model) xhigh) = (builder), brief $S/briefs/l7-film-merc.md. It is told
+  to carry on from l7film/merc/NOTES.md: joins, verify, roots, extents, passes, the sheet,
+  PASSES.md, the optional ride/reach lab (only if a few stills settle it), then the hand-back. It is
+  told to re-render nothing unless a check proves a chunk wrong.
+  - The (model) agent (builder) stays RETIRED.
+- NEXT: its hand-back -> the lead's calls (LEAD-ANSWERS from 101) -> KIT CRITIC 01 ((model) xhigh:
+  the kit and the passes together, brief from $S/briefs/l6-critic-kit-01.md), at most two
+  rounds -> scene group A (needs the owner's word on the old scratch for disk).
