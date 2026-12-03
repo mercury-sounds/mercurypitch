@@ -6803,3 +6803,12 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NOT visible: "Merc V1 Gentle Whimsical D2" B4fBPRmasEsTgd6YlSok, "Tavi - Orange Merc (recreated)" nIlUZMilnuQseg9riG4H (searched "Merc", "Tavi", "Whimsical", "recreated", and the unfiltered list).
 - The six L6 lines are 440 characters: Merc's five 375, Tavi's o14 65.
 - Asked the owner: do they see Merc V1 under My Voices in the credits workspace in the browser? Routes offered: top up the old workspace (~440 credits), or o14 here on Orange Merc. Nothing spent; no design, generation or delete without a yes.
+
+## 3 Dec 22:21 UTC: L7 fix pass 02 back; scene groups A and B started
+- Fix pass 02 ((builder), now RETIRED) handed back: calls 128 to 136 and 139 done and proved. Floor light way (b); 3 chunks re-rendered (joins 24/24); film folder 246 MB.
+- Lead calls 141 to 145 in P7/LEAD-ANSWERS.md: near-floor step accepted (look list); hatched ends' light on "range."; leaps keep the 0.1 s settle; `merc-shots.py --final` needs `floorOff` before the final passes.
+- Board updated: STORYBOARD 5e, 5f, 6f, 6g, 6j, 12g, S12 row; HANDOFFS 70, 95-97, 854 (hop lands 490.43). Backups $S/l7-{STORYBOARD,HANDOFFS,LEAD-ANSWERS}-pre141.md.
+- Briefs A and B got one bullet each (A: the leaps' floor light; B: the light on "range.").
+- RUNNING: scene group A = (builder), scene group B = (builder) (general-purpose, (model) xhigh, background). Each under 400 MB.
+- Next, when each hands back: look at its stills and clips, then a fresh component critic per group (two rounds at most). Groups C to E wait on the owner's word on the old scratch (2.1 GB free now).
+- Owner's look list for L7 grows (call 138 + 141, 143): near-floor step at take-off, hops' height and landing, range bar rows beside the column, leaps' 0.1 s settle.
