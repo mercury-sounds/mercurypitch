@@ -6360,3 +6360,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   STORYBOARD CRITIC 01 (fresh motion-critic), at most two rounds -> the build, KIT-HYGIENE first.
 - Lesson 6 Part B still waits on the owner's ElevenLabs top-up (six lines, about 440 credits).
 - Disk: 2.6 GB free.
+
+## 3 Dec 07:54 UTC: L7 STORYBOARD v1 HANDED BACK; LEAD'S CALLS 41-55; STORYBOARD CRITIC 01 LAUNCHED
+- The STORYBOARD (builder) (RETIRED: its v1 is done; resume it only for the fix round)
+  handed back about 07:50:
+  - l7film/STORYBOARD.md (948 lines, 93 shot rows), HANDOFFS.md (703 lines),
+    tools/board-cues.json (frozen board clock, 114 events, 549.435 s), DECISIONS 70 to 87,
+    NOTES.md "Storyboard" section.
+  - 61 stills checked at 12 px on measured type, and 133 landings against 0.4 s, all inline: pass.
+    Not checked (build checks): clearance in motion at 60 fps, holds on measure.py, seek order.
+  - Signatures: the slice (1f to 1h), the siren (5c, 6e, 6h; CURRICULUM's), the climb (8f).
+  - Kit: relies on KIT-HYGIENE 1, 4, 6, 7, 8, 9, 10 and 11; adds 13 (frame 0's column look) and
+    14 (L5's L.folds with a stretch state).
+- LEAD-ANSWERS 41 to 55 (backup $S/l7-LEAD-ANSWERS-pre41.md): every recommendation is taken.
+  - 46: the fix round writes tools/board-geom.py and board-sweep.py.
+  - 47: if a critic finds a chapter card unread, the leads take 0.5 s each back (to 9:12.4).
+  - 49: KIT-HYGIENE 13 and 14 added by the lead (backup $S/l7-KIT-HYGIENE-pre41.md).
+  - 50: `ride` is in the pinned Merc bundle (merc-blue.js and merc-orange.js, line 18).
+- STORYBOARD CRITIC 01 (motion-critic, (model) xhigh) = (builder), brief
+  $S/briefs/l7-storyboard-critic-01.md, report l7film/review/storyboard-01/REPORT.md (save its
+  returned text there if it could not write).
+- NEXT: the lead's calls on critic 01 -> the board's fix round (resume (builder) if it can
+  take it, else a fresh agent on the same brief plus the calls) -> critic 02, the last -> the
+  build, KIT-HYGIENE first.
+- If the critic stops on a usage limit: per the trigger's rule (resume it once (model)'s limit
+  resets, else a fresh (model) xhigh critic with the same brief; never tell it what was found).
