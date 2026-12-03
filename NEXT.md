@@ -6188,3 +6188,35 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   Backups go in lab/final-run/before-148/. It hands back the fixes, then WAITS for Part B.
 - STILL WAITING ON THE OWNER: the ElevenLabs top-up (440 or more) or the quota's reset; their
   listen; notes on draft 03; the word on deleting the six scratch folders; their Lesson 5 watch.
+
+## 3 Dec 02:57 UTC: the six fixes ACCEPTED (call 149): S1 to S11 FINAL; LESSON 7 PRE-PRODUCTION LAUNCHED
+- FINAL RUN (builder) handed back call 148's fixes (it now WAITS for Part B; resume it by
+  SendMessage when the six takes are in):
+  - S8: the push 1.445 s, landing 0.05 s before "rise"; the "so" light 0.62 s, gone 0.05 s
+    before the predict leaves;
+  - S9: the push starts on b27's "letters" (15.9 s; corners 12.3/35.9/8.6/34.9 px/s); the ruler
+    needed no change (its rows are lit 1.07 s before "perfect"; the 0.93 was the count's settle
+    of 124); the probe reads at FILL2 - 0.1;
+  - S4: the answer's exit rises 12 px (was 16): 13 px or more at 60 and 480 fps;
+  - S6: shifted 0.02 s onto b10's "The": 13 px or more on every 60 fps frame. Between frames it
+    passes 5.6 px at 1,800 px/s; a 30 fps version is a subset of the 60 fps frames. Only a 24 or
+    25 fps version would need clearance at its rate.
+  - Probes S4 35/35, S6 80/80, S8 103/103, S9 78/78; clearance 0; contrast passes; seek noise of
+    at most 10 levels; root 0 errors and 28 warnings; clock-lint silent. Holds per 30 s: S4 0.6,
+    S6 0.98, S8 0.6, S9 0.7; the longest 0.2 s.
+- LEAD-ANSWERS 149 (backup $S/l6-LEAD-ANSWERS-pre149.md). Next free call: 150.
+- LESSON 7's FILM PRE-PRODUCTION STARTED (the next video, per the owner's 18 Nov "continue with next
+  video", as Lesson 6's was started while Lesson 5 waited on the owner):
+  - the series docs from origin/main d6394254e (2 Dec), exported read-only to $S/series-main/
+    (the checkout's docs are stale);
+  - brief: $S/briefs/l7-preproduction.md: scaffold l7film from l6film's kit (KIT-HYGIENE.md
+    copied for the build step), BRIEF, FACTS, script.json, SCRIPT.md, scratch clock about 8:45;
+  - the cold open picks up Lesson 6's tease ("Why is your comfortable middle worth more than your
+    highest note?");
+  - the voice lines wait on the vocal coach's sign-off (CURRICULUM), so [coach] marks;
+  - WRITER ((model) xhigh) = (builder). Its notes: l7film/NOTES.md.
+  - NEXT when it hands back: the lead reads the script and answers its questions; then a fresh
+    motion-critic (script round), at most two review turns.
+- STILL WAITING ON THE OWNER: the ElevenLabs top-up (440 or more) or the quota's reset (Lesson 6's
+  Part B); their listen; notes on draft 03; the word on deleting the six scratch folders (about
+  3.3 GB); their Lesson 5 watch.
