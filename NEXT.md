@@ -6698,3 +6698,23 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
     generated.
   - NO MORE CALLS until the owner says the credits are in (440 or more) or the quota has reset.
     Then make the six as NEW calls: b48, b49, b50, b51, b53, o14.
+
+## 3 Dec 21:54 UTC: a second ElevenLabs connector (ElevenLabs-dfab0220) reaches the SAME workspace
+- The owner said the workspace with credits is the same account in another workspace, and
+  connected it. Its tools came in as mcp__ElevenLabs-dfab0220__*.
+- That connector lists the same two voices (preview URLs under workspace 59db91953c0c4f45b2e93edd92d86ad9).
+  Its flow links carry oobCode=59db..., and a new o14 call there (flow 2AEDwZhTozOErsKd844i,
+  session DJMLhB2ZoCIWlfmERblJ) was refused the same way: "quota of 10000. You have 11 credits
+  remaining". Nothing was charged; ledger row 74 records it.
+- So it is the SAME workspace. The owner must pick the workspace with credits when authorizing
+  the connector (or switch to it in ElevenLabs first).
+- Voices in another workspace: Voice Design voices cannot be shared across workspaces (ElevenLabs
+  docs), but the recipes are on disk for a seeded rebuild:
+  - Merc D2: $S/eardrill/basecites/art/glass-adventure/voice/v1/batch.json direction d (seed
+    31072026, guidance 4.5, loudness 0, should_enhance false, eleven_ttv_v3, the 191-character
+    preview text in `lines`). D2 is preview 2. The archived raw previews are in v1/raw/, with
+    sha256 in generation-receipt.json.
+  - Tavi (recreated): the 17 Oct description and preview text, seed 20261032, preview 2
+    (l4film/DECISIONS 138). The exact 17 Oct text is still to find (voice-elevenlabs/README.md
+    is not on disk; the voice's own description in the list names the seed).
+- NO MORE generation calls until the right workspace is connected.
