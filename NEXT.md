@@ -6449,3 +6449,26 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   modules in STORYBOARD § For the kit step), then the scene groups A to E with at most two
   component critic rounds each. With the weekly warning, the build may wait for the reset; decide
   at critic 02's hand-back.
+
+## 3 Dec 12:37 UTC: L7 STORYBOARD CRITIC 02 (THE LAST) = ONE MORE PASS, "a short pass, no restructuring"; CALLS 82-96; v2.1 PASS RUNNING
+- CRITIC 02 (builder) (done; wrote no file): text saved verbatim to
+  l7film/review/storyboard-02/REPORT.md.
+  - Of critic 01's 14: 12 FIXED, 2 PARTLY (the holds; chapter 2's gloss).
+  - Must change before the build: A1 the gauge without its print 3.4 s; A2 the gloss 2.7 s; A3
+    signature 1's last beat dimmed; A4 "Nothing listens" reads into the listener's lines; A5
+    holds the ledger cannot see; A6 the column jumps 540 px under card 05; A7 the head's path
+    between hills; A8 the gauge's stroke (10.7 px if outside); A9 a 260 px bar alone.
+  - B1 to B11 for stills; five text errors.
+- LEAD-ANSWERS 82 to 96 (backup $S/l7-LEAD-ANSWERS-pre82.md): NO THIRD CRITIC (the owner's rule).
+  Every A and B item taken (B11 is watched on its clip), plus:
+  - 86: "NOTHING LISTENS" is the kicker of S10 and S11;
+  - 91: the singers' bar is 520 px and parts down its middle;
+  - 93: the "Effortful" capsule is NOT dashed (no doubt mark on a viewer's answer);
+  - 94: BRIEF's stale phrases are updated;
+  - 96: the board tools run with the system python3 -I (PIL).
+- v2.1 PASS: (builder) UN-RETIRED by the lead for this last board job only (SendMessage
+  12:4x). Then it is retired for good.
+- NEXT: its hand-back -> the lead's call "The board is final for the build" -> the KIT STEP
+  (one agent at a time while the weekly limit reads allowed_warning): KIT-HYGIENE 1 to 14, then
+  the new modules (STORYBOARD § For the kit step), each with a lab page -> kit critic, at most two
+  rounds -> scene groups A to E.
