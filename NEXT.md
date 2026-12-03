@@ -6240,3 +6240,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   to l7film/review/script-01/REPORT.md. Barred: LEAD-ANSWERS, DECISIONS, NOTES, CHANGES, review/.
 - NEXT: save the report; calls on round 01 in LEAD-ANSWERS; resume the writer for draft 2; then
   critic 02 (verification), at most two rounds; then lock and the storyboard.
+
+## 3 Dec 03:53 UTC: L7 SCRIPT CRITIC 01 = ONE MORE PASS; calls 13 to 24; WRITER RESUMED for draft 2
+- Report saved: l7film/review/script-01/REPORT.md (12 items). Top items:
+  - the lit band called "comfortable middle"/tessitura (FACTS § 4 says it is a drawing);
+  - the promise "find your comfortable middle" never kept;
+  - care order (1:45 instruction before the comfort line; "Practise it" before the rest card;
+    the doctor lines 37 words in 4 s);
+  - the turn: 72 s of Merc monologue, a 6 s race, no start cue, the duo would fuse;
+  - a void siren predict; Tavi commits to none; the hook out of character; Tavi silent 147 s.
+- l7film/LEAD-ANSWERS.md calls 13 to 24 take every item:
+  - band = "middle" only, with tessitura its own chip;
+  - the promise becomes "start to find"; a noticing line on the easy/workable branch [coach];
+  - the comfort line on screen at 1:45; rest card before practise; the doctor lines voiced once;
+    "Thanks for saying so" goes;
+  - Tavi's learner questions in s11; the model in turn (Merc, then Tavi tries); "And glide.";
+    8.0 s window;
+  - the siren predict moves to chapter 2; Tavi first in the cold open; Tavi commits to wrong
+    guesses;
+  - the hook: Merc "Put it in your comfortable middle." / Tavi "Why is that worth more than my
+    highest note?";
+  - no study numbers, voiced or on screen; "the 'ng' sound";
+  - ceiling 9:00 scratch (MASTER-PLAN D6: 6 to 9 minutes, cap 20 since 1 Nov).
+- WRITER (builder) RESUMED for draft 2. NEXT: its hand-back -> critic 02 (verification, a
+  fresh motion-critic given the previous report's path) -> lock -> storyboard (walk the card's
+  address on dev first).
