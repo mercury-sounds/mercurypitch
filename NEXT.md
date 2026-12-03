@@ -6795,3 +6795,11 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   to design new voices. Ask before any voice design or test spend, even when design is cheap.
 - Waiting: the owner checks sharing Merc V1 Gentle Whimsical D2 into the new workspace. When
   told, list voices there (free) and report; spend nothing without a yes.
+
+## 3 Dec 22:16 UTC: ElevenLabs after the owner's share
+- Owner: "I managed to share and made the current workspace admin for all voices check what is available now".
+- Free reads on the connected workspace (73756a1b..., the one with credits): usage still 1,103 of 67,785, 2 of 10 voice slots.
+- Visible: Orange Merc p2JfZCXWY245UrEylK7q, the rejected candidate lflf5T329b8xrnQI1Vjq, premade voices, saved library voices (Candy, Libby-Animated, Matthew Schmitz).
+- NOT visible: "Merc V1 Gentle Whimsical D2" B4fBPRmasEsTgd6YlSok, "Tavi - Orange Merc (recreated)" nIlUZMilnuQseg9riG4H (searched "Merc", "Tavi", "Whimsical", "recreated", and the unfiltered list).
+- The six L6 lines are 440 characters: Merc's five 375, Tavi's o14 65.
+- Asked the owner: do they see Merc V1 under My Voices in the credits workspace in the browser? Routes offered: top up the old workspace (~440 credits), or o14 here on Orange Merc. Nothing spent; no design, generation or delete without a yes.
