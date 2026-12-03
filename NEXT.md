@@ -6326,3 +6326,37 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - WRITER (builder) RESUMED for the last pass. NEXT: check its hand-back, LOCK the script
   (a LEAD-ANSWERS section "The script is locked"), then the storyboard brief: kit hygiene first,
   then the storyboard, as Lesson 6.
+
+## 3 Dec 05:14 UTC: L7 SCRIPT LOCKED (9:09.4 scratch, about 9:37 voiced); STORYBOARD LAUNCHED
+- The WRITER (builder) (RETIRED: its work is done) took calls 26 to 39: facts-check 109/109,
+  clock-lint silent, check 0 errors.
+  - 79 lines and 1,032 words. Tavi has 21 lines (27 %) and 170 words (16 %); her longest silence
+    is 54.6 s.
+  - The pace was tightened to hold 9:10: 69 gaps closed by 0.05 to 0.1 s; break 1.0 s, hook
+    0.5 s, card 1.5 s. Restore table in DECISIONS 68.
+  - 43 [coach] events; the feeling branches run Uncomfortable, Effortful, then Easy or workable.
+- LEAD-ANSWERS 40: the script is LOCKED.
+- STORYBOARD ((model) xhigh) = (builder), brief $S/briefs/l7-storyboard.md:
+  STORYBOARD.md, HANDOFFS.md, the board clock, scenes.js and the root.
+  - The rules carried from Lessons 5 and 6: 12 px on every 60 fps frame; 20 words at most outside
+    the cards; the speaker on screen; layer parallax on pushes; corners over 8 px/s; seek order;
+    frame 0 is Lesson 6's tease.
+  - It boards against the kit after KIT-HYGIENE.
+- NEXT: its hand-back -> the lead's calls -> STORYBOARD CRITIC 01 (fresh motion-critic, (model) xhigh),
+  at most two rounds -> the build, whose first step is KIT-HYGIENE.
+- LATER, for the owner: the coach's sign-off on L7's 43 [coach] events (a review doc could help);
+  L7's final voices need credits too (about 5,600 characters).
+
+## 3 Dec 06:53 UTC: L7 STORYBOARD RESUMED after the 5-hour limit
+- The STORYBOARD (builder) ((model) xhigh) stopped at about 05:1x on "You've hit your 5-hour
+  limit · resets 6:50am (UTC)", before writing any file (no STORYBOARD.md, HANDOFFS.md or board
+  clock on disk).
+- 06:52: the session reads "allowed" (five_hour, next reset 11:50 UTC). The agent is RESUMED with
+  SendMessage, told to write the documents now and keep a "Storyboard" section in l7film/NOTES.md.
+- If it stops again on (model)'s limit while the session is allowed: retire it, and start a fresh
+  agent on (model) xhigh with briefs/l7-storyboard.md, told to carry on from l7film/NOTES.md and
+  what is on disk.
+- NEXT (unchanged): its hand-back -> the lead's calls (l7film/LEAD-ANSWERS.md from 41) ->
+  STORYBOARD CRITIC 01 (fresh motion-critic), at most two rounds -> the build, KIT-HYGIENE first.
+- Lesson 6 Part B still waits on the owner's ElevenLabs top-up (six lines, about 440 credits).
+- Disk: 2.6 GB free.
