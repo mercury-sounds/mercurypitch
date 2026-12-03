@@ -6858,3 +6858,19 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - B ran `merc-tags.py --help` once (no help flag: it rewrote every scene's tags with its own values). Harmless: `--check` 28 tags, 0 stale, 0 problems. Briefs now say: scene ids only.
 - B's fix-pass items (after its critic): S6 "brrr"/lips up-fast exit; S7 upper bracket half on "guide,"; S6 soft light on "comparison". Kit pass list in call 148.
 - Started: critics A-01 and B-01 (motion-critic, (model) xhigh; briefs `briefs/l7-critic-common.md`, `-scenes-A-01.md`, `-scenes-B-01.md`; reports `review/critic-scenes-{A,B}-01/REPORT.md`), group C builder (`briefs/l7-film-scenes-C.md`). Group D waits for a critic to hand back (machine shared with L6's final render; weekly usage at warning).
+
+## 3 Dec 23:41 UTC: L6 agent (builder) resumed for the rest of Part B
+- At 23:40 run-B2's queue was 3 of 6 jobs done (about 30 min left). The agent was told: b49 settled by Scribe (no retake; name both checks in DELIVERY.md); start B3 render-pieces as soon as run-B2's state ends "finished", without waiting for run-checks-B (pieces before 469.24 depend on nothing it checks); a real S12-S14 fault gets the smallest fix and only the pieces from S12 on are rendered again; restart run-B2 once at most; background lock waits, no polling; B5 deliverables (film-final-60.mp4, music-only, two sheets, final-measure, DELIVERY.md, new LEDGER.md), delete its own pieces once the film is proved.
+- The agent owns the restarts. My own waiter (lock of run-checks-B) only wakes me to look; it starts nothing.
+
+## 3 Dec 23:50 UTC: critic A-01 back (ONE MORE PASS); call 150; C corrected on the outlines
+- Report saved verbatim to `l7film/review/critic-scenes-A-01/REPORT.md` (the critic could not write files). 13 items: S2's notes pop in on the cut; the folds' shimmer aliases (27/s at 30 and 60 fps); S3's outlines are hard-edged boxes (BRIEF Must never); empty frames; beads cut by the gold frame; faces jump at the S2-S3 cut; "you choose where" floats; the listen pose's held wink (series call: OWNER'S LOOK LIST); tune lines barely light; the count is one wipe; zone words land on "tenor or alto"; rigid exit; small items.
+- Call 150 decides each. Kit changes in A's fix pass: folds.js shimmer 6 then 9 a second; slice.js beads over the frame with a 2 px keyline. Rule: drawn flickers at most 9 a second (B's trill in bench.js is B's).
+- Group C told by message: use the kit's L.bands for 9b's outlines, not S3's maker (corrects 148).
+- Brief `briefs/l7-fix-A-01.md` written; A's fix pass starts when critic B-01 hands back (so no kit change lands under a critic's renders), together with B's fix pass.
+
+## 3 Dec 23:52 UTC: critic B-01 back (ONE MORE PASS); call 151; fix passes A-01 and B-01 started
+- Report saved verbatim to `l7film/review/critic-scenes-B-01/REPORT.md`. Top items: the drift breathes (mirror ends) instead of moving; 6g's panel grows empty; holds inside speech (S5 11, S6 22, S7 7 stretches); "turns round here" in the hatched end; hard-edged plates; a seek-order raster shift at S6 29.80; the back-of-mouth arrows; a tangency at F-listen; the small panel half empty.
+- Call 151 decides each. Kit changes in B's fix pass: range.js drift schedule (S12 agrees), marks.js plate feather, bench.js trill rate (at most 9 a second). A's fix pass: folds.js, slice.js. S7's last frame fixed (group C builds on it).
+- Running now: fix passes A-01 (`briefs/l7-fix-A-01.md`) and B-01 (`briefs/l7-fix-B-01.md`), group C build, L6 Part B agent. Group D waits for C or a fix pass to hand back (two to three builders on the machine at once; weekly usage at warning).
+- OWNER'S LOOK LIST (L7) gains: Merc's `listen` pose holding one eye shut 2-3 s (series-wide, L6 too).
