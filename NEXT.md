@@ -6490,3 +6490,23 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Weekly limit: allowed_warning. One agent at a time.
 - NEXT: the kit's hand-back -> the lead's calls -> KIT CRITIC 01 (fresh motion-critic, component
   round on the lab pages), at most two rounds -> scene group A, then B to E, one at a time.
+
+## 3 Dec 14:51 UTC: L7 KIT DONE (calls 98-100); HOSTS' PASSES LAUNCHED
+- The KIT STEP (builder) (RETIRED: done) handed back about 14:50:
+  - 13 lab pages (l7film/lab/kit-src/<name>.html; stills, clips and proofs in lab/kit-<name>/);
+    BUILD-GUIDE.md; lab/KIT-NOTES.md; lab/kit-probe/PROOFS.md, RESULTS.md and SEEK.md;
+    lab/kit-frame0/COMPARE.md.
+  - Proofs: 1,035/1,035 probe rows (794 of 795 board boxes within 1 px); seek 0 px in 48 cases;
+    clearance 0 failures over 18,373 frames at 60 fps; contrast 314/314; check 0 errors (13
+    pages and the root); 16 clips, the longest hold 0.1 s. 43 MB (P7 now 115 MB).
+  - Hygiene 1 to 14 done (item 11 uses visibility: hidden so a hidden label still measures). Seek
+    order needed a kit fix: the room's layers are composited from the first frame.
+  - The hosts are stand-in boxes (no passes yet).
+- LEAD-ANSWERS 98 to 100 (backup $S/l7-LEAD-ANSWERS-pre98.md): the kit is accepted for its critic
+  with its eleven differences; HANDOFFS takes the kit's numbers for 1, 3 and 5.
+- HOSTS' PASSES ((model) xhigh) = (builder), brief $S/briefs/l7-film-merc.md. Its notes:
+  l7film/merc/NOTES.md. Disk budget 250 MB.
+- NEXT: its hand-back -> the lead's calls -> KIT CRITIC 01 (fresh motion-critic: the kit and the
+  passes together, brief from $S/briefs/l6-critic-kit-01.md), at most two rounds -> scene group A.
+- Still for the owner: the old web-app scratch (about 3.3 GB) for the scene builds' disk; the
+  weekly warning (pause?); L6's top-up; the coach on L7's 43 events.
