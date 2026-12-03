@@ -6684,3 +6684,17 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - The queue re-rendered m-blue-s02 (?), m-orange-s02 and m-blue-s12 and finished at 21:38.
 - Disk 2.3 GB free. L6's build used about 4 GB; A and B fit, and C to E need the owner's word on
   the old scratch.
+
+## 3 Dec 21:41 UTC: the owner asked about the weekly reset and says the ElevenLabs connector is fine; o14 PROBED, still out of credits
+- The weekly limit resets Thu 10 Dec 2026 at 01:00 UTC (resetsAt 1796864400); status
+  allowed_warning.
+- ElevenLabs: the connector works (creative_list_voices answered). Only account_get_usage is
+  refused for a missing permission, so the balance cannot be read from here.
+- One new call for o14 (the cheapest of the six; the 28 Nov call was refused and never charged).
+  - Session m6ViZ3VjT96ZoA2a1mXR, node sTzc1lATCbG9DhRlLJLI.
+  - FAILED at run status: "exceeds your quota of 10000. You have 11 credits remaining". Nothing
+    was charged. Ledger row 73 records it with credits 0.
+  - The estimate-only call before it left node 6XP0GQZRVi8gRf0ufKG7 on the flow, with nothing
+    generated.
+  - NO MORE CALLS until the owner says the credits are in (440 or more) or the quota has reset.
+    Then make the six as NEW calls: b48, b49, b50, b51, b53, o14.
