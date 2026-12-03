@@ -6718,3 +6718,39 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
     (l4film/DECISIONS 138). The exact 17 Oct text is still to find (voice-elevenlabs/README.md
     is not on disk; the voice's own description in the list names the seed).
 - NO MORE generation calls until the right workspace is connected.
+
+## 3 Dec 22:00 UTC: the owner connected the workspace with credits (on the FIRST connector); Merc's rebuild started, the sign-in expired
+- mcp__ElevenLabs__ now reaches workspace 73756a1b8757410ebfcf9f46365fe3a5.
+  - Its usage read works there: Starter, 0 of 67,785 credits used, resets Thu 17 Dec, 1 of 10
+    voice slots.
+  - It holds "Orange Merc" p2JfZCXWY245UrEylK7q, Tavi's ORIGINAL 17 Oct voice (Lessons 1 and 2).
+  - It does NOT hold Merc V1 D2 (B4fBPRmasEsTgd6YlSok) or Tavi (recreated) (nIlUZMilnuQseg9riG4H).
+- mcp__ElevenLabs-dfab0220__ still reaches the old workspace 59db... (11 credits).
+- Merc D2's exact request is $S/eardrill/basecites/art/glass-adventure/voice/v1/raw/request-d.json
+  (seed 31072026, guidance 4.5, loudness 0, should_enhance false, eleven_ttv_v3; 191-character
+  text). The archived audio is only LFS pointers. Check a rebuild against the old saved voice's
+  preview_url mp3 (workspace 59db..., voice B4fB...). Keep preview 2 only if it matches.
+- creative_design_voice for Merc on mcp__ElevenLabs__ (new workspace) failed at once: "needs you
+  to sign in again". The reconnect with the held sign-in was refused, so the OWNER MUST SIGN IN
+  AGAIN.
+  - Before re-running the design, check account_get_usage: character_count 0 means it never ran.
+- Tavi: the 31 Oct rebuild's exact inputs are lost (the agents' transcripts are gone; the 17 Oct
+  preview text is not on disk). Proposed to the owner: o14 and Lesson 7 on the original Orange
+  Merc, measured against L6's 13 Tavi takes first.
+
+## 3 Dec 22:04 UTC: Merc's seeded rebuild in the new workspace is NOT D2
+- The owner re-signed the first connector (now the full ElevenLabs connector) to workspace
+  73756a1b... The second connector was removed. Usage read 0 of 67,785, so the earlier failed call
+  never ran.
+- creative_design_voice with request-d.json's exact inputs (seed 31072026 and so on) returned
+  previews lO7FNnuRz61HNMHjc2EK (21.97 s), lflf5T329b8xrnQI1Vjq (18.99 s) and
+  ynfHBrRjfWflfs4R7cee (20.93 s).
+  - The original D2 preview (the saved voice's preview_url) runs 19.72 s, against 19.68 s in the
+    20 Sep receipt. So the seed does NOT reproduce D2. Nothing was saved.
+  - Cost: 191 credits (one round = the text's length).
+- The 31 Oct speaker-embedding tools (sherpa-onnx, WeSpeaker, TitaNet) are not on this machine.
+- For the owner's ear: $S/merc-original-vs-3-new.mp3 (original D2, then new 1, 2, 3, 1.5 s apart).
+  Files are in $S/l6-voices/merc-rebuild/.
+- Recommended to the owner: keep the exact voices (old workspace 59db...) and give it credits.
+  Otherwise a new Merc in the new workspace, close but not identical (more rounds at about 190
+  credits each, plus an A/B).
