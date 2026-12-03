@@ -1538,6 +1538,14 @@ function mirrorEventInsert(lessonEvent: boolean): string {
     : 'INSERT INTO mirrorEvents (id, createdAt, clientId, event, metricsJson) VALUES (?, ?, ?, ?, ?)'
 }
 
+/** The 400 for a lesson event that is not whole (its shared id and its
+ *  numbers in range), by event. One lookup keeps handleMirrorEvent under the
+ *  cognitive-complexity ratchet as lesson events are added. */
+const LESSON_EVENT_REFUSALS: ReadonlyMap<string, string> = new Map([
+  ['lesson_answer', 'Invalid lesson answer'],
+  ['lesson_view', 'Invalid lesson view'],
+])
+
 async function handleMirrorEvent(
   request: Request,
   env: Env,
@@ -1593,11 +1601,9 @@ async function handleMirrorEvent(
   if (typeof event !== 'string' || !FUNNEL_EVENTS.has(event)) {
     return respond({ error: 'Invalid event' }, { status: 400 })
   }
-  if (event === 'lesson_answer' && !lessonEvent) {
-    return respond({ error: 'Invalid lesson answer' }, { status: 400 })
-  }
-  if (event === 'lesson_view' && !lessonEvent) {
-    return respond({ error: 'Invalid lesson view' }, { status: 400 })
+  const lessonRefusal = LESSON_EVENT_REFUSALS.get(event)
+  if (lessonRefusal !== undefined && !lessonEvent) {
+    return respond({ error: lessonRefusal }, { status: 400 })
   }
 
   const metricsJson = cleanMirrorMetrics(event, metrics)
