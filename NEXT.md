@@ -6265,3 +6265,14 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - WRITER (builder) RESUMED for draft 2. NEXT: its hand-back -> critic 02 (verification, a
   fresh motion-critic given the previous report's path) -> lock -> storyboard (walk the card's
   address on dev first).
+
+## 3 Dec 04:19 UTC: L7 DRAFT 2 HANDED BACK (8:57.2) and ACCEPTED with b21 restored (call 25)
+- Draft 2: 8:57.2 scratch; facts-check 79/79; check 0 errors. Tavi 19 lines (26 % of lines, 16 %
+  of words), her longest gap 93.9 s; 39 [coach] events. To meet 9:00 the writer cut o9 (reworded)
+  and b21 (the voiced tessitura line).
+- LEAD-ANSWERS 25: b21 COMES BACK (it defines "comfortable middle" aloud; without it a listener can
+  take the band for it, round 01's item 1). About 9:03.7 scratch, about 9:31 voiced; the ceiling is
+  now 9:04. o9 stays cut.
+- WRITER (builder) RESUMED to restore b21 and re-clock. NEXT: its short hand-back -> SCRIPT
+  CRITIC 02 (verification: a fresh motion-critic on (model) xhigh, given
+  l7film/review/script-01/REPORT.md) -> lock -> storyboard (walk dev's /vocal-range-test first).
