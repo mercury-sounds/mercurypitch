@@ -6472,3 +6472,21 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   (one agent at a time while the weekly limit reads allowed_warning): KIT-HYGIENE 1 to 14, then
   the new modules (STORYBOARD § For the kit step), each with a lab page -> kit critic, at most two
   rounds -> scene groups A to E.
+
+## 3 Dec 12:51 UTC: L7 BOARD FINAL (v2.1, call 97); KIT STEP LAUNCHED; DISK WILL NOT LAST THE BUILD
+- v2.1 ((builder), now RETIRED for good) handed back about 12:45. Calls 83 to 96 are in.
+  Both tools pass on the system python3 -I: 12.5 px still and 12.7 px in motion (61 stills,
+  68 moves, 7,992 frames); 0.40 s by design over 138 landings; 0 holds of 137 silences; at most
+  20 words; 93 rows and 239 keys. Eight frame-fill exceptions are tabled with reasons.
+- LEAD-ANSWERS 97 (backup $S/l7-LEAD-ANSWERS-pre97.md): THE BOARD IS FINAL FOR THE BUILD.
+- KIT STEP ((model) xhigh) = (builder), brief $S/briefs/l7-kit.md: KIT-HYGIENE 1 to 14,
+  L.FRAMES and L.MOVES, the new modules with lab pages under l7film/lab/kit-*, and this film's
+  BUILD-GUIDE.md. Its notes: l7film/lab/KIT-NOTES.md. Disk budget 400 MB.
+- **DISK**: 2.6 GB free. L6's build used about 4 GB (lab 2.0 G, renders 0.5 G, sound about 1 G).
+  L7's scene builds cannot finish without the owner's word on the old web-app scratch: polish2
+  1.3G, eardrill 607M, dev 523M, audit 350M, earwide 283M, snotices 210M (about 3.3 GB, all for
+  merged PRs). The L5 backup-pre-voices (1.3G) stays until their L5 listen. ASKED AGAIN at 12:51;
+  nothing deleted.
+- Weekly limit: allowed_warning. One agent at a time.
+- NEXT: the kit's hand-back -> the lead's calls -> KIT CRITIC 01 (fresh motion-critic, component
+  round on the lab pages), at most two rounds -> scene group A, then B to E, one at a time.
