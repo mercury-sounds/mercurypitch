@@ -6519,3 +6519,21 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   current. Weekly: still allowed_warning (resets about 10 Dec 01:00 UTC). Disk 2.5 GB free.
 - NEXT (unchanged): its hand-back -> the lead's calls -> KIT CRITIC 01 (the kit and the passes
   together) -> scene group A.
+
+## 3 Dec 17:48 UTC: (model)'S WEEKLY LIMIT REACHED (resets 10 Dec 01:00 UTC); the L7 hosts' (model) agent RETIRED; its render queue runs on
+- The HOSTS' PASSES (builder) ((model)) stopped about 17:45 on "You've hit your (model) limit
+  · resets Dec 10, 1am (UTC)". It is RETIRED (the trigger's rule: never resume it).
+  - **From now until 10 Dec, every agent runs on (model) xhigh** (the owner's rules of 18 and 26 Nov).
+  - The session's own weekly limit still reads allowed_warning: spend lean.
+- On disk (l7film/merc/NOTES.md): steps 0, 1 and 6a done. The shots are written; DECISIONS
+  106 to 115 and tools/CHANGES.md are written.
+  - The render queue runs DETACHED (setsid nohup, `python3 -I tools/merc-queue.py`, pid 8954,
+    started 17:09). At 17:47, 4 of 28 jobs were done (11,000 of about 33,000 frames, 0.216 s a
+    frame); it should end about 19:30 UTC. Log: merc/render.log; `--list` shows done and todo.
+  - It found that `ride` leans the body with the slope and does not raise it with the pitch;
+    `reach` does (an open question for the hand-back).
+- The lead watches the queue (a background wait). WHEN IT ENDS: start a FRESH (model) xhigh agent
+  with $S/briefs/l7-film-merc.md, told to carry on from merc/NOTES.md (steps 4 to 6: the joins,
+  verify, roots, extents, passes and the sheet, PASSES.md, the hand-back) and what is on disk.
+  - If the queue dies with jobs left, restart it once (NOTES.md says how), never twice at once.
+- NEXT after that: KIT CRITIC 01 ((model) xhigh while (model) is out) -> scene group A.
