@@ -6385,3 +6385,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   build, KIT-HYGIENE first.
 - If the critic stops on a usage limit: per the trigger's rule (resume it once (model)'s limit
   resets, else a fresh (model) xhigh critic with the same brief; never tell it what was found).
+
+## 3 Dec 08:34 UTC: L7 STORYBOARD CRITIC 01 = ONE MORE PASS; LEAD'S CALLS 56-76; FIX ROUND (v2) RUNNING
+- CRITIC 01 (builder) (done; it wrote no file): its returned text saved verbatim to
+  l7film/review/storyboard-01/REPORT.md (extracted from its hand-back, with the lead's one-line
+  header). Its gap list: review/storyboard-01/work/silent-gaps.txt (85 gaps).
+  - Held: 208 word keys within 0.03 s; every corner speed; frame 0 pixel-identical to L6 draft 03
+    at 524.60; 25 type boxes to the pixel; every string sourced.
+  - Top problems: Sing it 26 s with nothing moving; the post-turn block of 30 px type in a 308 px
+    column; collisions in motion (8f hairline through print, 11i label 4.8 px from the head,
+    plates); 85 silent gaps outside pauses (41 s); chapter 2's anatomy in a corner; the care card
+    unreadable; landings inside short moves; the turn's pull "says time is up"; the stroke code
+    dropped on the guide (dashed = lip trill); five pushes in a row.
+- LEAD-ANSWERS 56 to 76 (backup $S/l7-LEAD-ANSWERS-pre56.md): every fix taken, plus:
+  - 63: the turn HOLDS (no pull in the window); the head rests at the hill's end and fades over
+    the last 2.0 s; the pull starts at 405.025.
+  - 65: the viewer's hill is the "ng" PAIR in chrome, not dashes; the models are amber pairs.
+  - 70: "comfortable middle" never level with the band OR an end; S3's column is plain lines
+    until S5's opening; 1i's chip moves (or the zones dim under it).
+  - 71: six outlines step out of the column (replaces 53); the bands leave for 9e-9i.
+  - 72: essential labels 48 px (MASTER-PLAN § 5, as L6 read it).
+- FIX ROUND: (builder) ((model)) RESUMED for v2 with $S/briefs/l7-storyboard-fix-01.md;
+  it also writes tools/board-geom.py and board-sweep.py (moves and pulses at 60 fps).
+- NEXT: its hand-back -> the lead checks it -> STORYBOARD CRITIC 02, THE LAST (fresh
+  motion-critic, (model) xhigh; given critic 01's report to mark FIXED/PARTLY/STILL PRESENT) ->
+  the lead's calls -> the build, KIT-HYGIENE first (items 1-14).
