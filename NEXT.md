@@ -6425,3 +6425,27 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   the pipeline's next step, and critic 02 stays a single agent.
 - NEXT (unchanged): its hand-back -> the lead checks it -> STORYBOARD CRITIC 02, THE LAST ->
   the lead's calls -> the build, KIT-HYGIENE first.
+
+## 3 Dec 12:12 UTC: L7 STORYBOARD v2 HANDED BACK; CALLS 77-81; STORYBOARD CRITIC 02 (THE LAST) LAUNCHED
+- The FIX ROUND (builder) (RETIRED now: v2 is done) handed back about 12:10:
+  - STORYBOARD.md v2 (1,064 lines, 93 rows, with a change table by call; v1 in
+    review/storyboard-01/before/), HANDOFFS.md v2 (839 lines), tools/board-geom.py and
+    board-sweep.py (new for this film), DECISIONS 88 to 98, FACTS' four "ng"-pair notes.
+  - Tools: 0 failures. Least clearance 12.5 px still, 12.7 px in motion (60 stills, 67 moves and
+    pulses, 7,016 frames at 60 fps); 137 landings, least 0.40 s by design; at most 20 words; every
+    silence of 0.3 s or more outside the pauses covered.
+  - Six pushes; essential labels at 48 px; the turn holds, and the head rests then fades over its
+    last 2.0 s; the hills are the "ng" pair; six outlines step out of the column.
+- LEAD-ANSWERS 77 to 81 (backup $S/l7-LEAD-ANSWERS-pre77.md): the five deviations and the three
+  new moves are accepted (11a's glide keyed to the labels, never at the siren's pace).
+  - FACTS' three `turn` notes now say the head "rests at its end and fades over the window's last
+    2.0 s" (call 80; backup $S/l7-FACTS-pre63note.md).
+- STORYBOARD CRITIC 02, THE LAST (motion-critic, (model) xhigh) = (builder), brief
+  $S/briefs/l7-storyboard-critic-02.md, report l7film/review/storyboard-02/REPORT.md (save its
+  returned text there if it could not write).
+- Weekly limit: still allowed_warning (seven_day, resets about 10 Dec 01:00 UTC). Spend lean.
+- NEXT: the lead's calls on critic 02 -> the board is FINAL for the build (as L6's "The board is
+  final for the build") -> the build: the kit step first (KIT-HYGIENE 1 to 14, then the new
+  modules in STORYBOARD § For the kit step), then the scene groups A to E with at most two
+  component critic rounds each. With the weekly warning, the build may wait for the reset; decide
+  at critic 02's hand-back.
