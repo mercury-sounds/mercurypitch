@@ -6631,3 +6631,35 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   If it returns text, save it with $S/tmp/crit-extract/save.py.
 - NEXT: critic 02's report -> the lead's calls (from 127) -> one fix pass, no third critic
   (it includes call 124's re-run) -> scene group A (disk: the owner's word on the old scratch).
+
+## 3 Dec 21:16 UTC: L7 KIT CRITIC 02 = ONE MORE PASS; lead's calls 127 to 140; KIT FIX PASS 02 (the last) launched
+- KIT CRITIC 02 (builder) is done (not to be resumed). Its report was saved with save.py
+  to l7film/review/critic-kit-02/REPORT.md (99 lines); work/ is 11 MB.
+  - FIXED: 1 to 5 and 8, and most small items. PARTLY: 6 (the board docs still said "push") and
+    7 (9e to 9g's one range bar is a blank square).
+  - New: N1, the floor light rises with the scene's lift (S2's leaps, S12's hops). N2, the b13
+    grow enlarges the lips, then drops them. N3, five stale board lines. N4, the hops lab has a
+    bare frame 0.
+  - Small: two labels read as one phrase (96.84 to 98.30); the grown panel is half used; the
+    hops' landing slides 54 px.
+- LEAD-ANSWERS 127 to 140 (backups: $S/l7-*-pre127.md). Every item is taken.
+  - The lead fixed the board's stale lines: the frame-0 facing in HANDOFFS § Carried and SB 1a;
+    "turns round here" at baseline 234 in SB 5d and § Type; "slow push" renamed "slow zoom"
+    throughout; and the two parting checks rewritten.
+  - The builder does:
+    - N1 (call 128): the floor light stays on the floor, by the renderer's own height or a kit
+      pool; re-render only the leap and hop chunks.
+    - The landing stops at touchdown (129).
+    - N2: b13 grows empty and the side view draws on from 127.50 (130).
+    - The grown drawings are centred, with a scale point of about (1732, 764), and "partly
+      closed" goes back under the two (131).
+    - The one range bar gets its semitone rows (132).
+    - L.MOVES renamed (133); PASSES' roots line, hosts.js line 61 and board-geom's comment (134).
+    - The labs' frame 0 (135); the labels' exits before 96.84 (136); call 124's re-run (139).
+  - After the hand-back the lead updates STORYBOARD 6g and 6j (131) and 5e and 5f (136) from
+    its numbers.
+- KIT FIX PASS 02 ((model) xhigh, the last; no critic follows) = (builder), brief
+  $S/briefs/l7-kit-fix-02.md. Notes: KIT-NOTES.md and merc/NOTES.md "Fix round 02".
+- NEXT: its hand-back -> the lead checks its proofs and looks once at each changed moment, then
+  edits STORYBOARD (6g, 6j, 5e, 5f) -> scene group A (disk: the owner's word on the old scratch;
+  2.3 GB free).
