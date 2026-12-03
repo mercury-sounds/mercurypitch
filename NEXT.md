@@ -6220,3 +6220,23 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - STILL WAITING ON THE OWNER: the ElevenLabs top-up (440 or more) or the quota's reset (Lesson 6's
   Part B); their listen; notes on draft 03; the word on deleting the six scratch folders (about
   3.3 GB); their Lesson 5 watch.
+
+## 3 Dec 03:37 UTC: LESSON 7 SCRIPT DRAFT 1 HANDED BACK; lead's answers; SCRIPT CRITIC 01 LAUNCHED
+- WRITER (builder) ((model) xhigh) handed back: l7film/ (BRIEF, FACTS, script.json, SCRIPT.md,
+  SCRIPT-DRAFT.md, DECISIONS (37 and Q1 to Q9), PACING, cues.json, NOTES, tools/CHANGES.md); 67 MB.
+  - Scratch clock 8:53.7 (533.725 s), about 9:21 voiced; 70 lines, 1,005 words (Merc 55/854,
+    Tavi 15/151); 14 scenes; facts-check 65/65; check 0 errors.
+  - The hosts' sounds are all synthesised in mix.py (ooh on a pitch path; "ng" by a 900 Hz
+    lowpass; a lip trill by level wobble over band-passed noise); not yet heard.
+  - 35 [coach] events. The writer is IDLE: RESUME it (SendMessage (builder)) for draft 2
+    with l7film/LEAD-ANSWERS.md and the critic's round 01.
+- LEAD-ANSWERS (l7film/LEAD-ANSWERS.md): Q1 care as drafted (conditions voiced: the sound goes up
+  the voice); Q2 "oo" first; Q3 the climb quiet, no host sings it; Q4 the viewer's turn 8.0 s
+  (the head sweeps at 6.0 s, then rests 2.0 s); Q5 the tease silent; Q6 "the 'ng' sound" wording
+  so either reading works (b5, b29, b34, o5); Q7 length accepted; Q8 hook as drafted (the critic
+  decides); Q9 the page's 1, 3, 4. Notes: b17 and b19 as two short spoken sentences; b31 as a
+  list the ear can follow. The card's address is walked on dev at the storyboard.
+- SCRIPT CRITIC 01 (fresh motion-critic, (model) xhigh) = (builder) -> the lead saves its text
+  to l7film/review/script-01/REPORT.md. Barred: LEAD-ANSWERS, DECISIONS, NOTES, CHANGES, review/.
+- NEXT: save the report; calls on round 01 in LEAD-ANSWERS; resume the writer for draft 2; then
+  critic 02 (verification), at most two rounds; then lock and the storyboard.
