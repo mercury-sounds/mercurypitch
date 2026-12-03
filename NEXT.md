@@ -6575,3 +6575,33 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NEXT: the critic's report -> the lead's calls (LEAD-ANSWERS from 108) -> ONE fix round ((model)
   xhigh: the kit's findings plus calls 101 and 105's renders) -> critic 02 only if 01 says ONE
   MORE PASS -> scene group A (disk: the owner's word on the old scratch).
+
+## 3 Dec 19:45 UTC: L7 KIT CRITIC 01 = ONE MORE PASS; lead's calls 108 to 119; KIT FIX ROUND 01 launched
+- KIT CRITIC 01 (builder) is done. Its report came back as text; the lead saved it with
+  save.py to l7film/review/critic-kit-01/REPORT.md (80 lines). Its scratch: work/, 18 MB.
+- Top items:
+  1. Frame 0: Merc is mirrored against Lesson 6 (= call 101).
+  2. The workbench grow overflows its panel; clearance.mjs is blind to it.
+  3. The trill has the hum's mouth (= call 105).
+  4. The hops are flat (a 26 px apex against HANDOFFS' 120), and their trail travels with Merc.
+  5. BUILD-GUIDE is stale, and its skeleton gives Tavi Merc's keep-out.
+  6. The parallax of the slow pushes is invisible.
+  7. The singers' bars hide their point.
+  8. The folds' strokes poke through the ring.
+  - Plus 8 small ones and 5 items for a person.
+- LEAD-ANSWERS 108 to 119 (backups: $S/l7-LEAD-ANSWERS-pre108.md, $S/l7-STORYBOARD-pre108.md and
+  $S/l7-HANDOFFS-pre108.md):
+  - Every item is taken. 6: the three slow pushes (5c, 6e, 8f) are named slow zooms, as Lesson 6
+    did; no layer is brightened. 7: the singers' spans are filled in chrome, not lit (call 26
+    stands).
+  - The lead edited the board's § Camera plan and the frame-0 facing line in HANDOFFS.
+  - Re-renders: m01-blue, m01-orange, m-blue S5, S6 (`buzz` for the trill), S11 and S12 (no
+    trail), and m-orange S11.
+  - For a person, added: the straight-edged siren as a smooth hill; six rings on mute; the 10 px
+    head at phone size; the hosts' softness (drawn at 3/4 size); mouths against the final voices.
+- KIT FIX ROUND 01 ((model) xhigh) = (builder), brief $S/briefs/l7-kit-fix-01.md.
+  - Re-renders run detached first; the kit is fixed while they run.
+  - Notes: l7film/lab/KIT-NOTES.md and merc/NOTES.md ("Fix round 01").
+- NEXT: its hand-back -> KIT CRITIC 02 (verification, the stage's last; a fresh motion-critic
+  given the 01 report's path) -> the lead's calls -> scene group A (disk: the owner's word on the
+  old scratch).
