@@ -12,7 +12,7 @@
 // delete cascades. Deleting a session must also clear its lyrics and
 // transcription rows, which is why those services are imported here.
 
-import { createEffect, createRoot, createSignal, untrack } from 'solid-js'
+import { batch, createEffect, createRoot, createSignal, untrack, } from 'solid-js'
 import type { SessionGroupRecord, UvrSessionRecord } from '@/db'
 import { getDb } from '@/db'
 import { durableWrite } from '@/db/durable-write'
@@ -65,6 +65,14 @@ const [savedMode, setSavedMode] = createSignal(readSavedMode())
 const [defaultMode, setDefaultMode] = createSignal<UvrProcessingMode>('local')
 const [defaultKnown, setDefaultKnown] = createSignal(false)
 let defaultWatched = false
+
+/** The default and its being known change together, so no reader sees one alone. */
+function settleDefault(mode: UvrProcessingMode): void {
+  batch(() => {
+    setDefaultMode(mode)
+    setDefaultKnown(true)
+  })
+}
 let balanceCheck = 0
 
 /**
@@ -81,8 +89,7 @@ function watchDefaultMode(): void {
       balanceVersion()
       const check = ++balanceCheck
       if (!accountHeld()) {
-        setDefaultMode('local')
-        setDefaultKnown(true)
+        settleDefault('local')
         return
       }
       const accountId = currentAccountId()
@@ -91,8 +98,7 @@ function watchDefaultMode(): void {
       // credits, so an unreachable API leaves the free mode.
       void fetchBillingMe().then((me) => {
         if (check !== balanceCheck || currentAccountId() !== accountId) return
-        setDefaultMode(me !== null && me.creditBalance > 0 ? 'server' : 'local')
-        setDefaultKnown(true)
+        settleDefault(me !== null && me.creditBalance > 0 ? 'server' : 'local')
       })
     })
   })
