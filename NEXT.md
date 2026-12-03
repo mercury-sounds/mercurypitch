@@ -6510,3 +6510,12 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   passes together, brief from $S/briefs/l6-critic-kit-01.md), at most two rounds -> scene group A.
 - Still for the owner: the old web-app scratch (about 3.3 GB) for the scene builds' disk; the
   weekly warning (pause?); L6's top-up; the coach on L7's 43 events.
+
+## 3 Dec 16:51 UTC: L7 HOSTS' PASSES RESUMED after (model)'s 5-hour limit
+- The HOSTS' PASSES (builder) stopped about 15:1x on "You've hit your 5-hour limit ·
+  resets 4:50pm (UTC)", before writing anything (l7film/merc/ did not exist). Worker restarts
+  followed; the 15:51 and 16:50 check-ins queued unread until 16:51.
+- 16:51: RESUMED with SendMessage, told to write as it goes and keep l7film/merc/NOTES.md
+  current. Weekly: still allowed_warning (resets about 10 Dec 01:00 UTC). Disk 2.5 GB free.
+- NEXT (unchanged): its hand-back -> the lead's calls -> KIT CRITIC 01 (the kit and the passes
+  together) -> scene group A.
