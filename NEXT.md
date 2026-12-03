@@ -6831,3 +6831,18 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - RESUMED the L6 FINAL RUN (builder) by SendMessage for PART B (rerun-six.sh first; no service calls; disk 1.7 GB shared with L7 A and B; stop under ~300 MB).
 - RUNNING: L6 final run (Part B), L7 scene group A (builder), L7 scene group B (builder).
 - Disk is tight. The owner's word on the old web-app scratch (~3.3 GB: polish2, eardrill, dev, audit, earwide, snotices) is still open; asked again.
+
+## 3 Dec 22:52 UTC: CLEANUP of merged work's scratch (the owner's standing word)
+- Owner (genuine): "Cleanup all merged stuff for sure, no worries do it always to clean space".
+  STANDING RULE: scratch left from work whose PRs are merged may be deleted to free space, without asking.
+  Each time: confirm the PR merged (gh api REST), no running process or brief uses the folder, look first,
+  literal paths only (never rm -rf with a variable), record it here. Nothing else is deleted to make room.
+- DELETED (24 folders, about 4.7 GB): polish2, eardrill, dev, audit, earwide, snotices (the old web-app
+  scratch); warmup (#1463), earmerc (#1460), side (#1469), notice (#1431), ssmodes (#1445), modes (#1441),
+  sit (#1440), roomnotice (#1466), keys (#1464), cards (#1465), polish (#1432), polish3 (#1459), stage
+  (#1425), sidepolish (#1471), steady (#1438), hear (#1430), rebasepolish, rebase1467 (#1467). All merged.
+- KEPT: every film folder (l4..l7, l5film incl. backup-pre-voices until the owner's L5 listen, l6-*, pops*,
+  a-f01fix, cx), spk, drills (study), tmp, and the small folders (< 20 MB each, left for a later sweep).
+- Disk: 1.7 GB -> 6.4 GB free. Groups C to E of L7 no longer wait on disk; they start when A/B hand back
+  (two builders at a time; the L6 final run also uses the heavy queue).
+- The hourly check-in's prompt (trig_01JGQdH9F56vCzkd9UvFFRJv) now carries the rule (step 5).
