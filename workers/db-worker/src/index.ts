@@ -39,7 +39,7 @@ import { handleGuidedExerciseRequest } from './guided-exercises'
 import { handleExperimentalFeatureRequest, isExperimentalFeaturePath, } from './experimental-feature-routes'
 import { handleLessonStateRequest, isLessonStatePath, } from './lesson-state-routes'
 import { awardForSessionRecord, awardStreakBonuses, getLeagueMe, runWeeklyLeagueCut, } from './league'
-import { cleanMirrorMetrics, lessonAnswerInBounds } from './mirror-metrics'
+import { cleanMirrorMetrics, lessonEventInBounds } from './mirror-metrics'
 import { AccountSuspendedError, accountSuspendedResponse, handleUserSuspension, } from './moderation'
 import { decodePathSegment, MalformedPathSegmentError } from './path-segment'
 import { getPerksForUser } from './perks'
@@ -1573,15 +1573,14 @@ async function handleMirrorEvent(
     acq?: unknown
   }
 
-  // The lesson pages' answers have a limiter of their own, so a class behind
-  // one address neither loses answers nor starves the app's own events. Only
-  // a body that is a whole lesson answer takes it (its shared id and seven
-  // numbers in range); anything else, a broken lesson answer included, takes
-  // the funnel's bucket, so naming lesson_answer buys no extra write rate.
+  // The lesson pages' events (answers and views) have a limiter of their
+  // own, so a class behind one address neither loses them nor starves the
+  // app's own events. Only a body that is a whole lesson event takes it (its
+  // shared id and its numbers in range); anything else, a broken lesson event
+  // included, takes the funnel's bucket, so naming one buys no extra write
+  // rate. Everything said below of a lesson answer holds for a view.
   const lessonAnswer =
-    event === 'lesson_answer' &&
-    clientId === LESSON_CLIENT_ID &&
-    lessonAnswerInBounds(metrics)
+    clientId === LESSON_CLIENT_ID && lessonEventInBounds(event, metrics)
   const gated = await mirrorEventGate(request, env, lessonAnswer, metrics)
   if (gated !== null) return gated
 
@@ -1596,6 +1595,9 @@ async function handleMirrorEvent(
   }
   if (event === 'lesson_answer' && !lessonAnswer) {
     return respond({ error: 'Invalid lesson answer' }, { status: 400 })
+  }
+  if (event === 'lesson_view' && !lessonAnswer) {
+    return respond({ error: 'Invalid lesson view' }, { status: 400 })
   }
 
   const metricsJson = cleanMirrorMetrics(event, metrics)
