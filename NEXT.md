@@ -6276,3 +6276,53 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - WRITER (builder) RESUMED to restore b21 and re-clock. NEXT: its short hand-back -> SCRIPT
   CRITIC 02 (verification: a fresh motion-critic on (model) xhigh, given
   l7film/review/script-01/REPORT.md) -> lock -> storyboard (walk dev's /vocal-range-test first).
+
+## 3 Dec 04:25 UTC: b21 RESTORED (9:03.6); L7 SCRIPT CRITIC 02 (verification) LAUNCHED
+- WRITER (builder) applied call 25 and is IDLE:
+  - b21 is back after b20: "Where singing feels easiest is your comfortable middle. Singers call
+    it your tessitura." (voice "tessitoora"); its chip sits by the gauge's "least" mark.
+  - The clock: 9:03.6 (543.575 s), about 9:31 voiced; 75 lines and 1,008 words (Merc 56, Tavi 19).
+    s11's viewer window runs from 6:31.3.
+  - facts-check 80/80; clock-lint silent; check 0 errors. Reserve: b21 (6.4 s), ch2's predict (6.0 s).
+- SCRIPT CRITIC 02 (fresh motion-critic, (model) xhigh) = (builder), given
+  review/script-01/REPORT.md -> the lead saves its text to l7film/review/script-02/REPORT.md.
+- NEXT: the lead's calls on round 02. This is the last script round (the owner's two-round rule),
+  so any fixes are made without a third round. Then LOCK the script, walk dev's /vocal-range-test,
+  and brief the storyboard (with KIT-HYGIENE as the build stage's first step).
+- 04:3x: the LEAD WALKED dev's /vocal-range-test (Playwright, 390x844 and 1440x900; $S/l7-walk/:
+  phone.png, desk.png, the full pages, report.json). 200, no console errors, 0 production requests.
+  - It opens the test's own page, with no First Light. The heading is "Find your vocal range." and
+    the button "Test my vocal range".
+  - The lead text: "Your result leads with both notes, your span in semitones and a broad
+    voice-type guide; two short follow-ups add accuracy and steadiness."
+  - The FAQ says a range alone doesn't decide a voice type: "Treat the label as a guide, not a
+    verdict."
+  - A cookie banner appears on the first visit.
+  - FOR THE STORYBOARD (a call with round 02's): the film's card moves the voice-type guide to the
+    description (FACTS 66a/67a). The page leads with it, so the card should carry one small line
+    in the page's and chapter 5's words: "a broad voice-type guide: a label, not a box".
+
+## 3 Dec 04:41 UTC: L7 SCRIPT CRITIC 02 = ONE MORE PASS (lines and notes); calls 26 to 39; LAST EDIT PASS
+- Report saved: l7film/review/script-02/REPORT.md. Previous items: 4 FIXED, 7 PARTLY, 1 STILL PRESENT
+  (length). New items:
+  - "comfortable middle" is taught by the band before it is defined;
+  - the viewer's action is announced 87 s early, with a counter, and the noticing question comes
+    with no prompt;
+  - the hook is never answered in a sentence;
+  - the proof is one line of the tune; "a song like this one" points at nothing;
+  - care loose ends; the predict's answer is in its wording; chapter 5 makes no sound.
+- l7film/LEAD-ANSWERS.md calls 26 to 39:
+  - b4 defines the comfortable middle; b11 "a siren never asks for your whole range";
+  - "Next, a warm-up"; "Now you. Notice where it feels easiest."; the branches end on Easy; no
+    counter;
+  - b21 gives the reason (facts 30 and 32); "the whole tune"; "a song like 'Twinkle'"; b31 with
+    "if" on every clause; "at the very bottom, or higher up?"; six middle notes in chapter 5;
+  - Tavi asks one feeling branch and "Then why those two?";
+  - the promise without the lip trills; chapter leads at 2.2 s; ceiling 9:10 scratch (about 9:38
+    voiced); b22 and b51 kept;
+  - the practise card's small line "a broad voice-type guide: a label, not a box" (from the dev
+    walk);
+  - no third round (the owner's rule): the lead checks the edits, then LOCKS.
+- WRITER (builder) RESUMED for the last pass. NEXT: check its hand-back, LOCK the script
+  (a LEAD-ANSWERS section "The script is locked"), then the storyboard brief: kit hygiene first,
+  then the storyboard, as Lesson 6.
