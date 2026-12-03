@@ -6163,3 +6163,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   the six old scratch folders (about 3.3 GB); their Lesson 5 watch.
 - (model)'s limit reset at 01:00 too: NEW agents go on (model) xhigh again (the owner's rule of 18 Nov);
   a resumed agent keeps its model.
+
+## 3 Dec 01:59 UTC: PART A HANDED BACK and ACCEPTED (call 148); the six fixes LAUNCHED
+- FINAL RUN (builder) handed back Part A (S1 to S11):
+  - clock installed (12 lengths only), clock-lint silent, check 0 errors;
+  - shots: Merc leaps in with Tavi 1.38 s before b4a and his pass talks b4a; 26 breaths before
+    the 21 sung sounds; the S3/S4 stand-in retired;
+  - 20 jobs at 60 fps (2 h 25 min); on the Part A view: verify 20/20, joins 16/16, tags 40, 0
+    problems; roots.js keeps six scratch S12 to S14 entries until Part B;
+  - HOLDS (lab/final-run/HOLDS-A.md): S1 to S11 0.63 s per 30 s (draft 03 1.60), the longest
+    0.2 s; none over 1 s per 30 s (S6 0.98, S7 0.91 nearest);
+  - contrast all pass; probes pass except S8 (2) and S9 (2), on the new clock's word timing;
+    clearance: S4 (11.4 px) and S6 (10.1 px), motion failures new with the re-time.
+- LEAD-ANSWERS 148 (backup $S/l6-LEAD-ANSWERS-pre148.md): Part A accepted; the holds need
+  nothing; six fixes:
+  - S8: b22's push lands 0.05 s before "rise", at most 1.8 s; the "so" light ends 0.05 s before
+    the predict leaves;
+  - S9: the b27/b28 push starts on a b27 word ("counting" or later) so that it lasts at most
+    16.0 s and every corner moves over 8.5 px/s; the ruler's rows are lit by FILL2 - 0.1;
+  - S4 and S6: 12 px or more on every frame (a shift of up to 0.2 s, or a nudge of up to 4 px).
+  - No critic round (the owner's two rounds are spent). The passes are untouched.
+  - Next free call: 149.
+- RESUMED (builder) by SendMessage with call 148, as the builder for these fixes only.
+  Backups go in lab/final-run/before-148/. It hands back the fixes, then WAITS for Part B.
+- STILL WAITING ON THE OWNER: the ElevenLabs top-up (440 or more) or the quota's reset; their
+  listen; notes on draft 03; the word on deleting the six scratch folders; their Lesson 5 watch.
