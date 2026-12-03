@@ -6663,3 +6663,24 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - NEXT: its hand-back -> the lead checks its proofs and looks once at each changed moment, then
   edits STORYBOARD (6g, 6j, 5e, 5f) -> scene group A (disk: the owner's word on the old scratch;
   2.3 GB free).
+
+## 3 Dec 21:39 UTC: the owner said "Continue"; scene briefs A and B written; ElevenLabs connector needs reconnecting
+- The owner's message (genuine): "Continue". It did not answer the old-scratch deletion: nothing
+  is deleted.
+- ElevenLabs: account_get_usage fails with "This connector requires additional permissions. The
+  user needs to reconnect it from connector settings". Lesson 6 Part B's six lines wait on that
+  (and on the credits). Never retry a generation; only the usage read was tried.
+- Briefs written for the scene builds, to launch once FIX PASS 02 is checked:
+  - $S/briefs/l7-film-scenes-common.md: rules, reading, build, proofs; a 400 MB disk cap a group;
+    the four standing rules left after KIT-HYGIENE.
+  - $S/briefs/l7-film-scenes-A.md: s01 to s04, frame 0 to the `o3` cut at 73.17.
+  - $S/briefs/l7-film-scenes-B.md: s05 to s07, `o3` to the cut at 192.025.
+  - They follow BUILD-GUIDE: one builder a group, two at a time (A and B first). Recheck both
+    against fix pass 02's hand-back before launching.
+- FIX PASS 02 ((builder)) is running.
+  - Call 128 is way (b): the renderer's hop and leap heights are constants, so the pass frames
+    under the scene's lift drop the floor-light slots and the kit draws the renderer's floorLight
+    on the floor.
+  - The queue re-rendered m-blue-s02 (?), m-orange-s02 and m-blue-s12 and finished at 21:38.
+- Disk 2.3 GB free. L6's build used about 4 GB; A and B fit, and C to E need the owner's word on
+  the old scratch.
