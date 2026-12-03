@@ -6812,3 +6812,22 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - RUNNING: scene group A = (builder), scene group B = (builder) (general-purpose, (model) xhigh, background). Each under 400 MB.
 - Next, when each hands back: look at its stills and clips, then a fresh component critic per group (two rounds at most). Groups C to E wait on the owner's word on the old scratch (2.1 GB free now).
 - Owner's look list for L7 grows (call 138 + 141, 143): near-floor step at take-off, hops' height and landing, range bar rows beside the column, leaps' 0.1 s settle.
+
+## 3 Dec 22:43 UTC: ElevenLabs, the voices COPIED into the credits workspace
+- Owner copied the old workspace's voices into the connected workspace (73756a1b...). NEW ids there:
+  - Merc: "Merc V1 Gentle Whimsical D2" = Ivp5Jej5rXt8Jl5NLW1B (copy of B4fBPRmasEsTgd6YlSok)
+  - Tavi: "Tavi - Orange Merc (recreated)" = XYny48LKIm88HHO5LW6u (copy of nIlUZMilnuQseg9riG4H)
+  - Also: "Orange Merc" twice (p2JfZCXWY245UrEylK7q and copy 5JWFPBAHsn32tWq6WIjA), the rejected candidate lflf5T329b8xrnQI1Vjq. 5 of 10 slots.
+- The lesson files reference only B4fB... (262) and nIlUZ... (57): nothing else needs copying.
+- Usage moved 1,103 -> 1,173 between my reads with no call from me (the copy or the web app).
+- Proposed to the owner: one Merc line first (b49, 48 chars), measure it against the D2 refs ($S/spk, merc-refs.txt), then the other five; one take each, eleven_v3, a new flow in this workspace. Waiting on the owner's yes.
+
+## 3 Dec 22:48 UTC: L6's six takes MADE; FINAL RUN (builder) RESUMED for PART B
+- Owner (genuine): "Yes full go on any generation, finish the video, thanks, all is good".
+- Six new calls, eleven_v3, one take each, flow 6dCDMBgOn9xuQpzkQprF (credits workspace), voices Merc Ivp5Jej5rXt8Jl5NLW1B / Tavi XYny48LKIm88HHO5LW6u (the copies). 440 credits.
+- takes/: b48 7.55, b49 4.60, b50 9.33, b51 5.25, b53 3.16, o14 4.05 s. Downloads kept in $S/dl/l6-six-*/.
+- Ledger rows appended (last row per id wins in import.py's ledger read).
+- b49 speaker check ($S/l6-voices/merc-rebuild/b49-copy-check.json): pitch +1.13 st from the refs' median (b47 itself +1.85); the embedding scores do not separate these voices (the rejected candidate scored as high), so they are no verdict.
+- RESUMED the L6 FINAL RUN (builder) by SendMessage for PART B (rerun-six.sh first; no service calls; disk 1.7 GB shared with L7 A and B; stop under ~300 MB).
+- RUNNING: L6 final run (Part B), L7 scene group A (builder), L7 scene group B (builder).
+- Disk is tight. The owner's word on the old web-app scratch (~3.3 GB: polish2, eardrill, dev, audit, earwide, snotices) is still open; asked again.
