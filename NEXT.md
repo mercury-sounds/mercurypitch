@@ -7009,3 +7009,15 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - In flight: fix C-01 (aaad...), E (afb6...), fix D-01 (a954...). That is three.
 - Next: critic C-02 when C's fix hands back; critic D-02 when D's fix hands back. Both are the
   last critic rounds.
+
+## 4 Dec 05:44 UTC: fix C-01 back (165); critic C-02 running
+- Fix C-01 ((builder), done, call 165):
+  - items 1 to 8 are done;
+  - `bands.js` changed, and S3, S9 and S10 were proved again;
+  - the C-to-D cut matches within 9 levels on the current kit.
+  - Its builder waits for the last fix: resume it after C-02 with `briefs/l7-fix-C-02.md`.
+- Critic C-02: (builder) (motion-critic, (model), xhigh), brief
+  `briefs/l7-critic-scenes-C-02.md`. Report: `l7film/review/critic-scenes-C-02/REPORT.md`, saved
+  by the lead if it is returned as text.
+- The root check's one error is in S12 (E's work in progress). E must hand back at 0 errors.
+- In flight: E (afb6...), fix D-01 (a954...), critic C-02 (aef7...). That is three.
