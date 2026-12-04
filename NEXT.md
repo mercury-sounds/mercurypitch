@@ -6932,3 +6932,9 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - The lead checked: ffprobe, ebur128 (same numbers), 19 key frames (one per piece), the contact sheet, and the grey field at 42.0 s (the board's 1k pass into the title, 0.27 s, by design).
 - Sent to the owner: film-final-60.mp4 and film-final-60-contact-6s-small.jpg. For the owner: one watch at 60 fps with sound; the six new takes from 469.24 s (b49 "Free: mercurypitch dot com slash pitch training"); join 15 at 450.0 s; the hosts in 545.9 to 562.1; S12's "+7" at about 483.7 s.
 - Critics started: A-02 (builder) (verification, last) and C-01 (builder) (component). In flight also: group D (builder). B-02 starts when A-02 or C-01 hands back.
+
+## 4 Dec 04:00 UTC: critic A-02 back (call 156); group A's last fix pass started
+- A-02 (a71a..., done): ONE MORE PASS, narrow; 10 of 13 fixed, nothing regressed. Saved verbatim to review/critic-scenes-A-02/REPORT.md. It was A's last critic round (the owner's rule).
+- Call 156: fix items 2 (dim type early in S3 and S4), 3 (bracket rests 60 %, lit to full with a 4 px halo; frame 0 keeps L6's tease) and 4 (S3's outlines about 8 %, feathered wash on "can't", via L.bands options, not the default). Items 1, 5 and 6 stay on the passes' list.
+- Fix A-02: resumed A's fix agent (builder) with `briefs/l7-fix-A-02.md`. After it: group A waits for the owner's look.
+- In flight: group D (a9546...), critic C-01 (afd2...), fix A-02 (ac08...). Next: B-02 when C-01 hands back; then C's fix pass (fresh agent, brief to write from C-01's report).
