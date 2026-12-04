@@ -7061,3 +7061,9 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - The five-hour limit was at allowed_warning at 06:50 and resets at 07:50. The 07:50 check-in
   resumes anything it stopped.
 - In flight: E (afb6...), critic D-02 (a727...).
+
+## 4 Dec 07:51 UTC: five-hour limit hit and reset; worker restart; both agents resumed
+- E (afb6...) and critic D-02 (a727...) stopped on the five-hour limit (reset 07:50). The worker
+  process also restarted: /dev/shm was emptied and background renders were killed.
+- At 07:51 both were resumed with SendMessage and told to restart their own render queues once.
+- In flight: E (afb6...), critic D-02 (a727...).
