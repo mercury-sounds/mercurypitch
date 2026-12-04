@@ -6874,3 +6874,16 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Call 151 decides each. Kit changes in B's fix pass: range.js drift schedule (S12 agrees), marks.js plate feather, bench.js trill rate (at most 9 a second). A's fix pass: folds.js, slice.js. S7's last frame fixed (group C builds on it).
 - Running now: fix passes A-01 (`briefs/l7-fix-A-01.md`) and B-01 (`briefs/l7-fix-B-01.md`), group C build, L6 Part B agent. Group D waits for C or a fix pass to hand back (two to three builders on the machine at once; weekly usage at warning).
 - OWNER'S LOOK LIST (L7) gains: Merc's `listen` pose holding one eye shut 2-3 s (series-wide, L6 too).
+
+## 4 Dec 00:25 UTC: container restart at about 00:24; all four agents resumed
+- The restart killed every process. The disk and scratchpad survived; /dev/shm was emptied.
+- Where things stood:
+  - L6 run-B2 finished 23:55. Its whole-project verify exited 1: 1 problem, m-orange-s13 "4 identical frames in a row". The agent's partB-root view and its sheet are fine.
+  - L6 run-checks-B: s12 and s13 done; s14's clip was in flight.
+  - L6 render-pieces: pieces 0 to 3 of 19 done (about 5 min each), piece 4 in flight.
+- Resumed by message, each to carry on from its notes, restart its own jobs once, and render whole anything cut off:
+  - L6 (builder) (render-pieces, then checks s14, then B4 and B5; it also reports on the s13 still);
+  - L7 group C (builder);
+  - fix A-01 (builder);
+  - fix B-01 (builder).
+- My waiter bnii94pu3 is gone and not needed.
