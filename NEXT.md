@@ -7021,3 +7021,19 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   by the lead if it is returned as text.
 - The root check's one error is in S12 (E's work in progress). E must hand back at 0 errors.
 - In flight: E (afb6...), fix D-01 (a954...), critic C-02 (aef7...). That is three.
+
+## 4 Dec 06:00 UTC: critic C-02 back (166); C's last fix running
+- Critic C-02 (aef7..., done): ONE MORE PASS. The report was saved verbatim to
+  `l7film/review/critic-scenes-C-02/REPORT.md`.
+- Call 166:
+  1. the blink at 260.02;
+  2. 9j's overlap shading replaced by one chrome line at D4 across all six bands, leaving before
+     307.5, with FACTS 41's note updated;
+  3. the step-out crossings;
+  4. drafts rendered after the last edit.
+  - The frame fill goes to the owner's list.
+- C's builder (builder) was resumed with `briefs/l7-fix-C-02.md` (the last fix; no
+  critic follows).
+- D's fix (a954...) was told to stop drawing the bands' overlaps in S10, so the C-to-D cut still
+  matches. C proves the cut at the end.
+- In flight: E (afb6...), fix D-01 (a954...), last fix C (aaad...). That is three.
