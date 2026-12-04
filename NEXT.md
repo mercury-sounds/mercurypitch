@@ -7092,3 +7092,24 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   item gains the feel block's empty lower 40 %.
 - D's builder a954... resumed for the last fix: briefs/l7-fix-D-02.md. No critic follows.
 - In flight: D's builder (a954..., last fix), critic E-01 (ada4...). E's builder afb6... is idle.
+
+## 4 Dec 08:29 UTC: D done (call 171); critic E-01 back (ONE MORE PASS, call 172); E's fix pass 01 started
+- D's last fix (a954...) is back and accepted: call 171. Group D is done. Retire a954...
+- Critic E-01 (ada4...) is done: ONE MORE PASS. Its report is saved verbatim at
+  P/review/critic-scenes-E-01/REPORT.md. Retire ada4...
+- Call 172 (backups $S/l7-LEAD-ANSWERS-pre171.md) is E's work list:
+  1. the wrapping light runs (E's local pathRun/outlineRun);
+  2. the 12h rest card as the lead subject, moving to its place at 501.25;
+  3. the two dips (451.85-452.45, 529.95-530.85);
+  4. determinism at 528.70-530.35;
+  5. the 520 px bar kept (the proposal goes to the owner's list);
+  6. Q2's answer on screen;
+  7. the hook's figures in Outfit;
+  8. small items;
+  9. call 169's board items.
+- The owner's list gains: frame fill for E (the slice at insert size, S12's 79 s wide), the 520 px
+  bar proposal (9e + 12e), the practise card's 30 px notes on a phone.
+- The passes' list gains: the final host passes at 60 fps.
+- E's builder (afb6...) resumed for fix pass 01: briefs/l7-fix-E-01.md.
+- In flight: E's builder (afb6...). Next: critic E-02 (verification, the last), then E's last
+  fix, then the kit pass.
