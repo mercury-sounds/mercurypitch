@@ -7160,3 +7160,23 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - E's builder (afb6...) resumed for the last fix: briefs/l7-fix-E-02.md. No critic follows.
 - In flight: E's builder (afb6..., last fix). Next: the kit pass (briefs/l7-kit-pass.md) when
   E hands back. The voices wait on the owner's yes (asked at 09:51).
+
+## 4 Dec 11:33 UTC: group E done (call 175); the kit pass is running
+- E's builder (afb6...) handed back its last fix (call 174, items 1 to 5). Call 175 accepts it
+  (backup $S/l7-LEAD-ANSWERS-pre175.md). Group E is done, so all five groups are done.
+  - Checked: each draft is newer than its scene and carries aac at 48 kHz. No kit file and no
+    other group's scene changed. `lab/s12-recap/seek-order-fix02.txt` lists 46 cases at 0 px.
+  - Group E uses about 97 MB: s12 71, s13 15, s14 9.4, $S/e-jobs 1.9.
+  - E's builder afb6... is RETIRED. Never resume it.
+- briefs/l7-kit-pass.md gained call 175 (backup briefs/l7-kit-pass.pre175.md):
+  - it reads calls 172 to 175;
+  - E's seek mechanism applies to the cards and `L.typeLayer`;
+  - seek order is tested inside moves (direct, then after t - 0.1 and t - 1/60), and the kit's
+    `floatStage.place` is checked;
+  - E's new builds, its proof tools and clearance.mjs's two blind spots go to KIT-HYGIENE.
+- The kit pass is running: agent (builder) (general-purpose, (model), xhigh, background).
+  It keeps P/KIT-PASS.md current. If a limit or a restart stops it, resume that agent with
+  SendMessage. Never launch a second one.
+- Next, when the kit pass hands back: check its regression comparison and its checks. Then the
+  final voices, but only on the owner's yes (asked at 09:51). Then the final run with the passes,
+  then the assembly.
