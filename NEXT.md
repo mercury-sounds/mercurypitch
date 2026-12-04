@@ -6981,3 +6981,16 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - D, then critic D-01, a fix, D-02 and D's last fix;
   - E, then critic E-01, a fix, E-02 and E's last fix.
   - Then the kit pass, the passes, the final voices, and the assembly for the owner's look.
+
+## 4 Dec 05:23 UTC: group D back (163); critic D-01 running
+- Group D's builder (builder) handed back (call 163). It waits for the fix pass: resume it
+  then with `briefs/l7-fix-D-01.md`, not before.
+- Critic D-01: (builder) (motion-critic, (model), xhigh), brief
+  `briefs/l7-critic-scenes-D-01.md`. Report: `l7film/review/critic-scenes-D-01/REPORT.md`, saved
+  by the lead if the critic returns it as text.
+- The critics' common brief gains four standing rules (20 words, card arrival, no dips, lights
+  seen). Backup: `tmp/l7-critic-common.pre163.md`.
+- Group C's fix (aaad...) was told to prove the C-to-D cut on current frames (S9's last frame
+  against S10's frame 0 on the same kit) and to report any band-parameter difference without
+  editing s10.
+- In flight: fix C-01 (aaad...), E (afb6...), critic D-01 (a25d...). That is three, the cap.
