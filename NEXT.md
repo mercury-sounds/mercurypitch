@@ -6887,3 +6887,14 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - fix A-01 (builder);
   - fix B-01 (builder).
 - My waiter bnii94pu3 is gone and not needed.
+
+## 4 Dec 01:24 UTC: L7 fix A-01 back, all of call 150 done; call 152; a small follow-up
+- Results: folds 6 then 9 Hz with no beat; S2 frames 0-6 have no note; S3 outlines are open bands; beads whole over the gold frame; tune lines lit to 70 %; count in 9 steps; zone words on "octaves" and "semitones"; lean before the exit; band close. Checks: clearance 0, seek order 0 px, check 0 errors, tags 0 stale. Group size 41 MB.
+- Item 6 (faces at the S2-S3 cut) is the pass's own celebrate-to-talk change: on the PASSES LIST.
+- Call 152 answers its 4 questions. Follow-up sent to (builder): S1 bracket and "2 octaves" light on "voice type,"; the S2 chimes on the notes' landings (board row).
+- Then critic A-02 (verification, the last round), then the owner's look.
+- Group D waits until Lesson 6's film is delivered (weekly usage at warning; L6 first).
+
+## 4 Dec 01:57 UTC: A's follow-up back (call 153); critic A-02 brief ready, held for L6's delivery
+- S1 light on "voice type," (from 8.105, peak on "type,"), still stretch 2.69 s -> 0.20 s; S1 holds 1.0 s / 30 s; chimes on landings in the board.
+- `briefs/l7-critic-scenes-A-02.md` written (verification, last round). Start it, and group D, once Lesson 6's film is delivered.
