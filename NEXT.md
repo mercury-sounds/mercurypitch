@@ -7067,3 +7067,15 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   process also restarted: /dev/shm was emptied and background renders were killed.
 - At 07:51 both were resumed with SendMessage and told to restart their own render queues once.
 - In flight: E (afb6...), critic D-02 (a727...).
+
+## 4 Dec 07:58 UTC: E's build back (call 169); critic E-01 launched
+- E's builder (afb6...) handed back: s12, s13, s14 built; every check 0 failures; drafts and
+  clips newer than the scenes, with sound (lead checked). Call 169 answers its 11 questions
+  (backup $S/l7-LEAD-ANSWERS-pre169.md). Kit pass list gains settle(), pathRun/outlineRun, the
+  lockup's gradient tspan for the contrast check, and E's other local builds to consider.
+- E's fix pass must also: board the six unboarded chrome runs (call 169 q10); bring
+  STORYBOARD's history row 58 (3) to 475.15 (q5). D's last fix confirms E's 11n edits (q4).
+- Critic E-01 (component) launched: ada4... (motion-critic, (model), xhigh). Brief
+  briefs/l7-critic-scenes-E-01.md; report P/review/critic-scenes-E-01/REPORT.md.
+- In flight: critic D-02 (a727...), critic E-01 (ada4...). E's builder afb6... is idle; resume it
+  for E's fix pass after E-01.
