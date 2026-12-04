@@ -6945,3 +6945,10 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Group D's builder told four lessons (card arrival, no dips, visible lights, fractional type under moves).
 - Critic B-02 started: (builder) (verification, last).
 - In flight: D (a9546...), fix A-02 (ac08...), B-02 (ae9c...). Kit pass list gains L.typeLayer (fractional while moving, whole at rest).
+
+## 4 Dec 04:22 UTC: critic B-02 back (call 158); group B's last fix pass started
+- B-02 (ae9c..., done): ONE MORE PASS; 7 of 10 fixed. Saved verbatim to review/critic-scenes-B-02/REPORT.md. It was B's last critic round.
+- Call 158: cards' arrival (every group now: labels hide over 0.10 s from the cut, card alpha from cut + 0.15, crossing ink to 0); holds by the critic's numbers; 6k blink; L.PLATE 80 % / feather 12 (kit); S7 stack gaps even; debris. For the owner: the locked-off wides and 7c/7d framing; Merc's ride; the siren zoom; the field 77.5-80.4.
+- Fix B-02: resumed B's fix agent (builder) with `briefs/l7-fix-B-02.md`.
+- In flight: D (a9546...), fix A-02 (ac08..., waiting on its renders), fix B-02 (ad32...). C's fix pass (resume aaad... with `briefs/l7-fix-C-01.md`) starts when fix A-02 hands back.
+- For group E's brief (later): the card arrival rule; no dips; visible lights; fractional type under moves; drafts with sound.
