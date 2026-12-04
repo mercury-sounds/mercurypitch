@@ -7079,3 +7079,16 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   briefs/l7-critic-scenes-E-01.md; report P/review/critic-scenes-E-01/REPORT.md.
 - In flight: critic D-02 (a727...), critic E-01 (ada4...). E's builder afb6... is idle; resume it
   for E's fix pass after E-01.
+
+## 4 Dec 08:05 UTC: critic D-02 back (SHIP, three small items); D's last fix started (call 170)
+- Critic D-02 (a727...) is done: SHIP. Its report is saved verbatim at
+  P/review/critic-scenes-D-02/REPORT.md. Retire a727...
+- Call 170 (backup $S/l7-LEAD-ANSWERS-pre170.md):
+  - A: the amber light on Merc's hill at 318.74 goes (cover on the card's rings if a hold appears);
+  - B: Tenor and Alto hide whole 308.03 to 308.13;
+  - C: the guide's light at 354.59 goes unless a hold appears;
+  - confirm E's 11n edits; fresh drafts.
+- The passes' list gains Tavi's first look (on the fill, both eyes open). The owner's frame-fill
+  item gains the feel block's empty lower 40 %.
+- D's builder a954... resumed for the last fix: briefs/l7-fix-D-02.md. No critic follows.
+- In flight: D's builder (a954..., last fix), critic E-01 (ada4...). E's builder afb6... is idle.
