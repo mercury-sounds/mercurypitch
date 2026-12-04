@@ -6914,3 +6914,21 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Per the check-in's step 3, the two agents stopped by the 5-hour limit were resumed by SendMessage at 02:53: fix B-01 (ad32...) and group C (aaad...). This replaces the earlier note that held them until L6's hand-back. Both were told about the restart, that L6's finish shares the heavy slots, and to work lean.
 - L6: finish-film.sh (B4) running since 02:51 (pid 215); the agent waits on it.
 - Disk 5.6 GB free: no cleanup needed. No PR open.
+
+## 4 Dec 02:56 UTC: group C handed back (call 154); critic C-01 brief ready
+- C built and proven (S8, S9): clearance 0, contrast all pass, check 0/0, clock-lint silent, merc-tags 0 stale; group 93 MB. Holds per 30 s: S8 2.5, S9 2.8 (fix pass after the critic).
+- Call 154: open questions settled; kit pass list gains (first) the chapter card's seek order (drop `will-change`; no render chunk may start inside a card until then) and the step-out fade-in into L.bands.
+- `briefs/l7-critic-scenes-C-01.md` written. Order from here: L6 delivered -> critics A-02 and C-01 together; group D's builder when fix B-01 hands back (at most three film agents at once). Group C's builder (aaad...) is done; its fix pass after C-01 is a fresh fix agent with its own brief, as for A and B.
+- Notes pushed 17e76516e (the check-in entry).
+
+## 4 Dec 03:07 UTC: fix B-01 back and accepted (call 155); group D started; critic B-02 brief ready
+- Fix B-01 (ad32...) done: every item of 147 and 151 proven. Kit changes kept: range.js (drift schedule, LAG foot 0.5), bench.js (trill 7.5/s), marks.js (L.PLATE.feather 7). Kit pass list gains chart.js MARKS.turn's place.
+- Group D's builder started: agent (builder) ((model), xhigh), brief `briefs/l7-film-scenes-D.md`.
+- Briefs ready: critic A-02, critic C-01 (start both once L6 is delivered), critic B-02 (start when A-02 or C-01 hands back). At most three film agents at once.
+- In flight: L6 agent a9fd... (B4 finish-film running, then B5); group D a9546... .
+
+## 4 Dec 03:45 UTC: LESSON 6 FINAL DELIVERED; critics A-02 and C-01 started
+- L6 agent (a9fd...) handed back and is done: renders/film-final-60.mp4 (562.117 s, 1080p60, 33,727 frames, 182 MB) and -music-only.mp4; holds 0.7 s/30 s (longest 0.4); -16.0 LUFS, LRA 5.1, TP -2.7; 18 joins with no repeated or skipped frame; sync 117/117 within 33 ms; 13 cuts clean; DELIVERY.md and LEDGER.md written; pieces deleted (337 MB). Disk 4.7 GB free.
+- The lead checked: ffprobe, ebur128 (same numbers), 19 key frames (one per piece), the contact sheet, and the grey field at 42.0 s (the board's 1k pass into the title, 0.27 s, by design).
+- Sent to the owner: film-final-60.mp4 and film-final-60-contact-6s-small.jpg. For the owner: one watch at 60 fps with sound; the six new takes from 469.24 s (b49 "Free: mercurypitch dot com slash pitch training"); join 15 at 450.0 s; the hosts in 545.9 to 562.1; S12's "+7" at about 483.7 s.
+- Critics started: A-02 (builder) (verification, last) and C-01 (builder) (component). In flight also: group D (builder). B-02 starts when A-02 or C-01 hands back.
