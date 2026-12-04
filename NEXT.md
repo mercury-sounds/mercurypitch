@@ -6960,3 +6960,24 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Fix C-01: resumed C's builder (builder) with `briefs/l7-fix-C-01.md`.
 - In flight: D (a9546...), fix B-02 (ad32...), fix C-01 (aaad...).
 - Call 160: the S7 stack gaps stay (R.WORDS is the kit's and crosses the B-to-C cut); on the owner's list.
+
+## 4 Dec 05:09 UTC: fix B-02 accepted (161); group E started (162)
+- Fix B-02 ((builder), done, call 161):
+  - all of call 158 is done, and the S7 stack is left as call 160 says;
+  - `L.PLATE` is now 80 % with a 12 px feather;
+  - the drafts carry sound.
+- Group B is done until the kit pass and the passes, then the owner's look. Do not resume ad32...
+  for new work: the kit pass takes the leftovers.
+- The kit pass list gains (161):
+  - S6's nose arrow and S5's hill lights raised;
+  - the chapter cards: take what crosses the title's ink to 0, the same way on every card, with
+    the `will-change` fix.
+- Group C's fix (aaad...) was told of the plate change, in case S8 takes plates.
+- Group E started: builder (builder) ((model), xhigh), brief `briefs/l7-film-scenes-E.md`.
+  - Call 162 sets 12e: the strokes under the bar go first, then the bar from 475.15, with no dip.
+- In flight: D (a9546...), fix C-01 (aaad...), E (afb6...). That is three, the cap.
+- Next hand-backs:
+  - C's fix, then critic C-02 (verification, last) in C's slot, then C's last fix;
+  - D, then critic D-01, a fix, D-02 and D's last fix;
+  - E, then critic E-01, a fix, E-02 and E's last fix.
+  - Then the kit pass, the passes, the final voices, and the assembly for the owner's look.
