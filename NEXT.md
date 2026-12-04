@@ -7037,3 +7037,13 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - D's fix (a954...) was told to stop drawing the bands' overlaps in S10, so the C-to-D cut still
   matches. C proves the cut at the end.
 - In flight: E (afb6...), fix D-01 (a954...), last fix C (aaad...). That is three.
+
+## 4 Dec 06:31 UTC: group C done (167)
+- C's last fix ((builder), done, call 167): accepted. Group C waits for the kit pass, the
+  passes and the owner's look. Do not resume aaad... for new work.
+- Groups A, B and C are done. In flight: E (afb6...) and fix D-01 (a954...).
+- Next:
+  - critic D-02 (verification, last) when D's fix hands back, then D's last fix;
+  - critic E-01 when E hands back, then E's fix, E-02, and E's last fix.
+  - Then the kit pass, starting only when D and E have finished, because it changes the kit
+    under them.
