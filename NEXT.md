@@ -6938,3 +6938,10 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Call 156: fix items 2 (dim type early in S3 and S4), 3 (bracket rests 60 %, lit to full with a 4 px halo; frame 0 keeps L6's tease) and 4 (S3's outlines about 8 %, feathered wash on "can't", via L.bands options, not the default). Items 1, 5 and 6 stay on the passes' list.
 - Fix A-02: resumed A's fix agent (builder) with `briefs/l7-fix-A-02.md`. After it: group A waits for the owner's look.
 - In flight: group D (a9546...), critic C-01 (afd2...), fix A-02 (ac08...). Next: B-02 when C-01 hands back; then C's fix pass (fresh agent, brief to write from C-01's report).
+
+## 4 Dec 04:04 UTC: critic C-01 back (call 157); critic B-02 started; D told the lessons
+- C-01 (afd2..., done): ONE MORE PASS. Saved verbatim to review/critic-scenes-C-01/REPORT.md. Call 157: fix items 1-8 (dips, card arrivals, 9j bands in L.bands, holds sweep, "same range" bracket, weak lights, fractional type under the zoom, small ones). Wink at 240: the owner's call.
+- `briefs/l7-fix-C-01.md` written: a resume of C's builder (builder), allowed `bands.js` (re-prove S3's outline stills after). START IT WHEN FIX A-02 (ac08...) HANDS BACK.
+- Group D's builder told four lessons (card arrival, no dips, visible lights, fractional type under moves).
+- Critic B-02 started: (builder) (verification, last).
+- In flight: D (a9546...), fix A-02 (ac08...), B-02 (ae9c...). Kit pass list gains L.typeLayer (fractional while moving, whole at rest).
