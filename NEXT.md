@@ -6898,3 +6898,19 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 ## 4 Dec 01:57 UTC: A's follow-up back (call 153); critic A-02 brief ready, held for L6's delivery
 - S1 light on "voice type," (from 8.105, peak on "type,"), still stretch 2.69 s -> 0.20 s; S1 holds 1.0 s / 30 s; chimes on landings in the board.
 - `briefs/l7-critic-scenes-A-02.md` written (verification, last round). Start it, and group D, once Lesson 6's film is delivered.
+
+## 4 Dec 02:01 UTC: L6 render at piece 17 of 19; group D's brief written
+- L6 agent stopped at 00:49 with no live wait; the lead waits on `render-pieces.lock` (background task) and resumes it for B4 and B5 when the render ends.
+- `briefs/l7-film-scenes-D.md` written (s10-sing, s11-your-turn, 308.03 to 451.36, 10 points). Start D, and critic A-02, once Lesson 6's film is delivered.
+- Notes pushed a8d226cb4.
+
+## 4 Dec 02:51 UTC: L6 render done; 5-hour limit hit; container restarted; L6 agent resumed alone
+- render-pieces.sh: "all 19 pieces rendered" 02:06:21 (19 files, no .tmp).
+- ~02:07: the 5-hour usage limit stopped all three agents (L6 a9fd..., fix B-01 ad32..., group C aaad...); reset 02:50. Container restarted 02:50 (nothing running, /dev/shm empty).
+- 02:51: L6 agent resumed by SendMessage for B4 (finish-film.sh) and B5, with the hand-back list. Fix B-01 and group C stay paused until L6 hands back (usage), then resume each by SendMessage (never a new agent; each restarts its own jobs). B-01 was mid-way through viewing S6 stills (its s05 60 fps render may have been cut by the restart); C was placing holds against speech.
+
+## 4 Dec 02:52 UTC: check-in (02:50 trigger)
+- Rate limit: seven_day allowed_warning (reset 10 Dec 01:00): spend lean.
+- Per the check-in's step 3, the two agents stopped by the 5-hour limit were resumed by SendMessage at 02:53: fix B-01 (ad32...) and group C (aaad...). This replaces the earlier note that held them until L6's hand-back. Both were told about the restart, that L6's finish shares the heavy slots, and to work lean.
+- L6: finish-film.sh (B4) running since 02:51 (pid 215); the agent waits on it.
+- Disk 5.6 GB free: no cleanup needed. No PR open.
