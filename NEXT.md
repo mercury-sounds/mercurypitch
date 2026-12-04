@@ -7113,3 +7113,20 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - E's builder (afb6...) resumed for fix pass 01: briefs/l7-fix-E-01.md.
 - In flight: E's builder (afb6...). Next: critic E-02 (verification, the last), then E's last
   fix, then the kit pass.
+
+## 4 Dec 09:47 UTC: E's fix pass 01 back (call 173); critic E-02 (the last) launched
+- E's builder (afb6...) handed back fix pass 01. Drafts are newer than the scenes, with sound.
+  Call 173 (backup $S/l7-LEAD-ANSWERS-pre173.md):
+  - the 40 % rule counts luma above 40, hosts masked, and at a handover's midpoint something
+    outside the hosts reads at 3:1 (about luma 95). The critics' common brief now says so.
+  - For the LAST FIX:
+    - the kicker's landing overlaps the noticing line's leave (half in by 451.70);
+    - the cards' drift goes (whole-pixel stepping); a hold inside a line gets a chrome run.
+  - The kit list gains E's finding that composited layers raster with seek history (weigh it
+    before card will-change), and pass/passOf (replacing pathRun/outlineRun).
+- Critic E-02 (verification, the last) launched: ab6a... (motion-critic, (model), xhigh). Brief
+  briefs/l7-critic-scenes-E-02.md; report P/review/critic-scenes-E-02/REPORT.md.
+- In flight: critic E-02 (ab6a...). E's builder afb6... is idle; resume it for the last fix
+  (call 173's two items + E-02's items) with a brief briefs/l7-fix-E-02.md.
+- Next after E: the kit pass (list: calls 148, 161, 163, 164, 166, 168, 169, 172, 173), then the
+  passes, the final voices, and the L7 draft's assembly.
