@@ -7047,3 +7047,17 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - critic E-01 when E hands back, then E's fix, E-02, and E's last fix.
   - Then the kit pass, starting only when D and E have finished, because it changes the kit
     under them.
+
+## 4 Dec 07:21 UTC: D's fix back (168); critic D-02 running
+- Fix D-01 ((builder), done, call 168): items 1 to 11 are done, and S10 no longer draws
+  the overlaps. Its builder waits for the last fix: resume it after D-02 with
+  `briefs/l7-fix-D-02.md`.
+- S11's full draft (06:31) is older than its scene (07:11). Only the feel light changed after it,
+  and `clip-68.90.mp4` covers that window. The critic tests the claim.
+- The kit pass list gains: the bokeh disc `L.ROOM.BOKEH[19]` (S8 to S11), `L.plate`'s feather
+  made deterministic, and D's local builds to consider.
+- Critic D-02: (builder) (motion-critic, (model), xhigh), brief
+  `briefs/l7-critic-scenes-D-02.md`.
+- The five-hour limit was at allowed_warning at 06:50 and resets at 07:50. The 07:50 check-in
+  resumes anything it stopped.
+- In flight: E (afb6...), critic D-02 (a727...).
