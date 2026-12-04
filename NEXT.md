@@ -6994,3 +6994,18 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   against S10's frame 0 on the same kit) and to report any band-parameter difference without
   editing s10.
 - In flight: fix C-01 (aaad...), E (afb6...), critic D-01 (a25d...). That is three, the cap.
+
+## 4 Dec 05:42 UTC: critic D-01 back (164); D's fix pass running
+- Critic D-01 (a25d..., done): ONE MORE PASS, 12 items. The report was saved verbatim to
+  `l7film/review/critic-scenes-D-01/REPORT.md`.
+- Call 164:
+  - fix items 1 to 11 (exits under the pull, no amber lights off the board, the card's knockout,
+    the guide drawn under the card, the feel light and block, the answer under its question, the
+    tag's plate, the head's shrink, the bokeh, the board);
+  - Tavi's looks go to the passes' list;
+  - the frame fill goes to the owner's list.
+- D's builder (builder) was resumed with `briefs/l7-fix-D-01.md`.
+- Group E was sent three lessons (amber, answer under question, outline leaves with its last line).
+- In flight: fix C-01 (aaad...), E (afb6...), fix D-01 (a954...). That is three.
+- Next: critic C-02 when C's fix hands back; critic D-02 when D's fix hands back. Both are the
+  last critic rounds.
