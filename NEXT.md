@@ -7144,3 +7144,19 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - write briefs/l7-voices-generate.md from l6-voices-generate.md (flow id, the copied voices,
     79 lines, 5,607 credits);
   - after the generation, write briefs/l7-voices-import.md from l6's.
+
+## 4 Dec 10:14 UTC: critic E-02 back (ONE MORE PASS, call 174); E's last fix started
+- Critic E-02 (ab6a...) is done: ONE MORE PASS. Its report is saved verbatim at
+  P/review/critic-scenes-E-02/REPORT.md. Retire ab6a...
+- Call 174 (backup $S/l7-LEAD-ANSWERS-pre174.md) is E's last-fix list:
+  1. seek order on every rising type leave (E's `rise`), 0 px;
+  2. the hook's "of1" spacing;
+  3. no grid line through the practise card's type above 20 % (530.14-530.21), the glyph fading
+     with its type;
+  4. the kicker lands on "Quick" (451.83), overlapping the noticing line's leave, with luma 95 or
+     more outside the hosts on every frame from 451.36 to 453.0;
+  5. the cards' drift goes (call 173).
+- The owner's list gains whether the ink-2 to ink step (186 to 236) shows on a phone.
+- E's builder (afb6...) resumed for the last fix: briefs/l7-fix-E-02.md. No critic follows.
+- In flight: E's builder (afb6..., last fix). Next: the kit pass (briefs/l7-kit-pass.md) when
+  E hands back. The voices wait on the owner's yes (asked at 09:51).
