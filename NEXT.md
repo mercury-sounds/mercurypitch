@@ -7130,3 +7130,17 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   (call 173's two items + E-02's items) with a brief briefs/l7-fix-E-02.md.
 - Next after E: the kit pass (list: calls 148, 161, 163, 164, 166, 168, 169, 172, 173), then the
   passes, the final voices, and the L7 draft's assembly.
+
+## 4 Dec 09:51 UTC: kit pass brief drafted; L7 voice batch ready; owner ASKED about L7's voices
+- briefs/l7-kit-pass.md is written (modelled on l6-kit-pass.md). Launch it only after E's last
+  fix hands back, since it changes the kit under the scenes. It is general-purpose, (model), xhigh.
+- l7film/voice-takes/ holds batch.json (79 lines: Merc 58, 4,797 chars; Tavi 21, 810 chars;
+  5,607 in all) with the copied voices, an empty ledger.jsonl and an empty takes/. Merc's voice is
+  Ivp5Jej5rXt8Jl5NLW1B and Tavi's is XYny48LKIm88HHO5LW6u.
+- The owner's "full go on any generation" (3 Dec) was said in L6's context, so L7's final voices
+  were ASKED for explicitly. Do not generate until the owner says yes.
+- On a yes:
+  - create a flow "Find Your Pitch, Lesson 7 final voices" in the credits workspace;
+  - write briefs/l7-voices-generate.md from l6-voices-generate.md (flow id, the copied voices,
+    79 lines, 5,607 credits);
+  - after the generation, write briefs/l7-voices-import.md from l6's.
