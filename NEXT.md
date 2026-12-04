@@ -6952,3 +6952,11 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Fix B-02: resumed B's fix agent (builder) with `briefs/l7-fix-B-02.md`.
 - In flight: D (a9546...), fix A-02 (ac08..., waiting on its renders), fix B-02 (ad32...). C's fix pass (resume aaad... with `briefs/l7-fix-C-01.md`) starts when fix A-02 hands back.
 - For group E's brief (later): the card arrival rule; no dips; visible lights; fractional type under moves; drafts with sound.
+
+## 4 Dec 04:31 UTC: fix A-02 back and accepted (call 159); group C's fix pass started
+- Fix A-02 (ac08..., done): bracket rests 130, lit 235-241 with a halo; S3 two labels dim (third lit on "voice": the 20-word rule stands); S4 question dim then lit; S3 outlines 8 % with a feathered wash; frame 0 unchanged. Group A: 38 MB.
+- Kit pass list gains the scene edit S4 `QAT[0] = HIGHER` ("A higher note:" lights on "higher", 64.02), re-proved there. Sparkles: host passes (passes' list).
+- Group A done until the kit pass and the passes, then the owner's look.
+- Fix C-01: resumed C's builder (builder) with `briefs/l7-fix-C-01.md`.
+- In flight: D (a9546...), fix B-02 (ad32...), fix C-01 (aaad...).
+- Call 160: the S7 stack gaps stay (R.WORDS is the kit's and crosses the B-to-C cut); on the owner's list.
