@@ -9,6 +9,58 @@ The short, user-facing summary rendered in the app's Changelog modal lives in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.36] - 2026-12-08
+
+3 commits since `v0.9.35` (d6394254e) before these notes, from three PRs
+merged after the tag: #1497 (rebase-merged, one commit), #1498 and #1499
+(squash-merged). No database migration: `karaoke_scored` is a new value in
+`userActivity.kind`, a free `TEXT` column. No feature switch changes. The
+about.mercurypitch.com privacy notice that names the lesson pages' records
+went out first, as `mp-v0.1.36` (disjoint-colliders #283).
+
+### Cloud separation by default while the account holds credits (#1498)
+
+- `src/stores/uvr-store.ts`: a saved choice
+  (`pitchperfect_uvr-processing-mode`) still wins. Without one,
+  `watchDefaultMode` sets the default from
+  `fetchBillingMe().creditBalance > 0` on sign-in, sign-out, an account switch
+  and every `balanceVersion` bump, and
+  ignores a late answer for an account that has gone. An unreadable balance
+  reads as no credits, so the default stays Local.
+- `uvrProcessingModeKnown` gates the work that belongs to one mode: the
+  on-device model pre-init in `UvrPanel` and Night's automatic separation
+  (`NightAudioChoices`), which waits for the default before it runs.
+- Settings gains `Automatic` (`clearUvrProcessingMode`), and signing out now
+  forgets a saved `server` instead of writing `local`, so the mode follows the
+  account again after the next sign-in.
+- Prompted by the 3 Dec 2026 user audit: with Local preselected and labelled
+  free, 12 of 296 sign-up gift holders had spent a credit.
+
+### Scored karaoke runs and anonymous lesson views (#1499)
+
+- `StemMixer` writes one `karaoke_scored` userActivity row per judged run
+  (`refId` the session id, `meta` accuracy and grade). Singing wrote no
+  `sessionRecords` row, so a karaoke-only day counted as inactive in every
+  return count. Progress lists the runs under "Karaoke runs scored".
+- The lesson pages send one `lesson_view` per load (lesson, visit 1 to 3 as
+  counted in the `fyp-views` key, consent), after `load` and an idle callback,
+  only in a build with an API base and on a page the site worker served.
+- db-worker: `lessonEventInBounds` and `LESSON_VIEW_BOUNDS` give a view the
+  same path as an answer: the lesson events' own Cloudflare limiter, the
+  consent-region gate, a day-only `createdAt` and a random negative rowid.
+  `LESSON_EVENT_REFUSALS` keeps `handleMirrorEvent` under the
+  cognitive-complexity ratchet.
+- MASTER-PLAN section 9 names `lesson_view` and the `fyp-views` key.
+
+### Dev deploys skip stale main pushes (#1497)
+
+- `build.yml`, `deploy-db.yml` and `deploy-jam.yml` gain a `dev-freshness`
+  step: when `HEAD` is behind `git ls-remote origin refs/heads/main` (an
+  out-of-order push event, or a newer merge during the build), the dev deploy,
+  dev migrations and the dev Turnstile check are skipped instead of rolling
+  dev back. Release tags, manual dispatches and previews are unchanged.
+  `scripts/ci-tiers.test.mjs` covers the gating.
+
 ## [0.9.35] - 2026-12-02
 
 22 commits since `v0.9.34` (a339e96f4) before these notes, from five PRs
