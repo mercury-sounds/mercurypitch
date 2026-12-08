@@ -5,6 +5,25 @@ app, so every entry is one to three short sentences a stranger can follow — no
 PR numbers, no file names, no rationale. The full engineering history, at
 whatever length it needs, is in [`dev-changelog.md`](./dev-changelog.md).
 
+## [0.9.36] - 2026-12-08
+
+Your sign-up credits go to work: while your account holds credits, songs split
+on our cloud GPUs, and every scored karaoke run shows on Progress.
+
+### Changed
+
+- **Songs split in the cloud while you have credits.** Signed in with credits,
+  the sign-up gift included, a song now separates on our cloud GPUs instead of
+  this device. Out of credits or signed out, it splits on this device.
+- **Separation has an Automatic choice.** It is the new default in Settings,
+  Karaoke tab, and it follows your credits. Picking this device or the cloud
+  yourself, there or beside a song, still wins.
+- **Karaoke runs show on Progress.** A run sung with the mic on and scored now
+  counts under Karaoke runs scored.
+- **Lesson pages count their visits.** Opening a lesson sends one anonymous
+  visit count, under the same consent rules as the quiz answers. The privacy
+  notice lists what is kept.
+
 ## [0.9.35] - 2026-12-02
 
 Account security, song storage, and cloud separation recovery are tighter across
