@@ -100,30 +100,120 @@ export function installCiBrowser(
         'APT::Update::Error-Mode "any";\n' +
         archives,
     )
+    const fromFolder =
+      aptArchives !== '' &&
+      installFromArchives(run, { aptArchives, directory, cli, browser })
     // Set APT_CONFIG after sudo: sudo may discard a caller's environment.
     // Only dependency installation runs as root; browser cache stays user-owned.
-    checkedRun(run, 'sudo', [
-      '-n',
-      // Root-owned timeout terminates the whole dependency process group,
-      // including apt descendants; timing out the outer sudo is insufficient.
-      // Ten minutes, and no retry: on 18 Nov 2026 a slow mirror needed more
-      // than five for Chromium's 32.1 MB. Past ten, wait for the mirror.
-      '/usr/bin/timeout',
-      '--signal=TERM',
-      '--kill-after=15s',
-      '600s',
-      'env',
-      `APT_CONFIG=${config}`,
-      process.execPath,
-      cli,
-      'install-deps',
-      browser,
-    ])
+    if (!fromFolder) {
+      checkedRun(run, 'sudo', [
+        '-n',
+        // Root-owned timeout terminates the whole dependency process group,
+        // including apt descendants; timing out the outer sudo is insufficient.
+        // Ten minutes, and no retry: on 18 Nov 2026 a slow mirror needed more
+        // than five for Chromium's 32.1 MB. Past ten, wait for the mirror.
+        '/usr/bin/timeout',
+        '--signal=TERM',
+        '--kill-after=15s',
+        '600s',
+        'env',
+        `APT_CONFIG=${config}`,
+        process.execPath,
+        cli,
+        'install-deps',
+        browser,
+      ])
+    }
     if (aptArchives !== '') pruneArchives(run, aptArchives)
     checkedRun(run, process.execPath, [cli, 'install', browser])
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
+}
+
+// A restored folder holds the packages an earlier run installed: usually all
+// the browser needs. Playwright's install-deps cannot use them alone, because
+// it runs apt-get update first and that fetches every package list again (the
+// sources above get a new path each run, so no list is ever current). On
+// 8 Dec 2026 five Glass Adventure jobs restored the folder and still ran out
+// of time in that update, against a mirror taking 12 to 30 s a request.
+//
+// So apt installs the folder's packages first, given no source and no package
+// list: it sees only these files and what dpkg has installed, and has nothing
+// to download from. Playwright's own check then decides (`install-deps
+// --dry-run` asks apt what an install would add): only its all-installed
+// verdict skips the mirror. An apt failure, a refused downgrade when the
+// runner has newer packages than the folder, or anything still missing
+// leaves the install to the mirror as before. Returns whether it is done.
+function installFromArchives(run, { aptArchives, directory, cli, browser }) {
+  const packages = readdirSync(aptArchives)
+    .filter((name) => name.endsWith('.deb') && debIdentity(name) !== '')
+    .sort()
+    .map((name) => join(aptArchives, name))
+  if (packages.length === 0) return false
+  const offline = join(directory, 'offline')
+  const lists = join(offline, 'lists')
+  mkdirSync(join(lists, 'partial'), { recursive: true })
+  const noSources = join(offline, 'sources.list')
+  writeFileSync(noSources, '')
+  const config = join(offline, 'apt.conf')
+  writeFileSync(
+    config,
+    `Dir::Etc::sourcelist ${JSON.stringify(noSources)};\nDir::Etc::sourceparts "-";\n` +
+      `Dir::State::lists ${JSON.stringify(`${lists}/`)};\n` +
+      'Dir::Cache::pkgcache "";\nDir::Cache::srcpkgcache "";\n' +
+      // The runner's own apt jobs can hold the lock as the job starts.
+      'DPkg::Lock::Timeout "60";\n',
+  )
+  console.log(
+    `apt cache folder: installing ${packages.length} restored packages without the network`,
+  )
+  const install = run(
+    'sudo',
+    [
+      '-n',
+      '/usr/bin/timeout',
+      '--signal=TERM',
+      '--kill-after=15s',
+      '300s',
+      'env',
+      `APT_CONFIG=${config}`,
+      'apt-get',
+      'install',
+      '-y',
+      '--no-install-recommends',
+      ...packages,
+    ],
+    { stdio: 'inherit' },
+  )
+  if (install.error || install.status !== 0) {
+    const reason =
+      install.error?.message ?? `exit ${install.status ?? install.signal}`
+    console.log(
+      `apt cache folder: apt could not install from the folder alone (${reason}), so the Ubuntu mirror is used`,
+    )
+    return false
+  }
+  const check = run(
+    process.execPath,
+    [cli, 'install-deps', '--dry-run', browser],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+  )
+  if (
+    !check.error &&
+    check.status === 0 &&
+    /^All system dependencies are installed\.$/m.test(check.stdout ?? '')
+  ) {
+    console.log(
+      'apt cache folder: Playwright finds every dependency installed, so the Ubuntu mirror is skipped',
+    )
+    return true
+  }
+  console.log(
+    'apt cache folder: Playwright still finds dependencies missing, so the Ubuntu mirror is used\n' +
+      `${check.error?.message ?? ''}${check.stdout ?? ''}${check.stderr ?? ''}`.trim(),
+  )
+  return false
 }
 
 // apt never empties the folder it is given, and each cache entry seeds the
