@@ -60,7 +60,7 @@ function controller() {
     getMicPitchHistory: () => [],
     micActive: () => false,
     currentPitch: () => null,
-    midiNotes: () => [],
+    melodyNotes: () => [],
     showNoteLabels: () => false,
     showLyricLabels: () => false,
     showMicLine: () => false,
