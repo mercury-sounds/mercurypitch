@@ -1,9 +1,10 @@
 name: Install a Playwright browser
 description: >-
   scripts/install-ci-browser.mjs with the browser's Ubuntu packages carried in
-  the Actions cache: restores the packages an earlier run kept, lets apt fetch
-  only what the restore lacks, and saves the folder when it holds a set of
-  packages the cache does not have yet. Run after checkout and the setup
+  the Actions cache: restores the packages an earlier run kept, installs them
+  without the network when they are all Playwright needs, otherwise lets apt
+  fetch only what the restore lacks, and saves the folder when it holds a set
+  of packages the cache does not have yet. Run after checkout and the setup
   action.
 
 # Playwright's install-deps fetches the browser's Ubuntu packages on every job,
@@ -14,12 +15,20 @@ description: >-
 # test ran. apt does not download a package its archive folder already holds,
 # so a folder restored from the cache leaves it little or nothing to fetch.
 #
+# install-deps still runs apt-get update first, and on 8 Dec 2026 that update
+# alone outlasted the ten-minute cap in five Glass Adventure jobs whose folder
+# had been restored. So the installer first installs a restored folder's
+# packages with no source configured, and goes to the mirror only when apt
+# cannot, or when Playwright's own check still finds something missing.
+#
 # apt takes a package found in that folder on its size alone, without checking
 # its hash (tried in an ubuntu:24.04 container on 18 Nov 2026: a corrupted copy
-# of the right size went straight to dpkg). The folder is only as trusted as
-# what writes the cache. An entry saved on main serves every branch; a pull
-# request's own entry serves only its later runs. The Playwright browser cache,
-# whose binaries every browser job runs, rests on the same trust.
+# of the right size went straight to dpkg), and installs a package handed to
+# it as a file, as that first step does, with no check at all. The folder is
+# only as trusted as what writes the cache. An entry saved on main serves
+# every branch; a pull request's own entry serves only its later runs. The
+# Playwright browser cache, whose binaries every browser job runs, rests on
+# the same trust.
 #
 # After the install the folder holds only the package versions dpkg has
 # installed (the installer prunes the rest), and an entry's key ends in a hash

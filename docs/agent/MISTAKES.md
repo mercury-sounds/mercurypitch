@@ -2824,3 +2824,20 @@ that scoped formatting and lint both pass. Do not rerun every local gate.
 **Cause:** `publishFootSpace` reads a fixed bar's computed `bottom` as its gap from the window's foot, and falls back to what lies below only when that is not a number. A `position: relative` (or static) box with no `bottom` set computes `bottom: 0px`, not `auto`, so the bar in the stage's flow read as standing on the window's foot.
 **Rule:** read `bottom` as a gap only for a box out of the flow (`fixed`, `absolute`, `sticky`); for one in the flow, measure what stands below it. A unit test of a foot-space reader sets `style.bottom = '0px'` on its relative box, as the browser reports it.
 **See:** `src/lib/foot-space.ts`, `src/lib/foot-space.test.ts`
+
+### A restored package folder still waits on the mirror's lists
+
+**Symptom:** on 8 Dec 2026, five Glass Adventure jobs on main failed in
+"Install browser for Glass Adventure paths" with `sudo exited with 124`,
+though each had restored the browser's Ubuntu packages from the Actions cache.
+**Cause:** install-deps runs `apt-get update` before it installs. The
+installer's sources get a new path on every run, so no package list is ever
+current, and the update fetched every list again from a mirror taking 12 to
+30 s a request: it outlasted the 600 s cap before the install began.
+**Rule:** install a restored folder's packages first, with no source and no
+package list configured, and let only Playwright's all-installed verdict
+(`install-deps --dry-run`) skip the mirror. Anything else goes to the mirror
+as before, with 600 s and no retry. Give that first step no source: with none,
+apt has nothing to download, so a slow mirror cannot stall it.
+**See:** `scripts/install-ci-browser.mjs` (`installFromArchives`) and
+`.github/actions/install-browser/action.yml`.

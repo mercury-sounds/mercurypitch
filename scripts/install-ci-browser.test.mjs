@@ -398,7 +398,11 @@ test('keeps downloaded packages in the cache folder, open to the apt sandbox, an
           stdout: 'fonts-unifont\t1:15.1.01-1build1\tall\tinstalled\n',
         }
       }
-      if (command !== 'sudo') return { status: 0 }
+      // The folder's own install and Playwright's check come first; this
+      // test is about the mirror install's config.
+      if (command !== 'sudo' || !args.includes('install-deps')) {
+        return { status: 0 }
+      }
       const config = readFileSync(args[6].slice('APT_CONFIG='.length), 'utf8')
       assert.match(
         config,
@@ -498,8 +502,8 @@ test('after the install the cache folder keeps only the package versions dpkg ha
   })
   assert.deepEqual(
     calls,
-    ['sudo', 'dpkg-query', process.execPath],
-    'pruned between the dependency install and the browser download, without sudo',
+    ['sudo', process.execPath, 'sudo', 'dpkg-query', process.execPath],
+    'the folder install and its check, the mirror install, then pruned before the browser download, without sudo',
   )
   assert.deepEqual(readdirSync(aptArchives).sort(), [
     'fonts-unifont_1%3a15.1.01-1build1_all.deb',
@@ -535,7 +539,13 @@ for (const query of [
         return command === 'dpkg-query' ? query : { status: 0 }
       },
     })
-    assert.deepEqual(calls, ['sudo', 'dpkg-query', process.execPath])
+    assert.deepEqual(calls, [
+      'sudo',
+      process.execPath,
+      'sudo',
+      'dpkg-query',
+      process.execPath,
+    ])
     assert.deepEqual(readdirSync(aptArchives).sort(), [
       ...names,
       'lock',
@@ -563,12 +573,181 @@ test('a failed dependency install prunes nothing', (t) => {
       }),
     /sudo exited with 124/,
   )
-  assert.deepEqual(calls, ['sudo'])
+  // The folder's own install, then the mirror's, which fails the job.
+  assert.deepEqual(calls, ['sudo', 'sudo'])
   assert.deepEqual(readdirSync(aptArchives).sort(), [
     ...names,
     'lock',
     'partial',
   ])
+})
+
+/** What a process the installer starts is for. */
+function step(command, args) {
+  if (command === 'sudo') {
+    return args.includes('install-deps') ? 'mirror install' : 'folder install'
+  }
+  if (command !== process.execPath) return command
+  return args.includes('--dry-run') ? 'check' : 'browser'
+}
+
+// Playwright's `install-deps --dry-run` when apt would install nothing.
+const allInstalled = {
+  status: 0,
+  stdout: 'All system dependencies are installed.\n',
+}
+
+test('a restored cache folder installs the browser packages without the Ubuntu mirror', (t) => {
+  const f = fixture(t)
+  const names = [
+    'fonts-unifont_1%3a15.1.01-1build1_all.deb',
+    'libgbm1_25.0.7-0ubuntu0.24.04.2_amd64.deb',
+  ]
+  const aptArchives = archivesWith(f, [...names, 'not-a-package-name.deb'])
+  const log = t.mock.method(console, 'log', () => {})
+  const steps = []
+  installCiBrowser('webkit', {
+    ubuntuSources: f.ubuntuSources,
+    temporaryRoot: f.root,
+    aptArchives,
+    run(command, args, options) {
+      steps.push(step(command, args))
+      if (step(command, args) === 'folder install') {
+        assert.deepEqual(args.slice(0, 6), [
+          '-n',
+          '/usr/bin/timeout',
+          '--signal=TERM',
+          '--kill-after=15s',
+          '300s',
+          'env',
+        ])
+        const config = readFileSync(args[6].slice('APT_CONFIG='.length), 'utf8')
+        // No source and no package list: apt sees the folder's files and
+        // what dpkg has installed, and has nothing to download from.
+        const sources = /^Dir::Etc::sourcelist ("[^"\n]+");$/m.exec(config)
+        assert.equal(readFileSync(JSON.parse(sources[1]), 'utf8'), '')
+        assert.match(config, /^Dir::Etc::sourceparts "-";$/m)
+        const lists = /^Dir::State::lists ("[^"\n]+");$/m.exec(config)
+        assert.deepEqual(readdirSync(JSON.parse(lists[1])), ['partial'])
+        assert.match(config, /^DPkg::Lock::Timeout "60";$/m)
+        assert.doesNotMatch(config, /Dir::Cache::Archives|Keep-Downloaded/)
+        assert.deepEqual(args.slice(7), [
+          'apt-get',
+          'install',
+          '-y',
+          '--no-install-recommends',
+          ...names.map((name) => join(aptArchives, name)),
+        ])
+        return { status: 0 }
+      }
+      if (step(command, args) === 'check') {
+        assert.deepEqual(args.slice(1), ['install-deps', '--dry-run', 'webkit'])
+        assert.equal(options.encoding, 'utf8')
+        return allInstalled
+      }
+      return { status: 0, stdout: '' }
+    },
+  })
+  assert.deepEqual(steps, ['folder install', 'check', 'dpkg-query', 'browser'])
+  assert.ok(
+    log.mock.calls.some((call) =>
+      /the Ubuntu mirror is skipped/.test(call.arguments[0]),
+    ),
+  )
+})
+
+for (const failure of [
+  { status: 100 },
+  { status: 124 },
+  { status: null, signal: 'SIGTERM' },
+  { error: new Error('spawn sudo ENOENT') },
+]) {
+  test(`when apt cannot install from the folder alone, the mirror install runs: ${JSON.stringify(failure)}`, (t) => {
+    const f = fixture(t)
+    const aptArchives = archivesWith(f, [
+      'libgbm1_25.0.7-0ubuntu0.24.04.1_amd64.deb',
+    ])
+    t.mock.method(console, 'log', () => {})
+    const steps = []
+    installCiBrowser('chromium', {
+      ubuntuSources: f.ubuntuSources,
+      temporaryRoot: f.root,
+      aptArchives,
+      run(command, args) {
+        steps.push(step(command, args))
+        return step(command, args) === 'folder install'
+          ? failure
+          : { status: 0, stdout: '' }
+      },
+    })
+    assert.deepEqual(steps, [
+      'folder install',
+      'mirror install',
+      'dpkg-query',
+      'browser',
+    ])
+  })
+}
+
+for (const check of [
+  { status: 1, stdout: 'Missing system dependencies (1):\n  libicu74\n' },
+  {
+    status: 1,
+    stdout: '',
+    stderr: "'apt-get install -s' exited with code 100",
+  },
+  // Playwright returns early, with status 0, for a platform it has no list for.
+  {
+    status: 0,
+    stdout:
+      'Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.60.0!\n',
+  },
+  { status: 0, stdout: '' },
+  { error: new Error('spawn node ENOENT') },
+]) {
+  test(`anything but Playwright's all-installed verdict sends the install to the mirror: ${JSON.stringify(check)}`, (t) => {
+    const f = fixture(t)
+    const aptArchives = archivesWith(f, [
+      'fonts-unifont_1%3a15.1.01-1build1_all.deb',
+    ])
+    t.mock.method(console, 'log', () => {})
+    const steps = []
+    installCiBrowser('chromium', {
+      ubuntuSources: f.ubuntuSources,
+      temporaryRoot: f.root,
+      aptArchives,
+      run(command, args) {
+        steps.push(step(command, args))
+        return step(command, args) === 'check'
+          ? check
+          : { status: 0, stdout: '' }
+      },
+    })
+    assert.deepEqual(steps, [
+      'folder install',
+      'check',
+      'mirror install',
+      'dpkg-query',
+      'browser',
+    ])
+  })
+}
+
+test('a folder that holds no package goes straight to the mirror', (t) => {
+  const f = fixture(t)
+  const aptArchives = archivesWith(f, [])
+  t.mock.method(console, 'log', () => {})
+  const steps = []
+  installCiBrowser('chromium', {
+    ubuntuSources: f.ubuntuSources,
+    temporaryRoot: f.root,
+    aptArchives,
+    run(command, args) {
+      steps.push(step(command, args))
+      return { status: 0, stdout: '' }
+    },
+  })
+  assert.deepEqual(steps, ['mirror install', 'dpkg-query', 'browser'])
 })
 
 for (const aptArchives of [
