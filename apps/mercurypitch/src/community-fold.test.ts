@@ -52,9 +52,9 @@ const indexes = (text: string, pattern: RegExp): number[] =>
   [...text.matchAll(pattern)].map((match) => match.index)
 
 describe('Community, in the sources', () => {
-  it('has a switch of its own, on exactly where the Karaoke import is', () => {
+  it('has a switch of its own, compiled in from its row of the table', () => {
     expect(read('../../../src/lib/native-build.ts')).toMatch(
-      /export const NATIVE_COMMUNITY: boolean = KARAOKE_IMPORT\n/u,
+      /export const NATIVE_COMMUNITY: boolean =\s+IS_NATIVE_BUILD &&\s+typeof __NATIVE_COMMUNITY__ !== 'undefined' &&\s+__NATIVE_COMMUNITY__\n/u,
     )
   })
 

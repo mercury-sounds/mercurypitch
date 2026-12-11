@@ -59,10 +59,9 @@ const inChunk = (path: string): boolean =>
   path === CHUNK || path.startsWith(`${CHUNK}/`)
 
 describe('the Ear Lab with Merc, in the sources', () => {
-  it('has a switch of its own, on where the Karaoke import is and on the web', () => {
-    // Both fold to false in the store build, and so does this one.
+  it('has a switch of its own, compiled in from its row of the table, and is on on the web', () => {
     expect(read('src/lib/native-build.ts')).toMatch(
-      /export const EAR_LAB_WITH_MERC: boolean = KARAOKE_IMPORT \|\| WEB_ROOMS\n/u,
+      /export const EAR_LAB_WITH_MERC: boolean =\s+\(IS_NATIVE_BUILD &&\s+typeof __EAR_LAB_WITH_MERC__ !== 'undefined' &&\s+__EAR_LAB_WITH_MERC__\) \|\|\s+WEB_ROOMS\n/u,
     )
   })
 

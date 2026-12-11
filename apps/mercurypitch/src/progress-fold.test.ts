@@ -50,9 +50,9 @@ const outsideFolder = (path: string): boolean =>
   !relative(ROOT, path).startsWith(FOLDER)
 
 describe('the native Progress page, in the sources', () => {
-  it('has a switch of its own, on exactly where the Karaoke import is', () => {
+  it('has a switch of its own, compiled in from its row of the table', () => {
     expect(read('../../../src/lib/native-build.ts')).toMatch(
-      /export const NATIVE_PROGRESS: boolean = KARAOKE_IMPORT\n/u,
+      /export const NATIVE_PROGRESS: boolean =\s+IS_NATIVE_BUILD &&\s+typeof __NATIVE_PROGRESS__ !== 'undefined' &&\s+__NATIVE_PROGRESS__\n/u,
     )
   })
 
