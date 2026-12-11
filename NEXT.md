@@ -7198,3 +7198,9 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - In flight: the kit pass (a36b...). Next: its hand-back. The final voices still wait on the
   owner's yes. The owner wrote "Continue" on 11 Dec, which I do not take as a yes to spend about
   5,600 credits, so I asked again.
+- Drafted briefs/l7-voices-generate.md from L6's, for the 79 lines, 5,607 credits and the voice ids
+  in batch.json. It still holds two placeholders (FLOW_ID_HERE, OWNER_YES_HERE): fill them only
+  after the owner's yes.
+  - Before launching, check both voice ids with creative_list_voices, which spends no credits,
+    and create the flow "Find Your Pitch, Lesson 7 final voices".
+  - Then grep that no placeholder is left, and launch a general-purpose agent on (model) at xhigh.
