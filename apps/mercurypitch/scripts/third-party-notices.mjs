@@ -285,6 +285,8 @@ export function buildNotices({
       name: song.title,
       by: song.artist,
       license: license.spdx,
+      // As the manifest says it: the song line on the screen shows this.
+      licenseName: song.attribution.license,
       ...(song.attribution.url ? { url: song.attribution.url } : {}),
       ...(song.attribution.licenseUrl
         ? { licenseUrl: song.attribution.licenseUrl }
