@@ -207,6 +207,19 @@
         // says so (`appGift`). A whole number from 1 to 10; unset, the gift
         // is off. It ends with the featured code.
         "APP_GIFT_SONGS": "5",
+        // The version floor (src/app-floor.ts): the oldest app version still
+        // served, per platform, as X.Y.Z; "" serves every version. A build
+        // below it gets a 426 from every route.
+        // Raise one only when an old build can no longer work or is unsafe,
+        // and never above that platform's APP_NEWEST_*: the newest version
+        // that store gives everyone (iOS: released, phased release counts;
+        // Android: only at 100% rollout). The worker ignores a floor that is
+        // not X.Y.Z or is above its newest, and logs it;
+        // node-tests/app-floor-config.test.ts fails the pull request first.
+        "APP_FLOOR_IOS": "",
+        "APP_FLOOR_ANDROID": "",
+        "APP_NEWEST_IOS": "",
+        "APP_NEWEST_ANDROID": "",
         // Retention periods (src/funnel-retention.ts), applied by the cron
         // every 6 hours. Whole numbers only: anything else, zero included,
         // means the default in src/lib/retention-periods.ts, and the cron
@@ -385,6 +398,11 @@
         // set here yet, so it is off on prod: the owner turns it on by adding
         // "APP_GIFT_SONGS": "5" in a release, once the app that offers it is
         // in the stores.
+        // The version floor: see the dev block.
+        "APP_FLOOR_IOS": "",
+        "APP_FLOOR_ANDROID": "",
+        "APP_NEWEST_IOS": "",
+        "APP_NEWEST_ANDROID": "",
         // Retention periods: see the dev block. The privacy notice states
         // these numbers, so change it in the same release as them.
         "RETENTION_CLICK_ID_DAYS": "90",
