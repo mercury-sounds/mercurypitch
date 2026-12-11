@@ -177,6 +177,48 @@ export function entryFacts(entry: NoticeEntry): string {
     .join(' · ')
 }
 
+/** A page outside the app that a text's screen links, in a row of its own. */
+export interface NoticeLink {
+  /** Stable name for tests: the row's `data-settings-row`. */
+  readonly id: string
+  readonly label: string
+  readonly href: string
+  /** The row's second line: the host the tap leads to. */
+  readonly host: string | undefined
+}
+
+/** The host of a page, or nothing for an address that is not a URL. */
+export function hostOf(href: string): string | undefined {
+  try {
+    return new URL(href).hostname
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * The pages an opened entry links: a song's own page and its license's, and
+ * an MPL-2.0 library's source, which that license asks to be offered. Each
+ * is a row under the words, never a link inside them: two links in one
+ * sentence, each with a 44 px target, take each other's taps.
+ */
+export function entryLinks(entry: NoticeEntry): readonly NoticeLink[] {
+  const pages: readonly (readonly [string, string, string | undefined])[] =
+    entry.group === 'songs'
+      ? [
+          ['license-link-song', 'Song page', entry.url],
+          ['license-link-license', 'License page', entry.licenseUrl],
+        ]
+      : entry.license === 'MPL-2.0'
+        ? [['license-link-source', 'Source code', entry.source]]
+        : []
+  return pages.flatMap(([id, label, href]) =>
+    href === undefined || href === ''
+      ? []
+      : [{ id, label, href, host: hostOf(href) }],
+  )
+}
+
 /** Open an entry's text, keeping where the list was for the way back. */
 export function openNotice(place: ListPlace): void {
   setOpened(place)

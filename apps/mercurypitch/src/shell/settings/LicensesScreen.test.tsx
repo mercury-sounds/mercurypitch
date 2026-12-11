@@ -166,6 +166,20 @@ function back(): void {
   q<HTMLButtonElement>('[data-testid="shell-pushed-back"]')?.click()
 }
 
+/**
+ * The links on a text's screen that sit inside words rather than in a row
+ * of their own: a link in a sentence lends its tap target to its neighbours.
+ */
+function linksInWords(): string[] {
+  return [
+    ...document.querySelectorAll<HTMLAnchorElement>(
+      '[data-testid="license-text-screen"] a',
+    ),
+  ]
+    .filter((link) => !link.classList.contains('mp-set-row'))
+    .map((link) => link.textContent ?? '')
+}
+
 /** The title the bar carries, as the pushed screen names itself. */
 function title(): string | null {
   return q('[data-testid="shell-pushed"]')?.getAttribute('aria-label') ?? null
@@ -355,18 +369,26 @@ describe('Licenses and credits', () => {
     expect(row('npm:example-lib@1.2.3')).not.toBeNull()
   })
 
-  it('links an MPL-2.0 library to its source', async () => {
+  it('links an MPL-2.0 library to its source in a row of its own', async () => {
     await openList()
     row('npm:example-mpl@2.0.0')?.click()
     await settle()
-    const source = q<HTMLAnchorElement>('[data-testid="license-source"]')
+    const source = row('license-link-source')
 
+    expect(source?.tagName).toBe('A')
     expect(source?.getAttribute('href')).toBe(
       'https://example.com/example-mpl/source',
     )
-    expect(source?.textContent).toBe('https://example.com/example-mpl/source')
     expect(source?.getAttribute('target')).toBe('_blank')
     expect(source?.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(
+      source?.querySelector('.mp-set-row__label')?.firstChild?.textContent,
+    ).toBe('Source code')
+    expect(source?.querySelector('.mp-set-row__sub')?.textContent).toBe(
+      'example.com',
+    )
+    expect(source?.querySelector('svg.mp-set-row__chev')).not.toBeNull()
+    expect(linksInWords()).toEqual([])
   })
 
   it('links no source for a library under another license', async () => {
@@ -374,28 +396,60 @@ describe('Licenses and credits', () => {
     row('npm:example-lib@1.2.3')?.click()
     await settle()
 
-    expect(q('[data-testid="license-source"]')).toBeNull()
+    expect(row('license-link-source')).toBeNull()
+    expect(q('[data-settings-group="license-links"]')).toBeNull()
   })
 
-  it('credits a song in one line, its title and its license as links', async () => {
+  it('credits a song in words, and links its page and its license in rows of their own', async () => {
     await openList()
     row('song:1')?.click()
     await settle()
     const line = q('[data-testid="license-song-line"]')
-    const links = [...(line?.querySelectorAll('a') ?? [])]
+    const links = [
+      ...document.querySelectorAll<HTMLAnchorElement>(
+        '[data-settings-group="license-links"] [data-settings-row]',
+      ),
+    ]
 
     expect(line?.textContent).toBe(
       'An Example Song by An Example Artist, CC BY 4.0.',
     )
+    expect(line?.querySelector('a')).toBeNull()
     expect(
-      links.map((link) => [link.textContent, link.getAttribute('href')]),
+      links.map((link) => [
+        link.dataset.settingsRow,
+        link.querySelector('.mp-set-row__label')?.firstChild?.textContent,
+        link.querySelector('.mp-set-row__sub')?.textContent,
+        link.getAttribute('href'),
+      ]),
     ).toEqual([
-      ['An Example Song', 'https://example.com/song'],
-      ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
+      [
+        'license-link-song',
+        'Song page',
+        'example.com',
+        'https://example.com/song',
+      ],
+      [
+        'license-link-license',
+        'License page',
+        'creativecommons.org',
+        'https://creativecommons.org/licenses/by/4.0/',
+      ],
     ])
     expect(
-      links.every((link) => link.getAttribute('target') === '_blank'),
+      links.every(
+        (link) =>
+          link.tagName === 'A' &&
+          link.getAttribute('target') === '_blank' &&
+          link.getAttribute('rel') === 'noopener noreferrer' &&
+          link.querySelector('svg.mp-set-row__chev') !== null,
+      ),
     ).toBe(true)
+    // The rows come under the credit, before the license text.
+    expect(line?.nextElementSibling?.getAttribute('data-settings-group')).toBe(
+      'license-links',
+    )
+    expect(linksInWords()).toEqual([])
     expect(document.body.textContent).not.toContain('Split into')
   })
 
