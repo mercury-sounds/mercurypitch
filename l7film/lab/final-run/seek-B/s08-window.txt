@@ -1,0 +1,26 @@
+[heavy] slot 1: node tools/seek-order.mjs s08-middle 33.2000,33.1000,33.1833 33.2500,33.1500,33.2333 33.3000,33.2000,33.2833 33.3200,33.2200,33.3033 33.3500,33.2500,33.3333 33.4500,33.3500,33.4333 33.6000,33.5000,33.5833 33.8000,33.7000,33.7833 34,33.9000,33.9833 34.2000,34.1000,34.1833 34.4000,34.3000,34.3833 34.6000,34.5000,34.5833 34.6500,34.5500,34.6333 34.7000,34.6000,34.6833 34.7500,34.6500,34.7333 34.8000,34.7000,34.7833 34.9000,34.8000,34.8833 35,34.9000,34.9833 35.3000,35.2000,35.2833 35.6000,35.5000,35.5833 36,35.9000,35.9833 36.5000,36.4000,36.4833 37,36.9000,36.9833 38,37.9000,37.9833
+s08-middle 33.20 direct, and after 33.1, 33.1833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 33.25 direct, and after 33.15, 33.2333: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 33.30 direct, and after 33.2, 33.2833: 7218 px differ (5199 by 16 or more, largest 110) in x 175 to 1468, y 40 to 513
+s08-middle 33.32 direct, and after 33.22, 33.3033: 7218 px differ (5199 by 16 or more, largest 110) in x 175 to 1468, y 40 to 513
+s08-middle 33.35 direct, and after 33.25, 33.3333: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 33.45 direct, and after 33.35, 33.4333: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 33.60 direct, and after 33.5, 33.5833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 33.80 direct, and after 33.7, 33.7833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.00 direct, and after 33.9, 33.9833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.20 direct, and after 34.1, 34.1833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.40 direct, and after 34.3, 34.3833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.60 direct, and after 34.5, 34.5833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.65 direct, and after 34.55, 34.6333: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.70 direct, and after 34.6, 34.6833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.75 direct, and after 34.65, 34.7333: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.80 direct, and after 34.7, 34.7833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 34.90 direct, and after 34.8, 34.8833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 35.00 direct, and after 34.9, 34.9833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 35.30 direct, and after 35.2, 35.2833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 35.60 direct, and after 35.5, 35.5833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 36.00 direct, and after 35.9, 35.9833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 36.50 direct, and after 36.4, 36.4833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 37.00 direct, and after 36.9, 36.9833: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 38.00 direct, and after 37.9, 37.9833: 0 px differ (0 by 16 or more, largest 0)
+exit 1

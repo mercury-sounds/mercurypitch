@@ -1,0 +1,4 @@
+renders/film-draft-01.mp4:  I: -16.0 LUFS  LRA: 4.3 LU 
+renders/film-draft-01-music-only.mp4:  I: -30.6 LUFS  LRA: 18.7 LU 
+assets/audio/full.wav:  I: -16.0 LUFS  LRA: 4.3 LU 
+assets/audio/music-only.wav:  I: -30.6 LUFS  LRA: 18.7 LU 

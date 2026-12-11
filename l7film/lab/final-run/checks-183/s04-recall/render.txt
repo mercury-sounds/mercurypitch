@@ -1,0 +1,245 @@
+[heavy] slot 1: npx --yes hyperframes@0.8.97 render lab/s04-recall/proj --quality draft --fps 60 --workers 2 --frames-cache-dir=/dev/shm/l7-final-183 --output lab/final-run/clips-183/s04-recall-60.mp4
+
+◆  Rendering proj → /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/clips-183/s04-recall-60.mp4
+   60fps · draft · 2 workers
+   GPU: browser GPU (auto-detect)
+
+[?25l|
+•  Checking browser[1G[Jo  Browser: cache
+[?25h
+  Lint: 0 error(s), 1 warning(s) — run with --lint-verbose for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+[INFO] [Render] Pipeline started {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","platform":"linux","arch":"x64","nodeVersion":"v22.23.4","fps":{"num":60,"den":1},"format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"pipeline","status":"checkpoint","elapsedMs":4,"message":"started","format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":2}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"compile","status":"start","elapsedMs":6,"needsAlpha":false}
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+[INFO] [Compiler] Embedded local font file: assets/fonts/InstrumentSerif-Regular.ttf (68 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/InstrumentSerif-Italic.ttf (70 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/Outfit-wght.ttf (108 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/Inter-opsz-wght.ttf (856 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/JetBrainsMono-wght.ttf (183 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/NotoMusic-Regular.ttf (121 KB → data URI)
+[INFO] Compiled composition metadata {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","entryFile":"index.html","staticDuration":13.695,"width":1920,"height":1080,"videoCount":4,"audioCount":1,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"compile","status":"end","elapsedMs":281,"durationMs":275,"needsAlpha":false}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"compile","status":"checkpoint","elapsedMs":283,"message":"composition metadata resolved","width":1920,"height":1080,"videoCount":4,"audioCount":1,"imageCount":0,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"9a32eb94101a8ca0"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"browser_probe","status":"start","elapsedMs":283,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"browser_probe","status":"end","elapsedMs":595,"durationMs":312,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"browser_probe","status":"checkpoint","elapsedMs":598,"message":"duration resolved","durationSeconds":13.695,"totalFrames":822,"compositionHash":"9a32eb94101a8ca0","beginFrameStalled":false}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"video_extract","status":"start","elapsedMs":598,"videoCount":4}
+[INFO] Probing video color spaces... {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","videoCount":4}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+[INFO] Extracting frames from video 1/4 {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","sourceType":"local"}
+[INFO] Extracting frames from video 2/4 {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","sourceType":"local"}
+[INFO] Extracting frames from video 3/4 {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","sourceType":"local"}
+[INFO] Extracting frames from video 4/4 {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","sourceType":"local"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"video_extract","status":"end","elapsedMs":3584,"durationMs":2986,"videoCount":4}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"video_extract","status":"checkpoint","elapsedMs":3588,"message":"frames resolved","videoCount":4,"extractedVideoCount":4,"totalFramesExtracted":3288,"maxFramesPerVideo":822,"avgFramesPerExtractedVideo":822,"vfrPreflightCount":0,"vfrPreflightMs":0,"cacheHits":0,"cacheMisses":2,"transientRetries":0,"minVideoFrameCoverageRatio":1,"authoredTimedClipCount":7}
+[INFO] [Render] No HDR sources detected — rendering SDR {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"hdr_detection","status":"checkpoint","elapsedMs":3589,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"audio_process","status":"start","elapsedMs":3589,"audioCount":1}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"audio_process","status":"end","elapsedMs":4275,"durationMs":686,"audioCount":1}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"file_server","status":"start","elapsedMs":4275,"reused":false}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"file_server","status":"end","elapsedMs":4297,"durationMs":22}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"capture_calibration","status":"checkpoint","elapsedMs":4600,"message":"skipped","requestedWorkers":2,"totalFrames":822,"htmlInCanvasDetected":false,"lowMemoryMode":false,"deInversionEligible":false,"deParallelRouterEligible":false}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"worker_resolution","status":"checkpoint","elapsedMs":4601,"message":"resolved","workerCount":2}
+[INFO] [Render] Parallel beginframe capture will stream to the encoder (interleaved, 2 workers) instead of the disk path. Set HF_CAPTURE_PARALLEL_STREAM=false to disable. {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"worker_resolution","status":"checkpoint","elapsedMs":4601,"message":"parallel beginframe capture routed to streaming"}
+[INFO] streaming-encode gate {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","enabled":true,"reason":"parallel_forced","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":2,"durationSeconds":13.695,"maxDurationSeconds":240}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"capture_strategy","status":"checkpoint","elapsedMs":4602,"message":"resolved","workerCount":2,"forceScreenshot":false,"captureBeyondViewport":true,"useStreamingEncode":true,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"capture_streaming","status":"start","elapsedMs":4602,"stagePhase":"capturing","workerCount":2,"forceScreenshot":false,"totalFrames":822,"framesCompleted":0,"captureMode":"beginframe","captureOperation":"beginFrame"}
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":0,"phase":"browser_launch","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"unknown","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":1,"phase":"browser_launch","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"unknown","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/2 ready)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, beginframe, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=linux)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, beginframe, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=linux)
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":1,"phase":"browser_probe","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"unknown","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/2 ready)
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":1,"phase":"session_init","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"HeadlessChrome/152.0.7977.30","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+[initSession:beginframe] warmup loop started (0ms)
+[initSession:beginframe] page.goto start (1ms)
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":0,"phase":"browser_probe","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"unknown","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":0,"phase":"session_init","browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"HeadlessChrome/152.0.7977.30","canvasDrawElement":"unknown","gpuBackend":"unknown"}
+[initSession:beginframe] warmup loop started (0ms)
+[initSession:beginframe] page.goto start (0ms)
+[HyperFrames] render runtime fps {"canonicalFps":60,"source":"render-options","rawFpsSource":"render-options","rawFps":60}
+[HyperFrames] render runtime fps {"canonicalFps":60,"source":"render-options","rawFpsSource":"render-options","rawFps":60}
+[initSession:beginframe] page.goto complete (650ms)
+[initSession:beginframe] GSAP proxy flush complete (669ms)
+[initSession:beginframe] page.goto complete (666ms)
+[initSession:beginframe] pollHfReady complete (677ms)
+[initSession:beginframe] pollSubCompositionTimelines complete (ready) (680ms)
+[initSession:beginframe] applyVideoMetadataHints complete (687ms)
+[initSession:beginframe] media + fonts + tailwind ready (697ms)
+[initSession:beginframe] GSAP proxy flush complete (694ms)
+[initSession:beginframe] pollHfReady complete (697ms)
+[initSession:beginframe] pollSubCompositionTimelines complete (ready) (706ms)
+[initSession:beginframe] applyVideoMetadataHints complete (709ms)
+[initSession:beginframe] media + fonts + tailwind ready (713ms)
+[initSession:beginframe] static-frame dedup: disabled (capture mode beginframe, not screenshot) (740ms)
+[initSession:beginframe] static-frame dedup: disabled (capture mode beginframe, not screenshot) (748ms)
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":1,"phase":"frame_capture","frameIndex":1,"browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"HeadlessChrome/152.0.7977.30","canvasDrawElement":false,"gpuBackend":"unknown"}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/2 ready)
+[INFO] [Render] Parallel capture worker phase {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","workerId":0,"phase":"frame_capture","frameIndex":0,"browserExecutable":"/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell","browserVersion":"HeadlessChrome/152.0.7977.30","canvasDrawElement":false,"gpuBackend":"unknown"}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 1/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 7/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 13/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 19/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 25/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 31/822 (2 workers)
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 37/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 43/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 49/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 55/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 61/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 67/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 72/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 73/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 77/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 81/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Streaming frame 86/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Streaming frame 91/822 (2 workers)
+  ███████░░░░░░░░░░░░░░░░░░  31%  Streaming frame 95/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  32%  Streaming frame 101/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  32%  Streaming frame 107/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Streaming frame 113/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Streaming frame 119/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  33%  Streaming frame 125/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Streaming frame 130/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Streaming frame 135/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  34%  Streaming frame 141/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Streaming frame 147/822 (2 workers)
+  ████████░░░░░░░░░░░░░░░░░  35%  Streaming frame 153/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Streaming frame 159/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Streaming frame 165/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  36%  Streaming frame 171/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Streaming frame 177/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  37%  Streaming frame 183/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Streaming frame 189/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Streaming frame 195/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  38%  Streaming frame 201/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Streaming frame 207/822 (2 workers)
+  █████████░░░░░░░░░░░░░░░░  39%  Streaming frame 213/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Streaming frame 218/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Streaming frame 223/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  40%  Streaming frame 229/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Streaming frame 235/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Streaming frame 240/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  41%  Streaming frame 245/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Streaming frame 251/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Streaming frame 256/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  42%  Streaming frame 261/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Streaming frame 266/822 (2 workers)
+  ██████████░░░░░░░░░░░░░░░  43%  Streaming frame 271/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Streaming frame 277/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Streaming frame 283/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  44%  Streaming frame 289/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Streaming frame 295/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  45%  Streaming frame 301/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Streaming frame 307/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Streaming frame 312/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  46%  Streaming frame 317/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Streaming frame 323/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Streaming frame 329/822 (2 workers)
+  ███████████░░░░░░░░░░░░░░  47%  Streaming frame 335/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  48%  Streaming frame 341/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  48%  Streaming frame 347/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  49%  Streaming frame 353/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  49%  Streaming frame 359/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  49%  Streaming frame 365/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  50%  Streaming frame 370/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  50%  Streaming frame 375/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  50%  Streaming frame 381/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  51%  Streaming frame 387/822 (2 workers)
+  ████████████░░░░░░░░░░░░░  51%  Streaming frame 392/822 (2 workers)
+  █████████████░░░░░░░░░░░░  52%  Streaming frame 397/822 (2 workers)
+  █████████████░░░░░░░░░░░░  52%  Streaming frame 403/822 (2 workers)
+  █████████████░░░░░░░░░░░░  52%  Streaming frame 409/822 (2 workers)
+  █████████████░░░░░░░░░░░░  53%  Streaming frame 415/822 (2 workers)
+  █████████████░░░░░░░░░░░░  53%  Streaming frame 421/822 (2 workers)
+  █████████████░░░░░░░░░░░░  54%  Streaming frame 427/822 (2 workers)
+  █████████████░░░░░░░░░░░░  54%  Streaming frame 433/822 (2 workers)
+  █████████████░░░░░░░░░░░░  54%  Streaming frame 439/822 (2 workers)
+  █████████████░░░░░░░░░░░░  55%  Streaming frame 445/822 (2 workers)
+  █████████████░░░░░░░░░░░░  55%  Streaming frame 451/822 (2 workers)
+  ██████████████░░░░░░░░░░░  56%  Streaming frame 457/822 (2 workers)
+  ██████████████░░░░░░░░░░░  56%  Streaming frame 463/822 (2 workers)
+  ██████████████░░░░░░░░░░░  56%  Streaming frame 469/822 (2 workers)
+  ██████████████░░░░░░░░░░░  57%  Streaming frame 475/822 (2 workers)
+  ██████████████░░░░░░░░░░░  57%  Streaming frame 481/822 (2 workers)
+  ██████████████░░░░░░░░░░░  58%  Streaming frame 486/822 (2 workers)
+  ██████████████░░░░░░░░░░░  58%  Streaming frame 491/822 (2 workers)
+  ██████████████░░░░░░░░░░░  58%  Streaming frame 497/822 (2 workers)
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"capture_streaming","status":"checkpoint","elapsedMs":34602,"message":"stage still running","stagePhase":"capturing","workerCount":2,"forceScreenshot":false,"totalFrames":822,"framesCompleted":500,"captureMode":"beginframe","captureOperation":"beginFrame","heartbeatIndex":1,"stageElapsedMs":30000}
+  ██████████████░░░░░░░░░░░  59%  Streaming frame 503/822 (2 workers)
+  ██████████████░░░░░░░░░░░  59%  Streaming frame 509/822 (2 workers)
+  ██████████████░░░░░░░░░░░  59%  Streaming frame 515/822 (2 workers)
+  ███████████████░░░░░░░░░░  60%  Streaming frame 521/822 (2 workers)
+  ███████████████░░░░░░░░░░  60%  Streaming frame 527/822 (2 workers)
+  ███████████████░░░░░░░░░░  61%  Streaming frame 533/822 (2 workers)
+  ███████████████░░░░░░░░░░  61%  Streaming frame 538/822 (2 workers)
+  ███████████████░░░░░░░░░░  61%  Streaming frame 543/822 (2 workers)
+  ███████████████░░░░░░░░░░  62%  Streaming frame 547/822 (2 workers)
+  ███████████████░░░░░░░░░░  62%  Streaming frame 553/822 (2 workers)
+  ███████████████░░░░░░░░░░  62%  Streaming frame 559/822 (2 workers)
+  ███████████████░░░░░░░░░░  63%  Streaming frame 565/822 (2 workers)
+  ███████████████░░░░░░░░░░  63%  Streaming frame 571/822 (2 workers)
+  ████████████████░░░░░░░░░  64%  Streaming frame 577/822 (2 workers)
+  ████████████████░░░░░░░░░  64%  Streaming frame 583/822 (2 workers)
+  ████████████████░░░░░░░░░  64%  Streaming frame 589/822 (2 workers)
+  ████████████████░░░░░░░░░  65%  Streaming frame 595/822 (2 workers)
+  ████████████████░░░░░░░░░  65%  Streaming frame 601/822 (2 workers)
+  ████████████████░░░░░░░░░  65%  Streaming frame 605/822 (2 workers)
+  ████████████████░░░░░░░░░  66%  Streaming frame 610/822 (2 workers)
+  ████████████████░░░░░░░░░  66%  Streaming frame 615/822 (2 workers)
+  ████████████████░░░░░░░░░  66%  Streaming frame 620/822 (2 workers)
+  ████████████████░░░░░░░░░  67%  Streaming frame 625/822 (2 workers)
+  ████████████████░░░░░░░░░  67%  Streaming frame 630/822 (2 workers)
+  ████████████████░░░░░░░░░  67%  Streaming frame 635/822 (2 workers)
+  █████████████████░░░░░░░░  68%  Streaming frame 641/822 (2 workers)
+  █████████████████░░░░░░░░  68%  Streaming frame 647/822 (2 workers)
+  █████████████████░░░░░░░░  69%  Streaming frame 653/822 (2 workers)
+  █████████████████░░░░░░░░  69%  Streaming frame 658/822 (2 workers)
+  █████████████████░░░░░░░░  69%  Streaming frame 663/822 (2 workers)
+  █████████████████░░░░░░░░  70%  Streaming frame 669/822 (2 workers)
+  █████████████████░░░░░░░░  70%  Streaming frame 675/822 (2 workers)
+  █████████████████░░░░░░░░  71%  Streaming frame 681/822 (2 workers)
+  █████████████████░░░░░░░░  71%  Streaming frame 685/822 (2 workers)
+  █████████████████░░░░░░░░  71%  Streaming frame 691/822 (2 workers)
+  ██████████████████░░░░░░░  72%  Streaming frame 697/822 (2 workers)
+  ██████████████████░░░░░░░  72%  Streaming frame 703/822 (2 workers)
+  ██████████████████░░░░░░░  72%  Streaming frame 709/822 (2 workers)
+  ██████████████████░░░░░░░  73%  Streaming frame 715/822 (2 workers)
+  ██████████████████░░░░░░░  73%  Streaming frame 721/822 (2 workers)
+  ██████████████████░░░░░░░  74%  Streaming frame 727/822 (2 workers)
+  ██████████████████░░░░░░░  74%  Streaming frame 733/822 (2 workers)
+  ██████████████████░░░░░░░  74%  Streaming frame 739/822 (2 workers)
+  ██████████████████░░░░░░░  75%  Streaming frame 745/822 (2 workers)
+  ██████████████████░░░░░░░  75%  Streaming frame 751/822 (2 workers)
+  ███████████████████░░░░░░  76%  Streaming frame 757/822 (2 workers)
+  ███████████████████░░░░░░  76%  Streaming frame 763/822 (2 workers)
+  ███████████████████░░░░░░  76%  Streaming frame 769/822 (2 workers)
+  ███████████████████░░░░░░  77%  Streaming frame 775/822 (2 workers)
+  ███████████████████░░░░░░  77%  Streaming frame 781/822 (2 workers)
+  ███████████████████░░░░░░  78%  Streaming frame 786/822 (2 workers)
+  ███████████████████░░░░░░  78%  Streaming frame 791/822 (2 workers)
+  ███████████████████░░░░░░  78%  Streaming frame 797/822 (2 workers)
+  ███████████████████░░░░░░  79%  Streaming frame 803/822 (2 workers)
+  ███████████████████░░░░░░  79%  Streaming frame 809/822 (2 workers)
+  ███████████████████░░░░░░  79%  Streaming frame 814/822 (2 workers)
+  ████████████████████░░░░░  80%  Streaming frame 819/822 (2 workers)
+  ████████████████████░░░░░  80%  Streaming frame 822/822 (2 workers)
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"capture_streaming","status":"end","elapsedMs":52604,"durationMs":48002,"stagePhase":"capturing","workerCount":2,"forceScreenshot":false,"totalFrames":822,"framesCompleted":822,"captureMode":"beginframe","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"assemble","status":"start","elapsedMs":52605,"stagePhase":"capturing","hasAudio":true,"workerCount":2,"forceScreenshot":false,"totalFrames":822,"framesCompleted":822,"captureMode":"beginframe","captureOperation":"encode"}
+  ██████████████████████░░░  90%  Assembling final video
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"assemble","status":"end","elapsedMs":53717,"durationMs":1112,"stagePhase":"capturing","hasAudio":true,"workerCount":2,"forceScreenshot":false,"totalFrames":822,"framesCompleted":822,"captureMode":"beginframe","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"471890d6-8639-4f9d-af7e-86454634390b","phase":"pipeline","status":"checkpoint","elapsedMs":53807,"message":"artifact validated","totalElapsedMs":53786}
+  █████████████████████████  100%  Render complete
+
+◇  /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/clips-183/s04-recall-60.mp4
+   1.8 MB · 13.7s video · rendered in 53.8s
+   beginframe capture · software gpu · compile 0.6s · extract 3.0s · audio 0.7s · probe 0.3s · setup 0.3s · capture 48.0s · encode (during capture) 48.0s · assemble 1.1s

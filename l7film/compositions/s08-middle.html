@@ -284,8 +284,9 @@
             const fieldX = L.lerp(xa, 1420, P(t, RUNOUT, 1.2, 'power2.inOut'))
             ch.draw({
               place, px, keep, dim,
-              // its two words hide from the cut (0.12 s) and come back with the drawing
-              column: { look: 1, band: 1, hatch: 1, words: (t < UP ? 1 - P(t, 0, 0.12, 'none') : P(t, UP, 0.3, 'none')) * (1 - P(t, OUT2, 0.3, 'none')), lit, lineA: (n) => soft(y(n), y(n)) },
+              // its two words hide from the cut (0.12 s) and come back with the drawing; LEAD-ANSWERS 183: they leave
+              // over 0.3 s, linear, ending by SHRINK (the card's panel), so they never stand across its outline
+              column: { look: 1, band: 1, hatch: 1, words: (t < UP ? 1 - P(t, 0, 0.12, 'none') : P(t, UP, 0.3, 'none')) * (1 - P(t, Math.min(OUT2, SHRINK - 0.3), 0.3, 'none')), lit, lineA: (n) => soft(y(n), y(n)) },
               field: { x1: fieldX, a: (fieldX > xa + 0.5 ? 1 : 0) * (1 - P(t, OUT2, 0.3, 'none')) }, zones: 0,
             })
             co.el.sides.forEach((el, i) => cutSide(el, place.xL + i * place.w, y(CO.N), bx, cA))

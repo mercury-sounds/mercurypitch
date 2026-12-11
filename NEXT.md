@@ -7374,3 +7374,33 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   pieces about 190 MB).
 - Next: Part B's hand-back. Fill FILL_LENGTH in briefs/l7-critic-F-01.md and start a fresh
   motion-critic for F-01. At most 2 critic rounds.
+
+## 11 Dec 18:10 UTC: Part B accepted (184); the F-01 critic is running
+- Part B handed back (agent (builder), finished; not retired: it may be resumed for the fix
+  round and Part C, or a fresh agent starts from `lab/final-run/NOTES.md`).
+- Checked by the lead:
+  - The draft `l7film/renders/film-draft-01.mp4`: 560.900 s, 33,654 frames 60/1, 1080p H.264 High,
+    AAC 48 kHz, 186 MB. Its music-only is the same.
+  - 19 pieces, each with lint 0.
+  - Holds 0.3 s per 30 s (longest 0.5 s at 443.30). -16.0 LUFS, TP -2.7.
+  - The 183 fixes: S8 clearance 0 failures; S4's run 0.3 s.
+- Call 184:
+  - The departures stand: the boundary moved to film 175.0 for S7's seek residual, film-cuts.py's
+    tables, join 5's encoder noise.
+  - **Sync:** the draft shows most events one 60 fps frame late against the timeline (median
+    +18.5 ms). L6 read +1.2 ms with the same scripts, HyperFrames and browser, so the cause is in this
+    film's pages (a guess: the kit's will-change layers).
+  - The intended fix, made final in the fix round: mux the audio 800 samples (one frame) later in the
+    final and its music-only. Every event then sits inside EBU R37's +40/-60 ms window.
+- F-01 critic launched at about 18:10 (motion-critic, (model) xhigh, agent (builder)). Its brief is
+  `briefs/l7-critic-F-01.md`, with FILL_LENGTH filled as 560.90 s (9:20.9). It must not be told about
+  the sync call. Save its report to `l7film/review/critic-F-01/REPORT.md` if it did not write one.
+- Disk 2.37 GB free.
+- Next:
+  1. The critic's report.
+  2. Fix calls 185 onward, and the builder fixes, adding the audio shift.
+  3. At most one more critic round (F-02, written from l6-critic-F-02.md).
+  4. Part C: film-final-60 and its music-only, DELIVERY.md with the item 3 note, the erratum and the
+     sync note, and LEDGER.md.
+  5. film-branch.sh 7.
+  6. One ping to the owner with all three links.

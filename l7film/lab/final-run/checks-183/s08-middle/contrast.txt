@@ -1,0 +1,2 @@
+s08-middle at 11.14,22.29,33.43,44.57,55.71: lint 0 errors; layout 0 errors; contrast 43 of 43 pass; 0 findings
+s08-middle at 16.71,27.86,39.00,50.14,61.28: lint 0 errors; layout 0 errors; contrast 55 of 55 pass; 0 findings

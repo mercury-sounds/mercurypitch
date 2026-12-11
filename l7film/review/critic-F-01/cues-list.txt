@@ -1,0 +1,114 @@
+   0.600    0.600 open           mark           
+   0.600    4.265 o1             line   orange If I could reach more notes, would I be a better singer? 
+   4.465    7.845 b1             line   blue   Let's see how many notes "Twinkle" asks for. 
+   8.095   20.585 b2             line   blue   Books often give a voice type, such as tenor or alto, two octaves, twenty-four semitones. Will "Twinkle" use m 
+  20.885   22.885 predict        pause          
+  23.085   23.915 o1a            line   orange Most of it? 
+  24.215   28.215 twinkle-col    sound          {'sound': 'twinkle'}
+  28.515   34.500 b3             line   blue   Less than half: the whole tune stays inside nine semitones of twenty-four. 
+  34.750   44.445 b4             line   blue   This song asks for a slice of your voice, and you choose where the slice sits. Put it where singing feels easi 
+  44.645   47.410 o2             line   orange Why is that worth more than my highest note? 
+  47.810   48.310 hook           pause          
+  48.710   51.910 title          sting          
+  52.310   62.195 b5             line   blue   By the end, you'll warm up with a gentle siren, start to find your comfortable middle, and know what a voice t 
+  62.695   62.695 act1           mark           
+  64.395   69.640 b6             line   blue   From Lesson 3: when you sing a higher note, what are your vocal folds doing? 
+  69.940   71.740 q0             pause          
+  71.940   75.740 b7             line   blue   Stretched longer and tighter, they vibrate faster. 
+  76.240   77.785 o3             line   orange What does a siren do? 
+  77.985   83.480 b8             line   blue   It stretches them smoothly: one glide, up from a low note and back down. 
+  83.780   89.780 siren          sound          {'sound': 'siren-oo'}
+  90.080   98.520 o4             line   orange One smooth hill, with no steps. And it turned round inside the lit middle: on purpose? 
+  98.720  109.750 b11            line   blue   On purpose: a siren never asks for your whole range. When it's your turn, keep it gentle, at about speaking vo 
+ 110.250  110.250 act2           mark           
+ 111.950  115.390 o5             line   orange Why lip trills, and why the "ng" sound? 
+ 115.590  119.895 b12            line   blue   A lip trill sends the siren through loose, buzzing lips. 
+ 120.145  121.530 b12a           line   blue   Will the line change? 
+ 121.830  123.830 q-trill        pause          
+ 124.130  130.130 siren-trill    sound          {'sound': 'siren-trill'}
+ 130.430  131.925 b12b           line   blue   The same line. 
+ 132.175  140.310 b13            line   blue   "Ng" is the sound at the end of "sing": the back of your tongue touches the soft palate, so the sound leaves t 
+ 140.610  146.610 siren-ng       sound          {'sound': 'siren-ng'}
+ 146.910  150.950 o6             line   orange So the siren is the shape, and the sound is my choice? 
+ 151.150  151.710 b13a           line   blue   Yes. 
+ 151.910  153.640 o6a            line   orange Then why those two? 
+ 153.840  162.855 b14            line   blue   Both the lip trill and the "ng" sound partly close the sound's way out, and voice teachers and therapists have 
+ 163.055  164.385 o7             line   orange Do they help singers? 
+ 164.585  170.775 b15            line   blue   That's still open. Studies that test singers are few, and most had no comparison group. 
+ 171.275  171.275 act3           mark           
+ 172.975  175.245 o8             line   orange How many notes can my voice reach? 
+ 175.445  183.500 b16            line   blue   Your range runs from your lowest note to your highest. Two octaves is a guide, not a rule: voices differ. 
+ 183.750  195.665 b17            line   blue   And a range can move. Across recordings in one study, the average adult's lowest note, highest note and range  
+ 196.165  196.165 act4           mark           
+ 197.865  203.645 o10            line   orange Why is the middle worth more? Doesn't a good singer have the widest range? 
+ 203.845  218.715 b19            line   blue   In one small study, adults with untrained voices sang their quietest note at pitches across their range. Where 
+ 219.015  221.015 predict2       pause          
+ 221.215  222.015 o10a           line   orange At the bottom? 
+ 222.315  229.315 climb          sound          {'sound': 'climb'}
+ 229.615  237.125 b20            line   blue   Higher up: near a comfortable pitch. The push seemed least there, and greater towards the top. 
+ 237.375  245.825 b21            line   blue   That's why your comfortable middle is worth more: a note there may need the least push. Singers call it your t 
+ 246.325  249.860 o11            line   orange Then the widest range doesn't make the best singer? 
+ 250.060  262.520 b22            line   blue   Right. "A good singer has the widest range" is a common mix-up. The better idea: a song like "Twinkle" asks fo 
+ 263.020  263.020 act5           mark           
+ 264.720  267.580 o12            line   orange So am I a tenor, or an alto? 
+ 267.780  277.705 b24            line   blue   Voice types are names for kinds of voice: bass, baritone, tenor, alto, metso-soprano, soprano. 
+ 278.005  281.005 band-notes     sound          {'sound': 'band-notes'}
+ 281.305  285.035 b25            line   blue   Two singers have the same range. Same voice type? 
+ 285.335  287.335 predict3       pause          
+ 287.535  294.040 b26            line   blue   Not always. Teachers also listen for where a voice is most comfortable, and for how it sounds. 
+ 294.290  301.740 b27            line   blue   One is most comfortable up high, and could be a soprano. The other, lower down, could be a metso-soprano. 
+ 301.940  306.295 o13            line   orange One range, two comfortable middles, two labels? 
+ 306.495  314.565 b28            line   blue   Yes. A voice type is a label, not a box: the spans overlap. A range alone can't name yours. 
+ 315.065  315.065 sing           mark           
+ 316.765  322.620 b29            line   blue   Next, a warm-up: one gentle siren, on the "ng" sound. 
+ 322.870  327.350 b30            line   blue   Sore, hoarse or unwell today? Just listen along. 
+ 327.600  346.225 b31            line   blue   Choose listening if anything hurts or singing has felt uncomfortable, if your voice feels unusually hoarse or  
+ 346.475  350.195 b32            line   blue   Listening along? Rest your voice and watch the line. 
+ 350.695  363.340 b34            line   blue   Otherwise, hum the "ng" sound, as in "sing". Start on an easy low note, glide up only as far as is easy, and c 
+ 363.540  365.795 o13a           line   orange Do I have to hit your notes? 
+ 365.995  370.185 b33            line   blue   No. Copy the way my voice slides, not the exact notes. 
+ 370.385  372.380 o13b           line   orange What if my voice flips on the way up? 
+ 372.580  379.400 b35            line   blue   Let it: that's a change of register, a switch between your voice's gears, which every voice has. 
+ 379.650  383.205 b36            line   blue   Stop immediately if anything feels uncomfortable. 
+ 383.605  384.755 b37            line   blue   Listen first. 
+ 385.055  391.055 model-merc     sound          {'sound': 'siren-ng'}
+ 391.355  393.260 o13c           line   orange Can I try it, an octave up? 
+ 393.560  399.560 model-tavi     sound          {'sound': 'siren-ng-tavi'}
+ 399.860  404.300 b38            line   blue   Now you. Notice where it feels easiest. Breathe in. 
+ 404.300  405.400 breathe        pause          
+ 405.400  406.815 b38a           line   blue   And glide. 
+ 406.815  414.815 turn           pause          
+ 415.415  420.725 b39            line   blue   How did that feel? Easy, workable, effortful, or uncomfortable? 
+ 421.025  422.825 feel           pause          
+ 423.025  426.985 b42            line   blue   Uncomfortable? That's enough singing for today: rest your voice. 
+ 427.235  443.000 b42a           line   blue   If hoarseness or discomfort lasts more than a couple of weeks, see a doctor (a GP or an ear, nose and throat s 
+ 443.000  444.000 rest           pause          
+ 444.300  446.230 o13d           line   orange What if it felt effortful? 
+ 446.430  449.450 b41            line   blue   Keep it gentle: rest before you sing again. 
+ 449.850  454.970 b40            line   blue   Easy or workable? That's it: one gentle siren, done. 
+ 455.220  457.555 b40a           line   blue   Where did the glide feel easiest? 
+ 457.555  459.055 notice         pause          
+ 459.255  461.235 b40b           line   blue   That's near your comfortable middle. 
+ 462.135  462.135 recap          mark           
+ 462.435  463.205 b43            line   blue   Quick check. 
+ 463.455  465.980 b44            line   blue   What does a siren look like on the chart? 
+ 466.280  468.280 q1             pause          
+ 468.480  472.935 b45            line   blue   A smooth hill, up and back down, with no steps. 
+ 473.185  479.240 b46            line   blue   A friend says the best singers have the widest range. What does this lesson suggest? 
+ 479.540  481.540 q2             pause          
+ 481.740  486.420 b47            line   blue   Not really: a song like "Twinkle" uses only a slice of a voice. 
+ 486.670  491.330 b48            line   blue   Two singers have exactly the same range. Are they the same voice type? 
+ 491.630  493.630 q3             pause          
+ 493.830  494.995 o14            line   orange Not always? 
+ 495.195  500.655 b49            line   blue   Not always: where each voice is comfortable, and how it sounds, count too. 
+ 501.255  502.255 break          pause          
+ 502.255  512.330 b53            line   blue   Felt effortful or uncomfortable, or listened along today? Rest today. The Vocal Range Test will be here when y 
+ 512.930  526.895 b50            line   blue   Felt easy or workable? Practise it. The Vocal Range Test has you glide up and back down, hold one comfortable  
+ 527.145  533.955 b51            line   blue   It shows your span in semitones: today's measurement, not a score. Keep the glides comfortable. 
+ 534.205  540.060 b52            line   blue   Free, in your browser: mercurypitch dot com slash vocal range test. 
+ 540.360  541.860 card           pause          
+ 542.360  542.360 next           mark           
+ 542.560  543.205 b54            line   blue   Next time. 
+ 543.455  547.325 b55            line   blue   Same song, same speed. Only the claps move. 
+ 547.525  553.395 o15            line   orange Why does the same song feel different when you clap on 2 and 4 instead of 1 and 3? 
+ 554.695  560.695 end            sting          

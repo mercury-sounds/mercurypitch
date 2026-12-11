@@ -117,8 +117,9 @@
             /* the note: on the line n 7, dimmed with the column; the swell, the light on "sing", the hop to n 14 */
             const u = P(t, HIGHER, HOP, 'power2.inOut')
             const [sx, sy] = L.bead4.squash(t, HIGHER + HOP)
+            // LEAD-ANSWERS 183: one counted bead pulse more, its peak (0.15 s up) on "what", with the question's "what" lit
             note.draw({ x: CO.cx('C0') + 30 * Math.sin(Math.PI * u), y: L.lerp(CO.y('C0', 7), CO.y('C0', 14), u), r: CO.NOTE_R.C0,
-              a: 1 - 0.75 * dim, scale: L.pulse(t, [SWELL, PULSE], 'bead'), lit: L.lit(t, SING), sx, sy })
+              a: 1 - 0.75 * dim, scale: L.pulse(t, [SWELL, WHAT - 0.15, PULSE], 'bead'), lit: L.lit(t, SING), sx, sy })
 
             /* the folds, from film time (T, fastFrom), as S5 draws them */
             const grow = P(t, VOCAL, 0.9, 'none')

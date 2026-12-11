@@ -1,0 +1,477 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s08-middle.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s08-middle-scene" data-composition-id="s08-middle" data-start="0" data-duration="66.855" data-width="1920" data-height="1080">
+      <video id="s08-middle-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+      <video id="s08-middle-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+      <video id="s08-middle-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+      <video id="s08-middle-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+      <script>
+        ;(function () {
+          // S8, why the middle (STORYBOARD 8a to 8j; HANDOFFS § Chapter 4, § The cuts S7 to S8 and S8 to S9; PASSES s08).
+          // A plain cut from S7 (F0 both sides): card 04 over the dimmed column at P3, whose S7 labels, bracket and
+          // ticks hide under it; the column to P4 and its lines running out; her belief; the study's label, the gauge
+          // and its print, its words and its demo; the predict's pills and ring; her guess; THE CLIMB under its slow
+          // zoom (signature 3: the note climbs, the gauge follows, the trace is left), the pull; the kind line; the
+          // term's chip and its tie, "least", the slice back and its count; then the shrink into the mix-up card, one
+          // change after another. Built here (BUILD-NOTES): the card's ink knockout (S4's), the raster switch, the
+          // bar's left end and its full light, the trace's light, the nearest dot's pulse, the fill's grow-in.
+          const SID = 's08-middle'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, CO = L.COLUMN, R = L.RANGE, W = R.WORDS, G = L.GAUGE, SL = L.SLICE, MX = L.MIXUP
+
+          // ---- the clock (the board's time for each in brackets)
+          // 8a
+          // S7's labels and the column's two words hide linearly over 0.12 s from the cut (0), before the card
+          const CIN = at('act4')                           // 192.175 (cut + 0.15): card 04 comes in; the drawing dims (0.2 s)
+          const COUT = at('o10', 'start', -0.48)           // 193.395: the card leaves up fast
+          const UP = at('o10', 'start', -0.09)             // 193.785: the drawing back up (0.3 s), as S4's
+          const RASTER = (CIN + COUT) / 2                  // the world type moves to its 1.08 raster while it is hidden
+          const MOVE7 = word('b17', 'move')                // S7's drift (181.19): its ghost ticks as S7 left them
+          // 8b
+          const WHY = word('o10', 'Why')                   // 193.90: the column to P4 (1.2 s)
+          const MIDDLE0 = word('o10', 'middle')            // 194.68: "middle" scales 1.2
+          const MORE0 = word('o10', 'more')                // 195.40: the middle band lights
+          const RUNOUT = WHY + 1.0                         // 194.90: its lines run out to x 1420 (1.2 s)
+          const GOOD = word('o10', 'good')                 // 196.58
+          const BEL_W = ['a', 'good', 'singer', 'have', 'the#2', 'widest', 'range'].map((w) => word('o10', w))   // her belief, word by word (196.48)
+          const RANGE0 = word('o10', 'range')              // 198.40: the column lights
+          const WIDEST1 = word('o10', 'widest')            // 197.80: the top and foot lines light once
+          // 8c
+          const B19 = at('b19')                            // 199.21: her belief leaves up fast
+          const SMALL = word('b19', 'small')               // 199.68
+          const STUDY_W = [SMALL, word('b19', 'study')]   // the study's label, word by word ("one small" on "small", after her belief has left)
+          const UNTRAINED = word('b19', 'untrained'), VOICES0 = word('b19', 'voices')   // 201.88, 202.70: a light runs along the field's lines
+          const BAR = word('b19', 'adults', 'start', -0.3) // 200.60: the empty bar draws (0.8 s); its print at its end
+          const SANG = word('b19', 'sang')                 // 203.425: the empty bar lights once, a light runs along the field's lines
+          const QUIET = word('b19', 'quietest')            // 204.03: "· quietest"; the gauge's three words in turn
+          const NOTE0 = word('b19', 'note')                // 204.80: "notes"
+          const PITCHES = word('b19', 'pitches')           // 205.38: a light runs up the column's lines (1.2 s)
+          const DEMO = word('b19', 'Where', 'start', -0.73)    // 207.10: the fill runs its length and back (0.8 s)
+          const WHERE0 = word('b19', 'Where')              // 207.83: a row of light runs up the column (to "least")
+          const LEAST0 = word('b19', 'least')              // 209.47: the bar's left end lights once
+          const PUSH0 = word('b19', 'push')                // 209.88: "push" lights; a light runs along the field's lines
+          const STUDYOUT = word('b19', 'breath', 'end', 0.03)  // 210.90: the study's label leaves up fast
+          const AT1 = word('b19', 'at#2')                  // 211.40: "At the very bottom"
+          const VERY = word('b19', 'very'), BOTTOM0 = word('b19', 'bottom')   // it pulses
+          const OR0 = word('b19', 'or')                    // 212.96: "Higher up"
+          const HIGHER0 = word('b19', 'higher')            // 213.35: it pulses
+          // 8d, 8e
+          const PRED = at('predict2'), PRED_D = at('predict2', 'end') - at('predict2')
+          const AT = word('o10a', 'At')                    // 216.71: her tag
+          // 8f: the climb, under its slow zoom
+          const CLIMB = at('climb'), CLIMB_D = at('climb', 'end') - at('climb')
+          const LAND = at('climb', 'start', -0.105)        // 218.00: the note lands on the line n 0
+          // 8g
+          const HIGHER = word('b20', 'Higher')             // 225.43: the second pill's check, the first dims
+          const UPC = word('b20', 'up')                    // 225.88: a light runs up the trace (0.7 s)
+          const NEAR = word('b20', 'near')                 // 226.54: the pull (1.2 s)
+          const OUTP = word('b20', 'pitch', 'end')         // 227.95: the pills, the check and her tag leave, in turn
+          const PUSH1 = word('b20', 'push')                // 228.66: the kind line's "a fair guess:"
+          const SEEMED = word('b20', 'seemed')             // 228.99: "higher notes do need more push"
+          const LEAST1 = word('b20', 'least')              // 229.36: the nearest dot scales 1.2; the middle band lights
+          const GREATER = word('b20', 'greater')           // 230.36: the upper end lights, to its height on "top."
+          const TOWARDS = word('b20', 'towards')           // 230.835: a light runs up the trace, nearest dot to top (0.5 s; not on the board: breaks a 0.3 s hold in speech)
+          const TOP = word('b20', 'top')                   // 231.41: the top dot and the full bar light once
+          // 8h
+          const B21 = word('b21', 0)                       // 232.20: the kind line leaves up fast
+          const YOUR1 = word('b21', 'your')                // 232.84: the middle band lights
+          const COMF = word('b21', 'comfortable')          // 233.06: the term's chip
+          const MIDDLE1 = word('b21', 'middle')            // 233.59: "middle" scales 1.2
+          const MORE1 = word('b21', 'more'), NOTE1 = word('b21', 'note')   // 234.47, 235.47: the middle band lights
+          const NEED1 = word('b21', 'need')                // 236.17: a light runs along the field's lines
+          const TIE = word('b21', 'a', 'start', -0.44)     // 234.80: its tie draws (0.5 s)
+          const LEAST2 = word('b21', 'least')              // 236.59: "least"; the fill back to its least (0.6 s)
+          const SLICE0 = word('b21', 'Singers', 'start', -0.54)    // 237.50: the gold frame draws on (0.6 s), then the beads
+          const CALL = word('b21', 'call')                 // 238.69: the nine steps light gold
+          const TESS = word('b21', 'tessitoora')           // 239.42: "= tessitura" lights
+          const GOLD1 = at('b21', 'end', -0.03)            // 240.28: the gold frame lights once
+          // 8i
+          const THEN = word('o11', 'Then')                 // 240.82: the middle band lights
+          const WIDEST2 = word('o11', 'widest'), RANGE2 = word('o11', 'range')   // a light spreads from the middle to both ends
+          const DOESNT = word('o11', "doesn't")            // 242.75: "the ends" scales 1.2
+          const BEST = word('o11', 'best')                 // 243.43: "middle" scales 1.2, the middle band lights
+          // 8j
+          const OUT1 = word('b22', 'Right', 'end')         // 244.80: the gauge, its print, the chip and its tie leave
+          const OUT2 = OUT1 + 0.3                          // 245.10: the faint lines leave
+          const SHRINK = word('b22', 'good')               // 245.48: the panel up; the chart shrinks into the card
+          const WIDEST3 = word('b22', 'widest')            // 246.51
+          const ROW1_W = ['good', 'singer', 'has', 'the', 'widest', 'range'].map((w) => word('b22', w))   // the first row, word by word (245.48)
+          const RANGE3 = ROW1_W[5]                         // 247.06: its dashes draw (to "mix-up." end)
+          const COMMON = word('b22', 'common')             // 247.92: the eyebrow, word by word, lit
+          const MIXUP = word('b22', 'mix-up')              // 248.38: the column lights
+          const DASHEND = word('b22', 'the#2')             // 249.62: the belief's dashes are drawn
+          const BETTER = word('b22', 'better')             // 249.76: the second row, at ink-2
+          const IDEA = word('b22', 'idea')                 // 250.21: the middle band lights
+          const COUNT2 = word('b22', 'idea', 'end')        // 250.85: the small slice's nine steps light
+          const TWINKLE = word('b22', 'Twinkle')           // 252.34: the tune's label
+          const ASKS = word('b22', 'asks')                 // 252.87: the tune's rule draws
+          const PARTS = ['slice', 'sung', 'with', 'in', 'comfortable'].map((w) => word('b22', w))   // the second row, part by part
+          const VOICE3 = word('b22', 'voice'), EASE = word('b22', 'ease')   // the column, then the middle band, light
+          const MIDDLE3 = word('b22', 'middle')            // 257.53: the middle band lights (out by 258.13, before the cut)
+          const GOLD2 = word('b22', 'voice', 'end')        // 254.95: the small gold frame lights once
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(CLIMB, CLIMB_D, 'F-climb', L.steady(CLIMB_D))    // signature 3: a zoom over the climb's whole length
+          cam.to(NEAR, 1.2, 'F0')                                  // the pull, power2.inOut
+          // world type: S7 rasters it at 1, so S8's first frames do too (LEAD-ANSWERS 147); the climb's zoom needs
+          // 1.08, so the column's two words move to that raster at RASTER, while the card hides them
+          const types1 = L.typeLayer(room, { max: 1 })
+          const types = L.typeLayer(room, { max: 1.08 })
+          // (157 item 7) the two layers keep the kit's will-change, so they move by transform with a fractional offset
+          // while the camera moves; they are laid out again on every frame and stand on whole pixels at rest (S6's code)
+          const mc = L.mixupCard(world, hud)                         // its panel under the figure
+          const ch = L.rangeChart(world, { typeLayer: types1 })
+          const co = ch.column
+          // 157 item 4: lights keyed to the words, ink over the column (under the slice and the gauge): the whole
+          // column, its middle band, its upper end, a row running up it, a spread from the middle band to both ends;
+          // and along the field's lines a light running out to their end (a 320 px soft segment, 0.8 s)
+          const colG = L.svg('g', { class: 'word-lights' }, world)
+          const colR = Object.fromEntries(['all', 'mid', 'top', 'row', 'spread'].map((k) => [k, L.svg('rect', { fill: C.ink, 'fill-opacity': 0, opacity: 0 }, colG)]))
+          const runId = L.uid('run'), runGr = L.svg('linearGradient', { id: runId, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 1, y1: 0, y2: 0 }, L.svg('defs', {}, colG))
+          ;[[0, 0], [0.5, 1], [1, 0]].forEach(([o, a]) => L.svg('stop', { offset: o, 'stop-color': C.ink, 'stop-opacity': a }, runGr))
+          const runG = L.svg('g', { opacity: 0 }, colG)
+          const runLines = Array.from({ length: CO.N + 1 }, () => L.svg('rect', { fill: `url(#${runId})`, 'fill-opacity': 0.6 }, runG))
+          const rb = L.rangeBracket(world)
+          const sl = L.slice(world)
+          const pg = L.pushGauge(world, { typeLayer: types })
+          // the bar's left end lit (local): its end drawn again in ink over the kit's outline, inside the bar's box
+          const barEnd = L.svg('path', { d: `M${G.x0 + 40} ${G.y0 + 1}L${G.x0 + 1} ${G.y0 + 1}L${G.x0 + 1} ${G.y1 - 1}L${G.x0 + 40} ${G.y1 - 1}`,
+            fill: 'none', stroke: C.ink, 'stroke-width': 2, opacity: 0 }, world)
+          const note = L.noteBead(world, { r: CO.NOTE_R.chart, color: C.chrome })
+          // the card fits what it holds, and its trace keeps an axis (157 item 8; S9's same code): the panel's right edge
+          // 40 px past the trace's end; under the trace its push axis (2 px chrome, an arrowhead) and "push"
+          const TR = MX.FIGURE.trace, AXY = 628, AXR = TR.x0 + TR.len
+          L.outlineRect(mc.el.panel, MX.PANEL[0], MX.PANEL[1], AXR + 40 - MX.PANEL[0], MX.PANEL[3] - MX.PANEL[1], 2, 16)
+          const axis = L.svg('path', { d: `M${TR.x0} ${AXY}L${AXR} ${AXY}M${AXR - 10} ${AXY - 6}L${AXR} ${AXY}L${AXR - 10} ${AXY + 6}`, fill: 'none', stroke: C.chrome, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, world)
+          const axisW = L.label(types.g, 'push', { x: AXR, y: AXY + 42, size: 30, anchor: 'end', fill: C.ink2 })
+          // the card's rows by their parts as said (S9 splits them the same way, so the cut keeps their shaping)
+          const k1W = L.parts(mc.el.k1, ['COMMON ', 'MIX-UP'], { from: C.ink2, to: C.ink }).spans
+          const row1W = L.parts(mc.el.belief, ['a good ', 'singer ', 'has ', 'the ', 'widest ', 'range'], { from: C.ink, to: C.ink }).spans
+          const row2W = L.parts(mc.el.idea, ['a slice,', ' sung', ' with ease,', ' in your', ' comfortable middle'])
+
+          // frame-fixed: what S7 leaves standing (its own makers and places)
+          const chipR = L.chip(hud, W.chipRange.text, { x: W.chipRange.x, y: W.chipRange.y }), chipI = L.chip(hud, W.chipIll.text, { x: W.chipIll.x, y: W.chipIll.y })
+          const study7 = L.label(hud, W.study.text, { x: W.study.x, y: W.study.y, size: W.study.size })
+          const varied = L.label(hud, W.varied.text, { x: W.varied.x, y: W.varied.y, size: W.varied.size })
+          // her belief (8b), in its own layer so it leaves up fast as a move
+          // (157 item 8) in the field (x 700 to 1420), each on L.plate, so the field's lines stop behind it; the belief's
+          // baseline 27 px over the line n 9, its underline 12 px clear of it and the lines above behind its plate
+          const bF = L.floatStage(hud)
+          const P4 = CO.mix('P4', 'P4', 0), BEL = { x: 760, y: P4.yF - 9 * P4.h - 29 }   // 531: the underline (y 545, 3 px) 12 clear pixel rows over line n 9 (1 px), 15 px centre to centre
+          const belPlate = L.plate(bF.g, 'a good singer has the widest range?', { x: BEL.x, y: BEL.y, size: 36 })
+          belPlate.el.style.display = 'none'               // the plate alone: the belief's own row draws the words
+          const belief = L.beliefRow(bF.g, { text: 'a good singer has the widest range?', x: BEL.x, y: BEL.y, size: 36, underline: 14, q: false, check: false })
+          belief.label.el.setAttribute('data-layout-allow-overlap', '')   // the study's label and the kind line take its place later
+          const belW = L.parts(belief.label.el, ['a ', 'good ', 'singer ', 'has ', 'the ', 'widest ', 'range?'], { from: C.ink2, to: C.ink2 }).spans
+          // the study's label at 48 px, one line from x 740 to 1403
+          const study = L.plate(hud, 'one small study · quietest notes', { x: 740, y: P4.yF - 9 * P4.h - 26, size: 48, float: true, overlap: true })
+          const studyW = study.parts(['one small ', 'study', ' · quietest ', 'notes'], { from: C.ink, to: C.ink }).spans
+          // the pills, each in its own layer (they leave up fast in turn), her tag and the kind line
+          const pF1 = L.floatStage(hud), pF2 = L.floatStage(hud), tF = L.floatStage(hud)
+          const pill1 = L.pill(pF1.g, 'At the very bottom', { x: 1080, y: 560 })
+          const pill2 = L.pill(pF2.g, 'Higher up', { x: 1080, y: 634 })
+          const ring = L.ringTimer(hud, { after: pill2 })
+          const base1 = L.capBase(560, 32)                 // the first pill's baseline
+          const herTag = L.beliefRow(tF.g, { text: 'at the bottom?', x: 1415, y: base1, size: 32, q: false, check: false })
+          herTag.label.el.setAttribute('data-layout-allow-overlap', '')    // the kind line stands there after it has left
+          // the kind line in two lines from x 940 (right of the trace, inside the field), each on its plate
+          const kind = [['a fair guess:', -22], ['higher notes do need more push', 22]].map(([tx, dy]) => L.plate(hud, tx, { x: 940, y: base1 + dy, size: 32, fill: C.ink, float: true, overlap: true }))
+          // the term's chip left of the gauge and its tie
+          const chip = L.termChip(hud, G.CHIP)
+          const tie = L.svg('line', { x1: G.CHIP.tie.x0, y1: G.CHIP.tie.y, x2: G.CHIP.tie.x0, y2: G.CHIP.tie.y, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, hud)
+          const lab8 = L.nineOf24(hud, 'card')
+          const card = L.chapterCard(hud, { num: 4, title: 'Why the middle?', tIn: CIN, tOut: COUT })
+          // the hosts at Small, 240 (PASSES s08): screen space, so the climb's zoom does not move them
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.small.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.small.tavi })
+
+          // What crosses the card's ink is hidden, as S4 hides it (LEAD-ANSWERS 148): the card's two ink boxes measured
+          // once and moved each frame by the card's own transform; a line goes out where it meets them with a 6 px soft
+          // edge; a side of the outline is cut there with a gap. The band's edges and the hatch take the same soft
+          // edge by their own boxes (S4's column had neither).
+          const cardWrap = card.g.closest('.chapter-card-layer')
+          let ink = []
+          const measureInk = () => {
+            ink = [[card.numEl, 250], [card.titleEl, 140]].filter(([el]) => el).map(([el, size]) => {
+              const m = L.measure(el.textContent, { size, family: 'serif' }), x = parseFloat(el.getAttribute('x')) || 0
+              return { x0: x + m.left, x1: x + m.right, y0: 480 - m.top, y1: 480 + m.bot }
+            })
+          }
+          measureInk()
+          L.afterFonts(measureInk)
+          const SOFT = 6
+          const cardBoxes = () => {
+            const m = /translate\(0px, (-?[\d.]+)px\) scale\(([\d.]+)\)/.exec(cardWrap ? cardWrap.style.transform : '')
+            const dy = m ? +m[1] : 0, s = m ? +m[2] : 1, oy = 420
+            return ink.map((b) => ({ x0: 960 + (b.x0 - 960) * s, x1: 960 + (b.x1 - 960) * s, y0: oy + (b.y0 - oy) * s + dy, y1: oy + (b.y1 - oy) * s + dy }))
+          }
+          const scaleShow = (el, k) => { if (k < 1) L.show(el, Number(el.getAttribute('opacity') ?? 1) * k) }
+          const cutSide = (el, x, top, boxes, cA) => {
+            const cut = boxes.find((b) => b.x0 < x && b.x1 > x)
+            if (cut && cA > 0.002) {
+              const a0 = Math.max(0, cut.y0 - 1 - top), g = Math.max(0, cut.y1 + 1 - Math.max(top, cut.y0 - 1))
+              el.setAttribute('stroke-dasharray', `${a0.toFixed(2)} ${g.toFixed(2)} 2000`)
+            } else el.removeAttribute('stroke-dasharray')
+          }
+
+          // The type under the card (the column's two words, S7's labels as they leave): S4's soft edge on each text's
+          // own box, its alpha 1 - cA (1 - d / SOFT) by its distance d to the ink. A mask would hide only the crossing
+          // part, but a mask keeps the raster of the frames before it (seek order), so each text goes as one piece; all
+          // of them are leaving over the same 0.2 s (BUILD-NOTES)
+          const typeEls = () => [...co.el.words, ...[chipR, chipI, study7, varied].map((o) => o.g || o.el)].filter(Boolean)
+          // (157 item 2) and the marks whose boxes cross it: the band's fill, the rows' fills
+          const markEls = () => [co.el.band, ...co.el.fills, ...co.el.bands].filter(Boolean)
+          const softType = (boxes, cA) => {
+            if (!(cA > 0.002) || !boxes.length) return
+            for (const el of [...typeEls(), ...markEls()]) {
+              if (el.style.display === 'none' || Number(el.getAttribute('opacity') ?? 1) <= 0.0005) continue
+              const r = el.getBoundingClientRect(), k = root.getBoundingClientRect().width / 1920 || 1
+              const e = { x0: (r.left - root.getBoundingClientRect().left) / k, x1: (r.right - root.getBoundingClientRect().left) / k, y0: (r.top - root.getBoundingClientRect().top) / k, y1: (r.bottom - root.getBoundingClientRect().top) / k }
+              let v = 1
+              for (const b of boxes) v = Math.min(v, 1 - cA * (1 - L.clamp(Math.max(b.x0 - e.x1, e.x0 - b.x1, b.y0 - e.y1, e.y0 - b.y1) / SOFT)))
+              scaleShow(el, v)
+            }
+          }
+
+          const once = (t, t0) => L.lit(t, t0)
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            const typeHost = t < RASTER ? types1.g : types.g
+            if (co.typeHost.parentNode !== typeHost) typeHost.appendChild(co.typeHost)
+            // S6's code (151 item 6; 157 item 7): laid out again on every frame, and on whole pixels with the camera at rest
+            types1.draw(t, cam, 1.0002); types1.draw(t, cam)
+            types.draw(t, cam, 1.0002); types.draw(t, cam)
+            const mT = cam.matrix(t, 'mid'), mP = cam.matrix(t - 0.05, 'mid')
+            if (Math.abs(mT.a - mP.a) < 1e-7 && Math.abs(mT.e - mP.e) < 1e-5 && Math.abs(mT.f - mP.f) < 1e-5) {
+              for (const ly of [types1, types]) {
+                const kT = mT.a / ly.max
+                ly.div.style.transform = `matrix(${kT.toFixed(6)}, 0, 0, ${kT.toFixed(6)}, ${Math.round(mT.e)}, ${Math.round(mT.f)})`
+              }
+            }
+            dust(T)
+            const px = 1 / cam.scale(t)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            card.draw(t)
+            // what crosses the title's ink goes out with what stands, over 0.12 s from the cut, before the card comes in;
+            // as the card leaves it comes back once the card is under 40 % (157 item 2: nothing reads through a title)
+            const cA = t < COUT ? P(t, 0, 0.12, 'none') : Math.min(1, 2.5 * (parseFloat(card.g.getAttribute('opacity')) || 0))
+            const boxes = cA > 0 ? cardBoxes() : []
+
+            /* the column: P3, dimmed under the card; to P4 (8b); shrunk into the card (8j) */
+            const sh = P(t, SHRINK, MX.SHRINK.dur, MX.SHRINK.ease)
+            const place = t < SHRINK ? CO.mix('P3', 'P4', P(t, WHY, 1.2, 'power2.inOut')) : CO.mix('P4', 'card', sh)
+            const y = (n) => place.yF - place.h * n, xa = place.xL + place.w
+            const dim = P(t, CIN, 0.2, 'none') * (1 - P(t, UP, 0.3, 'none'))
+            const bx = boxes.filter((b) => b.x0 < xa && b.x1 > place.xL)
+            const soft = (y0, y1) => { let v = 1; for (const b of bx) v = Math.min(v, 1 - cA * (1 - L.clamp(Math.max(b.y0 - y1, y0 - b.y1) / SOFT))); return v }
+            const runLit = CO.runLit(t, PITCHES, 0.05)
+            const lit = (n) => Math.max(runLit(n), n === 0 || n === CO.N ? Math.max(once(t, WIDEST1), once(t, WIDEST2)) : 0)
+            const fieldX = L.lerp(xa, 1420, P(t, RUNOUT, 1.2, 'power2.inOut'))
+            ch.draw({
+              place, px, keep, dim,
+              // its two words hide from the cut (0.12 s) and come back with the drawing; LEAD-ANSWERS 183: they leave
+              // over 0.3 s, linear, ending by SHRINK (the card's panel), so they never stand across its outline
+              column: { look: 1, band: 1, hatch: 1, words: (t < UP ? 1 - P(t, 0, 0.12, 'none') : P(t, UP, 0.3, 'none')) * (1 - P(t, Math.min(OUT2, SHRINK - 0.3), 0.3, 'none')), lit, lineA: (n) => soft(y(n), y(n)) },
+              field: { x1: fieldX, a: (fieldX > xa + 0.5 ? 1 : 0) * (1 - P(t, OUT2, 0.3, 'none')) }, zones: 0,
+            })
+            co.el.sides.forEach((el, i) => cutSide(el, place.xL + i * place.w, y(CO.N), bx, cA))
+            co.el.edges.forEach((el, i) => { const ye = y(i ? CO.ZONE.n1 : CO.ZONE.n0); scaleShow(el, soft(ye, ye)) })
+            co.el.hatch.forEach((el, i) => scaleShow(el, i ? soft(y(CO.ZONE.n0), y(0)) : soft(y(CO.N), y(CO.ZONE.n1))))
+            // "middle" and "the ends" scale 1.2 about their (right) baselines as said
+            const pw = [L.pulse(t, [MIDDLE0, MIDDLE1, BEST], 'label'), L.pulse(t, [DOESNT], 'label')]
+            co.el.words.forEach((el, i) => {
+              if (pw[i] <= 1) { el.removeAttribute('transform'); return }
+              const wx = parseFloat(el.getAttribute('x')) || 0, wy = parseFloat(el.getAttribute('y')) || 0
+              el.setAttribute('transform', `translate(${L.f2(wx)} ${L.f2(wy)}) scale(${pw[i].toFixed(4)}) translate(${L.f2(-wx)} ${L.f2(-wy)})`)
+            })
+            // the word lights (157 item 4): each rises 0.2 s and falls 0.8 s, linear, with no flat top
+            const lin = (t0) => L.light(t, t0, 0.2, 0.8)
+            const setR = (el, x0, y0, x1, y1, k) => {
+              L.show(el, k > 0.0005 ? 1 : 0)
+              if (k <= 0.0005) return
+              el.setAttribute('x', L.f2(x0)); el.setAttribute('y', L.f2(y0)); el.setAttribute('width', L.f2(x1 - x0)); el.setAttribute('height', L.f2(y1 - y0))
+              el.setAttribute('fill-opacity', (0.2 * k).toFixed(4))
+            }
+            const yTop = y(CO.N), yFoot = y(0), yb = y(CO.ZONE.n1), yf = y(CO.ZONE.n0)
+            // (in the card the column is small: its lights are shorter, 0.15 s up and 0.45 s down, at 25 %)
+            const card8 = (t0) => 1.25 * L.light(t, t0, 0.15, 0.45)
+            setR(colR.all, place.xL, yTop, xa, yFoot, Math.max(lin(RANGE0), card8(MIXUP), card8(VOICE3)))
+            setR(colR.mid, place.xL, yb, xa, yf, Math.max(lin(MORE0), lin(LEAST1), lin(YOUR1), lin(MORE1), lin(NOTE1), lin(TESS), lin(GOLD1), lin(THEN),
+              L.light(t, BEST, 0.2, 1.0), card8(IDEA), card8(PARTS[0]), card8(GOLD2), card8(EASE), card8(PARTS[4]), card8(MIDDLE3)))
+            setR(colR.top, place.xL, yTop, xa, yb, 1.25 * L.light(t, GREATER, TOP - GREATER, 0.8))
+            // a row of light runs up the column on "pitches" (1.2 s), and from "Where" to "least"
+            const rowUp = (t0, d) => (t >= t0 && t < t0 + d + 0.2 ? { u: P(t, t0, d, 'none'), k: 1 - P(t, t0 + d, 0.2, 'none') } : null)
+            const ru = rowUp(PITCHES, 1.2) || rowUp(WHERE0, LEAST0 - WHERE0)
+            if (ru) { const yr = L.lerp(yFoot, yTop + place.h, ru.u); setR(colR.row, place.xL, yr - place.h, xa, yr, 1.5 * ru.k) } else setR(colR.row, 0, 0, 0, 0, 0)
+            // "the widest range": from the middle band out to both ends, "widest" to "range", then down
+            const sp = P(t, WIDEST2, RANGE2 - WIDEST2, 'power1.out')
+            setR(colR.spread, place.xL, L.lerp(yb, yTop, sp), xa, L.lerp(yf, yFoot, sp), L.light(t, WIDEST2, RANGE2 - WIDEST2, 0.8))
+            // along the field's lines: on "untrained", "voices", "sang", "push" (of breath) and "need" (the least push)
+            const runAt = [UNTRAINED, VOICES0, SANG, PUSH0, NEED1].filter((r) => t >= r && t < r + 0.8).pop()
+            L.show(runG, runAt != null && fieldX > xa + 0.5 ? 1 : 0)
+            if (runAt != null) {
+              const c = L.lerp(xa - 160, fieldX + 160, P(t, runAt, 0.8, 'none'))
+              runGr.setAttribute('x1', L.f2(c - 160)); runGr.setAttribute('x2', L.f2(c + 160))
+              runLines.forEach((el, n) => { el.setAttribute('x', L.f2(xa)); el.setAttribute('width', L.f2(fieldX - xa)); el.setAttribute('y', L.f2(y(n) - px)); el.setAttribute('height', L.f2(2 * px)) })
+            }
+
+            /* S7's bracket and ghost ticks, with its labels: hidden under the card, they leave from hidden (8b) */
+            const lab7 = 1 - P(t, 0, 0.12, 'none')           // from the cut, before the card (157 item 2)
+            rb.draw({ a: lab7, draw: 1, drift: R.drift(t, MOVE7) })
+            // its line is drawn from the foot up, so its gap is measured from the foot
+            const rcut = boxes.find((b) => b.x0 < R.x && b.x1 > R.x)
+            if (rcut && cA > 0.002) {
+              const a0 = Math.max(0, R.foot - (rcut.y1 + 1)), g = Math.max(0, Math.min(R.foot, rcut.y1 + 1) - (rcut.y0 - 1))
+              rb.el.line.setAttribute('stroke-dasharray', `${a0.toFixed(2)} ${g.toFixed(2)} 2000`)
+            } else rb.el.line.removeAttribute('stroke-dasharray')
+            chipR.draw({ alpha: lab7, lit: 1 })
+            chipI.draw({ alpha: lab7, lit: 1 })
+            study7.draw({ a: lab7 })
+            varied.draw({ a: lab7 })
+            softType(boxes, cA)
+
+            /* the gauge (8c to 8j): its bar, print, words, demo; the climb; the trace */
+            const ts = t - CLIMB, cl = G.climb(ts), climbing = t >= LAND
+            const gOut = 1 - P(t, OUT1, 0.3, 'none')
+            const fillIn = DEMO - 0.3                     // the fill grows in to n 0's push before its demo
+            const fill = t < fillIn ? null
+              : t < DEMO ? G.len(0) * P(t, fillIn, 0.3, 'power2.out')
+              : t < CLIMB ? G.demo(t, DEMO)
+              : L.lerp(G.len(cl.k), G.len(G.LEAST.n), P(t, LEAST2, 0.6, 'power2.inOut'))
+            const sR = L.lerp(G.TRACE.r, 3.5, sh)
+            pg.draw({
+              a: 1, bar: P(t, BAR, 0.8, 'none'), barA: gOut, fill, tick: P(t, fillIn, 0.2, 'none'),
+              words: P(t, QUIET, 0.2, 'none') * gOut, print: P(t, BAR + 0.8, 0.2, 'none') * gOut,
+              trace: { a: P(t, LAND - 0.1, 0.2, 'none'), k: cl.k, n: cl.n, hair: t < CLIMB + CLIMB_D ? 1 : 0, least: P(t, LEAST2, 0.2, 'none'),
+                x0: L.lerp(G.x0, MX.FIGURE.trace.x0, sh), len: L.lerp(G.w, MX.FIGURE.trace.len, sh), place, r: sR },
+            })
+            // "push" waits at ink-2 until it is said, then lights (the lines not yet said, STORYBOARD § Type)
+            pg.el.words[1].setAttribute('fill', L.mixHex(C.ink2, C.ink, P(t, PUSH0, 0.15, 'none')))
+            // the gauge's three words in turn from "quietest"
+            pg.el.words.forEach((el, k) => L.show(el, P(t, QUIET + 0.2 * k, 0.2, 'none') * gOut))
+            // the bar's left end lights once on "least"; on "top." the full bar lights once (its outline to ink, its fill
+            // up by half), and the top dot with it
+            const topLit = once(t, TOP)
+            L.show(barEnd, once(t, LEAST0) * gOut)
+            pg.el.bar.forEach((el) => el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, Math.max(topLit, once(t, SANG)))))
+            pg.el.fillRect.setAttribute('fill-opacity', (G.fillA * (1 + 0.5 * topLit)).toFixed(3))
+            // the trace: a light runs up it, foot to top, on "up:"; its nearest dot scales 1.2 on "least"
+            // on "towards" a second light runs up it from the nearest dot to the top (0.5 s), into the top's own light
+            const runUp = (n) => (n >= G.LEAST.n ? once(t, TOWARDS + (0.5 * (n - G.LEAST.n)) / (24 - G.LEAST.n)) : 0)
+            pg.el.segs.forEach((el, n) => el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, Math.max(once(t, UPC + (0.7 * n) / 24), runUp(n)))))
+            pg.el.dots.forEach((el, n) => el.setAttribute('fill', L.mixHex(C.chrome, C.ink, Math.max(once(t, UPC + (0.7 * n) / 24), runUp(n), n === 24 ? topLit : 0))))
+            if (t >= LEAST1 && t < LEAST1 + 0.8) pg.el.dots[G.LEAST.n].setAttribute('r', L.f2(sR * L.pulse(t, [LEAST1], 'bead')))
+            // the climbing note: lands on n 0, a line every 0.25 s, lit while it sounds; its light settles, then it leaves
+            const nA = P(t, LAND - 0.1, 0.2, 'none') * (1 - P(t, UPC, 0.3, 'none'))
+            note.draw(climbing || nA > 0 ? (nA > 0.0005 ? { x: place.xL + place.w / 2, y: y(cl.n), r: CO.NOTE_R.chart, a: nA, color: C.chrome,
+              lit: P(t, CLIMB, 0.2, 'none') * (1 - P(t, CLIMB + CLIMB_D, 0.4, 'sine.inOut')) } : null) : null)
+
+            /* the slice back on the column (8h), lit (8i), small in the card (8j) */
+            const slA = t >= SLICE0 ? 1 : 0, sb = P(t, SLICE0 + 0.6, 0.34, 'none')
+            sl.draw({ place, r: L.lerp(SL.R.P4, SL.R.card, sh), a: slA, px,
+              beads: () => ({ a: sb }), thread: () => sb,
+              frame: { a: 1, draw: P(t, SLICE0, 0.6, 'power2.inOut'), lit: Math.max(once(t, GOLD1), once(t, BEST), once(t, GOLD2)) },
+              count: (k) => Math.max(SL.count(t, CALL)(k), SL.count(t, COUNT2)(k)) })
+
+            /* the mix-up card (8j) */
+            mc.draw({ a: 1, panel: P(t, SHRINK, 0.3, 'none'),
+              row1: { a: t >= ROW1_W[0] ? 1 : 0, line: P(t, RANGE3, DASHEND - RANGE3, 'none') },
+              row2: { a: P(t, BETTER, 0.2, 'none') } })
+            // its rows by their parts as said: the first row's words, the eyebrow's two (lit on "common"), the second
+            // row's five parts lighting from ink-2 (0.15 s)
+            row1W.forEach((sp, j) => sp.setAttribute('fill-opacity', P(t, ROW1_W[j], 0.2, 'none').toFixed(3)))
+            const kL = L.mixHex(C.ink2, C.ink, once(t, COMMON))
+            k1W.forEach((sp, j) => { sp.setAttribute('fill-opacity', P(t, [COMMON, MIXUP][j], 0.2, 'none').toFixed(3)); sp.setAttribute('fill', kL) })
+            row2W((j) => P(t, PARTS[j], 0.15, 'none'))
+            L.show(axis, P(t, SHRINK + MX.SHRINK.dur, 0.3, 'none')); axisW.draw({ a: P(t, SHRINK + MX.SHRINK.dur, 0.3, 'none') })
+            lab8.draw({ a: P(t, TWINKLE, 0.2, 'none'), rule: P(t, ASKS, 0.9, 'none') })
+
+            /* frame-fixed type */
+            // her belief word by word, its dashes drawn under the words as they come; the study's label the same
+            const bf = L.fade(t, BEL_W[0], B19, { upFast: true })
+            bF.place({ a: bf.a, dy: bf.dy }); L.showDiv(bF.div, bf.a)
+            belPlate.draw({ a: 1 })
+            belief.draw({ a: 1, line: P(t, BEL_W[0], BEL_W[6] + 0.3 - BEL_W[0], 'none') })
+            belW.forEach((sp, j) => sp.setAttribute('fill-opacity', P(t, BEL_W[j], 0.2, 'none').toFixed(3)))
+            const sf = L.fade(t, STUDY_W[0], STUDYOUT, { upFast: true })
+            study.draw({ a: sf.a, dy: sf.dy })
+            studyW.forEach((sp, j) => sp.setAttribute('fill-opacity', P(t, [...STUDY_W, QUIET, NOTE0][j], 0.2, 'none').toFixed(3)))
+            // the pills (8c), the check (8g); each leaves up fast in turn, then her tag
+            const up = (k) => P(t, OUTP + 0.075 * k, 0.3, 'none'), rise = (k) => -16 * P(t, OUTP + 0.075 * k, 0.3, 'power3.in')
+            pF1.place({ a: 1 - up(0), dy: rise(0) }); L.showDiv(pF1.div, 1 - up(0))
+            pF2.place({ a: 1 - up(1), dy: rise(1) }); L.showDiv(pF2.div, 1 - up(1))
+            tF.place({ a: 1 - up(2), dy: rise(2) }); L.showDiv(tF.div, 1 - up(2))
+            // the losing pill's text goes to ink-2 with its outline (157 item 6: ink at 71.4 % on the ground is ink-2)
+            pill1.draw({ alpha: P(t, AT1, 0.2, 'none'), scale: L.pulse(t, [VERY, BOTTOM0], 'pill'), dim: P(t, HIGHER, 0.3, 'none'), textA: L.lerp(1, 0.714, P(t, HIGHER, 0.3, 'none')) })
+            pill2.draw({ alpha: P(t, OR0, 0.2, 'none'), scale: L.pulse(t, [HIGHER0], 'pill'), check: P(t, HIGHER, 0.3, 'none') })
+            ring.draw(t, PRED, PRED_D)
+            herTag.draw({ a: P(t, AT, 0.2, 'none'), line: P(t, AT, 0.8, 'none') })
+            const kf = L.fade(t, PUSH1, B21, { upFast: true })
+            kind[0].draw({ a: kf.a, dy: kf.dy })
+            kind[1].draw({ a: kf.a * P(t, SEEMED, 0.2, 'none'), dy: kf.dy })
+            chip.draw({ a: P(t, COMF, 0.2, 'none') * gOut, lit: (i, j) => (i === 0 ? (j === 0 ? 1 : P(t, TESS, 0.15, 'none')) : 0) })
+            L.show(tie, t >= TIE ? gOut : 0)
+            tie.setAttribute('x2', L.f2(L.lerp(G.CHIP.tie.x0, G.CHIP.tie.x1, P(t, TIE, 0.5, 'power2.out'))))
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // 8a, 8b, 8c, 8d, 8e, 8f, 8g (the pull its own), 8h, 8i, 8j (the shrink its own)
+          const rows = [0, at('o10'), at('b19'), PRED, at('o10a'), at('climb'), at('b20'), NEAR, NEAR + 1.2, at('b21'), at('o11'), at('b22'), SHRINK, SHRINK + 0.8, D]
+          window.__clearance[SID] = { windows: rows.slice(0, -1).map((a, i) => [a, rows[i + 1]]) }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, ch, co, rb, pg, sl, mc, note, card, cam, pill1, pill2, ring, chip, lab8, cardBoxes, types, types1, G, climb: [CLIMB, CLIMB_D], belief, study, kind, colR, runG, axis, axisW }
+        })()
+      </script>
+    </div>
+  </div></body></html>

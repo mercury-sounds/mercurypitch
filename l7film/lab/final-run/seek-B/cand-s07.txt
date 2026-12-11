@@ -1,0 +1,7 @@
+[heavy] slot 1: node tools/seek-order.mjs s07-range 3.8750,3.7750,3.8583 3.8583,3.7583,3.8416 3.875,0,3.8583 3.875,1.0,2.0,3.0,3.8583 3.875,3.5,3.6,3.7,3.8,3.8583
+s07-range 3.88 direct, and after 3.775, 3.8583: 0 px differ (0 by 16 or more, largest 0)
+s07-range 3.86 direct, and after 3.7583, 3.8416: 0 px differ (0 by 16 or more, largest 0)
+s07-range 3.88 direct, and after 0, 3.8583: 0 px differ (0 by 16 or more, largest 0)
+s07-range 3.88 direct, and after 1, 2, 3, 3.8583: 0 px differ (0 by 16 or more, largest 0)
+s07-range 3.88 direct, and after 3.5, 3.6, 3.7, 3.8, 3.8583: 0 px differ (0 by 16 or more, largest 0)
+exit 0

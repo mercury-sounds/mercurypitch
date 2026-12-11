@@ -1,0 +1,205 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 23,
+  "infoCount": 0,
+  "findings": [
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m01-blue-merc.webm data-start=0.000 data-duration=48.192",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s01-cold-open.html"
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"s02-title-m-blue\"> has data-start=\"2.732\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "s02-title-m-blue",
+      "fixHint": "Keep data-start=\"2.732\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"s02-title-m-blue\" data-merc=\"m-blue\" class=\"clip\" muted playsinline src=\"assets/merc/m-blue-s02-merc.webm\" data-start=\"2.732\" data-duration=\"0.883\" data-media-start=\"0.008\">",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s02-title.html",
+      "line": 6,
+      "column": 7
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"s02-title-m-blue-refl\"> has data-start=\"2.732\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "s02-title-m-blue-refl",
+      "fixHint": "Keep data-start=\"2.732\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"s02-title-m-blue-refl\" data-merc=\"m-blue\" data-merc-refl class=\"clip\" muted playsinline src=\"assets/merc/m-blue-s02-merc.webm\" data-start=\"2.732\" data-duration=\"0.883\" data-media-start=\"0.008\">",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s02-title.html",
+      "line": 7,
+      "column": 7
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"s02-title-m-orange\"> has data-start=\"2.732\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "s02-title-m-orange",
+      "fixHint": "Keep data-start=\"2.732\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"s02-title-m-orange\" data-merc=\"m-orange\" class=\"clip\" muted playsinline src=\"assets/merc/m-orange-s02-merc.webm\" data-start=\"2.732\" data-duration=\"0.883\" data-media-start=\"0.008\">",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s02-title.html",
+      "line": 8,
+      "column": 7
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"s02-title-m-orange-refl\"> has data-start=\"2.732\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "s02-title-m-orange-refl",
+      "fixHint": "Keep data-start=\"2.732\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"s02-title-m-orange-refl\" data-merc=\"m-orange\" data-merc-refl class=\"clip\" muted playsinline src=\"assets/merc/m-orange-s02-merc.webm\" data-start=\"2.732\" data-duration=\"0.883\" data-media-start=\"0.008\">",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s02-title.html",
+      "line": 9,
+      "column": 7
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s02-merc.webm data-start=2.732 data-duration=0.883",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s02-title.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s03-merc.webm data-start=0.000 data-duration=10.248",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s03-promise.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s04-merc.webm data-start=0.000 data-duration=13.713",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s04-recall.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s05-merc.webm data-start=0.000 data-duration=33.868",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s05-siren.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s06-merc.webm data-start=0.000 data-duration=61.042",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s06-sounds.html"
+    },
+    {
+      "code": "composition_file_too_large",
+      "severity": "warning",
+      "message": "This HTML composition file has 408 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+      "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s06-sounds.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s07-merc.webm data-start=0.000 data-duration=24.900",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s07-range.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s08-merc.webm data-start=0.000 data-duration=66.877",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s08-middle.html"
+    },
+    {
+      "code": "composition_file_too_large",
+      "severity": "warning",
+      "message": "This HTML composition file has 445 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+      "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s08-middle.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s09-merc.webm data-start=0.000 data-duration=52.055",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s09-types.html"
+    },
+    {
+      "code": "composition_file_too_large",
+      "severity": "warning",
+      "message": "This HTML composition file has 433 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+      "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s09-types.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s10-merc.webm data-start=0.000 data-duration=35.793",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s10-sing.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s11-merc.webm data-start=0.000 data-duration=111.313",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s11-your-turn.html"
+    },
+    {
+      "code": "composition_file_too_large",
+      "severity": "warning",
+      "message": "This HTML composition file has 488 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+      "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s11-your-turn.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s12-merc.webm data-start=0.000 data-duration=80.240",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s12-recap.html"
+    },
+    {
+      "code": "composition_file_too_large",
+      "severity": "warning",
+      "message": "This HTML composition file has 549 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+      "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s12-recap.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s13-merc.webm data-start=0.000 data-duration=12.498",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s13-next.html"
+    },
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching video entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "video src=assets/merc/m-blue-s14-merc.webm data-start=0.000 data-duration=6.213",
+      "file": "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film-pieces/p12/compositions/s14-end.html"
+    }
+  ],
+  "filesScanned": 15,
+  "_meta": {
+    "version": "0.8.97",
+    "latestVersion": "0.10.33",
+    "updateAvailable": true
+  }
+}

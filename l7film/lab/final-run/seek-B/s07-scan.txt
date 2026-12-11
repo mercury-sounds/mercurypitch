@@ -1,0 +1,42 @@
+[heavy] slot 1: node tools/seek-order.mjs s07-range 8,7.9000,7.9833 8.2500,8.1500,8.2333 8.5000,8.4000,8.4833 8.7500,8.6500,8.7333 9,8.9000,8.9833 9.2500,9.1500,9.2333 9.5000,9.4000,9.4833 9.7500,9.6500,9.7333 10,9.9000,9.9833 10.2500,10.1500,10.2333 10.5000,10.4000,10.4833 10.7500,10.6500,10.7333 11,10.9000,10.9833 11.2500,11.1500,11.2333 11.5000,11.4000,11.4833 11.7500,11.6500,11.7333 12,11.9000,11.9833 12.2500,12.1500,12.2333 12.5000,12.4000,12.4833 12.7500,12.6500,12.7333 13,12.9000,12.9833 13.2500,13.1500,13.2333 13.5000,13.4000,13.4833 13.7500,13.6500,13.7333 14,13.9000,13.9833 14.2500,14.1500,14.2333 14.5000,14.4000,14.4833 14.7500,14.6500,14.7333 15,14.9000,14.9833 15.2500,15.1500,15.2333 15.5000,15.4000,15.4833 15.7500,15.6500,15.7333 16,15.9000,15.9833 16.2500,16.1500,16.2333 16.5000,16.4000,16.4833 16.7500,16.6500,16.7333 17,16.9000,16.9833 12.4000,12.3000,12.3833 12.7000,12.6000,12.6833 13.1000,13,13.0833
+s07-range 8.00 direct, and after 7.9, 7.9833: 8 px differ (1 by 16 or more, largest 23) in x 954 to 963, y 719 to 728
+s07-range 8.25 direct, and after 8.15, 8.2333: 8 px differ (1 by 16 or more, largest 23) in x 954 to 963, y 719 to 728
+s07-range 8.50 direct, and after 8.4, 8.4833: 8 px differ (1 by 16 or more, largest 23) in x 954 to 963, y 719 to 728
+s07-range 8.75 direct, and after 8.65, 8.7333: 30 px differ (5 by 16 or more, largest 31) in x 954 to 968, y 118 to 730
+s07-range 9.00 direct, and after 8.9, 8.9833: 10 px differ (1 by 16 or more, largest 21) in x 954 to 963, y 118 to 127
+s07-range 9.25 direct, and after 9.15, 9.2333: 18 px differ (2 by 16 or more, largest 49) in x 954 to 968, y 118 to 728
+s07-range 9.50 direct, and after 9.4, 9.4833: 24 px differ (7 by 16 or more, largest 49) in x 954 to 968, y 113 to 728
+s07-range 9.75 direct, and after 9.65, 9.7333: 28 px differ (10 by 16 or more, largest 49) in x 954 to 968, y 113 to 728
+s07-range 10.00 direct, and after 9.9, 9.9833: 18 px differ (2 by 16 or more, largest 49) in x 954 to 968, y 118 to 728
+s07-range 10.25 direct, and after 10.15, 10.2333: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 10.50 direct, and after 10.4, 10.4833: 22 px differ (5 by 16 or more, largest 31) in x 954 to 968, y 118 to 728
+s07-range 10.75 direct, and after 10.65, 10.7333: 22 px differ (5 by 16 or more, largest 31) in x 954 to 968, y 118 to 728
+s07-range 11.00 direct, and after 10.9, 10.9833: 26 px differ (7 by 16 or more, largest 48) in x 954 to 968, y 118 to 733
+s07-range 11.25 direct, and after 11.15, 11.2333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 11.50 direct, and after 11.4, 11.4833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 11.75 direct, and after 11.65, 11.7333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 12.00 direct, and after 11.9, 11.9833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 12.25 direct, and after 12.15, 12.2333: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 12.50 direct, and after 12.4, 12.4833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 12.75 direct, and after 12.65, 12.7333: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 13.00 direct, and after 12.9, 12.9833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 13.25 direct, and after 13.15, 13.2333: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 13.50 direct, and after 13.4, 13.4833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 13.75 direct, and after 13.65, 13.7333: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 14.00 direct, and after 13.9, 13.9833: 8 px differ (1 by 16 or more, largest 23) in x 954 to 963, y 719 to 728
+s07-range 14.25 direct, and after 14.15, 14.2333: 8 px differ (1 by 16 or more, largest 23) in x 954 to 963, y 719 to 728
+s07-range 14.50 direct, and after 14.4, 14.4833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 14.75 direct, and after 14.65, 14.7333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 15.00 direct, and after 14.9, 14.9833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 15.25 direct, and after 15.15, 15.2333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 15.50 direct, and after 15.4, 15.4833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 15.75 direct, and after 15.65, 15.7333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 16.00 direct, and after 15.9, 15.9833: 14 px differ (1 by 16 or more, largest 27) in x 955 to 963, y 162 to 178
+s07-range 16.25 direct, and after 16.15, 16.2333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 16.50 direct, and after 16.4, 16.4833: 6 px differ (0 by 16 or more, largest 12) in x 960 to 963, y 769 to 771
+s07-range 16.75 direct, and after 16.65, 16.7333: 0 px differ (0 by 16 or more, largest 0)
+s07-range 17.00 direct, and after 16.9, 16.9833: 0 px differ (0 by 16 or more, largest 0)
+s07-range 12.40 direct, and after 12.3, 12.3833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 12.70 direct, and after 12.6, 12.6833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+s07-range 13.10 direct, and after 13, 13.0833: 18 px differ (2 by 16 or more, largest 23) in x 954 to 963, y 118 to 728
+exit 1

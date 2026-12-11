@@ -1,0 +1,38 @@
+#!/bin/bash
+# A second look at the joins (Lesson 5 DECISIONS 269; copied for Lesson 6's final run, then for Lesson 7's): the same renderer's frames around a join, rendered from
+# inside one range that straddles it (1,300-frame ranges, whose edges fall nowhere near a 1,800 join),
+# against the joined picture's frames. One heavy slot, as each piece:
+#   HEAVY_MIN_GIB=6 $S/bin/heavy bash lab/final-run/straddle.sh <join frame> ...
+S=/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad
+P=$S/l7film
+cd "$P" || exit 1
+export PRODUCER_MAX_WORKERS=1 HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1
+export HYPERFRAMES_EXTRACT_CACHE_DIR=/dev/shm/l7-cache HYPERFRAMES_EXTRACT_CACHE_MAX_MB=8192
+DC=/tmp/hyperframes-extract-cache-0; ls -A $DC 2>/dev/null | sort > lab/final-run/cache-before-straddle.txt   # Lesson 7's brief: note the entries before
+trap 'rm -rf /dev/shm/l7-plan /dev/shm/l7-cache; comm -13 lab/final-run/cache-before-straddle.txt <(ls -A $DC 2>/dev/null | sort) > lab/final-run/cache-new-straddle.txt' EXIT   # new entries: removed by hand
+C=1300; J=review/film-01/joins/straddle; mkdir -p $J
+for F in "$@"; do
+  i=$((F / C))
+  python3 -I lab/final-run/piece-root.py $i $C $S/l7film-pieces/straddle-$i > /dev/null
+  rm -rf /dev/shm/l7-plan /dev/shm/l7-cache
+  node lab/final-run/piece.mjs plan /dev/shm/l7-plan $S/l7film-pieces/straddle-$i $C > $J/plan-$F.txt 2>&1 || { echo "plan $F failed"; exit 2; }
+  rm -rf /dev/shm/l7-cache
+  node lab/final-run/piece.mjs chunk /dev/shm/l7-plan $i $J/range-$F.mp4 > $J/chunk-$F.txt 2>&1 || { echo "chunk $F failed"; exit 3; }
+  rm -rf /dev/shm/l7-plan
+  for g in $((F - 2)) $((F - 1)) $F $((F + 1)); do
+    ffmpeg -v error -y -i $J/range-$F.mp4 -vf "select=eq(n\,$((g - i * C)))" -frames:v 1 $J/range-f$g.png
+    ffmpeg -v error -y -i renders/pieces/picture.mp4 -vf "select=eq(n\,$g)" -frames:v 1 $J/film-f$g.png
+  done
+  python3 - "$J" $F <<'EOF'
+import sys
+import numpy as np
+from PIL import Image
+J, F = sys.argv[1], int(sys.argv[2])
+for g in range(F - 2, F + 2):
+    a = np.asarray(Image.open(f'{J}/range-f{g}.png').convert('RGB'), dtype=np.int16)
+    b = np.asarray(Image.open(f'{J}/film-f{g}.png').convert('RGB'), dtype=np.int16)
+    d = np.abs(a - b).max(axis=2)
+    side = 'before the join' if g < F else 'after the join'
+    print(f'| {F} | {g} ({side}) | {int((d > 24).sum())} | {int((d > 8).sum())} | {int(d.max())} | {d.mean():.3f} |')
+EOF
+done

@@ -37,31 +37,32 @@ KEEP = 20
 
 # HANDOFFS § Shared formulas, Hosts: (feet x, feet y, size) of each host on screen at each cut,
 # keyed by the scene the cut enters. Body box: 0.53 of the size wide, 0.64 tall, on the feet point.
+# Lesson 7's scene ids and places (its final run, Part B; Lesson 5's data was here until then).
 CORNERS = [('Merc', 110, 840, 300), ('Tavi', 1800, 840, 300)]
 SMALL = [('Merc', 100, 840, 240), ('Tavi', 1820, 840, 240)]
 RIGHT = [('Merc', 1290, 840, 300), ('Tavi', 1800, 840, 300)]
 HOSTS = {
-    's02-title': [],                                   # S1h's slides end before the cut
-    's03-promise': [],
-    's04-recall': [('Tavi', 1800, 840, 300)],          # Merc leaps in later, in S4
-    's05-push': CORNERS,
-    's06-diaphragm': CORNERS,
-    's07-support': SMALL,
-    's08-breathe': SMALL,
-    's09-onset': SMALL,
-    's10-steady': SMALL,
-    's11-sing': CORNERS,
-    's12-your-turn': CORNERS,
-    's13-recap': CORNERS,
-    's14-next': RIGHT,                                 # Merc on the right since hop 2
-    's15-end': RIGHT,                                  # the moves to 400 start after the cut
+    's02-title': [],                                   # the hosts are out before the cut; S2 has none
+    's03-promise': CORNERS,                            # both landed before the cut
+    's04-recall': CORNERS,
+    's05-siren': CORNERS,
+    's06-sounds': CORNERS,                             # Small from later in S6
+    's07-range': SMALL,
+    's08-middle': SMALL,
+    's09-types': SMALL,
+    's10-sing': SMALL,                                 # S10 grows them to Corners after the cut
+    's11-your-turn': CORNERS,
+    's12-recap': CORNERS,
+    's13-next': RIGHT,                                 # Merc on the right since the recap's card
+    's14-end': RIGHT,                                  # the moves to End start after the cut
 }
-# HANDOFFS § The cuts: the three matched cuts and the carried object's screen box (x0, y0, x1, y1).
+# HANDOFFS § The cuts: what each cut carries on the same pixels both sides, and its screen box (x0, y0, x1, y1).
+# S11 to S12 is the film's one matched cut; S1 to S2 and S7 to S8 hold their objects in place across plain cuts.
 MATCHED = {
-    's07-support': [('the Loud gauge, the small band, chips and labels', (730, 135, 1790, 790)),
-                    ("the figure's torso", (300, 180, 570, 820))],
-    's11-sing': [('the empty hold frame', (990, 200, 1650, 290))],
-    's13-recap': [("the frame's band and Merc's line", (920, 95, 1830, 210))],
+    's02-title': [('the hook, its two lines', (567, 75, 1353, 220))],
+    's08-middle': [('the column at P3', (515, 115, 940, 732))],
+    's12-recap': [("the guide's 25 lines", (835, 110, 1805, 645)),
+                  ('the noticing line and its answer', (170, 325, 760, 470))],
 }
 
 

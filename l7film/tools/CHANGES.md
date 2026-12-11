@@ -30,6 +30,93 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final run, Part B: the 60 fps film in pieces, film-draft-01; brief `briefs/l7-final-run.md`)
+
+- **The six scripts, copied from Lesson 6's `lab/final-run/` into `lab/final-run/`** (each read before it runs):
+  `render-pieces.sh`, `piece-root.py`, `piece.mjs`, `finish-film.sh`, `joincheck.py`, `straddle.sh`. Changed: the
+  paths (`l7film`, `$S/l7film-pieces`, `/dev/shm/l7-plan`, `/dev/shm/l7-cache`, `review/film-01/`,
+  `review/film-01-measure/`, `renders/film-draft-01.mp4` and `-music-only.mp4`, the sheets in `review/film-01/`, logs
+  `B1-` and `B2-`), the film's length (560.895 s: 33,654 frames, 19 pieces of 1,800, the last 1,254), the meta id
+  `lesson-07-piece-NNN`, and these, each for this brief's rules:
+  - the disk floor before a piece: 1,100 MB (the brief's 1 GB and a piece; Lesson 6's was 350 MB), and in
+    finish-film.sh before the join (1,100 + 250 MB) and the two muxes (1,100 + 500 MB);
+  - no `rm -rf` by a variable: the plan and cache folders by their literal paths; the extract cache's new entries
+    (none expected: the cache is relocated to `/dev/shm/l7-cache`) listed in `lab/final-run/cache-new-*.txt` to remove
+    by hand; finish-film's snapshot stops if its folder is already there instead of removing it;
+  - a lock in finish-film.sh (Lesson 6's had none);
+  - each piece's record, `renders/pieces/piece-NNN.json` (its frame span, the sha256 of every scene file it shows, of
+    the hosts' passes those scenes play, of `index.html` and of the kit) and `renders/pieces/PIECES.md`;
+  - Lesson 6's cuts came from its draft-03 copy (`film-cuts-l6.py`); this film's are `tools/film-cuts.py --fps 60`,
+    and `film-events.py` gets `--fps 60` too (Lesson 6 ran it at its default 30 on a 60 fps film).
+- **`film-cuts.py`: `HOSTS` and `MATCHED` are this film's** (they were Lesson 5's scene ids, so the tool stopped on
+  `s05-siren`; this table's row below names the first film draft as its step). HOSTS from HANDOFFS § Shared formulas
+  (the places at each cut: none into S2, Corners into S3 to S6, S11 and S12, Small into S7 to S10, Right into S13 and
+  S14); MATCHED from HANDOFFS § The cuts: S1 to S2's hook (box 567, 75 to 1353, 220), S7 to S8's column at P3 (515, 115
+  to 940, 732), and the matched cut S11 to S12's 25 guide lines (835, 110 to 1805, 645) and the noticing line with its
+  answer (170, 325 to 760, 470). The engine is unchanged. The copy before: `lab/final-run/before-B/film-cuts.py`.
+- **Seek residuals on the final clock** (`lab/final-run/run-seek-B.sh`, `seek-B/`, 15:34 to 15:41 UTC; each case a
+  frame reached directly against the same frame after t - 0.1 and t - 1/60, or after a longer history):
+  - S7, the range beads' rims (x 954 to 968, y 113 to 733): 0 px from S7 0.25 to 7.75; differing from 8.0 to 11.0
+    (8 to 30 px, by at most 23 to 49 levels) and 12.25 to 14.25 (8 to 18 px, at most 23); 0 px at 11.25 to 12.0 and
+    14.5 to 15.75; 14 px at 16.0 (at most 27) and 6 px at 16.5 (at most 12); 0 px at 16.25, 16.75 and 17.0. So the
+    residual is no longer only 12.5 to 13.3: it covers most of S7 8.0 to 16.5 on this clock.
+  - **Piece 6's first frame, film 180.0 (frame 10800, S7 8.875), is inside it**: 22 px differ (at most 31) after
+    8.775 and 8.858; 0 px after 0, 5 and 8.858. **So that boundary moves** (the brief: "move that piece boundary and
+    say so"): to film 175.0 (frame 10500, S7 3.875), 0 px reached directly against each of four histories (t - 0.1
+    and t - 1/60; 0 and t - 1/60; 1, 2, 3 and t - 1/60; 3.5 to 3.8 and t - 1/60). The plan's chunks are a uniform grid,
+    so piece 5 is chunk 6 of a 1,500-frame grid (frames 9000 to 10499) and piece 6 chunk 5 of a 2,100-frame grid
+    (frames 10500 to 12599); every other piece is the 1,800-frame grid's (`render-pieces.sh`, `span`). The whole S7
+    residual is then inside piece 6, rendered continuously from S7 3.875. The other grid choices were film 200.0
+    (S8 3.985, also 0 px, but pieces of 3,000 and 600 frames) and keeping 180.0 with a straddle proof, which the
+    seek result above says would show the rims. joincheck.py and finish-film.sh take the joins from the pieces'
+    records.
+  - S8, the climb's zoom landing (scene 33.30, film 229.315): the type's edges differ (7,218 px, at most 110, x 175 to
+    1468, y 40 to 513) at 33.30, 33.3167, 33.32, 33.3333 and 33.34, and 0 px from 33.35 to 38.0 (13 times, through
+    the pull at 34.715): on this clock it lasts about 0.05 s, three 60 fps frames (film 229.317 to 229.350), and
+    ends as the type is laid out after the landing, before the camera next moves. No piece starts near it (S8's
+    are at 13.985 and 43.985, both 0 px, 43.985 also after a history through the landing and the pull).
+  - Every other piece start (film 30 k, at its scene time) is 0 px after t - 0.1 and t - 1/60.
+- **The pieces** (`render-pieces.sh`, 15:42 to 17:11 UTC): `check` 0 errors (23 warnings), then 19 pieces, each lint 0
+  errors, plan 16 to 46 s (1.1 to 3.8 GB in `/dev/shm`), frames 195 to 344 s, peak use 6.7 to 10.5 GiB; 165 MB in all
+  (5.3 to 21.2 MB a piece; `renders/pieces/PIECES.md`, `piece-NNN.json`). No extract-cache entry added.
+- **The film** (`finish-film.sh all`, 17:11 to 17:50 UTC): joined 33,654 frames (all wanted), key frames only at the 18
+  joins; `renders/film-draft-01.mp4` and `renders/film-draft-01-music-only.mp4`, 560.900 s, 1920x1080 60 fps H.264
+  High, AAC 48 kHz, 178 MB each; full mix -16.0 LUFS, LRA 4.3, true peak -2.7 dBTP (measure.py); music-only -30.6 LUFS.
+- **The joins:** `joincheck.py` against root snapshots (`review/film-01/joins.md`): above y 520, 18 to 13,194 changed
+  px a frame, the largest at join 5 (film 150.0, both sides alike: the lip trill's fine dotted stroke in S6, where a
+  snapshot and the H.264 picture part); Lesson 6's draft read up to 6,695. So three joins were proved again against a
+  continuous render (`straddle.sh`, `review/film-01/joins-straddle.md`, frames s - 2 to s + 1 from a 1,300-frame range
+  that crosses the join): join 5, 0 to 75 px over 24 (at most 48 levels, mean 0.58: two encodes of the same fine
+  stroke); join 6 (the moved boundary, film 175.0), 0 or 1 px; join 12 (film 360.0), 0 to 6 px. In motion
+  (`lab/final-run/joins-motion.py`, `review/film-01/joins-motion.md`): no join repeats or skips a frame; each carries
+  the key frame's small step (mean 0.10 to 0.38, 1.8 to 11.5 times the steps around it), as Lesson 6's did (0.21 to
+  0.83).
+- **Frames 0 and 1** are the finished first picture (the kicker, the column, the bracket and "2 octaves", both hosts):
+  against root snapshots mean |dluma| 1.38, 0.018 % and 0.014 % of pixels over 24. A frame from each scene's middle
+  (`review/film-01/scene-*.png`, looked at in `lab/final-run/look183/frames-0-1-and-scenes.jpg`): each is its scene;
+  S12's (film 502.10) falls in the `break` pause (501.25 to 502.25), the room and the hosts only, the quick check gone
+  and the rest card not yet in (`look183/s12-around-502.jpg`).
+- **Measure** (`review/film-01-measure/`): holds 6.0 s inside the film, 0.3 s per 30 s, longest 0.5 s at 443.30 (S11,
+  92.60 s in, the viewer's turn); no final hold; most in a 30 s window 1.2 s (390 to 420 s, S11). 104 single-frame
+  events (`events.md`): 34 in S8, most the climb's 24 steps; the strongest pop, 196.450 (0.52 %), is chapter card 04's
+  type rising.
+- **The cuts** (`tools/film-cuts.py --fps 60`, `review/film-01/cuts/cuts.md`): the 13 hold what their HANDOFFS rows
+  say. Carried objects on the same pixels: the hook (S1 to S2) shift (0, 0), luma 0.01; the column at P3 (S7 to S8)
+  (0, 0); the matched cut S11 to S12, the guide's 25 lines (0, 0), the noticing line and its answer (0, 0), each 0.00 %
+  of pixels over 24. The cuts that change at once change as their rows say: S8 to S9, S7 to S8, S9 to S10 and S6 to S7
+  begin their linear hides from the cut (1.56 %, 0.05 %, 0.04 %, 0.08 % of pixels outside the hosts).
+- **Sync** (`tools/sync-check.py --film`, `review/film-01/sync/film-draft-01.md`; against the sound step's stills,
+  `lab/final-run/tools-B/sync-lag.py`, `review/film-01/sync/LAG.md`): 53 events read, 0 not found; 4 over 33 ms:
+  `twinkle-col` note 5 light -34.5 ms (-24.1 on stills), `siren-trill` set-off +44.8 (+22.0), `siren-ng` set-off +53.9
+  (+30.6), `model-tavi` first turn +34.0 (+13.0). **The draft shows the picture one 60 fps frame late:** draft less
+  stills, the climb's 24 moves +9.2 to +23.6 ms (median +16.7; on the draft every move reads +15.9 to +17.1), S9's six
+  lights +23.0 to +23.9, the turns +10.0 to +21.0 (median +18.2), all 53 median +18.5 ms. The audio is not shifted:
+  muxing it one frame (16.7 ms) later is the director's call (the brief). With that frame taken off, the trill's
+  set-off (+28.1) and Tavi's turn (+17.3) would be under 33 ms, the ng set-off would still read +37.2, and S1's note 5,
+  which reads early (the bead's ramp fit, SYNC.md: nothing of it lights before its onset), would read -51.2.
+- **Sheets:** `review/film-01/film-draft-01-contact-2s.jpg` (every 2 s, 1920 x 4896) and
+  `review/film-01/film-draft-01-contact-6s-small.jpg` (every 6 s, 1920 x 1080).
+
 ## 2026-12-11 (Lesson 7, the final run, Part A: the hosts' final passes at 60 fps; brief `briefs/l7-final-run.md`)
 
 The run's notes and state: `lab/final-run/NOTES.md`. Copies of everything it rewrites, as they stood:
@@ -139,6 +226,25 @@ The run's notes and state: `lab/final-run/NOTES.md`. Copies of everything it rew
   hosts masked (the critic's method) every scene but S2 is over 1 s per 30 s, as the scene drafts' masked numbers
   were. S4's still run inside "note, what are your": 0.6 s with the hosts masked (scene 4.90 to 5.50, film 67.45 to
   68.05, on "note, what"), so 0.4 s or more: the director keys a motion to "what" (LEAD-ANSWERS 177).
+- **Erratum (LEAD-ANSWERS 183.4), no re-run:** `merc/review/contact-sheet.png`'s footer says "60 fps passes on the
+  scratch clock": they are the final clock's; and `merc/PASSES.md` says the leaps "open a little after the board's
+  time" where they open 0.005 s before it (51.450 against the board's 51.455).
+- **LEAD-ANSWERS 183, two scene fixes** (the scenes as they were: `lab/final-run/before-183/`):
+  - S8 (183.1): the column's two words (`words`, the chart's draw) leave over 0.3 s, linear, from
+    `Math.min(OUT2, SHRINK - 0.3)`, OUT1 on this clock (scene 54.55, the end of "Right."), so they are gone when the
+    mix-up card's panel starts at SHRINK (54.85, "good"); the faint lines (`field`) stay on OUT2.
+  - S4 (183.2): the note's bead gives one counted pulse more, `WHAT - 0.15` added to its pulse times (`[SWELL,
+    WHAT - 0.15, PULSE]`, `L.PULSE.bead`), its peak on "what" with the question's lit "what". Nothing else.
+  - Each edit carries a comment naming LEAD-ANSWERS 183. Their checks: `lab/final-run/run-183.sh`
+    (`checks-183/`, `clips-183/`), 15:19 to 15:34 UTC: `check` 0 errors (23 warnings), clock-lint silent; S8
+    clearance **0 failures** (was 2; the same 2 pairs at 12 to 13 px and 6 inside their own outline as before), the
+    words half gone at 54.70 and gone when the panel is up at 54.95 (`lab/final-run/look183/s08-exit.png`); S4
+    clearance 0 failures; probes 0 FAIL (S8's rows as Part A's, the climb's start and landing + 0.42 included);
+    contrast 0 findings on both (S4 31 and 33 labels, S8 43 and 55); measure.py with the hosts in S4 0.7 and S8 0.3 s
+    per 30 s (as before); masked holds S4 3.31 s per 30 s (was 4.19), S8 3.77 (as before). S4's run in "note, what
+    are your" is now 0.3 s (scene 4.90 to 5.20, "note,") and 0.1 s (5.40 to 5.50, "what"): under 0.4 s. The one run
+    of 0.4 s left inside a line in S4 is "Lesson 3:" (2.20 to 2.60), as in Part A. Lab projects put back; no
+    extract-cache entry added.
 - **Item 3, the landing's drops (a finding, not changed):** the leap is the board's (title + 2.745, 51.45 film, in
   sync with the bead's lift), so Merc lands at 52.03 and his landing splash runs about 0.27 to 0.29 s, to about
   52.32: some 0.01 s past the S2 to S3 cut at 52.31 (strip of the S2 chunk, `lab/final-run/look/s02-blue-drops.png`).

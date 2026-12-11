@@ -2002,3 +2002,41 @@ critic 02 is the stage's last (the owner's rule).
         run.
      4. Then do the brief's Part B unchanged, with piece boundaries placed by its seek rules on the
         final clock, and hand back after Part B.
+
+## Calls on the final run's Part B (`lab/final-run/NOTES.md`, `tools/CHANGES.md`'s Part B section), 11 December
+
+184. **Part B is accepted.** The lead checked:
+     - the draft, `renders/film-draft-01.mp4`: 560.900 s, 33,654 frames at 60/1, H.264 High 1920x1080,
+       AAC LC 48 kHz stereo of 560.895 s, sha256 59983df7...; its music-only the same, sha256 0bdb45a2...;
+     - `render-pieces.state`: 19 pieces, each with lint 0 errors, 15:42 to 17:11;
+     - `review/film-01-measure/summary.md`: 6.0 s of holds inside the film (0.3 s per 30 s), the longest
+       0.5 s at 443.30, no final hold;
+     - the two fixes of 183: S8's clearance 0 failures, S4's masked run 0.3 s on "note,".
+
+     **Departures that stand:**
+     1. The boundary at film 175.0 (frame 10500), so pieces 5 and 6 are 1,500 and 2,100 frames: S7's
+        seek residual on the final clock covers 180.0. The straddle reads 0 or 1 px there.
+     2. `tools/film-cuts.py`'s `HOSTS` and `MATCHED` tables, filled from HANDOFFS (they held Lesson 5's).
+     3. Join 5's 0 to 75 px against a continuous render: the lip trill's dotted stroke in the encoder.
+
+     **Sync: a call for the fix round, made final with the critic's findings.**
+     - The draft shows most events one 60 fps frame after the timeline shows them (draft less the
+       stills, `review/film-01/sync/LAG.md`): median +18.5 ms over 53 events, and the climb's 24 moves
+       +15.9 to +17.1 ms each. Lesson 6's final read +1.2 ms with the same six scripts (diffed: they
+       differ only in their first comment line), the same HyperFrames (0.8.97) and the same browser
+       (chrome-headless-shell 152.0.7977.30). So the frame comes from this film's own pages. Which part
+       is a guess, not measured (the kit's compositing changes, `L.room`'s will-change layers or
+       `L.show`'s visibility, are the likeliest). It is not chased: undoing those re-opens the
+       seek-order fix.
+     - **The intended call:** mux the audio one 60 fps frame later, 800 samples at 48 kHz, in
+       film-final-60 and its music-only: 800 samples of silence at the head and 800 off the tail, so
+       the length holds; then re-run the sync check on the final. On the draft's own numbers this puts
+       every event inside EBU R37's window (sound at most 40 ms before the picture and at most 60 ms
+       after it): the ng set-off +37.2 ms, the trill set-off +28.1, Tavi's turn +17.3, twinkle note 5
+       -51.2. Now the ng set-off (+53.9) and the trill set-off (+44.8) put the sound over 40 ms ahead.
+       Four events stay past the 33 ms flag (twinkle notes 2, 3 and 5, and the ng set-off), as four
+       are now.
+     - The F-01 critic is told nothing of this.
+
+     **Next:** a fresh motion-critic for round F-01 on the draft (`briefs/l7-critic-F-01.md`). Then the
+     fix calls (185 on), at most one more critic round, then Part C.

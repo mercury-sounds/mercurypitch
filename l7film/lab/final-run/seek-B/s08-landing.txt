@@ -1,0 +1,5 @@
+[heavy] slot 1: node tools/seek-order.mjs s08-middle 33.3167,33.2167,33.3000 33.3333,33.2333,33.3166 33.3400,33.2400,33.3233
+s08-middle 33.32 direct, and after 33.2167, 33.3: 7218 px differ (5199 by 16 or more, largest 110) in x 175 to 1468, y 40 to 513
+s08-middle 33.33 direct, and after 33.2333, 33.3166: 7218 px differ (5199 by 16 or more, largest 110) in x 175 to 1468, y 40 to 513
+s08-middle 33.34 direct, and after 33.24, 33.3233: 7218 px differ (5199 by 16 or more, largest 110) in x 175 to 1468, y 40 to 513
+exit 1

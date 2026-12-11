@@ -1,0 +1,4 @@
+[heavy] slot 1: node tools/seek-order.mjs s06-sounds 9.9000,9.8000,9.8833 39.9000,39.8000,39.8833
+s06-sounds 9.90 direct, and after 9.8, 9.8833: 0 px differ (0 by 16 or more, largest 0)
+s06-sounds 39.90 direct, and after 39.8, 39.8833: 0 px differ (0 by 16 or more, largest 0)
+exit 0

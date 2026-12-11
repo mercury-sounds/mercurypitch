@@ -1,0 +1,5 @@
+[heavy] slot 1: node tools/seek-order.mjs s08-middle 3.9850,3.8850,3.9683 3.985,0,3.9683 3.985,1.0,2.0,3.0,3.9683
+s08-middle 3.98 direct, and after 3.885, 3.9683: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 3.98 direct, and after 0, 3.9683: 0 px differ (0 by 16 or more, largest 0)
+s08-middle 3.98 direct, and after 1, 2, 3, 3.9683: 0 px differ (0 by 16 or more, largest 0)
+exit 0

@@ -11,7 +11,7 @@ scene has passed its own component rounds, but nobody has yet watched the whole 
 sound. The owner allows at most two review rounds for the film, so raise everything you find now.
 
 ## The artifact
-- `P/renders/film-draft-01.mp4`: the whole film, 1920x1080, 60 fps, FILL_LENGTH, with its full
+- `P/renders/film-draft-01.mp4`: the whole film, 1920x1080, 60 fps, 560.90 s (9:20.9), with its full
   mix. Watch it with sound, then pull your own frames.
 - `P/renders/film-draft-01-music-only.mp4` and `P/assets/audio/music-only.wav`: the mix without
   the voice. It holds the sung examples, the pad, the whooshes, the chimes and the room tone. Use
