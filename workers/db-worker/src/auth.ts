@@ -220,7 +220,8 @@ export interface Env {
   /** The version floor (app-floor.ts): the oldest app version still served
    *  on that platform, as X.Y.Z; "" or unset serves every version. A build
    *  below it gets a 426 from every route. A floor that is not X.Y.Z, or is
-   *  above the platform's APP_NEWEST_*, is ignored and logged. */
+   *  above the platform's APP_NEWEST_*, is ignored and logged. Dev keeps an
+   *  iOS probe floor of 0.0.1, below every real build (wrangler.jsonc). */
   APP_FLOOR_IOS?: string
   APP_FLOOR_ANDROID?: string
   /** The newest version that store gives everyone, as X.Y.Z (iOS: released,
