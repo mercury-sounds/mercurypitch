@@ -1,0 +1,310 @@
+/* ============================================================
+   LyricsSongPicker.module.css — LRCLIB search picker (glass)
+   ============================================================ */
+
+.songPicker {
+  --lyf-acc: var(--lyf-accent, var(--accent, #8b5cf6));
+  --lyf-acc-rgb: var(--lyf-accent-rgb, 139, 92, 246);
+  --lyf-surface: color-mix(in srgb, var(--fg-primary, #e6edf3) 6%, transparent);
+  --lyf-surface-2: color-mix(
+    in srgb,
+    var(--fg-primary, #e6edf3) 11%,
+    transparent
+  );
+  --lyf-border: color-mix(in srgb, var(--fg-primary, #e6edf3) 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  min-height: 0;
+}
+
+.songPickerInline {
+  padding: 0;
+  gap: 0.6rem;
+}
+
+.header {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg-primary, #e6edf3);
+  flex-shrink: 0;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--fg-primary, #e6edf3);
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+  border-radius: 12px;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.input::placeholder {
+  color: var(--fg-tertiary, #6e7681);
+}
+
+.input:focus {
+  background: var(--lyf-surface-2);
+  border-color: rgba(var(--lyf-acc-rgb), 0.7);
+  box-shadow: 0 0 0 3px rgba(var(--lyf-acc-rgb), 0.2);
+}
+
+.searchBtn {
+  flex: none;
+  height: 44px;
+  padding: 0 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--on-accent, #0d1117);
+  background: var(--lyf-acc);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    filter 0.16s ease,
+    transform 0.06s ease;
+}
+
+.searchBtn:hover {
+  filter: brightness(1.08);
+}
+
+.searchBtn:active {
+  transform: scale(0.97);
+}
+
+.searchBtn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.pasteBtn {
+  flex: none;
+  height: 44px;
+  padding: 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--fg-secondary, #8b949e);
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
+}
+
+.pasteBtn:hover {
+  color: var(--fg-primary, #e6edf3);
+  background: var(--lyf-surface-2);
+}
+
+.count {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--fg-tertiary, #6e7681);
+  padding: 0 0.15rem;
+  flex-shrink: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--lyf-border);
+  border-radius: 14px;
+  background: var(--lyf-surface);
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px) saturate(1.35));
+  backdrop-filter: var(--glass-blur, blur(18px) saturate(1.35));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.85rem;
+  border: none;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--fg-primary, #e6edf3) 7%, transparent);
+  background: transparent;
+  color: var(--fg-primary, #e6edf3);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: rgba(var(--lyf-acc-rgb), 0.12);
+}
+
+.artist {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sep {
+  color: var(--fg-tertiary, #6e7681);
+  flex-shrink: 0;
+}
+
+.title {
+  color: var(--fg-secondary, #8b949e);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  color: var(--lyf-acc);
+  background: rgba(var(--lyf-acc-rgb), 0.16);
+  border: 1px solid rgba(var(--lyf-acc-rgb), 0.3);
+}
+
+.noResults {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--lyf-border);
+  border-radius: 14px;
+  background: var(--lyf-surface);
+}
+
+.noResultsTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg-primary, #e6edf3);
+}
+
+.noResultsHint {
+  font-size: 0.78rem;
+  color: var(--fg-tertiary, #6e7681);
+  max-width: 22rem;
+}
+
+.lrclibLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--lyf-acc);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(var(--lyf-acc-rgb), 0.1);
+  border: 1px solid rgba(var(--lyf-acc-rgb), 0.28);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.lrclibLink:hover {
+  background: rgba(var(--lyf-acc-rgb), 0.16);
+  border-color: rgba(var(--lyf-acc-rgb), 0.45);
+}
+
+.lrclibLink svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+.footerActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footerBtn {
+  height: 40px;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--fg-secondary, #8b949e);
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
+}
+
+.footerBtn:hover {
+  color: var(--fg-primary, #e6edf3);
+  background: var(--lyf-surface-2);
+}
+
+.footerBtnPrimary {
+  color: var(--on-accent, #0d1117);
+  background: var(--lyf-acc);
+  border-color: transparent;
+}
+
+.footerBtnPrimary:hover {
+  filter: brightness(1.08);
+  background: var(--lyf-acc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .searchBtn,
+  .pasteBtn,
+  .row,
+  .lrclibLink,
+  .footerBtn {
+    transition: none;
+  }
+}

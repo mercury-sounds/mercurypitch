@@ -14,6 +14,7 @@ import type { Component } from 'solid-js'
 import { For, onCleanup, onMount, Show } from 'solid-js'
 import type { LyricsSearchMatch } from '@/lib/lyrics-service'
 import { MagnifyingGlass } from './icons'
+import styles from './LyricsSongPicker.module.css'
 
 export interface LyricsSongPickerProps {
   matches: LyricsSearchMatch[]
@@ -71,18 +72,18 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
 
   return (
     <div
-      class="sm-song-picker"
-      classList={{ 'sm-song-picker--inline': inline() }}
+      class={styles.songPicker}
+      classList={{ [styles.songPickerInline]: inline() }}
     >
       <Show when={!inline()}>
-        <div class="sm-song-picker-header">Search Lyrics Online</div>
+        <div class={styles.header}>Search Lyrics Online</div>
       </Show>
 
-      <div class="sm-song-picker-search">
+      <div class={styles.search}>
         <input
           ref={inputRef}
           type="text"
-          class="sm-song-picker-input"
+          class={styles.input}
           value={props.query}
           onInput={(e) => props.onQueryChange(e.currentTarget.value)}
           onKeyDown={(e) => {
@@ -92,7 +93,7 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
           aria-label="Search lyrics by artist and title"
         />
         <button
-          class="sm-song-picker-search-btn"
+          class={styles.searchBtn}
           onClick={() => props.onRefine()}
           title="Search LRCLIB"
         >
@@ -101,7 +102,7 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
         </button>
         <Show when={props.onPasteText}>
           <button
-            class="sm-song-picker-paste-btn"
+            class={styles.pasteBtn}
             onClick={() => {
               void (async () => {
                 try {
@@ -131,16 +132,14 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
         when={props.matches.length > 0}
         fallback={
           <Show when={!inline()}>
-            <div class="sm-song-picker-no-results">
-              <span class="sm-song-picker-no-results-title">
-                No matches yet
-              </span>
-              <span class="sm-song-picker-no-results-hint">
+            <div class={styles.noResults}>
+              <span class={styles.noResultsTitle}>No matches yet</span>
+              <span class={styles.noResultsHint}>
                 Refine the artist and title above, or open LRCLIB to search
                 there.
               </span>
               <a
-                class="sm-song-picker-lrclib-link"
+                class={styles.lrclibLink}
                 href={lrclibQueryUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -152,21 +151,18 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
           </Show>
         }
       >
-        <div class="sm-song-picker-count">
+        <div class={styles.count}>
           {props.matches.length} match{props.matches.length === 1 ? '' : 'es'}
         </div>
-        <div class="sm-song-picker-list">
+        <div class={styles.list}>
           <For each={props.matches}>
             {(m) => (
-              <button
-                class="sm-song-picker-row"
-                onClick={() => props.onPick(m)}
-              >
-                <span class="sm-song-picker-artist">{m.artist}</span>
-                <span class="sm-song-picker-sep">–</span>
-                <span class="sm-song-picker-title">{m.title}</span>
+              <button class={styles.row} onClick={() => props.onPick(m)}>
+                <span class={styles.artist}>{m.artist}</span>
+                <span class={styles.sep}>–</span>
+                <span class={styles.title}>{m.title}</span>
                 <Show when={m.syncedLyrics !== undefined}>
-                  <span class="sm-song-picker-badge">LRC</span>
+                  <span class={styles.badge}>LRC</span>
                 </Show>
               </button>
             )}
@@ -175,18 +171,15 @@ export const LyricsSongPicker: Component<LyricsSongPickerProps> = (props) => {
       </Show>
 
       <Show when={!inline() && (props.onCancel || props.onUploadFile)}>
-        <div class="sm-song-picker-footer-actions">
+        <div class={styles.footerActions}>
           <Show when={props.onCancel}>
-            <button
-              class="sm-song-picker-footer-btn"
-              onClick={() => props.onCancel?.()}
-            >
+            <button class={styles.footerBtn} onClick={() => props.onCancel?.()}>
               Cancel
             </button>
           </Show>
           <Show when={props.onUploadFile}>
             <button
-              class="sm-song-picker-footer-btn sm-song-picker-footer-btn--primary"
+              class={`${styles.footerBtn} ${styles.footerBtnPrimary}`}
               onClick={() => props.onUploadFile?.()}
             >
               Upload LRC / TXT file

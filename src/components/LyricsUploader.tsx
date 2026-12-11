@@ -8,6 +8,7 @@
 import type { Component } from 'solid-js'
 import { createSignal, Show } from 'solid-js'
 import { FileText, FileUpload, MagnifyingGlass } from './icons'
+import styles from './LyricsUploader.module.css'
 
 export interface LyricsUploadResult {
   text: string
@@ -131,25 +132,25 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
 
   return (
     <div
-      class="lu-root"
-      classList={{ 'lu-root--compact': props.compact === true }}
+      class={styles.root}
+      classList={{ [styles.rootCompact]: props.compact === true }}
     >
       <Show when={props.compact !== true}>
-        <div class="lu-message">
+        <div class={styles.message}>
           <FileText />
-          <span class="lu-title">
+          <span class={styles.title}>
             No lyrics found
             {(props.suggestion ?? '') !== ''
               ? ` for "${props.suggestion}"`
               : ''}
           </span>
-          <span class="lu-hint">Add your own to sing in time.</span>
+          <span class={styles.hint}>Add your own to sing in time.</span>
         </div>
       </Show>
 
       <label
-        class="lu-drop"
-        classList={{ 'lu-drop--over': dragOver() }}
+        class={styles.drop}
+        classList={{ [styles.dropOver]: dragOver() }}
         onDragOver={(e) => {
           e.preventDefault()
           setDragOver(true)
@@ -160,13 +161,13 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
         <input type="file" accept=".txt,.lrc" onChange={handleChange} hidden />
         <Show
           when={!loading()}
-          fallback={<span class="lu-loading">Reading file…</span>}
+          fallback={<span class={styles.loading}>Reading file…</span>}
         >
-          <span class="lu-drop-icon">
+          <span class={styles.dropIcon}>
             <FileUpload />
           </span>
-          <span class="lu-drop-label">Drop a .lrc or .txt, or browse</span>
-          <span class="lu-drop-hint">
+          <span class={styles.dropLabel}>Drop a .lrc or .txt, or browse</span>
+          <span class={styles.dropHint}>
             Timed .lrc syncs to the beat · .txt shows the words
           </span>
         </Show>
@@ -175,11 +176,11 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
       <Show
         when={!showPasteArea()}
         fallback={
-          <div class="lu-paste-area">
-            <div class="lu-paste-toolbar">
-              <span class="lu-paste-title">Paste your lyrics</span>
+          <div class={styles.pasteArea}>
+            <div class={styles.pasteToolbar}>
+              <span class={styles.pasteTitle}>Paste your lyrics</span>
               <button
-                class="lu-paste-read"
+                class={styles.pasteRead}
                 onClick={() => void handlePasteFromClipboard()}
                 title="Read from clipboard"
               >
@@ -187,21 +188,21 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
               </button>
             </div>
             <textarea
-              class="lu-paste-textarea"
+              class={styles.pasteTextarea}
               placeholder="Paste or type the lyrics here…"
               value={pastedText()}
               onInput={(e) => setPastedText(e.currentTarget.value)}
               rows="6"
             />
-            <div class="lu-paste-actions">
+            <div class={styles.pasteActions}>
               <button
-                class="lu-btn lu-btn--ghost"
+                class={`${styles.btn} ${styles.btnGhost}`}
                 onClick={() => setShowPasteArea(false)}
               >
                 Cancel
               </button>
               <button
-                class="lu-btn lu-btn--primary"
+                class={`${styles.btn} ${styles.btnPrimary}`}
                 onClick={handlePasteSubmit}
               >
                 Use these lyrics
@@ -210,9 +211,9 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
           </div>
         }
       >
-        <div class="lu-actions">
+        <div class={styles.actions}>
           <button
-            class="lu-chip"
+            class={styles.chip}
             onClick={handlePasteChip}
             title="Paste lyrics"
           >
@@ -231,7 +232,7 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
           </button>
           <Show when={props.searchUrl}>
             <a
-              class="lu-chip"
+              class={styles.chip}
               href={props.searchUrl!}
               target="_blank"
               rel="noopener noreferrer"
@@ -244,11 +245,11 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
       </Show>
 
       <Show when={error()}>
-        <span class="lu-error">{error()}</span>
+        <span class={styles.error}>{error()}</span>
       </Show>
 
       <Show when={props.onDismiss}>
-        <button class="lu-skip" onClick={() => props.onDismiss?.()}>
+        <button class={styles.skip} onClick={() => props.onDismiss?.()}>
           Skip for now
         </button>
       </Show>
@@ -256,275 +257,5 @@ export const LyricsUploader: Component<LyricsUploaderProps> = (props) => {
   )
 }
 
-// ============================================================
-// CSS — glass, cohesive with the LRCLIB search picker (.sm-song-picker-*)
-// ============================================================
-
-export const LyricsUploaderStyles: string = `
-.lu-root {
-  --lyf-acc: var(--lyf-accent, var(--accent, #8b5cf6));
-  --lyf-acc-rgb: var(--lyf-accent-rgb, 139, 92, 246);
-  --lyf-surface: color-mix(in srgb, var(--fg-primary, #e6edf3) 6%, transparent);
-  --lyf-surface-2: color-mix(in srgb, var(--fg-primary, #e6edf3) 11%, transparent);
-  --lyf-border: color-mix(in srgb, var(--fg-primary, #e6edf3) 14%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.6rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.lu-message {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  text-align: center;
-}
-
-.lu-message svg {
-  width: 1.3rem;
-  height: 1.3rem;
-  color: var(--lyf-acc);
-  margin-bottom: 0.1rem;
-}
-
-.lu-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--fg-primary, #e6edf3);
-}
-
-.lu-hint {
-  font-size: 0.75rem;
-  color: var(--fg-tertiary, #6e7681);
-}
-
-.lu-drop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 1.35rem 1rem;
-  text-align: center;
-  border: 1.5px dashed var(--lyf-border);
-  border-radius: 14px;
-  background: var(--lyf-surface);
-  cursor: pointer;
-  box-sizing: border-box;
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease;
-}
-
-.lu-drop--over,
-.lu-drop:hover {
-  border-color: rgba(var(--lyf-acc-rgb), 0.55);
-  background: rgba(var(--lyf-acc-rgb), 0.06);
-}
-
-.lu-drop-icon {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  background: rgba(var(--lyf-acc-rgb), 0.14);
-  color: var(--lyf-acc);
-}
-
-.lu-drop-icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.lu-drop-label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--fg-primary, #e6edf3);
-}
-
-.lu-drop-hint {
-  font-size: 0.72rem;
-  color: var(--fg-tertiary, #6e7681);
-}
-
-.lu-loading {
-  font-size: 0.85rem;
-  color: var(--fg-secondary, #8b949e);
-  padding: 0.6rem 0;
-}
-
-.lu-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.lu-chip {
-  flex: 1;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-family: inherit;
-  color: var(--fg-secondary, #8b949e);
-  text-decoration: none;
-  background: var(--lyf-surface);
-  border: 1px solid var(--lyf-border);
-  border-radius: 12px;
-  cursor: pointer;
-  transition:
-    color 0.16s ease,
-    background 0.16s ease,
-    border-color 0.16s ease;
-}
-
-.lu-chip:hover {
-  color: var(--lyf-acc);
-  background: rgba(var(--lyf-acc-rgb), 0.08);
-  border-color: rgba(var(--lyf-acc-rgb), 0.3);
-}
-
-.lu-chip svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-}
-
-.lu-paste-area {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.lu-paste-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.lu-paste-title {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--fg-secondary, #8b949e);
-}
-
-.lu-paste-read {
-  background: none;
-  border: none;
-  color: var(--lyf-acc);
-  font-size: 0.78rem;
-  font-family: inherit;
-  cursor: pointer;
-  padding: 0.2rem 0.4rem;
-  border-radius: 8px;
-  transition: background 0.16s ease;
-}
-
-.lu-paste-read:hover {
-  background: rgba(var(--lyf-acc-rgb), 0.1);
-}
-
-.lu-paste-textarea {
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 96px;
-  padding: 0.65rem 0.75rem;
-  background: var(--lyf-surface);
-  border: 1px solid var(--lyf-border);
-  border-radius: 12px;
-  color: var(--fg-primary, #e6edf3);
-  font-family: inherit;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  resize: vertical;
-  outline: none;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.lu-paste-textarea:focus {
-  border-color: rgba(var(--lyf-acc-rgb), 0.7);
-  box-shadow: 0 0 0 3px rgba(var(--lyf-acc-rgb), 0.18);
-}
-
-.lu-paste-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.lu-btn {
-  min-height: 40px;
-  padding: 0 1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-family: inherit;
-  border-radius: 12px;
-  cursor: pointer;
-  transition:
-    filter 0.16s ease,
-    color 0.16s ease,
-    background 0.16s ease;
-}
-
-.lu-btn--ghost {
-  color: var(--fg-secondary, #8b949e);
-  background: var(--lyf-surface);
-  border: 1px solid var(--lyf-border);
-}
-
-.lu-btn--ghost:hover {
-  color: var(--fg-primary, #e6edf3);
-  background: var(--lyf-surface-2);
-}
-
-.lu-btn--primary {
-  color: #fff;
-  background: var(--lyf-acc);
-  border: 1px solid transparent;
-}
-
-.lu-btn--primary:hover {
-  filter: brightness(1.08);
-}
-
-.lu-error {
-  font-size: 0.75rem;
-  color: var(--error, #f85149);
-  text-align: center;
-}
-
-.lu-skip {
-  align-self: center;
-  background: none;
-  border: none;
-  color: var(--fg-tertiary, #6e7681);
-  font-size: 0.8rem;
-  font-family: inherit;
-  cursor: pointer;
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
-  transition: color 0.16s ease;
-}
-
-.lu-skip:hover {
-  color: var(--fg-secondary, #8b949e);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lu-drop,
-  .lu-chip,
-  .lu-btn,
-  .lu-paste-textarea,
-  .lu-paste-read,
-  .lu-skip {
-    transition: none;
-  }
-}
-`
+/** Legacy empty string export for backwards compatibility with tests and callers. */
+export const LyricsUploaderStyles = ''

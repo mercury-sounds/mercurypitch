@@ -22,7 +22,7 @@ import { KaraokePlaylistOverlay } from '@/components/KaraokePlaylistOverlay'
 import { KaraokePlaylistSummary } from '@/components/KaraokePlaylistSummary'
 import { LyricsSongPicker } from '@/components/LyricsSongPicker'
 import type { LyricsUploadResult } from '@/components/LyricsUploader'
-import { LyricsUploader, LyricsUploaderStyles, } from '@/components/LyricsUploader'
+import { LyricsUploader } from '@/components/LyricsUploader'
 import { GuideVocalMic } from '@/components/mobile/GuideVocalMic'
 import { AutoplayIcon, ChevronLeftIcon, MicIcon, MusicLevelIcon, NextIcon, NoteGlyphIcon, PauseIcon, PlayGlyphIcon, PlayIcon, PrevIcon, SongListIcon, TextSizeIcon, } from '@/components/mobile/icons'
 import { PillControl } from '@/components/mobile/PillControl'
@@ -50,19 +50,6 @@ import { currentIndex, getPlaylistsReactive, isPlaylistActive, nextSong, perSong
 import { getAllUvrSessionsReactive } from '@/stores/uvr-store'
 import styles from './KaraokeMobileStage.module.css'
 import { ZenPitchRibbon } from './ZenPitchRibbon'
-
-// The uploader's CSS is a plain string injected once. The standalone host
-// injects it too (same key → deduped); this covers the in-app karaoke tab,
-// where the zen stage renders without that host.
-if (
-  typeof document !== 'undefined' &&
-  document.head.querySelector('style[data-kn="lyrics-uploader"]') === null
-) {
-  const el = document.createElement('style')
-  el.setAttribute('data-kn', 'lyrics-uploader')
-  el.textContent = LyricsUploaderStyles
-  document.head.appendChild(el)
-}
 
 interface ParsedLine {
   time: number

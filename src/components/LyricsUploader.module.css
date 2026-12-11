@@ -1,0 +1,278 @@
+/* ============================================================
+   LyricsUploader.module.css — glass, cohesive with LRCLIB search picker
+   ============================================================ */
+
+.root {
+  --lyf-acc: var(--lyf-accent, var(--accent, #8b5cf6));
+  --lyf-acc-rgb: var(--lyf-accent-rgb, 139, 92, 246);
+  --lyf-surface: color-mix(in srgb, var(--fg-primary, #e6edf3) 6%, transparent);
+  --lyf-surface-2: color-mix(
+    in srgb,
+    var(--fg-primary, #e6edf3) 11%,
+    transparent
+  );
+  --lyf-border: color-mix(in srgb, var(--fg-primary, #e6edf3) 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rootCompact {
+  gap: 0.5rem;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.message svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--lyf-acc);
+  margin-bottom: 0.1rem;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg-primary, #e6edf3);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--fg-tertiary, #6e7681);
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1.35rem 1rem;
+  text-align: center;
+  border: 1.5px dashed var(--lyf-border);
+  border-radius: 14px;
+  background: var(--lyf-surface);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.dropOver,
+.drop:hover {
+  border-color: rgba(var(--lyf-acc-rgb), 0.55);
+  background: rgba(var(--lyf-acc-rgb), 0.06);
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: rgba(var(--lyf-acc-rgb), 0.14);
+  color: var(--lyf-acc);
+}
+
+.dropIcon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.dropLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg-primary, #e6edf3);
+}
+
+.dropHint {
+  font-size: 0.72rem;
+  color: var(--fg-tertiary, #6e7681);
+}
+
+.loading {
+  font-size: 0.85rem;
+  color: var(--fg-secondary, #8b949e);
+  padding: 0.6rem 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chip {
+  flex: 1;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--fg-secondary, #8b949e);
+  text-decoration: none;
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.chip:hover {
+  color: var(--lyf-acc);
+  background: rgba(var(--lyf-acc-rgb), 0.08);
+  border-color: rgba(var(--lyf-acc-rgb), 0.3);
+}
+
+.chip svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.pasteArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pasteToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pasteTitle {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--fg-secondary, #8b949e);
+}
+
+.pasteRead {
+  background: none;
+  border: none;
+  color: var(--lyf-acc);
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 8px;
+  transition: background 0.16s ease;
+}
+
+.pasteRead:hover {
+  background: rgba(var(--lyf-acc-rgb), 0.1);
+}
+
+.pasteTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  padding: 0.65rem 0.75rem;
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+  border-radius: 12px;
+  color: var(--fg-primary, #e6edf3);
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.pasteTextarea:focus {
+  border-color: rgba(var(--lyf-acc-rgb), 0.7);
+  box-shadow: 0 0 0 3px rgba(var(--lyf-acc-rgb), 0.18);
+}
+
+.pasteActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.btn {
+  min-height: 40px;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    filter 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
+}
+
+.btnGhost {
+  color: var(--fg-secondary, #8b949e);
+  background: var(--lyf-surface);
+  border: 1px solid var(--lyf-border);
+}
+
+.btnGhost:hover {
+  color: var(--fg-primary, #e6edf3);
+  background: var(--lyf-surface-2);
+}
+
+.btnPrimary {
+  color: #fff;
+  background: var(--lyf-acc);
+  border: 1px solid transparent;
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.08);
+}
+
+.error {
+  font-size: 0.75rem;
+  color: var(--error, #f85149);
+  text-align: center;
+}
+
+.skip {
+  align-self: center;
+  background: none;
+  border: none;
+  color: var(--fg-tertiary, #6e7681);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  transition: color 0.16s ease;
+}
+
+.skip:hover {
+  color: var(--fg-secondary, #8b949e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .chip,
+  .btn,
+  .pasteTextarea,
+  .pasteRead,
+  .skip {
+    transition: none;
+  }
+}
