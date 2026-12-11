@@ -718,6 +718,19 @@ export const NATIVE_PACKAGES = [
 ]
 
 /**
+ * The licences the Karaoke examples manifest may name, as the manifest
+ * spells them, with the SPDX id and the text the list carries.
+ *
+ * @type {Record<string, { spdx: string, text: string }>}
+ */
+export const SONG_LICENSES = {
+  'CC BY 4.0': {
+    spdx: 'CC-BY-4.0',
+    text: 'third-party/texts/cc-by-4.0.txt',
+  },
+}
+
+/**
  * What a manifest names but the build leaves out.
  *
  * @type {{ id: string, match: { spm?: string[], maven?: string[] }, reason: string }[]}

@@ -1,0 +1,127 @@
+// ============================================================
+// The bundle's notices file, as scripts/assert-bundle.mjs checks it
+// ============================================================
+
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { noticesChecks } from './third-party-check.mjs'
+
+/** @type {string} */
+let dist
+
+/** @param {string} path @param {string} text */
+function file(path, text) {
+  mkdirSync(dirname(join(dist, path)), { recursive: true })
+  writeFileSync(join(dist, path), text)
+}
+
+/** @param {Record<string, unknown>} notices */
+const write = (notices) =>
+  file('third-party-notices.json', JSON.stringify(notices))
+
+const WHOLE = {
+  version: 1,
+  entries: [
+    {
+      id: 'npm:example@1.0.0',
+      group: 'libraries',
+      name: 'example',
+      version: '1.0.0',
+      license: 'MIT',
+      texts: ['t1'],
+    },
+    {
+      id: 'android:proprietary',
+      group: 'other-software',
+      name: 'A proprietary library',
+      license: 'LicenseRef-Terms',
+      openSource: false,
+      terms: 'https://example.com/terms',
+    },
+  ],
+  texts: { t1: 'MIT License\n' },
+}
+
+/** @param {Parameters<typeof noticesChecks>[1]} [options] */
+const failed = (options) =>
+  noticesChecks(dist, { entries: [], ...options })
+    .filter((check) => !check.ok)
+    .map((check) => check.label)
+
+beforeEach(() => {
+  dist = mkdtempSync(join(tmpdir(), 'third-party-check-'))
+})
+
+afterEach(() => {
+  rmSync(dist, { recursive: true, force: true })
+})
+
+describe('noticesChecks', () => {
+  it('fails a bundle without the notices file', () => {
+    expect(failed()).toEqual(['third-party-notices.json is in the bundle'])
+  })
+
+  it('passes a bundle whose notices are whole', () => {
+    write(WHOLE)
+    const checks = noticesChecks(dist, { entries: [] })
+    expect(checks.length).toBeGreaterThan(1)
+    expect(checks.filter((check) => !check.ok)).toEqual([])
+  })
+
+  it('fails an entry that has neither its text nor a terms page', () => {
+    write({
+      ...WHOLE,
+      entries: [
+        { ...WHOLE.entries[0], texts: ['missing'] },
+        { ...WHOLE.entries[1], terms: undefined },
+      ],
+    })
+    expect(failed()).toEqual(['every notices entry opens a text or its terms'])
+  })
+
+  it('fails an MPL-2.0 entry without a link to its source', () => {
+    const mpl = { ...WHOLE.entries[0], license: 'MPL-2.0' }
+    write({ ...WHOLE, entries: [mpl] })
+    expect(failed()).toEqual(['every MPL-2.0 entry links to its source'])
+    write({
+      ...WHOLE,
+      entries: [{ ...mpl, source: 'https://github.com/example/example' }],
+    })
+    expect(failed()).toEqual([])
+  })
+
+  it('fails a bundle that ships a file without the entry that covers it', () => {
+    write(WHOLE)
+    file('models/model.onnx', 'onnx')
+    const entries = [
+      {
+        id: 'model:example',
+        group: /** @type {const} */ ('models'),
+        name: 'An example model',
+        license: 'MIT',
+        texts: [],
+        when: { file: ['models/model.onnx'] },
+        from: [],
+      },
+    ]
+    expect(failed({ entries })).toEqual([
+      'every shipped file third-party/entries.mjs covers has its entry',
+    ])
+    write({
+      ...WHOLE,
+      entries: [...WHOLE.entries, { ...WHOLE.entries[0], id: 'model:example' }],
+    })
+    expect(failed({ entries })).toEqual([])
+  })
+
+  it("fails an owner's part that stands in for an answer", () => {
+    write({ ...WHOLE, app: { holder: '<owner>' } })
+    expect(failed()).toEqual(["the app's own notice holds only answers"])
+    write({ ...WHOLE, app: { years: '' } })
+    expect(failed()).toEqual(["the app's own notice holds only answers"])
+    write({ ...WHOLE, app: { holder: 'Example Holder' } })
+    expect(failed()).toEqual([])
+  })
+})
