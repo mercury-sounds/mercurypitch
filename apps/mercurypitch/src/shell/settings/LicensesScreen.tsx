@@ -67,9 +67,12 @@ export function LicensesScreen(props: LicensesScreenProps): JSX.Element {
     <div class="mp-set" data-testid="licenses-screen" ref={root}>
       <Switch>
         <Match when={noticesRead().state === 'failed'}>
+          {/* An alert, as the shell's other errors that appear are: a
+              status region inserted with its words already in it is often
+              not read out. */}
           <div
             class="mp-set-note mp-set-note--warn"
-            role="status"
+            role="alert"
             data-testid="licenses-failed"
           >
             <WarnIcon size={20} />

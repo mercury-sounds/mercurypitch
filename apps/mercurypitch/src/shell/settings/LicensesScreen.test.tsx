@@ -422,7 +422,11 @@ describe('Licenses and credits', () => {
       const said = q('[data-testid="licenses-failed"]')
 
       expect(said?.textContent?.trim()).toBe(FAILED)
-      expect(said?.getAttribute('role')).toBe('status')
+      // An error that appears is an alert, as the shell's others are
+      // (StorageScreen, AccountScreen): a status region that arrives
+      // already holding its words is often not read out.
+      expect(said?.getAttribute('role')).toBe('alert')
+      expect(q('[role="status"]')).toBeNull()
       expect(q('[data-settings-group]')).toBeNull()
 
       back()
