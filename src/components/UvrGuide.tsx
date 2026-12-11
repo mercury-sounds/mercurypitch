@@ -18,6 +18,7 @@
 import type { Component } from 'solid-js'
 import { createSignal, For } from 'solid-js'
 import { IconArrowLeft, IconArrowRight, } from '@/components/hidden-features-icons'
+import { IS_NATIVE_BUILD } from '@/lib/native-build'
 import { Headphones, ImportFile, Music, MusicBoard, Playlist, SingMic, StageCurtains, Voice, } from './icons'
 import styles from './UvrGuide.module.css'
 
@@ -257,21 +258,36 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
       ),
     },
     {
-      title: 'Shazam & Sing',
+      title: 'Mercury Sing',
       icon: <SingMic />,
       content: (
         <div class={styles.guideSection}>
-          <p class={styles.guideText}>
-            The <strong>Sing</strong> tab finds a song in{' '}
-            <em>your own library</em> from your voice. Every song you separate
-            is fingerprinted from its vocal stem, so humming the chorus is
-            enough to pull it back up.
-          </p>
+          {/* What this view can find: the fingerprints a separation makes
+              from the vocal, while the indexing setting is on, on both
+              builds. On the phone, the room's Find by singing also
+              fingerprints every song with notes once it listens
+              (mercury-sing-engine.ts), and the studio is reached from the
+              room, so the phone's words name the gear and both ways in. */}
+          {IS_NATIVE_BUILD ? (
+            <p class={styles.guideText}>
+              <strong>Sing</strong> finds one of your songs from your voice.
+              Open it from the studio's gear, under View. It knows each song you
+              separate here while getting songs ready is on, and each song with
+              notes once the room's Find by singing has listened.
+            </p>
+          ) : (
+            <p class={styles.guideText}>
+              The <strong>Sing</strong> tab finds a song in{' '}
+              <em>your own library</em> from your voice. With indexing on, each
+              song you separate is fingerprinted from its vocal stem, so humming
+              the chorus is enough to pull it back up.
+            </p>
+          )}
           <div class={styles.quickSteps}>
             <div class={styles.step}>
               <div class={styles.stepNumber}>1</div>
               <div class={styles.stepContent}>
-                <strong>Press Listen</strong>
+                <strong>Tap the microphone</strong>
                 <p>Sing or hum a few seconds of the melody.</p>
               </div>
             </div>
@@ -284,23 +300,44 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
             </div>
             <div class={styles.step}>
               <div class={styles.stepNumber}>3</div>
-              <div class={styles.stepContent}>
-                <strong>Straight to the mixer</strong>
-                <p>The match opens its prepared session, ready to sing.</p>
-              </div>
+              {/* The phone's studio hands a match back to the Karaoke room;
+                  the web opens it in the mixer. */}
+              {IS_NATIVE_BUILD ? (
+                <div class={styles.stepContent}>
+                  <strong>Back to the room</strong>
+                  <p>The Karaoke room plays the match, ready to sing.</p>
+                </div>
+              ) : (
+                <div class={styles.stepContent}>
+                  <strong>Straight to the mixer</strong>
+                  <p>The match opens its prepared session, ready to sing.</p>
+                </div>
+              )}
             </div>
           </div>
-          <p class={styles.guideTip}>
-            <strong>Say &ldquo;Shazam sing&rdquo;</strong> with voice control on
-            and the listener opens from anywhere — in the app, or on the Karaoke
-            Night stage. &ldquo;Name that song&rdquo; and &ldquo;what song is
-            this&rdquo; work too.
-          </p>
-          <p class={styles.guideTip}>
-            <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
-            &rarr; Shazam &amp; Sing controls whether new songs are
-            fingerprinted, and whether their stems are denoised first.
-          </p>
+          {/* Each build names its own Settings. The web's voice phrase opens
+              Mercury Sing's full-screen listener, not this view; the phone
+              has no voice control here, so it names none. */}
+          {IS_NATIVE_BUILD ? (
+            <p class={styles.guideTip}>
+              <strong>Getting songs ready is a setting.</strong> More &rarr;
+              Settings &rarr; Karaoke &rarr; Mercury Sing decides whether new
+              songs are made ready to find.
+            </p>
+          ) : (
+            <>
+              <p class={styles.guideTip}>
+                <strong>Say &ldquo;Mercury sing&rdquo;</strong> with voice
+                control on, and a full-screen listener opens from any tab of the
+                app or from the Karaoke Night stage.
+              </p>
+              <p class={styles.guideTip}>
+                <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
+                &rarr; Mercury Sing controls whether new songs are
+                fingerprinted, and whether their stems are denoised first.
+              </p>
+            </>
+          )}
         </div>
       ),
     },
