@@ -57,6 +57,12 @@
           // from band-notes - 0.34, 0.3 s, before the first note)
           const ON = B.NAMES.map((_, i) => at('band-notes', 'start', 0.5 * i))   // each middle note, half a second: each bead lands
           const BEAD_IN = 0.08
+          // (LEAD-ANSWERS 185, item 5: the silence before the first note, 277.685 to 278.005, held the six beads' fade; with
+          // the beads on their onsets a light runs over the fills there instead, from Soprano down to Baritone, 0.05 s apart,
+          // reaching Baritone as Bass's bead lands: STORYBOARD § Holds, every silence of 0.3 s or more outside the pauses has
+          // an event; mholds found 0.4 s. Bass's own fill stays still, so its bead's light is read against a steady fill:
+          // lit, it hid the first note from the sync check)
+          const NOTEX = at('band-notes', 'start', -0.305)  // 277.70: Soprano's fill lights; Baritone's at 277.90 (to 278.10)
           // 9e
           // the bands leave and the bar draws up over each other, neither under 40 % at the midpoint (157 item 1)
           const LEAVE = at('band-notes', 'end', 0.16)      // 274.35: the bands, their names and the chip leave (0.5 s, linear)
@@ -350,7 +356,7 @@
                 a: bandAi(i) * P(t, STEP + B.STEP.stagger * RANK[i], 0.12, 'none'),
                 // their fills light (157 item 6): in turn on "Voice types", together on "voice:", across on the crossing,
                 // each as named, together on "range" and "yours"
-                lit: Math.max(L.light(t, CROSS + 0.08 * i, 0.1, 0.1), L.light(t, NAME[i], 0.15, 0.6), i === 4 ? L.light(t, MEZ2, 0.15, 0.6) : 0,
+                lit: Math.max(L.light(t, CROSS + 0.08 * i, 0.1, 0.1), i > 0 ? L.light(t, NOTEX + 0.05 * (5 - i), 0.1, 0.1) : 0, L.light(t, NAME[i], 0.15, 0.6), i === 4 ? L.light(t, MEZ2, 0.15, 0.6) : 0,
                   once(t, VOICE + 0.13 * i), once(t, VOICE2), L.light(t, OVER + 0.1 * i, 0.2, 0.8), L.light(t, PRINT, 0.2, 0.8), once(t, YOURS)),
                 stretch: 24 * L.env(t, STRETCH + 0.1 * i, 0.25, 0.15, 0.45),
               }),

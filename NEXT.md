@@ -7461,3 +7461,34 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - before-185 stays until F-02 hands back. Nothing else is deleted.
 - Not mine and not touched: /tmp temp folders (render temp, node-compile-cache, 121 chromium/puppeteer
   profiles); /root/.npm 272 MB; /root/.cache 525 MB.
+
+## 11 Dec 21:13 UTC: cleanup of outdated scratch (the owner's word of 11 Dec)
+- The owner, 11 Dec: "Clean something else as well there gotta be outdated stuff".
+- Disk was 901 MB free, under the floor, with the builder mid-fix-round. It is now 6,879 MB free.
+- Checked first: each folder looked at; no running process and no active brief uses any of them
+  (L7's briefs use only `l5film/.venv` and `l6-voices`, both kept). The L5 and L6 finals are delivered
+  and on their GitHub branches (feat/lesson-05-films 87b4e24ea, feat/lesson-06-films 061bc9301).
+- Deleted by literal path (about 5.0 GB):
+  - `l5film/backup-pre-voices` (1.3 GB): the pre-final-voices backup.
+  - L5's superseded drafts (243 MB): `l5film/renders/placeholders-draft.mp4`, `film-draft-01.mp4`,
+    `film-draft-02.mp4`, `film-draft-02-sound.mp4`.
+  - `l5film/renders/pieces` (287 MB): the final's pieces, deleted after the final was proved.
+  - `l5film/review/film-01-measure` and `film-02-measure` (241 MB).
+  - `l5film/lab/s13-recap/fix-F-01` (1.1 GB, F-01 fix experiments of 19 Nov; one code comment in
+    s13-recap.html cites it, not a path anything reads).
+  - `l5film/lab/integration/proj-copy` (256 MB).
+  - `l6film/backup-pre-voices` (104 MB).
+  - L6's superseded drafts (468 MB): `l6film/renders/film-draft-0{1,2,3}.mp4` and `-full.mp4`.
+  - `l6film/review/film-0{1,2,3}-measure` (401 MB).
+  - Finished L6 round folders of 21-27 Nov (about 634 MB): `l6-F-polish`, `l6-F-fix-B`,
+    `l6-pre-C-polish`, `l6-kit-pass`, `l6-pre-E-fix`, `l6-E-polish-work`, `l6-pre-A-polish`,
+    `l6-pre-D-polish`, `l6fixA2`, `l6kit-backup`, `l6-E-fix-work`, `a-f01fix`.
+  - `tmp-pops` (23 MB, pops frames of 19 Nov).
+- Kept:
+  - in L5 and L6: the finals and their music-only, assets, compositions, cues, tools, merc, models,
+    `l5film/.venv`, the scene labs (they hold probe tools the run scripts call), `lab/final-run`, the
+    critic and final reports;
+  - in scratch: `spk` and `cx` (tools, use unclear), `l7-kitpass`, `l6-voices`, `drills`, `tmp`, and all
+    of `l7film`;
+  - in /tmp: the files outside scratch are not mine.
+- L5 is now 4.9 GB and L6 3.9 GB.

@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s06-sounds
+s06-sounds: 3670 frames over 61.02 of 61.02 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 43 inside their own outline, least 12.4 px; lab/s06-sounds/CLEARANCE.md

@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s09-types
+s09-types: 3133 frames over 52.05 of 52.05 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 2 inside their own outline, least 12.4 px; lab/s09-types/CLEARANCE.md

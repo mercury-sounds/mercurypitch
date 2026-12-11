@@ -1,0 +1,9 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips-185/s10-sing-60.mp4 314.915 cues.json corners
+clip lab/final-run/clips-185/s10-sing-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 5.4 s of 35.7 s (4.54 s per 30 s)
+    2.10-  2.70 (film  317.02- 317.62)  0.6 s SPEECH b29: Next, a
+    4.90-  5.40 (film  319.81- 320.31)  0.5 s SPEECH b29: siren,
+    5.80-  6.70 (film  320.72- 321.62)  0.9 s SPEECH b29: the
+    9.20-  9.80 (film  324.12- 324.72)  0.6 s SPEECH b30: hoarse or unwell
+   11.10- 11.50 (film  326.02- 326.42)  0.4 s SPEECH b30: Just listen
+   34.70- 35.40 (film  349.62- 350.31)  0.7 s SPEECH b32: the line.
+  runs of 0.4 s or more inside a line: 3.7 s

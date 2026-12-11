@@ -1,0 +1,510 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s06-sounds.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s06-sounds-scene" data-composition-id="s06-sounds" data-start="0" data-duration="61.025" data-width="1920" data-height="1080">
+      <video id="s06-sounds-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+      <video id="s06-sounds-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+      <video id="s06-sounds-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+      <video id="s06-sounds-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+      <script>
+        ;(function () {
+          // S6, lip trills and "ng" (STORYBOARD 6a to 6k; HANDOFFS § The chart at P1, the key and the workbench, § The
+          // cuts S5 to S6 and S6 to S7; PASSES s06). Card 02 over the dimmed chart; the hosts shrink to Small; the key;
+          // the lip trill on the workbench, the pills and the trill's siren under the second slow zoom (6e); "ng" on the
+          // grown workbench and its siren (6h); the pull and the key; both sounds on the grown workbench; the open
+          // question. Built here (BUILD-NOTES): the card's ink crossing, the lights on the path and the key, the lips
+          // drawn on, the arrow's light, the two closing arrows at the back of the mouth.
+          // LEAD-ANSWERS 185, item 2 (critic F-01, item 3): no siren stroke hides another. The kit lays the trill's dashes
+          // on the oo line (a zipper that hid it) and the ng's two lines either side of it; S6 moves both into lanes of
+          // their own beside it (LANE): the dashes below, the ng's pair above, each 7 px clear of the oo line's edge.
+          // The path, the oo line and the head that rides it are the kit's, so the head's turns stay on the corners.
+          const SID = 's06-sounds'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (id, edge, off) => L.at(SID, id, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, CO = L.COLUMN, CH = L.CHART, M = CH.MARKS, KEY = L.KEY, BN = L.BENCH, P = L.prog
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+
+          // ---- the clock
+          const tCardIn = at('act2', 'start')              // 106.015: card 02 in (the cut + 0.15); from the cut the drawing
+                                                           // dims, every label hides and what crosses the card's ink goes to 0,
+                                                           // linearly over 0.1 s (LEAD-ANSWERS 158, item 1)
+          const tCardOut = at('o5', 'start', -0.48)        // 107.235: the card leaves up fast
+          const tUndim = at('o5', 'start', -0.1)           // 107.615: the chart back with its words
+          const tO5 = at('o5')                             // 107.715: both hosts shrink to Small (0.7 s)
+          const tKey = word('o5', 'lip')                   // 108.11: the key
+          const tLip2 = word('b12', 'lip')                 // 110.98: its second entry lights
+          const tLoose = word('b12', 'loose')              // 112.94: the workbench, the lips drawn on, "brrr"
+          const tBuzz = word('b12', 'buzzing')             // 113.72: the lips flutter (1.2 s)
+          const tWill = word('b12a', 'Will'), tChange = word('b12a', 'change')   // the two pills
+          const qT = at('q-trill'), qD = at('q-trill', 'end') - qT   // the ring timer
+          const tSoftRun = at('q-trill', 'start', 0.165)   // 116.90: a soft light along the plain line (0.9 s)
+          const sT = at('siren-trill'), sTE = at('siren-trill', 'end'), SIR = sTE - sT
+          const tSame = word('b12b', 'same')               // 125.56: the second pill's check, the first dims
+          const tOutP = at('b12b', 'end', 0.02)            // 126.45: pills, "brrr" and the lips leave up fast
+          const tNg = word('b13', 0)                       // 126.70: the third entry lights; the chart dims; the grow
+          const GROW = BN.GROW.dur, BACK = BN.GROW.back
+          const tSing = word('b13', 'sing')                // 128.96: "as in “sing”"
+          const tTongue = word('b13', 'sing', 'end', 0.03) // 129.40: the tongue draws (0.7 s)
+          const tBack = word('b13', 'back')                // 130.19: its back rises (0.5 s)
+          const tSoft = word('b13', 'soft')                // 131.88: "soft palate:" and its gloss
+          const tLeaves = word('b13', 'leaves')            // 134.01: the arrow through the nose (0.6 s)
+          const tEB = at('siren-ng', 'start', -BACK)       // 135.295: the ease back; the chart up from 0.2 s in
+          const nT = at('siren-ng'), nTE = at('siren-ng', 'end')
+          const tPull = word('o6', 0)                      // 142.27: the pull to F0
+          const tShape = word('o6', 'shape')               // 143.61: a light runs the whole path (0.8 s)
+          const tSound = word('o6', 'sound')               // 144.74: the key's entries light in turn
+          const tChoice = word('o6', 'choice')             // 145.61: "one line · three sounds"
+          const tYes = word('b13a', 0)                     // 146.50: the three samples light once
+          const tThose = word('o6a', 'those')              // 147.97: entries 2 and 3 scale 1.08
+          const tBoth = word('b14', 0)                     // 149.00: the chart dims, the panel grows again
+          const tLipB = word('b14', 'lip')                 // 149.53: the lips flutter (0.6 s)
+          const tNg2 = word('b14', 'ng')                   // 150.91: the arrow draws again (1.0 s)
+          const tPartly = word('b14', 'partly')            // 152.52: four arrows close (0.6 s)
+          const tClose = word('b14', 'close')              // 152.93: "partly closed"
+          const tMore = word('b14', 'out', 'end', -0.03)   // 154.40: the arrows close a little more and ease back
+          const tTeach = word('b14', 'teachers'), tTher = word('b14', 'therapists'), tUsed = word('b14', 'used')
+          const tDo = word('o7', 0)                        // 158.84: the open question
+          const tE14 = tDo - 0.1                           // 158.74: the drawings and "partly closed" leave (0.2 s), the
+                                                           // question's entry overlapping their exit by 0.1 s (158, item 3)
+          const tOpenQ = word('b15', 'open'), tStudies = word('b15', 'Studies'), tFew = word('b15', 'few'), tNoQ = word('b15', 'no')
+          // fix pass 01 (LEAD-ANSWERS 151, item 3): a motion on the word being said in each still stretch of speech
+          const tTrills = word('o5', 'trills'), tAndO5 = word('o5', 'and'), tNgO5 = word('o5', 'ng'), tSndO5 = word('o5', 'sound', 'end', -0.3)
+          const tTrill12 = word('b12', 'trill'), tSends = word('b12', 'sends')
+          const tLine = word('b12b', 'line')
+          const tTongueW = word('b13', 'tongue'), tTouch = word('b13', 'touches'), tPalW = word('b13', 'palate'), tSo = word('b13', 'so')
+          const tSnd13 = word('b13', 'sound#2'), tThrough = word('b13', 'through'), tNoseE = word('b13', 'nose', 'end')
+          const tTrillE = word('b14', 'trill', 'end'), tSnd14 = word('b14', 'sound'), tSounds = word('b14', 'sound\'s'), tWay = word('b14', 'way')
+          const tVoice = word('b14', 'voice'), tHave = word('b14', 'have')
+          const tHelp = word('o7', 'help'), tSingQ = word('o7', 'singers')
+          // fix pass 02 (LEAD-ANSWERS 158, item 2): the holds the critic's measure still found, each covered by a light that
+          // travels at a constant pace, so every 0.1 s lights new pixels: read in grey it lifts what it lights well over a level
+          const tSndQ = word('o5', 'sound'), tThen = word('o6a', 'Then'), tThats = word('b15', "That's")
+          const runL = (t, t0, dur) => (t < t0 || t > t0 + dur + 0.2 ? null : { u: L.prog(t, t0, dur, 'none'), a: L.envA(t, t0, 0.1, dur - 0.1, 0.2) })
+          const tStudLit = word('b15', 'Studies', 'start', 0.2), tThat = word('b15', 'that'), tTest = word('b15', 'test'), tSingB = word('b15', 'singers')
+          const tAndB = word('b15', 'and'), tComp = word('b15', 'comparison'), tGroupE = word('b15', 'group', 'end')
+          const once = (t, t0) => L.envA(t, t0, 0.15, 0.15, 0.45)
+          const blink = (t, t0) => L.envA(t, t0, 0.15, 0.1, 0.25)
+          const AL = 0.85                                  // the nose arrow at rest, between its lights (151, item 9: it reads small)
+
+          cam.to(sT, SIR, 'F-listen', L.steady(SIR)).to(tPull, 1.2, 'F0')
+          const types = L.typeLayer(room, { max: L.FRAMES['F-listen'].s })
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const co = ch.column
+          // a light along a part of the path (local), its core over the strokes and a halo `w` px across
+          const light = (w) => {
+            const g = L.svg('g', { opacity: 0 }, world)
+            const halo = L.svg('path', { fill: 'none', stroke: C.amber, 'stroke-opacity': 0.18, 'stroke-width': w + CH.PLAIN.halo, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-clear-skip': '' }, g)
+            const core = L.svg('path', { fill: 'none', stroke: C.amber, 'stroke-width': CH.PLAIN.lit, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g)
+            return (sp, a0, a1, a) => {
+              L.show(g, a)
+              if (a <= 0.0005) return
+              const ta = L.clamp(a0, 0, sp.dur), tb = L.clamp(a1, 0, sp.dur)
+              let d = ''
+              if (tb - ta > 1e-3) {
+                const xy = (p) => L.f2(p[0]) + ' ' + L.f2(p[1])
+                d = 'M' + xy(sp.at(ta))
+                for (let k = 1; k <= 2; k++) if (sp.T[k] > ta && sp.T[k] < tb) d += 'L' + xy(sp.pts[k])
+                d += 'L' + xy(sp.at(tb))
+              }
+              halo.setAttribute('d', d); core.setAttribute('d', d)
+            }
+          }
+          // LEAD-ANSWERS 185, item 2: the lanes, centred off the path (+ to the left of travel: above). The oo line is
+          // 4 px (5 lit): the trill's 10 px dashes centred 14 px below it (their edge 7 px clear of its edge, 6.5 lit),
+          // the ng's 2.5 px lines centred 10.25 and 17.75 px above it (the nearer 7 px clear; 5 px between the two). The
+          // strokes take 19 px either side (`half`), which the light along all three covers
+          const LANE = { trill: -14, ng: [10.25, 17.75], half: 19 }
+          // a lane `off` px from the path: its points moved along their segment's normal, mitred at the corners (on a
+          // bend's inside a moved point stops on the mitre), cut to the path's own x (the column's right edge to the
+          // field's end, so no lane reaches into the column). d(upto) its line drawn to `upto` s of the siren's time;
+          // dashes(upto) the kit's trill dashes (one every 1 / rate s, `dash` px long in x) laid on it
+          const laneOf = (sp, off) => {
+            const { pts, T, dur } = sp, xA = pts[0][0], xB = pts[3][0], clamp = L.clamp
+            const dirs = [0, 1, 2].map((k) => { const dx = pts[k + 1][0] - pts[k][0], dy = pts[k + 1][1] - pts[k][1], l = Math.hypot(dx, dy); return [dx / l, dy / l] })
+            const nrm = dirs.map(([dx, dy]) => [dy, -dx])
+            const ln = (k) => [[pts[k][0] + off * nrm[k][0], pts[k][1] + off * nrm[k][1]], dirs[k]]
+            const meet = ([p, r], [q, v]) => { const u = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / (r[0] * v[1] - r[1] * v[0]); return [p[0] + u * r[0], p[1] + u * r[1]] }
+            const J = [ln(0)[0], meet(ln(0), ln(1)), meet(ln(1), ln(2)), [pts[3][0] + off * nrm[2][0], pts[3][1] + off * nrm[2][1]]]
+            const seg = (t) => (t < T[1] ? 0 : t <= T[2] ? 1 : 2)
+            const on = (ts) => {
+              const t = clamp(ts, 0, dur), k = seg(t), p = sp.at(t), q = [p[0] + off * nrm[k][0], p[1] + off * nrm[k][1]]
+              const len = Math.hypot(J[k + 1][0] - J[k][0], J[k + 1][1] - J[k][1])
+              const u = clamp((q[0] - J[k][0]) * dirs[k][0] + (q[1] - J[k][1]) * dirs[k][1], 0, len)
+              return [J[k][0] + u * dirs[k][0], J[k][1] + u * dirs[k][1]]
+            }
+            // a polyline (x rising) cut to xA <= x <= xB
+            const cut = (ps) => {
+              const out = []
+              ps.forEach((p, i) => {
+                const a = ps[i - 1]
+                if (a) for (const xc of [xA, xB]) if ((a[0] - xc) * (p[0] - xc) < 0) { const u = (xc - a[0]) / (p[0] - a[0]); out.push([xc, a[1] + u * (p[1] - a[1])]) }
+                if (p[0] >= xA - 1e-9 && p[0] <= xB + 1e-9) out.push(p)
+              })
+              return out
+            }
+            const path = (ps) => { const c = cut(ps); return c.length < 2 ? '' : 'M' + c.map((p) => L.f2(p[0]) + ' ' + L.f2(p[1])).join('L') }
+            return {
+              d: (upto = dur) => {
+                const t = clamp(upto, 0, dur)
+                if (t <= 0) return ''
+                const ps = [J[0]]
+                for (let k = 1; k <= seg(t); k++) ps.push(J[k])
+                ps.push(on(t))
+                return path(ps)
+              },
+              dashes: (upto = dur, rate = CH.TRILL.rate, dash = CH.TRILL.dash) => {
+                const t = clamp(upto, 0, dur), len = dash / sp.v
+                let s = ''
+                for (let k = 0; k / rate < t - 1e-9; k++) {
+                  const ta = k / rate, tb = Math.min(ta + len, t, dur)
+                  if (tb <= ta) break
+                  const ps = [on(ta)]
+                  for (let c = 1; c <= 2; c++) if (T[c] > ta + 1e-9 && T[c] < tb - 1e-9) ps.push(J[c])
+                  ps.push(on(tb))
+                  if (Math.hypot(ps[ps.length - 1][0] - ps[0][0], ps[ps.length - 1][1] - ps[0][1]) > 0.3) s += path(ps)
+                }
+                return s
+              },
+            }
+          }
+          const sp1 = ch.path('P1')
+          const lanes = { trill: laneOf(sp1, LANE.trill), ng: LANE.ng.map((o) => laneOf(sp1, o)) }
+          // (LEAD-ANSWERS 185, item 2: the light along all three strokes covers their lanes, 2 x 19 px; it was the kit's
+          // ng pair, 2 x 11 + 2.5)
+          const softRun = light(CH.PLAIN.lit), wideRun = light(2 * LANE.half)
+          // what S5 leaves standing, hidden under the card and never back
+          const never = L.plate(types.g, M.never.text, { x: M.never.x, y: M.never.y, size: M.never.size })
+          // the stanza in S5's parts (all lit), so its type is set the same across the cut
+          const stanza = L.para(types.g, [['gentle'], ['about ', 'speaking ', 'volume'], ['only ', 'as ', 'high ', 'as is ', 'easy']], { x: M.stanza.x, y: M.stanza.y, pitch: M.stanza.pitch, size: M.stanza.size, anchor: 'middle' })
+          const care = L.svg('g', { opacity: 0, 'data-own': 'care', 'data-plate': '' }, hud)
+          const panel = L.svg('rect', { fill: C.ground, 'fill-opacity': 0.85, stroke: C.chrome, 'stroke-opacity': 0.4, 'stroke-width': 2, 'data-outline': '' }, care)
+          L.outlineRect(panel, 440, 690, 1040, 132, 2, 16)
+          L.icon(care, 'leaf', { x: 464, y: 712, size: 36 }).setAttribute('opacity', 1)
+          L.label(care, 'Sore, hoarse or unwell today? Just listen along.', { x: 516, y: 738, size: 34, weight: 700 }).draw({ a: 1 })
+          L.label(care, 'Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse.', { x: 472, y: 794, size: 30, weight: 500, fill: C.ink2 }).draw({ a: 1 })
+          // the key, with a light behind each sample (local)
+          const key = L.key(hud)
+          const keyE = key.ents.map((en) => en.e)
+          const keyGlow = key.ents.map((en) => {
+            const e = en.e, el = L.svg('line', { x1: e.x0, x2: e.x1, y1: KEY.y, y2: KEY.y, stroke: C.amber, 'stroke-opacity': 0.22, 'stroke-width': 34, 'stroke-linecap': 'round', opacity: 0, 'data-clear-skip': '' })
+            en.g.insertBefore(el, en.g.firstChild)
+            return el
+          })
+          // the workbench, the pills and the ring timer
+          const wb = L.workbench(hud)
+          const pill1 = L.pill(hud, 'The line changes', { x: 660, y: 580 }), pill2 = L.pill(hud, 'The same line', { x: 660, y: 652 })
+          const ring = L.ringTimer(hud, { x: 947, y: 652 })
+          // chapter 2's card
+          const card = L.chapterCard(hud, { num: 2, title: 'Lip trills and “ng”', tIn: tCardIn, tOut: tCardOut })
+          // what crosses the card's ink goes to 0 under it, S4's way, by the kit's option (the kit pass, LEAD-ANSWERS 148
+          // and 161): only the crossing part, a 6 px soft edge, riding the card's rise, breath and exit (card.knock)
+          const scaleShow = (el, k) => { if (k < 1) L.show(el, Number(el.getAttribute('opacity') ?? 1) * k) }
+          // the side view's nose arrow and its tip; its strokes; the lips' outlines and their closing arrows
+          const sv = wb.el.content.querySelector('.side-view')
+          const svPaths = [...sv.querySelectorAll('path')]                 // skull, face, nasal, throat, hard, tongue, soft, arrow, tip
+          const svOutline = [0, 1].map((i) => svPaths[i]), svInner = [2, 3, 4, 6].map((i) => svPaths[i]), svTongue = svPaths[5], svNasal = svPaths[2]
+          // a stroke drawn on by its dash; hidden while none of it is drawn (a dash of 0 with round caps paints a dot)
+          const dashOn = (el, u) => {
+            L.show(el, u > 0.0001 ? 1 : 0)
+            if (u >= 0.9999) el.removeAttribute('stroke-dasharray'); else el.setAttribute('stroke-dasharray', `${Math.max(0, u).toFixed(4)} 1`)
+          }
+          const lipsG = [...wb.el.content.querySelectorAll('.lips')]
+          const noseEls = [...sv.querySelectorAll('path')].filter((el) => el.getAttribute('stroke') === C.ink)
+          const svStrokes = [...sv.querySelectorAll('path')].filter((el) => el.getAttribute('stroke') === C.chrome).slice(0, -1)   // the soft palate (the last) keeps the kit's own light
+          const lipsOuter = lipsG.map((g) => g.querySelector('path'))
+          lipsOuter.forEach((el) => el.setAttribute('pathLength', 1))
+          const lipsInner = lipsG.map((g) => [...g.children].filter((el) => el.tagName === 'path' && el.getAttribute('stroke') === C.chrome && el !== g.querySelector('path')).slice(0, 2))
+          const lipsArrows = lipsG.map((g) => [...g.children].filter((el) => el.tagName === 'g'))
+          // the two arrows closing on the back of the mouth (local), in the side view's own units: fix pass 01 (151, item 7)
+          // puts them inside the tongue's back, parallel, rising toward the slit under the soft palate (their tips 2.6
+          // units inside the tongue's edge; 8.2 and 7.5 px from the slit's midline grown). The nasal airway over the soft
+          // palate carries the nose arrow, so neither comes from there
+          const BACK_D = [0.62, -0.78]
+          const backArrows = [[104.9, 92.7, 114.9, 80.1], [114.0, 102.9, 124.0, 90.4]].map(([x1, y1, x2, y2]) => L.arrow(sv, { x1, y1, x2, y2, color: C.ink, width: 3, head: 7 }))
+          // 158, item 2: a light that travels a stroke, a band a quarter of its length: an amber halo five strokes across
+          // under an ink core (local, in the drawing's own units; `sw` its stroke)
+          const trace = (parent, src, haloA = 0.45) => {
+            const g = L.svg('g', { opacity: 0, 'data-clear-skip': '' }, parent)
+            const st = { d: src.getAttribute('d'), fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '0.25 2' }
+            const halo = L.svg('path', { ...st, stroke: C.amber, 'stroke-opacity': haloA }, g), core = L.svg('path', { ...st, stroke: C.ink }, g)
+            return (r, sw) => {
+              L.show(g, r ? r.a : 0)
+              if (!r) return
+              const off = (-(r.u * 1.25 - 0.25)).toFixed(4)
+              for (const [el, k] of [[halo, 5], [core, 1.6]]) {
+                el.setAttribute('d', src.getAttribute('d')); el.setAttribute('stroke-width', (sw * k).toFixed(3)); el.setAttribute('stroke-dashoffset', off)
+              }
+            }
+          }
+          // the nose arrow's ("through your nose.", the sound in b14, "sound's way out"), the tongue's ("tongue"), the face's
+          // ("therapists", "used"), the lips' ("teachers", "used")
+          // the kit pass (LEAD-ANSWERS 161): the nose's halo at 90 % (2.1 to 3.8 levels at 45 %, too weak on a phone)
+          const noseTr = trace(sv, noseEls[0], 0.9), tongueTr = trace(sv, svTongue), faceTr = trace(sv, svOutline[1]), lipsTr = trace(lipsG[1], lipsOuter[1])
+          // on "touches": a light where the tongue's back meets the soft palate, breathing until "soft" (local)
+          const contact = L.svg('circle', { cx: 126, cy: 80, r: 6, fill: C.amber, opacity: 0, 'data-clear-skip': '' }, sv)
+          // the parts of the open question that light as they are said
+          const q1Lit = L.parts(wb.el.q1, ['do they ', 'help ', 'singers?'])
+          const q2Lit = L.parts(wb.el.q2, ['studies ', 'that ', 'test ', 'singers: ', 'still few'])
+          // call 147: a soft light along the studies' line on "comparison" (local), behind its type
+          const q2G = L.uid('q2glow'), q2Q = BN.Q.q2
+          const q2Def = L.svg('defs', {}, wb.g)
+          const q2Grad = L.svg('linearGradient', { id: q2G, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 1, y1: 0, y2: 0 }, q2Def)
+          ;[[0, 0], [0.5, 0.24], [1, 0]].forEach(([o, a]) => L.svg('stop', { offset: o, 'stop-color': C.ink, 'stop-opacity': a }, q2Grad))
+          const q2Glow = L.svg('rect', { x: q2Q.x - 40, y: q2Q.y - 38, width: 700, height: 52, fill: `url(#${q2G})`, opacity: 0, 'data-clear-skip': '' })
+          wb.g.insertBefore(q2Glow, wb.el.q2)
+          let q2W = 600
+          L.afterFonts(() => { q2W = L.measure(q2Q.text, { size: q2Q.size }).adv; q2Glow.setAttribute('width', L.f2(q2W + 80)) })
+          // the hosts: Corners, then Small from `o5`
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.corners.merc, moves: L.HOSTS.toPlace(tO5, 'small', 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.corners.tavi, moves: L.HOSTS.toPlace(tO5, 'small', 'tavi') })
+          const box = { merc: null, tavi: null }
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            const px = 1 / cam.scale(t)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            // the dims: under card 02 (crossing its ink: 0), and under the grown workbench (b13, b14 to the cut)
+            // from the cut, linear over 0.1 s, before the card's alpha starts (158, item 1)
+            const hideC = P(t, 0, 0.1, 'none'), dCard = hideC - P(t, tUndim, 0.2, 'none')
+            const dBench = P(t, tNg, 0.3, 'none') - P(t, tEB + 0.2, 0.3, 'none') + P(t, tBoth, 0.3, 'none')
+            const pl = CO.place('P1'), y = (n) => pl.yF - pl.h * n, xa = pl.xL + pl.w
+            // the knockout's amount: from the cut over 0.1 s, before the card's alpha starts (158, item 1); as the card
+            // leaves, back once it is under 40 % (S8's), since nothing crosses a title that has gone
+            card.draw(t)
+            const kK = t < tCardOut ? hideC : Math.min(hideC, 2.5 * card.alpha())
+            const lineK = (n) => card.knock({ x0: pl.xL, x1: xa, y0: y(n), y1: y(n) }, kK)
+            // the strokes: the trill's and "ng"'s, laid on the path while they sound and lit, settling after
+            const tS = (t0) => t - t0
+            const lit = (t0, t1) => P(t, t0, 0.2, 'none') * (1 - P(t, t1, 0.6, 'sine.inOut'))
+            const headOf = (t0, t1) => (t > t0 - 0.2 && t < t1 + 0.6 ? { ts: Math.max(0, t - t0), a: P(t, t0 - 0.2, 0.2, 'none') * (1 - P(t, t1, 0.6, 'sine.inOut')), lit: lit(t0, t1) } : null)
+            ch.draw({
+              place: 'P1', px, keep, dim: Math.max(dCard, dBench),
+              column: { look: 1, band: 1, hatch: 1, words: 1, lineA: lineK },
+              field: {}, zones: 1,
+              // under the grown workbench the strokes go to 0 (158, item 6: dimmed, a piece of the hill showed left of it)
+              siren: {
+                plain: { a: 1 - dBench },
+                trill: t >= sT ? { a: 1 - dBench, upto: tS(sT), lit: lit(sT, sTE) } : null,
+                ng: t >= nT ? { a: 1 - dBench, upto: tS(nT), lit: lit(nT, nTE) } : null,
+              },
+              head: headOf(sT, sTE) || headOf(nT, nTE),
+            })
+            // LEAD-ANSWERS 185, item 2: the trill's dashes and the ng's pair redrawn in their lanes (the kit's alphas and
+            // widths stand; it drew them on the path)
+            if (t >= sT && 1 - dBench > 0.0005) ch.el.trill.setAttribute('d', lanes.trill.dashes(tS(sT)))
+            if (t >= nT && 1 - dBench > 0.0005) ch.el.ng.forEach((el, i) => el.setAttribute('d', lanes.ng[i].d(tS(nT))))
+            // 151, item 6: the world type laid out again on every frame, after its words show or hide, so a frame is the
+            // same by any seek order (the dx is set to another value and back: the browser lays the text out again)
+            types.draw(t, cam, 1.0002); types.draw(t, cam)
+            // ... and, with the camera at rest, the layer placed on whole pixels. F-listen's offset is fractional (y -38.4),
+            // and the composited layer keeps the sub-pixel phase it was last rastered at: rendered directly at 29.80 and
+            // after 25 the words came out 0.4 px apart (critic B-01, item 6). On whole pixels the phase is the same by any
+            // seek order; the type moves at most 0.5 px against the world, once, 0.05 s after a move ends
+            const mT = cam.matrix(t, 'mid'), mP = cam.matrix(t - 0.05, 'mid')
+            if (Math.abs(mT.a - mP.a) < 1e-7 && Math.abs(mT.e - mP.e) < 1e-5 && Math.abs(mT.f - mP.f) < 1e-5) {
+              const kT = mT.a / types.max
+              types.div.style.transform = `matrix(${kT.toFixed(6)}, 0, 0, ${kT.toFixed(6)}, ${Math.round(mT.e)}, ${Math.round(mT.f)})`
+            }
+            // under the card, what crosses its ink goes to 0 (the field's lines, the band and its edges, the hatch, the
+            // hill, the outline's caps), each by its own box; the outline's sides are cut round the ink
+            ch.el.fieldLines.forEach((el) => { L.show(el, 1); card.knockEl(el, kK) })
+            for (const el of [...ch.el.fieldEdges, ...co.el.edges, ...ch.el.fieldHatch, ...co.el.hatch, ch.el.fieldBand, co.el.band, ch.el.plain, ...co.el.caps]) card.knockEl(el, kK)
+            co.el.sides.forEach((el, i) => card.cutSide(el, pl.xL + i * pl.w, y(CO.N), kK))
+            const sp = ch.path('P1')
+            // 6d: a soft light along the plain line in the question's pause; 6i: a light along all three strokes
+            // 158, item 2: the plain line's also on "sound?" (o5) and on "Then why"; all three strokes' also on "sound is my"
+            // and on "Yes."
+            const r1 = L.run(t, tSoftRun, 0.9) || L.run(t, tSends, 1.2) || runL(t, tSndQ, 0.8) || runL(t, tThen, 0.6)
+            const r2 = L.run(t, tShape, 0.8) || runL(t, tSound, 0.85) || runL(t, tYes, 0.85)
+            softRun(sp, r1 ? r1.u * SIR - 0.6 : 0, r1 ? r1.u * SIR + 0.6 : 0, r1 ? r1.a : 0)
+            wideRun(sp, r2 ? r2.u * SIR - 0.6 : 0, r2 ? r2.u * SIR + 0.6 : 0, r2 ? r2.a : 0)
+            // S5's marks, the stanza and the care card: hidden under the card, never back
+            const gone = 1 - hideC
+            never.draw({ a: gone })
+            stanza.draw({ a: gone })
+            L.show(care, gone)
+            // the key: in on "lip"; the names of the trill and "ng" at ink-2 until each is said; its lights
+            const kp = [[], [tTrills, tTrill12, tThose], [tNgO5, tThose]]
+            key.draw({ a: P(t, tKey, 0.2, 'none'), entries: (i) => ({ scale: i ? L.pulse(t, kp[i], 'pill') : 1 }), summary: { a: P(t, tChoice, 0.2, 'none') } })
+            key.summary.draw({ a: P(t, tChoice, 0.2, 'none'), scale: L.pulse(t, [tChoice], 'pill') })   // it scales 1.08 as it lands
+            const named = [1, P(t, tLip2, 0.3, 'none'), P(t, tNg, 0.3, 'none')]
+            key.el.names.forEach((el, i) => el.setAttribute('fill', L.mixHex(C.ink2, C.ink, named[i])))
+            const kl = [[tSound, tYes], [tLip2, tSound + 0.15, tYes, tUsed], [tNg, tSound + 0.3, tYes, tUsed, tSnd13, tSnd14]]
+            // in o5 the samples of the trill and "ng" light as they are named: across the sample (0.4 s), held to the next
+            // word, out over 0.25 s
+            const kw = [null, [tTrills, tAndO5], [tNgO5, tSndO5]]
+            keyGlow.forEach((el, i) => {
+              const w = kw[i] && t >= kw[i][0] && t <= kw[i][1] + 0.25 ? { u: P(t, kw[i][0], 0.4, 'none'), a: 1 - P(t, kw[i][1], 0.25, 'none') } : null
+              el.setAttribute('x2', L.f2(w ? L.lerp(keyE[i].x0, keyE[i].x1, w.u) : keyE[i].x1))
+              L.show(el, Math.max(w ? w.a : 0, ...kl[i].map((t0) => once(t, t0))))
+            })
+            // the pills and the ring timer (6d, 6f)
+            const f1 = L.fade(t, tWill, tOutP, { upFast: true }), f2 = L.fade(t, tChange, tOutP, { upFast: true })
+            const dimP = P(t, tSame, 0.3, 'none')
+            pill1.draw({ alpha: f1.a, dy: f1.dy, scale: L.pulse(t, [tWill], 'pill'), dim: dimP, textA: 1 - 0.45 * dimP })
+            pill2.draw({ alpha: f2.a, dy: f2.dy, scale: L.pulse(t, [tChange, tLine], 'pill'), check: P(t, tSame, 0.3, 'power2.out') })
+            ring.draw(t, qT, qD)
+            // the workbench: small (6c), grown empty for "ng" (6g), eased back (6h), grown for both (6j), the question (6k)
+            const grow = P(t, tNg, GROW, 'power2.inOut') - P(t, tEB, BACK, 'power2.inOut') + P(t, tBoth, GROW, 'power2.inOut')
+            // 147: "brrr" and the small lips leave up fast with the pills (16 px on power3.in, the alpha linear over 0.3 s)
+            const fOut = L.fade(t, null, tOutP, { upFast: true }), out = fOut.a, drop = 1 - P(t, tE14, 0.2, 'none')
+            // 151, item 2: the side view shows from "Ng", its outline drawn with the grow, its inner lines after
+            const sideA = (t >= tNg ? 1 : 0) * drop, lipsDraw = P(t, tLoose, 0.8, 'sine.inOut')
+            // the lips flutter through "trill" in b14 (151, item 3), and briefly on "voice"
+            const flutter = Math.max(P(t, tBuzz, 0.2, 'none') * (1 - P(t, tBuzz + 1.2, 0.2, 'none')), P(t, sT, 0.2, 'none') * (1 - P(t, sTE, 0.3, 'none')), L.envA(t, tLipB, 0.15, tTrillE - tLipB - 0.15, 0.15), L.envA(t, tVoice, 0.1, 0.2, 0.1))
+            const nose = t < tNg2 ? P(t, tLeaves, 0.6, 'power2.inOut') : P(t, tNg2, 1.0, 'power2.inOut')
+            const closeK = P(t, tPartly, 0.6, 'power2.out')
+            const bText = (1 - P(t, tEB, 0.2, 'none'))
+            wb.draw({
+              a: P(t, tLoose, 0.2, 'none'), grow, T, flutter,
+              lips: (t < tLoose ? 0 : 1) * out, brrr: P(t, tLoose, 0.2, 'none') * out, side: sideA, lipsR: P(t, tBoth + 0.5, 0.3, 'none') * drop,
+              sideOn: P(t, tNg, GROW, 'none'), tongueOn: P(t, tTongue, 0.7, 'none'), tongue: P(t, tBack, 0.5, 'power2.inOut'),
+              nose, palate: P(t, tSoft, 0.3, 'none') * (1 - P(t, tEB, 0.3, 'none')), close: closeK,
+              b13: bText, text: { asIn: P(t, tSing, 0.2, 'none'), palate: P(t, tSoft, 0.2, 'none'), gloss: P(t, tSoft, 0.2, 'none'), q2: P(t, tStudies, 0.2, 'none') },
+              b14: P(t, tClose, 0.2, 'none') * drop, q: P(t, tDo, 0.2, 'none'),
+              qScale: L.pulse(t, [tSingQ, tThats, tOpenQ, tNoQ], 'chip'), qLit: P(t, tFew, 0.3, 'none'),
+            })
+            // 151, item 8: the panel lowered 18 px while small (y 542 to 718), clear of the band's lower edge; grown as it was
+            const wbDy = 18 * (1 - grow)
+            if (wbDy > 0.005) wb.g.setAttribute('transform', `translate(0 ${L.f2(wbDy)})`)
+            else wb.g.removeAttribute('transform')
+            // 147: the lips and "brrr" rise as they leave
+            if (fOut.dy < -0.005) {
+              lipsG[0].setAttribute('transform', `translate(0 ${L.f2(fOut.dy)}) ` + lipsG[0].getAttribute('transform'))
+              wb.el.brrr.setAttribute('transform', `translate(0 ${L.f2(fOut.dy)})`)
+            }
+            // 151, item 2: the inner lines (the passage behind the nose, the throat, the hard and soft palates) draw on after
+            // the outline, 127.50 to 128.90, into "as in “sing”" (158, item 2)
+            const innerOn = P(t, tNg + GROW, 1.4, 'none')
+            svOutline.forEach((el) => dashOn(el, P(t, tNg, GROW, 'none')))
+            svInner.forEach((el) => dashOn(el, innerOn))
+            L.show(svTongue, P(t, tTongue, 0.7, 'none') > 0.0001 ? 1 : 0)
+            // 151, item 9: the side view centred in the small panel (+108 px) once it holds it alone, back to its place in
+            // the second grow's first 0.5 s
+            const dxS = 108 * (P(t, tEB, BACK, 'power2.inOut') - P(t, tBoth, 0.5, 'power2.inOut'))
+            if (dxS > 0.005) sv.setAttribute('transform', `translate(${L.f2(dxS)} 0) ` + sv.getAttribute('transform'))
+            // the lips drawn on as the panel lands (their outline, then their opening)
+            lipsOuter[0].setAttribute('stroke-dasharray', lipsDraw < 1 ? `${lipsDraw.toFixed(4)} 1` : 'none')
+            lipsOuter[0].setAttribute('fill-opacity', (0.1 * lipsDraw).toFixed(4))
+            lipsInner[0].forEach((el) => el.setAttribute('stroke-opacity', L.clamp(2 * lipsDraw - 1).toFixed(3)))
+            // the nose arrow: at full as it draws and rests; at rest after the ease back; lit while "ng" sounds; out
+            // just before it draws again on "ng" (b14)
+            // lights travel the arrow from the throat to the nose on "through your nose.", on "sound" (b14) and over
+            // "sound's way out," (158, item 2); while one runs the arrow is at full and 2.2 times its width (the kit pass,
+            // 161: a stroke taken well past its rest)
+            const noseR = runL(t, tThrough, tNoseE - tThrough) || runL(t, tSnd14, 0.5) || runL(t, tSounds, 1.0)
+            const nr = noseR ? noseR.a : 0
+            const noseA0 = t < tEB ? 1 : t < tNg2 - 0.2 ? L.lerp(AL, 1, Math.max(lit(nT, nTE), 1 - P(t, tEB, BACK, 'none'))) : t < tNg2 ? AL * (1 - P(t, tNg2 - 0.2, 0.2, 'none')) : 1
+            const noseA = L.lerp(noseA0, 1, nr)
+            noseEls.forEach((el) => el.setAttribute('stroke-opacity', noseA.toFixed(3)))
+            // its width: wider while "ng" sounds (6h), once on "sound's" (b14)
+            const swS = Number(svStrokes[1].getAttribute('stroke-width'))
+            const noseW = 1 + Math.max(0.4 * (t >= nT && t < tNg2 ? lit(nT, nTE) : 0), 0.6 * blink(t, tSounds), 1.2 * nr)
+            noseEls.forEach((el) => el.setAttribute('stroke-width', (swS * noseW).toFixed(3)))
+            noseTr(noseR, swS)
+            // b14's lights: the lips on "teachers", the side view on "therapists", both on "used"; each a light along
+            // its outline, and the strokes to ink and half again as wide (158, item 2: double the gain)
+            const lipsLit = once(t, tTeach), svLit = once(t, tTher)
+            lipsTr(runL(t, tTeach, 0.55) || runL(t, tUsed, 0.55), Number(lipsOuter[1].getAttribute('stroke-width')))
+            faceTr(runL(t, tTher, 0.6) || runL(t, tUsed, 0.55), swS)
+            const lipsK = Math.max(lipsLit, blink(t, tWay))
+            lipsOuter[1].setAttribute('stroke', L.mixHex(C.chrome, C.ink, lipsK))
+            lipsOuter[1].setAttribute('stroke-width', (Number(lipsOuter[1].getAttribute('stroke-width')) * (1 + 0.5 * lipsK)).toFixed(3))
+            svStrokes.forEach((el) => { el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, svLit)); el.setAttribute('stroke-width', (swS * (1 + 0.5 * svLit)).toFixed(3)) })
+            // b13's: a light along the tongue on "tongue"; on "touches" the contact with the soft palate lit, breathing
+            tongueTr(runL(t, tTongueW, 0.5), swS)
+            const ca = L.envA(t, tTouch, 0.15, tSoft - tTouch - 0.15, 0.3)
+            L.show(contact, 0.6 * ca)
+            if (ca > 0) contact.setAttribute('r', (6 + 2.5 * Math.sin(2 * Math.PI * 2.2 * (t - tTouch))).toFixed(3))
+            // b13's lights: the tongue on "tongue" and "touches"; the gloss on "palate,"; the passage behind the nose on "so"
+            const tb = Math.max(blink(t, tTongueW), blink(t, tTouch)), nb = blink(t, tSo), gb = blink(t, tPalW)
+            svTongue.setAttribute('stroke', L.mixHex(C.chrome, C.ink, Math.max(svLit, tb)))
+            svTongue.setAttribute('fill-opacity', (0.22 * P(t, tTongue, 0.7, 'none') * (1 + 0.7 * tb)).toFixed(4))
+            svNasal.setAttribute('stroke', L.mixHex(C.chrome, C.ink, Math.max(svLit, nb)))
+            svNasal.setAttribute('stroke-opacity', (0.6 + 0.4 * nb).toFixed(3))
+            wb.el.gloss.forEach((el) => el.setAttribute('fill', L.mixHex(C.ink2, C.ink, gb)))
+            // "partly closed" scales once on "have"
+            const kPart = L.pulse(t, [tHave], 'chip')
+            if (Math.abs(kPart - 1) > 1e-4) wb.el.partly.setAttribute('transform', `translate(${BN.partly.x} ${BN.partly.y - 15}) scale(${kPart.toFixed(4)}) translate(${-BN.partly.x} ${-(BN.partly.y - 15)})`)
+            // the open question: its parts light as they are said; the studies' line scales once on "and" (most had no
+            // comparison group), and a soft light runs along it on "comparison group." (147)
+            q1Lit((i) => (i === 0 ? 1 : P(t, i === 1 ? tHelp : tSingQ, 0.3, 'none')))
+            const q2At = [tStudLit, tThat, tTest, tSingB, tFew], qLitAll = P(t, tSingB, 0.7, 'none')   // the whole line's ink lifts on "singers" (158)
+            q2Lit((i) => Math.max(qLitAll, P(t, q2At[i], 0.3, 'none')))
+            const kQ2 = L.pulse(t, [tAndB], 'chip')
+            if (Math.abs(kQ2 - 1) > 1e-4) wb.el.q2.setAttribute('transform', `translate(${q2Q.x} ${q2Q.y}) scale(${kQ2.toFixed(4)}) translate(${-q2Q.x} ${-q2Q.y})`)
+            const rq = L.run(t, tComp, tGroupE - tComp) || runL(t, tSingB, 0.75)
+            L.show(q2Glow, rq ? rq.a : 0)
+            const gx = q2Q.x + (rq ? rq.u : 0) * q2W
+            q2Grad.setAttribute('x1', L.f2(gx - 110)); q2Grad.setAttribute('x2', L.f2(gx + 110))
+            // the four arrows close (two on the lips' opening, two on the back of the mouth), a little more, and back
+            const more = 4 * L.envA(t, tMore, 0.35, 0, 0.35)
+            lipsArrows[1].forEach((g, i) => g.setAttribute('transform', more > 0.001 ? `translate(0 ${L.f2(i ? -more : more)})` : ''))
+            const sw = Number(svStrokes[1].getAttribute('stroke-width'))
+            backArrows.forEach((ar, i) => {
+              ar.shaft.setAttribute('stroke-width', sw.toFixed(3)); ar.tip.setAttribute('stroke-width', sw.toFixed(3))
+              ar.draw(closeK, closeK > 0 && sideA > 0 ? 1 : 0)
+              ar.g.setAttribute('transform', more > 0.001 ? `translate(${L.f2((BACK_D[0] * more) / 2)} ${L.f2((BACK_D[1] * more) / 2)})` : '')
+            })
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // the card; the key and the workbench; the pills, the trill's zoom; "ng" grown; the ease back and "ng"'s
+          // siren; the pull and the key; both sounds grown; the question
+          window.__clearance[SID] = { windows: [[0, tUndim], [tUndim, tWill], [tWill, tOutP + 0.3], [tOutP + 0.3, tEB], [tEB, tPull], [tPull, tBoth], [tBoth, tE14 + 0.2], [tE14 + 0.2, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, ch, wb, key, card, ink: () => card.inkBoxes() }
+        })()
+      </script>
+    </div>
+  </div></body></html>

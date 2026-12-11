@@ -1,0 +1,6 @@
+S9's last frame against S10's frame 0 (the matched cut, LEAD-ANSWERS 185 item 3; 60 fps draft clips): mean |d| 1.09, 832 px over 24 levels, largest 55
+  where: x 32-1874, y 57-832
+  the hatch over Bass and Baritone (x 220-700, y 330-660): mean |d| 2.71, largest 35
+  the band names (x 220-1720, y 100-330): mean |d| 1.61, largest 38
+For comparison, Part A's clips (no hatch): mean |d| 0.56, 535 px over 24 levels, largest 54
+  the same box over Bass and Baritone: mean |d| 0.59, largest 29

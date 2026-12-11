@@ -1,0 +1,2 @@
+s10-sing at 5.96,11.93,17.89,23.85,29.82: lint 0 errors; layout 0 errors; contrast 31 of 31 pass; 0 findings
+s10-sing at 8.95,14.91,20.87,26.83,32.80: lint 0 errors; layout 0 errors; contrast 37 of 37 pass; 0 findings

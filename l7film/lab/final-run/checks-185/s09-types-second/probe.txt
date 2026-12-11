@@ -1,0 +1,23 @@
+[heavy] slot 1: node lab/s08-middle/probe.mjs s09-types 0,3.25,9.76,15.135,15.635,16.135,16.26,16.635,17.135,17.635,17.93,18.53,22.77,29.28,35.78,42.29,47.38,47.96,48.43,48.79,52.0167
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)
+0.000 card a: 0.00
+3.250 card a: 0.00
+9.760 card a: 0.00
+15.135 card a: 0.00
+15.635 card a: 0.00
+16.135 card a: 0.00
+16.260 card a: 0.00
+16.635 card a: 0.00
+17.135 card a: 0.00
+17.635 card a: 0.00
+17.930 card a: 0.00
+18.530 card a: 0.00
+22.770 card a: 0.00
+29.280 card a: 0.00
+35.780 card a: 0.00
+42.290 card a: 0.00
+47.380 card a: 0.00
+47.960 card a: 0.00
+48.430 card a: 0.00
+48.790 card a: 0.00
+52.017 card a: 0.00

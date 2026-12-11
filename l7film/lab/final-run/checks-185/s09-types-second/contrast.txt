@@ -1,0 +1,2 @@
+s09-types at 8.67,17.35,26.02,34.70,43.37: lint 0 errors; layout 0 errors; contrast 45 of 45 pass; 0 findings
+s09-types at 13.01,21.69,30.36,39.03,47.71: lint 0 errors; layout 0 errors; contrast 51 of 51 pass; 0 findings

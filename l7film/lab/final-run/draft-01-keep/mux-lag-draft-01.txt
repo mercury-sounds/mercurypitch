@@ -1,0 +1,9 @@
+## renders/film-draft-01.mp4 against the full.wav it was muxed from (before-185/audio/full.flac), measured at 19:51 UTC so that draft-01 may be deleted (LEAD-ANSWERS 185, addendum)
+   30.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9999
+  100.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9998
+  200.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9999
+  300.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9999
+  420.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9987
+  540.00 s: the film's sound is +0 samples (+0.000 ms) later than the WAV; correlation 0.9999
+median +0 samples (+0.000 ms)
+samples decoded: film 26923008 (560.896000 s), WAV 26922960 (560.895000 s)

@@ -1,0 +1,1 @@
+[heavy] slot 2: python3 -I /home/user/mercurypitch/.claude/worktrees/fix/.claude/skills/motion-designer/scripts/measure.py render lab/final-run/clips-185/s11-your-turn-60.mp4 --out lab/final-run/checks-185/s11-your-turn/measure

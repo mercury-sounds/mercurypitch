@@ -1,0 +1,4 @@
+[heavy] slot 1: node tools/seek-order.mjs s09-types 7.1300,7.0300,7.1133 37.1300,37.0300,37.1133
+s09-types 7.13 direct, and after 7.03, 7.1133: 0 px differ (0 by 16 or more, largest 0)
+s09-types 37.13 direct, and after 37.03, 37.1133: 0 px differ (0 by 16 or more, largest 0)
+exit 0

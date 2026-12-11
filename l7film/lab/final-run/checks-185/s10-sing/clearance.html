@@ -1,0 +1,347 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s10-sing.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s10-sing-scene" data-composition-id="s10-sing" data-start="0" data-duration="35.780" data-width="1920" data-height="1080">
+      <video id="s10-sing-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+      <video id="s10-sing-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+      <video id="s10-sing-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+      <video id="s10-sing-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+      <script>
+        ;(function () {
+          // S10, "Sing it" (STORYBOARD 10a to 10e; HANDOFFS § The guide and the turn, § The cuts S9 to S10 and S10 to
+          // S11; PASSES s10). F0, static. Card "Sing it" over the six bands, dimmed, their names and the shelf's texts
+          // hidden (what crosses the card's ink hidden as S4 hides it); both hosts grow in place to 300 at Corners; the
+          // bands leave from their dim; the guide's 25 lines draw, its title, the head and Merc's hill drawn behind it as
+          // the amber pair; the kicker; the "ng" tag; the care card with its six rings, each drawing round over its own
+          // condition and filling as the next begins; the listener's line; a soft light glides the hill; the title
+          // leaves. The last frame is S11's first, drawn by the same makers in the same order.
+          // Built here (BUILD-NOTES): the card's knockout on the bands (S4's), the bands' dim, a soft light gliding a
+          // hill (the kit lights a pair only behind a head), and the motions tied to words inside speech.
+          // LEAD-ANSWERS 185, item 3: S9 now ends on the bands' shaded overlaps (the kit's tint and the fine hatch over each
+          // neighbouring pair's shared stretch), so frame 0 draws them as S9's last frame does, and they go with the bands:
+          // dimmed as the fills are, Tenor's and Alto's parts with Tenor and Alto, the rest with the card.
+          const SID = 's10-sing'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, B = L.BANDS, G = L.GUIDE, TU = L.TURN, clamp = L.clamp, lerp = L.lerp
+
+          // ---- the clock (the board's time for each in brackets)
+          // 10a
+          const CIN = at('sing')                           // 308.18 (the cut + 0.15): card "Sing it" (what crosses its title's ink goes from the cut, 0.1 s)
+          const GROW = at('sing', 'start', 0.02)           // 308.20: both hosts grow in place to 300 at Corners (0.7 s)
+          const LDRAW = at('b29', 'start', -0.88)          // 309.00: the guide's lines draw in lit under the card, round its title's ink
+          const COUT = at('b29', 'start', -0.48)           // 309.40: the card out up fast (0.38 s); the bands leave with it
+          const CLEAR = at('b29', 'start', -0.1)           // 309.78: the card gone; the lines complete
+          // 10b
+          const NEXT = word('b29', 'Next,')                // 309.90: the title lands, "warm-up:" at ink-2 (0.25 s, linear)
+          const WARM = word('b29', 'warm-up:')             // 310.49: "warm-up:" to ink (0.1 s); " one gentle siren" lands at ink-2; the lines go to rest (0.6 s)
+          const ONE = word('b29', 'one')                   // 311.59: " one gentle siren" to ink (0.1 s)
+          const HILL = word('b29', 'one', 'start', -0.2)   // 311.39: Merc's hill draws behind the head (1.2 s); the head up 0.3 s before
+          const KICK = word('b29', 'on', 'start', -0.12)   // 312.80: the kicker
+          const NG = word('b29', '"ng"')                   // 313.25: the "ng" tag
+          const SOUND = word('b29', 'sound.')              // 313.76: the tag's sample lights once
+          // 10c
+          const SORE = word('b30', 'Sore,')                // 314.62: the care card lands with its comfort line and six empty rings
+          const HOARSE = word('b30', 'hoarse')             // 315.11: its outline lights once
+          const UNWELL = word('b30', 'unwell')             // 315.86: its six rings light once
+          const TODAY = word('b30', 'today?')              // 316.31: its second line scales once
+          const JUST = word('b30', 'Just', 'start', -0.2)  // 316.95: "Just listen along." lights from ink-2
+          const LISTEN = word('b30', 'listen')             // 317.48: the leaf pulses
+          // 10d
+          const CHOOSE = word('b31', 'Choose')             // 318.74: "Just listen along." scales once, long (the hill stays at rest: LEAD-ANSWERS 170)
+          const RT = [word('b31', 'if'), word('b31', 'or'), word('b31', 'if#2'), word('b31', 'if#3'), word('b31', 'if#4'), word('b31', 'if#5'), at('b31', 'end')]
+          // 10e
+          const LISTENING = word('b32', 'Listening')       // 336.84: the listener's line, "watch the line" at ink-2
+          const ALONG30 = word('b30', 'along.')            // 317.88: its third line scales once
+          const ALONG = word('b32', 'along?')              // 337.43: the care card's outline lights once
+          const GLIDE = word('b32', 'Rest', 'start', -0.4) // 338.00: a soft light glides the hill, slowly (to 340.30)
+          const WATCH = word('b32', 'watch')               // 339.38: "watch the line" lights
+          const TOUT = at('b32', 'end', 0.16)              // 340.55: the title out up fast
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          // world type at S11's raster (F-sing, 1.5), so nothing twitches at the S10-to-S11 cut and S11 never changes it;
+          // world type in its composited layer, rastered at 1.5 (F-sing) in both scenes, so nothing changes at the S10 cut; it
+          // moves by the layer's fractional transform while the camera moves and sits on whole pixels at rest (S6's way)
+          const types = L.typeLayer(room, { max: 1.5 })
+          // S9's last frame: the six bands and their names, and (LEAD-ANSWERS 185, item 3) their shaded overlaps
+          const bd = L.bands(world)
+          // LEAD-ANSWERS 185, item 3: S9's hatch over each pair's shared stretch, made as S9 makes it (the same grid, so the
+          // cut holds it on its pixels): 45 degrees, 8 px apart, chrome 30 %, 1 px, feathered as the kit's tint
+          const OVERHATCH = { gap: 8, a: 0.3 }
+          const hatchGrid = (x0, y0, x1, y1, gap) => {
+            const step = gap * Math.SQRT2
+            let d = ''
+            for (let c = Math.ceil((x0 + y0) / step) * step; c <= x1 + y1 + 1e-6; c += step) {
+              const xa = Math.max(x0, c - y1), xb = Math.min(x1, c - y0)
+              if (xb - xa > 0.01) d += `M${L.f2(xa)} ${L.f2(c - xa)}L${L.f2(xb)} ${L.f2(c - xb)}`
+            }
+            return d
+          }
+          const overHatch = (() => {
+            const gOver = bd.el.overlaps[0].parentNode, defs = gOver.parentNode.querySelector('defs')
+            const host = L.svg('g', { class: 'band-overlap-hatch' }, gOver.parentNode)
+            gOver.parentNode.insertBefore(host, gOver.nextSibling)
+            return [0, 1, 2, 3, 4].map((k) => {
+              const y0 = B.top(k), y1 = B.foot(k + 1), id = L.uid('over-hatch'), e = B.OVER_FEATHER / (y1 - y0)
+              const gr = L.svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: y0, y2: y1 }, defs)
+              ;[[0, 0], [e, 1], [1 - e, 1], [1, 0]].forEach(([o, a]) => L.svg('stop', { offset: o.toFixed(5), 'stop-color': C.chrome, 'stop-opacity': a }, gr))
+              const g = L.svg('g', { opacity: 0, visibility: 'hidden' }, host)
+              return [k, k + 1].map((j) => ({ j, el: L.svg('path', { d: hatchGrid(B.x(j), y0, B.x(j) + B.W, y1, OVERHATCH.gap), fill: 'none', stroke: `url(#${id})`, 'stroke-opacity': OVERHATCH.a, 'stroke-width': 1, 'data-clear-zone': '' }, g), g }))
+            })
+          })()
+          // the kit's tint: each pair's two rects (in band k's column, then k + 1's), and the hatch's paths, with their band
+          const overParts = [
+            ...bd.el.overlaps.flatMap((g, k) => [...g.querySelectorAll('rect')].map((el, m) => ({ j: k + m, el }))),
+            ...overHatch.flat(),
+          ]
+          // the turn's makers, in S11's order
+          const gd = L.guide(world, { typeLayer: types })
+          const glider = (parent) => {
+            // a soft light gliding along a hill's pair (the kit lights a pair only behind a head): on each of the two
+            // lines a short bright stretch and a wider faint halo, moving from the path's start to its end
+            const g = L.svg('g', { class: 'glide-light', opacity: 0, 'data-clear-skip': '' }, parent)
+            const st = { fill: 'none', 'stroke-linecap': 'round', pathLength: 1, 'data-clear-skip': '' }
+            const halo = [0, 1].map(() => L.svg('path', st, g)), core = [0, 1].map(() => L.svg('path', st, g))
+            return {
+              g,
+              draw({ a = 0, j0 = 2, u = 0, len = 0.14, color = C.amber, from = 0, to = 1 } = {}) {
+                L.show(g, a)
+                if (a <= 0.0005) return
+                const sp = G.hill(j0), p = lerp(from, to, clamp(u))
+                for (const [grp, w, k, op] of [[halo, 12, 1.5, 0.2], [core, 3, 1, 1]]) grp.forEach((el, i) => {
+                  const l = len * k
+                  el.setAttribute('d', sp.offset(i ? -G.PAIR.off : G.PAIR.off, 6))
+                  el.setAttribute('stroke', color); el.setAttribute('stroke-width', w); el.setAttribute('stroke-opacity', op)
+                  el.setAttribute('stroke-dasharray', `${l.toFixed(4)} 3`)
+                  el.setAttribute('stroke-dashoffset', (l / 2 - p).toFixed(4))
+                })
+              },
+            }
+          }
+          const glide = glider(world)
+          // the "ng" tag's name on a plate (LEAD-ANSWERS 164, item 8): the rows pass behind it
+          const tagName = L.plate(types.g, G.TAG.text, { x: G.TAG.x, y: G.TAG.y, size: G.TAG.size })
+          const cc = L.careCard(hud)
+          const listen = L.para(hud, TU.LISTEN.lines, { x: TU.LISTEN.x, y: TU.LISTEN.y, pitch: TU.LISTEN.pitch, size: TU.LISTEN.size })
+          const kicker = L.kicker(hud, TU.KICKER)
+          // S9's shelf (frame-fixed)
+          const last = B.WORDS.last.map((w) => L.label(hud, w.text, { x: w.x, y: w.y, size: w.size, family: w.family || 'outfit', weight: w.weight || 600, fill: w.family === 'inter' ? C.ink2 : C.ink }))
+          const title = L.label(hud, TU.TITLE.text, { x: TU.TITLE.x, y: TU.TITLE.y, size: TU.TITLE.size, family: 'serif', float: true })
+          // the title by parts, each landing at ink-2 and lit to ink as it is said (LEAD-ANSWERS 164: a hold covered by type
+          // going from ink-2 to ink): nothing else lands between the card's clearing and the head (309.78 to 311.09)
+          const titleLit = L.parts(title.el, ['warm-up:', TU.TITLE.text.slice('warm-up:'.length)])
+          const card = L.chapterCard(hud, { num: null, title: 'Sing it', titleSize: 170, tIn: CIN, tOut: COUT })
+          // the hosts: Small (240) to Corners (300), in place, from `sing` + 0.02 (PASSES s10)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.small.merc, moves: L.HOSTS.toPlace(GROW, 'corners', 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.small.tavi, moves: L.HOSTS.toPlace(GROW, 'corners', 'tavi') })
+
+          // What crosses the card's ink is hidden, as S4 hides it (LEAD-ANSWERS 148; S4's code, as S8 and S9 copy it):
+          // the card's ink box measured once and moved each frame by the card's own transform; a band's side is cut there
+          // with a gap; its fill goes by S4's 6 px soft edge on its own box (a mask fails seek order).
+          const cardWrap = card.g.closest('.chapter-card-layer')
+          let ink = []
+          const measureInk = () => {
+            ink = [[card.titleEl, 170]].filter(([el]) => el).map(([el, size]) => {
+              const m = L.measure(el.textContent, { size, family: 'serif' }), x = parseFloat(el.getAttribute('x')) || 0
+              return { x0: x + m.left, x1: x + m.right, y0: 480 - m.top, y1: 480 + m.bot }
+            })
+          }
+          measureInk()
+          L.afterFonts(measureInk)
+          const SOFT = 6
+          // live: the title's ink where it is now; else that box joined with the box it rises to (from the cut, before the
+          // title shows, what it will cross is already gone)
+          const cardBoxes = (live = true) => {
+            const m = /translate\(0px, (-?[\d.]+)px\) scale\(([\d.]+)\)/.exec(cardWrap ? cardWrap.style.transform : '')
+            const dy = m ? +m[1] : 0, s = m ? +m[2] : 1, oy = 420
+            return ink.map((b) => {
+              const y0 = oy + (b.y0 - oy) * s, y1 = oy + (b.y1 - oy) * s
+              return { x0: 960 + (b.x0 - 960) * s, x1: 960 + (b.x1 - 960) * s, y0: live ? y0 + dy : Math.min(y0, y0 + dy), y1: live ? y1 + dy : Math.max(y1, y1 + dy) }
+            })
+          }
+          const scaleShow = (el, k) => { if (k < 1) L.show(el, Number(el.getAttribute('opacity') ?? 1) * k) }
+          const cutSide = (el, x, top, boxes, cA) => {
+            const cut = boxes.find((b) => b.x0 < x && b.x1 > x)
+            if (cut && cA > 0.002) {
+              const a0 = Math.max(0, cut.y0 - 1 - top), g = Math.max(0, cut.y1 + 1 - Math.max(top, cut.y0 - 1))
+              el.setAttribute('stroke-dasharray', `${a0.toFixed(2)} ${g.toFixed(2)} 2000`)
+            } else el.removeAttribute('stroke-dasharray')
+          }
+          const softEls = (boxes, cA, els) => {
+            if (!(cA > 0.002) || !boxes.length) return
+            const rb = root.getBoundingClientRect(), k = rb.width / 1920 || 1
+            for (const el of els) {
+              if (!el || el.style.display === 'none' || Number(el.getAttribute('opacity') ?? 1) <= 0.0005) continue
+              const r = el.getBoundingClientRect()
+              const e = { x0: (r.left - rb.left) / k, x1: (r.right - rb.left) / k, y0: (r.top - rb.top) / k, y1: (r.bottom - rb.top) / k }
+              let v = 1
+              for (const b of boxes) v = Math.min(v, 1 - cA * (1 - clamp(Math.max(b.x0 - e.x1, e.x0 - b.x1, b.y0 - e.y1, e.y0 - b.y1) / SOFT)))
+              scaleShow(el, v)
+            }
+          }
+          const fills = bd.el.sides.map((s) => s[0].parentNode.querySelector('rect'))
+
+          // the leaf on the care card (careCard does not expose it): its own transform, for its pulse
+          const leaf = [...cc.g.getElementsByTagName('g')].find((g) => (g.getAttribute('transform') || '').startsWith('translate(' + TU.CARE.icon.x + ' ' + TU.CARE.icon.y + ')'))
+          const leafK = TU.CARE.icon.size / 24, leafC = TU.CARE.icon.size / 2
+          const leafAt = (p) => `translate(${L.f2(TU.CARE.icon.x + leafC * (1 - p))} ${L.f2(TU.CARE.icon.y + leafC * (1 - p))}) scale(${(leafK * p).toFixed(4)})`
+          const ringBase = TU.CARE.rings.rest
+          // a bright head on each ring while it draws round (its condition being said): the draw reads as motion
+          const RK = TU.CARE.rings
+          const ringHead = cc.el.rings.map(() => L.svg('circle', { r: 3.5, fill: C.ink, opacity: 0, visibility: 'hidden', 'data-clear-skip': '' }, cc.g))
+
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            const px = 1 / cam.scale(t)
+            card.draw(t)
+            const cA = parseFloat(card.g.getAttribute('opacity')) || 0
+            const bandA = 1 - P(t, COUT, CLEAR - COUT, 'none')     // the bands leave with the card (the lines complete under it)
+            const boxes = bandA > 0 ? cardBoxes(false) : []
+
+            /* 10a: S9's six bands under the card: strokes to 10 %, fills to 25 %, names and the shelf hidden;
+               whatever crosses the title's ink (fills included) goes to 0, linearly, from the cut to + 0.1 (LEAD-ANSWERS 164,
+               item 3), before the title shows (+ 0.15): Tenor and Alto, which frame it, whole, strokes too (LEAD-ANSWERS 170,
+               item 2); the other four leave with the card */
+            const dim = P(t, 0, 0.3, 'none')
+            const hide = 1 - P(t, 0, 0.1, 'none'), knock = P(t, 0, 0.1, 'none')
+            // (LEAD-ANSWERS 185, item 3: the overlaps' tint at 1 under the bands' alpha; each part below)
+            bd.draw({ a: bandA, bands: (i) => ({ a: i === 2 || i === 3 ? hide : 1, lit: 0, stretch: 0 }), names: () => hide, beads: () => ({ a: 0 }), overlaps: () => 1 })
+            const sA = lerp(1, 0.1, dim), fA = lerp(1, 0.25, dim)
+            bd.el.sides.forEach((pair, i) => pair.forEach((el, k) => { L.show(el, sA); cutSide(el, k ? B.x(i) + B.W : B.x(i), B.top(i), boxes, knock) }))
+            fills.forEach((el) => L.show(el, fA))
+            // LEAD-ANSWERS 185, item 3: the overlaps (tint and hatch) dim as the fills do; Tenor's and Alto's parts go with them
+            overHatch.forEach((pr) => L.show(pr[0].g, bandA > 0 ? 1 : 0))
+            overParts.forEach(({ j, el }) => L.show(el, fA * (j === 2 || j === 3 ? hide : 1)))
+            softEls(boxes, knock, [...fills, ...overParts.map((o) => o.el)])
+            last.forEach((l) => l.draw({ a: hide }))
+
+            /* 10b to 10e: the guide; Merc's hill drawn behind the head (chrome: nobody sings it here), at rest after */
+            const up = clamp((t - HILL) * 5, 0, 6)
+            const tagA = P(t, NG, 0.2, 'none'), tagS = L.pulse(t, [SOUND], 'label')
+            gd.draw({
+              a: 1, px, keep,
+              lines: { a: 1, draw: P(t, LDRAW, CLEAR - LDRAW, 'none'), alpha: lerp(0.3, G.LINE.a, P(t, WARM, 0.6, 'none')) },   // drawn in lit, at rest with the title
+              hills: { merc: { a: t >= HILL ? 1 : 0, upto: up } },
+              head: t < HILL + 1.6 ? { j0: G.HILLS.merc, ts: up, a: G.headA(t, HILL - 0.3, HILL + 1.2) } : null,
+              tag: { a: tagA, scale: tagS },
+            })
+            // the rows under the card: a row that crosses the title's ink is shown as the title is not (S4's way, its 6 px
+            // soft edge), so the rows are whole as the card clears
+            const rowBoxes = cA > 0.0005 ? cardBoxes() : []
+            gd.el.lines.forEach((el) => {
+              const y = parseFloat(el.getAttribute('y')) + parseFloat(el.getAttribute('height')) / 2
+              let v = 1
+              for (const b of rowBoxes) v = Math.min(v, 1 - cA * (1 - clamp(Math.max(b.y0 - y, y - b.y1) / SOFT)))
+              el.setAttribute('opacity', v.toFixed(4))
+            })
+            // the tag's name on its plate (the kit's own name hidden)
+            L.show(gd.el.tagText, 0)
+            tagName.draw({ a: tagA, scale: tagS })
+            // the tag's sample (the key's amber pair) lights once on "sound."
+            const sl = L.lit(t, SOUND)
+            gd.el.sample.forEach((el) => el.setAttribute('stroke', L.mixHex(C.amber, C.ink, sl)))
+            // 10e: a soft light glides the hill once, slowly
+            const gu = P(t, GLIDE, 2.3, 'sine.inOut')
+            glide.draw({ a: L.envA(t, GLIDE, 0.25, 1.8, 0.25), j0: G.HILLS.merc, u: gu })
+
+            /* the care card (10c, 10d): it lands whole; its six rings draw round over their conditions and fill */
+            const rg = TU.rings(t, RT)
+            cc.draw({ a: P(t, SORE, 0.2, 'none'), comfort: (i) => ({ a: 1, lit: i < 2 ? 1 : P(t, JUST, 0.3, 'none') }),
+              rings: (i) => ({ a: 1, ...rg.ring(i) }), stop: () => 0, t, echo: rg.echo })
+            const pl = L.lit(t, [HOARSE, ALONG])
+            cc.el.panel.setAttribute('stroke', L.mixHex(C.chrome, C.ink, pl)); cc.el.panel.setAttribute('stroke-opacity', lerp(0.4, 1, pl).toFixed(3))
+            const rl = L.lit(t, UNWELL)
+            cc.el.rings.forEach((el) => el.setAttribute('stroke-opacity', lerp(ringBase, 1, rl).toFixed(3)))
+            if (leaf) leaf.setAttribute('transform', leafAt(L.pulse(t, [LISTEN], 'bead')))
+            ringHead.forEach((el, i) => {
+              const d = rg.ring(i).draw
+              L.show(el, d > 0 && d < 1 ? Math.min(1, d * 20, (1 - d) * 20) : 0)
+              if (d <= 0 || d >= 1) return
+              el.setAttribute('cx', L.f2(RK.x0 + RK.dx * i + RK.r * Math.sin(2 * Math.PI * d)))
+              el.setAttribute('cy', L.f2(RK.y - RK.r * Math.cos(2 * Math.PI * d)))
+            })
+            // a comfort line scales once as it is said: "today?" (its second), and long on "Choose" (its third: listen)
+            const cp = [1, L.pulse(t, [TODAY], 'chip'), Math.max(L.pulse(t, [ALONG30], 'chip'), L.pulse(t, [CHOOSE], 'chip', { long: true }))]
+            cc.el.comfort.forEach((el, i) => L.place(el, { a: 1, scale: cp[i], ox: TU.CARE.comfort.x, oy: TU.CARE.comfort.y + TU.CARE.comfort.pitch * i }))
+            // 10e: the listener's line, its second line lit as it is said
+            listen.draw({ a: P(t, LISTENING, 0.2, 'none'), lit: (i) => (i ? P(t, WATCH, 0.3, 'none') : 1) })
+
+            /* frame-fixed type */
+            kicker.draw(t, KICK, null)
+            title.draw(L.fade(t, NEXT, TOUT, { dIn: 0.25, upFast: true }))
+            titleLit((j) => P(t, [WARM, ONE][j], 0.1, 'none'))
+            titleLit.spans[1].setAttribute('fill-opacity', P(t, WARM, 0.25, 'none').toFixed(3))
+            // the world type laid out again after its words show (LEAD-ANSWERS 151, item 6: seek order)
+            types.draw(t, cam, 1.0002)
+            types.draw(t, cam)
+            // ... and, with the camera at rest, the layer placed on whole pixels (S6's code): the composited layer keeps the
+            // sub-pixel phase it was last rastered at, so on whole pixels a frame is the same by any seek order
+            const mT = cam.matrix(t, 'mid'), mP = cam.matrix(t - 0.05, 'mid')
+            if (Math.abs(mT.a - mP.a) < 1e-7 && Math.abs(mT.e - mP.e) < 1e-5 && Math.abs(mT.f - mP.f) < 1e-5) {
+              const kT = mT.a / types.max
+              types.div.style.transform = `matrix(${kT.toFixed(6)}, 0, 0, ${kT.toFixed(6)}, ${Math.round(mT.e)}, ${Math.round(mT.f)})`
+            }
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // 10a, 10b, 10c, 10d, 10e
+          const rows = [0, at('b29'), at('b30'), at('b31'), at('b32'), D]
+          window.__clearance[SID] = { windows: rows.slice(0, -1).map((a, i) => [a, rows[i + 1]]) }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, bd, gd, cc, listen, kicker, title, card, cam, types, cardBoxes, glide, tagName }
+        })()
+      </script>
+    </div>
+  </div></body></html>

@@ -1,0 +1,4 @@
+[heavy] slot 1: python3 -I tools/sync-check.py lab/final-run/clips/s09-types-60.mp4 --scene s09-types --out lab/final-run/checks-185/s09-types/sync-A
+sync-check s09-types: 6 read (light 6: +21.7 to +24.3 ms); 0 over 33 ms, 0 not found
+[heavy] slot 1: python3 -I tools/sync-check.py lab/final-run/clips-185/s09-types-60.mp4 --scene s09-types --out lab/final-run/checks-185/s09-types/sync-185
+sync-check s09-types: 6 read (light 5: +13.3 to +14.8 ms); 0 over 33 ms, 1 not found

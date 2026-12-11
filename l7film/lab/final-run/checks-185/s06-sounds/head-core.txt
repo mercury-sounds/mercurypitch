@@ -1,0 +1,52 @@
+S6's siren head at its two set-offs, Part A's clip (old) against 185's (new): the centroid of the head's bright core
+(R > 245, G > 200, B > 150) inside x 560-760, y 380-520; px = its pixels. The head is the kit's; 185 redraws only the strokes
+siren-trill set-off at film 124.13
+   124.030  old       none           new       none        
+   124.047  old       none           new       none        
+   124.063  old       none           new       none        
+   124.080  old       none           new       none        
+   124.097  old       none           new       none        
+   124.113  old       none           new       none        
+   124.130  old       none           new       none        
+   124.147  old       none           new       none        
+   124.163  old       none           new       none        
+   124.180  old       none           new       none        
+   124.197  old       none           new       none        
+   124.213  old       none           new       none        
+   124.230  old       none           new ( 596.0,  483.0)   1 px
+   124.247  old ( 598.2,  481.8)   6 px   new ( 599.0,  482.0)   1 px
+   124.263  old ( 601.0,  480.4)   5 px   new ( 602.0,  481.0)   1 px
+   124.280  old ( 604.5,  479.5)   8 px   new ( 605.0,  479.0)   3 px
+   124.297  old ( 607.9,  478.1)   8 px   new ( 608.0,  478.0)   1 px
+   124.313  old ( 610.5,  477.0)   8 px   new ( 609.9,  476.8)   8 px
+   124.330  old ( 613.6,  475.9)   8 px   new ( 613.5,  476.0)   4 px
+   124.347  old ( 616.5,  475.0)  10 px   new ( 616.4,  474.8)   9 px
+   124.363  old ( 619.6,  473.9)  12 px   new ( 619.5,  473.8)  12 px
+   124.380  old ( 622.4,  472.7)   7 px   new ( 622.2,  472.4)   5 px
+   124.397  old ( 625.6,  472.0)   5 px   new ( 625.3,  471.3)   3 px
+   124.413  old ( 628.5,  470.5)   4 px   new ( 629.2,  469.8)  12 px
+siren-ng set-off at film 140.61
+   140.510  old       none           new       none        
+   140.527  old       none           new       none        
+   140.543  old       none           new       none        
+   140.560  old       none           new       none        
+   140.577  old       none           new       none        
+   140.593  old       none           new       none        
+   140.610  old       none           new       none        
+   140.627  old       none           new       none        
+   140.643  old       none           new       none        
+   140.660  old       none           new       none        
+   140.677  old ( 594.5,  495.0)   2 px   new       none        
+   140.693  old       none           new       none        
+   140.710  old ( 601.5,  492.5)   2 px   new       none        
+   140.727  old ( 605.0,  491.7)   3 px   new       none        
+   140.743  old ( 609.0,  489.7)   3 px   new       none        
+   140.760  old ( 611.8,  488.6)   5 px   new ( 611.2,  488.6)   5 px
+   140.777  old ( 615.2,  487.2)  12 px   new ( 616.0,  487.0)   1 px
+   140.793  old ( 618.4,  485.5)   8 px   new ( 618.5,  485.7)  10 px
+   140.810  old ( 621.6,  485.0)  13 px   new ( 621.0,  484.7)  10 px
+   140.827  old ( 624.6,  483.4)   5 px   new ( 624.5,  483.0)  13 px
+   140.843  old ( 627.9,  481.8)   9 px   new ( 627.8,  481.5)  16 px
+   140.860  old ( 631.7,  481.0)   9 px   new ( 631.2,  480.7)  12 px
+   140.877  old ( 634.3,  479.6)  15 px   new ( 634.2,  479.8)   4 px
+   140.893  old ( 637.6,  477.8)  14 px   new ( 637.8,  477.8)   9 px

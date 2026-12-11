@@ -1,0 +1,7 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips-185/s09-types-60.mp4 262.87 cues.json corners
+clip lab/final-run/clips-185/s09-types-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 7.3 s of 52.0 s (4.21 s per 30 s)
+    3.20-  4.10 (film  266.07- 266.97)  0.9 s SPEECH o12: tenor, or an
+    9.90- 10.40 (film  272.77- 273.27)  0.5 s SPEECH b24: baritone,
+   14.70- 15.10 (film  277.57- 277.97)  0.4 s SPEECH b24: soprano.
+   41.80- 42.20 (film  304.67- 305.07)  0.4 s SPEECH o13: middles,
+  runs of 0.4 s or more inside a line: 2.2 s

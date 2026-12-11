@@ -1,0 +1,4 @@
+[heavy] slot 1: python3 -I tools/sync-check.py lab/final-run/clips/s06-sounds-60.mp4 --scene s06-sounds --out lab/final-run/checks-185/s06-sounds/sync-A
+sync-check s06-sounds: 6 read (sets off 2: +51.3 to +55.4 ms; turn 4: +23.0 to +30.5 ms); 2 over 33 ms, 0 not found
+[heavy] slot 1: python3 -I tools/sync-check.py lab/final-run/clips-185/s06-sounds-60.mp4 --scene s06-sounds --out lab/final-run/checks-185/s06-sounds/sync-185
+sync-check s06-sounds: 6 read (sets off 2: +37.9 to +49.3 ms; turn 4: +23.0 to +34.0 ms); 3 over 33 ms, 0 not found

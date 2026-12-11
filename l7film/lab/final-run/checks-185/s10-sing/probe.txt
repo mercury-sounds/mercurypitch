@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s08-middle/probe.mjs s10-sing 0,0.3,2.24,6.71,11.18,15.65,20.13,24.6,29.07,33.54,35.75
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

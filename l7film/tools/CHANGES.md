@@ -64,7 +64,12 @@ fix is made in its scene (or in `merc-shots.py` and `mix.py`).
   (43.37). `s11-your-turn.html`: the question on "How" (415.435; it was "feel?"), the care card's lines leaving from
   "How" - 0.44 (CCOUT), gone by 415.395.
 - **Item 5, `s09-types.html`:** the six band beads land one by one, each on its note's onset (`ON[i]`, over 0.08 s),
-  lit as it lands (they landed together).
+  lit as it lands (they landed together). With the beads on their onsets the silence before the first note
+  (277.685 to 278.005) held nothing (mholds: a new 0.4 s hold at 277.57), so a light runs over the band fills there
+  (`NOTEX`, "band-notes" - 0.305: Soprano's fill at 277.70, then down 0.05 s apart to Baritone's at 277.90). Bass's own
+  fill is left out of it: lit, it sat in the sync check's window before the first note (onset - 0.25 to - 0.03), so the
+  bead's light was not read against a steady fill and note 1 went unread (first try, crossing all six from Bass at
+  277.675: `checks-185/s09-types-second/`).
 - **Item 6, `s01-cold-open.html`:** the hatch and the words "middle" and "the ends" fade in from 1.6 to 2.0 s (`ZW`,
   keyed to "more" - 0.07, so clock-lint reads no typed time) and stay while the column is lit and dimmed (the hatch
   as two paths of its own over the end boxes, faded with the look; the words not); they no longer land again at about
