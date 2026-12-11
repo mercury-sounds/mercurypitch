@@ -26,15 +26,21 @@ import { SettingsGroup, SettingsLinkRow, SettingsRow } from './SettingsList'
  * A name that breaks after its "/" before it breaks inside a part: at 320
  * px "@capacitor-community/keep-awake" otherwise broke at its hyphen, and a
  * package name broken there reads like a hyphenated word (licenses.css).
+ * The parts are inline blocks, and Chrome names a row with a space between
+ * two of them ("@capacitor-community/ keep-awake"), so a screen reader is
+ * given the name whole instead of the parts.
  */
 function PackageName(props: { name: string }): JSX.Element {
   const parts = (): readonly string[] => nameParts(props.name)
   return (
     <Show when={parts().length > 1} fallback={props.name}>
       <span class="mp-license__name">
-        <For each={parts()}>
-          {(part) => <span class="mp-license__part">{part}</span>}
-        </For>
+        <span aria-hidden="true">
+          <For each={parts()}>
+            {(part) => <span class="mp-license__part">{part}</span>}
+          </For>
+        </span>
+        <span class="mp-sr-only">{props.name}</span>
       </span>
     </Show>
   )

@@ -208,6 +208,24 @@ function linksInWords(): string[] {
     .map((link) => link.textContent ?? '')
 }
 
+/** The text an element shows: without what only a screen reader hears. */
+function shown(element: Element | null | undefined): string {
+  const copy = element?.cloneNode(true) as Element | undefined
+  copy?.querySelectorAll('.mp-sr-only').forEach((hidden) => {
+    hidden.remove()
+  })
+  return copy?.textContent ?? ''
+}
+
+/** The text a screen reader hears: without what is hidden from it. */
+function spoken(element: Element | null | undefined): string {
+  const copy = element?.cloneNode(true) as Element | undefined
+  copy?.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => {
+    hidden.remove()
+  })
+  return copy?.textContent ?? ''
+}
+
 /** The title the bar carries, as the pushed screen names itself. */
 function title(): string | null {
   return q('[data-testid="shell-pushed"]')?.getAttribute('aria-label') ?? null
@@ -347,9 +365,9 @@ describe('Licenses and credits', () => {
     expect(
       font?.querySelector('.mp-set-row__label')?.firstChild?.textContent,
     ).toBe('Example Serif')
-    expect(font?.querySelector('.mp-set-row__sub')?.textContent).toBe(
-      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
-    )
+    const sub = font?.querySelector('.mp-set-row__sub')
+    expect(shown(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
+    expect(spoken(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
   })
 
   it('breaks a scoped package name after its "/" first: each part keeps together unless it alone is too wide', async () => {
@@ -362,10 +380,20 @@ describe('Licenses and credits', () => {
         (part) => part.textContent ?? '',
       )
 
+    const name = label?.querySelector('.mp-license__name')
     expect(parts(label)).toEqual(['@example-scope/', 'keep-example-awake'])
-    expect(label?.firstChild?.textContent).toBe(
+    expect(shown(name)).toBe('@example-scope/keep-example-awake')
+    // Heard as one name: the parts, inline blocks, are hidden from a screen
+    // reader, which hears the name whole instead.
+    expect(spoken(name)).toBe('@example-scope/keep-example-awake')
+    expect(name?.querySelector('.mp-sr-only')?.textContent).toBe(
       '@example-scope/keep-example-awake',
     )
+    expect(
+      name?.querySelector('.mp-license__part')?.parentElement?.getAttribute(
+        'aria-hidden',
+      ),
+    ).toBe('true')
     // A name with no scope is words, as before.
     expect(parts(row('npm:example-lib@1.2.3'))).toEqual([])
     expect(parts(row('model:example'))).toEqual([])
@@ -374,9 +402,7 @@ describe('Licenses and credits', () => {
       'npm:@fontsource-variable/example-serif@5.3.0',
     )?.querySelector('.mp-set-row__sub')
     expect(parts(sub)).toEqual(['@fontsource-variable/', 'example-serif'])
-    expect(sub?.textContent).toBe(
-      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
-    )
+    expect(spoken(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
   })
 
   it('opens an entry on a screen of its own, under its name, and builds no text before', async () => {
