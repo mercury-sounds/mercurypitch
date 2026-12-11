@@ -1904,3 +1904,26 @@ critic 02 is the stage's last (the owner's rule).
        (`review/sound-01/NOTES.md`) without `--let`. Its per-scene sync stills and listening copies
        are skipped there: the film draft measures sync on the final clock.
      - The sound agent is retired. Its stills in `review/sound-01/` (106 MB) stay until delivery.
+
+## Calls on the final voices' import, part 2 (`$S/l7-voices/NOTES.md`), 11 December
+
+181. **The import is accepted, with one retake.** All 79 takes are in and the film is re-timed to
+     560.930 s (9:20.9; the scratch voices ran 549.435 s). Twelve scenes changed their root
+     `data-duration` only (proved by diff). The mix is -16.0 LUFS, 4.3 LU, -2.8 dBTP with no `--let`.
+     check has 0 errors, contrast 68 of 68, clock-lint is silent and the board tools show 0 failures.
+     merc-tags' 52 problems are the hosts' passes on the old clock: the final run moves them.
+     - **b54 ("Next time.", the film's last line) is taken again, once.** The service's own file is
+       cut at both edges: its first 10 ms at -10 dB and its last 10 ms at -22 dB. It is 0.64 s
+       against the scratch take's 1.04 s, and the words check heard "NEXT DOT". That is a defect
+       in the file, not a reading. One new call (about 5 credits), the prompt exactly the line, on
+       the same voice, model and flow. Keep whichever take has the cleaner edges. No third call
+       without the owner. Then re-import b54 and run part 2's sequence again from `cues.py --no-tts`.
+     - **The other flags go to the owner's ear**, not to retakes: the words check's 20 lines (most
+       mishear "ng"); o15, whose "Why does" is weak but has sound at 0.02 to 0.4 s, where the
+       aligner places those two words; o1a; and the other cut edges (b34 starts at -4 dB on a vowel).
+       How the voices are performed is the owner's call.
+     - **Two captions under the 5/6 s floor**, "Yes." (0.78 s) and "Right." (0.73 s): they stand.
+       A single word reads in that time, and the next line follows too closely to stretch them.
+     - **The hook ends at 0:47.4**, after BRIEF § Hook's 0:42.5 to 0:45.2: the final voices make the
+       cold open 2.2 s longer. It stands. The window was set on the scratch voices.
+     - `l7film/.transcode-cache/` (the renderer's, 21 MB) stays: the renders use it.

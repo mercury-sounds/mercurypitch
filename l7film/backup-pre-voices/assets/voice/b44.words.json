@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.09,
+ "words": [
+  {
+   "w": "What",
+   "t": 0.02,
+   "e": 0.153
+  },
+  {
+   "w": "does",
+   "t": 0.178,
+   "e": 0.302
+  },
+  {
+   "w": "a",
+   "t": 0.353,
+   "e": 0.402
+  },
+  {
+   "w": "siren",
+   "t": 0.552,
+   "e": 1.077
+  },
+  {
+   "w": "look",
+   "t": 1.128,
+   "e": 1.33
+  },
+  {
+   "w": "like",
+   "t": 1.385,
+   "e": 1.577
+  },
+  {
+   "w": "on",
+   "t": 1.628,
+   "e": 1.733
+  },
+  {
+   "w": "the",
+   "t": 1.733,
+   "e": 1.802
+  },
+  {
+   "w": "chart?",
+   "t": 1.877,
+   "e": 2.325
+  }
+ ]
+}

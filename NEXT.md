@@ -7324,3 +7324,16 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   skip sync stills and listen.py; backup adds captions/, kit-sound.json, mix-report.json.
 - Next after its hand-back: the lead's call, then launch briefs/l7-final-run.md Part A (fresh agent,
   (model) xhigh). Disk 3.9 GB free.
+
+## 11 Dec 08:55 UTC: import part 2 accepted (181); ONE retake of b54 authorised
+- Film re-timed to 560.930 s (9:20.9) on the 79 final takes; 12 scenes' data-duration only (diff proof);
+  mix -16.0 LUFS 4.3 LU -2.8 dBTP without --let; check 0 errors, contrast 68/68, clock-lint silent, board
+  tools 0 failures; merc-tags 52 problems = passes on the old clock (final run). Listening copies:
+  l7film/renders/voices-final-listen.mp3 and voices-final-voice-only.mp3.
+- RETAKE (reason, per the owner's retake rule): b54 "Next time." - the service's file is cut at both edges
+  (first 10 ms -10 dB, last 10 ms -22 dB; 0.64 s vs scratch 1.04 s; ASR "NEXT DOT"); the film's last line.
+  ONE call (~5 credits) by the import agent (builder) (Part 3), keep the cleaner take, no third
+  call; then re-import b54 and re-run part 2 from cues.py --no-tts.
+- For the owner's ear (DELIVERY and the ping): the 20 words-check lines (o15 "Why does" weak, o1a, b54 if
+  kept), the cut edges (b34 at -4 dB on "Otherwise"), the whooshes' brightness, the hook ending 0:47.4.
+- Next: Part 3's hand-back -> the final run Part A (briefs/l7-final-run.md, fresh agent).

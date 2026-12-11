@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.075,
+ "words": [
+  {
+   "w": "Uncomfortable?",
+   "t": 0.02,
+   "e": 0.86
+  },
+  {
+   "w": "That's",
+   "t": 1.16,
+   "e": 1.34
+  },
+  {
+   "w": "enough",
+   "t": 1.365,
+   "e": 1.615
+  },
+  {
+   "w": "singing",
+   "t": 1.715,
+   "e": 2.04
+  },
+  {
+   "w": "for",
+   "t": 2.09,
+   "e": 2.19
+  },
+  {
+   "w": "today:",
+   "t": 2.265,
+   "e": 2.765
+  },
+  {
+   "w": "rest",
+   "t": 2.965,
+   "e": 3.19
+  },
+  {
+   "w": "your",
+   "t": 3.24,
+   "e": 3.365
+  },
+  {
+   "w": "voice.",
+   "t": 3.44,
+   "e": 4.015
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.104,
+ "words": [
+  {
+   "w": "Do",
+   "t": 0.02,
+   "e": 0.12
+  },
+  {
+   "w": "I",
+   "t": 0.17,
+   "e": 0.295
+  },
+  {
+   "w": "have",
+   "t": 0.37,
+   "e": 0.595
+  },
+  {
+   "w": "to",
+   "t": 0.645,
+   "e": 0.72
+  },
+  {
+   "w": "hit",
+   "t": 0.795,
+   "e": 0.945
+  },
+  {
+   "w": "your",
+   "t": 0.97,
+   "e": 1.045
+  },
+  {
+   "w": "notes?",
+   "t": 1.095,
+   "e": 1.44
+  }
+ ]
+}

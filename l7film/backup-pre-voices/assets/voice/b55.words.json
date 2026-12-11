@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.06,
+ "words": [
+  {
+   "w": "Same",
+   "t": 0.02,
+   "e": 0.335
+  },
+  {
+   "w": "song,",
+   "t": 0.435,
+   "e": 0.81
+  },
+  {
+   "w": "same",
+   "t": 0.91,
+   "e": 1.235
+  },
+  {
+   "w": "speed.",
+   "t": 1.235,
+   "e": 1.73
+  },
+  {
+   "w": "Only",
+   "t": 2.16,
+   "e": 2.485
+  },
+  {
+   "w": "the",
+   "t": 2.485,
+   "e": 2.56
+  },
+  {
+   "w": "claps",
+   "t": 2.635,
+   "e": 3.06
+  },
+  {
+   "w": "move.",
+   "t": 3.11,
+   "e": 3.605
+  }
+ ]
+}

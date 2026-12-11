@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.091,
+ "words": [
+  {
+   "w": "Can",
+   "t": 0.02,
+   "e": 0.2
+  },
+  {
+   "w": "I",
+   "t": 0.275,
+   "e": 0.425
+  },
+  {
+   "w": "try",
+   "t": 0.5,
+   "e": 0.95
+  },
+  {
+   "w": "it,",
+   "t": 0.95,
+   "e": 1.1
+  },
+  {
+   "w": "an",
+   "t": 1.23,
+   "e": 1.275
+  },
+  {
+   "w": "octave",
+   "t": 1.35,
+   "e": 1.775
+  },
+  {
+   "w": "up?",
+   "t": 1.825,
+   "e": 2.025
+  }
+ ]
+}

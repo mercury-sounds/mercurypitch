@@ -1,0 +1,31 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.083,
+ "words": [
+  {
+   "w": "What",
+   "t": 0.02,
+   "e": 0.21
+  },
+  {
+   "w": "if",
+   "t": 0.26,
+   "e": 0.385
+  },
+  {
+   "w": "it",
+   "t": 0.435,
+   "e": 0.535
+  },
+  {
+   "w": "felt",
+   "t": 0.61,
+   "e": 0.985
+  },
+  {
+   "w": "effortful?",
+   "t": 1.05,
+   "e": 1.76
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.085,
+ "words": [
+  {
+   "w": "The",
+   "t": 0.02,
+   "e": 0.12
+  },
+  {
+   "w": "same",
+   "t": 0.22,
+   "e": 0.47
+  },
+  {
+   "w": "line.",
+   "t": 0.52,
+   "e": 1.075
+  }
+ ]
+}

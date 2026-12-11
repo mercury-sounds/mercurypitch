@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.071,
+ "words": [
+  {
+   "w": "How",
+   "t": 0.02,
+   "e": 0.168
+  },
+  {
+   "w": "many",
+   "t": 0.193,
+   "e": 0.417
+  },
+  {
+   "w": "notes",
+   "t": 0.492,
+   "e": 0.965
+  },
+  {
+   "w": "can",
+   "t": 1.015,
+   "e": 1.117
+  },
+  {
+   "w": "my",
+   "t": 1.143,
+   "e": 1.367
+  },
+  {
+   "w": "voice",
+   "t": 1.443,
+   "e": 1.792
+  },
+  {
+   "w": "reach?",
+   "t": 1.868,
+   "e": 2.12
+  }
+ ]
+}

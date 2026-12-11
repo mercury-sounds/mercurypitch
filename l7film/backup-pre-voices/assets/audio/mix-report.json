@@ -1,0 +1,1139 @@
+{
+ "total": 549.435,
+ "sounds": {
+  "twinkle-col": {
+   "sound": "twinkle",
+   "start": 22.36,
+   "end": 26.36,
+   "voices": [
+    {
+     "host": "merc",
+     "timbre": "ooh",
+     "level": 1.0,
+     "notes": [
+      [
+       52,
+       0.0,
+       0.5
+      ],
+      [
+       52,
+       0.5,
+       0.5
+      ],
+      [
+       59,
+       1.0,
+       0.5
+      ],
+      [
+       59,
+       1.5,
+       0.5
+      ],
+      [
+       61,
+       2.0,
+       0.5
+      ],
+      [
+       61,
+       2.5,
+       0.5
+      ],
+      [
+       59,
+       3.0,
+       1
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s01-cold-open"
+  },
+  "siren": {
+   "sound": "siren-oo",
+   "start": 80.445,
+   "end": 86.445,
+   "voices": [
+    {
+     "host": "merc",
+     "timbre": "ooh",
+     "level": 1.0,
+     "path": [
+      [
+       0.0,
+       52
+      ],
+      [
+       2.8,
+       61
+      ],
+      [
+       3.1999999999999997,
+       61
+      ],
+      [
+       6.0,
+       52
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s05-siren"
+  },
+  "siren-trill": {
+   "sound": "siren-trill",
+   "start": 119.035,
+   "end": 125.035,
+   "voices": [
+    {
+     "host": "merc",
+     "timbre": "trill",
+     "level": 1.0,
+     "path": [
+      [
+       0.0,
+       52
+      ],
+      [
+       2.8,
+       61
+      ],
+      [
+       3.1999999999999997,
+       61
+      ],
+      [
+       6.0,
+       52
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s06-sounds"
+  },
+  "siren-ng": {
+   "sound": "siren-ng",
+   "start": 135.955,
+   "end": 141.955,
+   "voices": [
+    {
+     "host": "merc",
+     "timbre": "ng",
+     "level": 1.0,
+     "path": [
+      [
+       0.0,
+       52
+      ],
+      [
+       2.8,
+       61
+      ],
+      [
+       3.1999999999999997,
+       61
+      ],
+      [
+       6.0,
+       52
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s06-sounds"
+  },
+  "climb": {
+   "sound": "climb",
+   "start": 218.105,
+   "end": 225.105,
+   "voices": [
+    {
+     "host": null,
+     "timbre": "ooh",
+     "level": 0.5,
+     "path": [
+      [
+       0.0,
+       45
+      ],
+      [
+       0.25,
+       45
+      ],
+      [
+       0.27,
+       46
+      ],
+      [
+       0.5,
+       46
+      ],
+      [
+       0.52,
+       47
+      ],
+      [
+       0.75,
+       47
+      ],
+      [
+       0.77,
+       48
+      ],
+      [
+       1.0,
+       48
+      ],
+      [
+       1.02,
+       49
+      ],
+      [
+       1.25,
+       49
+      ],
+      [
+       1.27,
+       50
+      ],
+      [
+       1.5,
+       50
+      ],
+      [
+       1.52,
+       51
+      ],
+      [
+       1.75,
+       51
+      ],
+      [
+       1.77,
+       52
+      ],
+      [
+       2.0,
+       52
+      ],
+      [
+       2.02,
+       53
+      ],
+      [
+       2.75,
+       53
+      ],
+      [
+       2.77,
+       54
+      ],
+      [
+       3.0,
+       54
+      ],
+      [
+       3.02,
+       55
+      ],
+      [
+       3.25,
+       55
+      ],
+      [
+       3.27,
+       56
+      ],
+      [
+       3.5,
+       56
+      ],
+      [
+       3.52,
+       57
+      ],
+      [
+       3.75,
+       57
+      ],
+      [
+       3.77,
+       58
+      ],
+      [
+       4.0,
+       58
+      ],
+      [
+       4.02,
+       59
+      ],
+      [
+       4.25,
+       59
+      ],
+      [
+       4.27,
+       60
+      ],
+      [
+       4.5,
+       60
+      ],
+      [
+       4.52,
+       61
+      ],
+      [
+       4.75,
+       61
+      ],
+      [
+       4.77,
+       62
+      ],
+      [
+       5.0,
+       62
+      ],
+      [
+       5.02,
+       63
+      ],
+      [
+       5.25,
+       63
+      ],
+      [
+       5.27,
+       64
+      ],
+      [
+       5.5,
+       64
+      ],
+      [
+       5.52,
+       65
+      ],
+      [
+       5.75,
+       65
+      ],
+      [
+       5.77,
+       66
+      ],
+      [
+       6.0,
+       66
+      ],
+      [
+       6.02,
+       67
+      ],
+      [
+       6.25,
+       67
+      ],
+      [
+       6.27,
+       68
+      ],
+      [
+       6.5,
+       68
+      ],
+      [
+       6.52,
+       69
+      ],
+      [
+       7.0,
+       69
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s08-middle"
+  },
+  "band-notes": {
+   "sound": "band-notes",
+   "start": 271.19,
+   "end": 274.19,
+   "voices": [
+    {
+     "host": null,
+     "timbre": "soft",
+     "level": 0.65,
+     "notes": [
+      [
+       52,
+       0.0,
+       0.5
+      ],
+      [
+       55,
+       0.5,
+       0.5
+      ],
+      [
+       60,
+       1.0,
+       0.5
+      ],
+      [
+       65,
+       1.5,
+       0.5
+      ],
+      [
+       69,
+       2.0,
+       0.5
+      ],
+      [
+       72,
+       2.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s09-types"
+  },
+  "model-merc": {
+   "sound": "siren-ng",
+   "start": 376.14,
+   "end": 382.14,
+   "voices": [
+    {
+     "host": "merc",
+     "timbre": "ng",
+     "level": 1.0,
+     "path": [
+      [
+       0.0,
+       52
+      ],
+      [
+       2.8,
+       61
+      ],
+      [
+       3.1999999999999997,
+       61
+      ],
+      [
+       6.0,
+       52
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s11-your-turn"
+  },
+  "model-tavi": {
+   "sound": "siren-ng-tavi",
+   "start": 384.925,
+   "end": 390.925,
+   "voices": [
+    {
+     "host": "tavi",
+     "timbre": "ng",
+     "level": 1.0,
+     "path": [
+      [
+       0.0,
+       64
+      ],
+      [
+       2.8,
+       73
+      ],
+      [
+       3.1999999999999997,
+       73
+      ],
+      [
+       6.0,
+       64
+      ]
+     ]
+    }
+   ],
+   "picture": "same notes, paths and onsets",
+   "scene": "s11-your-turn"
+  }
+ },
+ "differences": {},
+ "whooshes": {
+  "act1": {
+   "from": 59.44,
+   "to": 60.14,
+   "mark": 59.89,
+   "next_line": 61.59
+  },
+  "act2": {
+   "from": 105.565,
+   "to": 106.265,
+   "mark": 106.015,
+   "next_line": 107.715
+  },
+  "act3": {
+   "from": 166.895,
+   "to": 167.595,
+   "mark": 167.345,
+   "next_line": 169.045
+  },
+  "act4": {
+   "from": 191.725,
+   "to": 192.425,
+   "mark": 192.175,
+   "next_line": 193.875
+  },
+  "act5": {
+   "from": 257.97,
+   "to": 258.67,
+   "mark": 258.42,
+   "next_line": 260.12
+  },
+  "sing": {
+   "from": 307.73,
+   "to": 308.43,
+   "mark": 308.18,
+   "next_line": 309.88
+  },
+  "recap": {
+   "from": 451.06,
+   "to": 451.76,
+   "mark": 451.51,
+   "next_line": 451.81
+  },
+  "next": {
+   "from": 530.195,
+   "to": 530.895,
+   "mark": 530.695,
+   "next_line": 530.895
+  }
+ },
+ "stings": {
+  "title": {
+   "first": 46.555,
+   "stagger": 0.09,
+   "notes": "A3 E4 A4 C#5 E5",
+   "ring_end": 49.515,
+   "next_swell": 59.565,
+   "overlap": 0.0
+  },
+  "end": {
+   "first": 543.335,
+   "stagger": 0.12,
+   "notes": "A3 E4 A4 C#5 A5",
+   "ring_end": 548.146,
+   "next_swell": null,
+   "overlap": 0.0
+  }
+ },
+ "bed": [
+  {
+   "from": 18.82,
+   "to": 20.72,
+   "holds": [
+    "predict"
+   ],
+   "after": "b2",
+   "before": "o1a",
+   "sounds": [
+    18.645,
+    20.895
+   ],
+   "full": [
+    18.995,
+    20.545
+   ]
+  },
+  {
+   "from": 45.555,
+   "to": 46.505,
+   "holds": [
+    "hook"
+   ],
+   "after": "o2",
+   "before": "title",
+   "sounds": [
+    45.38,
+    46.68
+   ],
+   "full": [
+    45.73,
+    46.33
+   ]
+  },
+  {
+   "from": 59.74,
+   "to": 61.34,
+   "holds": [
+    "act1"
+   ],
+   "after": "b5",
+   "before": "b6",
+   "sounds": [
+    59.565,
+    61.515
+   ],
+   "full": [
+    59.915,
+    61.165
+   ]
+  },
+  {
+   "from": 67.345,
+   "to": 69.045,
+   "holds": [
+    "q0"
+   ],
+   "after": "b6",
+   "before": "b7",
+   "sounds": [
+    67.17,
+    69.22
+   ],
+   "full": [
+    67.52,
+    68.87
+   ]
+  },
+  {
+   "from": 105.865,
+   "to": 107.465,
+   "holds": [
+    "act2"
+   ],
+   "after": "b11",
+   "before": "o5",
+   "sounds": [
+    105.69,
+    107.64
+   ],
+   "full": [
+    106.04,
+    107.29
+   ]
+  },
+  {
+   "from": 116.785,
+   "to": 118.535,
+   "holds": [
+    "q-trill"
+   ],
+   "after": "b12a",
+   "before": "siren-trill",
+   "sounds": [
+    116.61,
+    118.71
+   ],
+   "full": [
+    116.96,
+    118.36
+   ]
+  },
+  {
+   "from": 167.195,
+   "to": 168.795,
+   "holds": [
+    "act3"
+   ],
+   "after": "b15",
+   "before": "o8",
+   "sounds": [
+    167.02,
+    168.97
+   ],
+   "full": [
+    167.37,
+    168.62
+   ]
+  },
+  {
+   "from": 192.025,
+   "to": 193.625,
+   "holds": [
+    "act4"
+   ],
+   "after": "b17",
+   "before": "o10",
+   "sounds": [
+    191.85,
+    193.8
+   ],
+   "full": [
+    192.2,
+    193.45
+   ]
+  },
+  {
+   "from": 214.535,
+   "to": 216.435,
+   "holds": [
+    "predict2"
+   ],
+   "after": "b19",
+   "before": "o10a",
+   "sounds": [
+    214.36,
+    216.61
+   ],
+   "full": [
+    214.71,
+    216.26
+   ]
+  },
+  {
+   "from": 258.27,
+   "to": 259.87,
+   "holds": [
+    "act5"
+   ],
+   "after": "b22",
+   "before": "o12",
+   "sounds": [
+    258.095,
+    260.045
+   ],
+   "full": [
+    258.445,
+    259.695
+   ]
+  },
+  {
+   "from": 278.53,
+   "to": 280.43,
+   "holds": [
+    "predict3"
+   ],
+   "after": "b25",
+   "before": "b26",
+   "sounds": [
+    278.355,
+    280.605
+   ],
+   "full": [
+    278.705,
+    280.255
+   ]
+  },
+  {
+   "from": 308.03,
+   "to": 309.63,
+   "holds": [
+    "sing"
+   ],
+   "after": "b28",
+   "before": "b29",
+   "sounds": [
+    307.855,
+    309.805
+   ],
+   "full": [
+    308.205,
+    309.455
+   ]
+  },
+  {
+   "from": 450.96,
+   "to": 451.56,
+   "holds": [
+    "recap"
+   ],
+   "after": "b40b",
+   "before": "b43",
+   "sounds": [
+    450.785,
+    451.735
+   ],
+   "full": [
+    451.135,
+    451.385
+   ]
+  },
+  {
+   "from": 455.78,
+   "to": 457.68,
+   "holds": [
+    "q1"
+   ],
+   "after": "b44",
+   "before": "b45",
+   "sounds": [
+    455.605,
+    457.855
+   ],
+   "full": [
+    455.955,
+    457.505
+   ]
+  },
+  {
+   "from": 467.595,
+   "to": 469.495,
+   "holds": [
+    "q2"
+   ],
+   "after": "b46",
+   "before": "b47",
+   "sounds": [
+    467.42,
+    469.67
+   ],
+   "full": [
+    467.77,
+    469.32
+   ]
+  },
+  {
+   "from": 480.415,
+   "to": 482.315,
+   "holds": [
+    "q3"
+   ],
+   "after": "b48",
+   "before": "o14",
+   "sounds": [
+    480.24,
+    482.49
+   ],
+   "full": [
+    480.59,
+    482.14
+   ]
+  },
+  {
+   "from": 489.415,
+   "to": 490.415,
+   "holds": [
+    "break"
+   ],
+   "after": "b49",
+   "before": "b53",
+   "sounds": [
+    489.24,
+    490.59
+   ],
+   "full": [
+    489.59,
+    490.24
+   ]
+  },
+  {
+   "from": 528.745,
+   "to": 530.645,
+   "holds": [
+    "next",
+    "card"
+   ],
+   "after": "b52",
+   "before": "b54",
+   "sounds": [
+    528.57,
+    530.82
+   ],
+   "full": [
+    528.92,
+    530.47
+   ]
+  }
+ ],
+ "pad": {
+  "notes": [
+   "E3",
+   "B3",
+   "E4"
+  ],
+  "midi": [
+   52,
+   59,
+   64
+  ],
+  "hz": [
+   164.81,
+   246.94,
+   329.63
+  ],
+  "acts": [
+   "act1",
+   "act2",
+   "act3",
+   "act4",
+   "act5",
+   "sing",
+   "recap",
+   "next"
+  ],
+  "pauses": [
+   "predict",
+   "hook",
+   "q0",
+   "q-trill",
+   "predict2",
+   "predict3",
+   "q1",
+   "q2",
+   "q3",
+   "break",
+   "card"
+  ],
+  "silent": [
+   "breathe",
+   "turn",
+   "feel",
+   "rest",
+   "notice"
+  ]
+ },
+ "balance": {
+  "voice": {
+   "measured": -23.8,
+   "target": -18.0,
+   "gain_db": 5.8
+  },
+  "examples": {
+   "measured": -22.6,
+   "target": -19.0,
+   "gain_db": 3.6
+  },
+  "fx": {
+   "measured": -30.3,
+   "target": -30.0,
+   "gain_db": 0.3
+  },
+  "bed": {
+   "measured": -39.5,
+   "target": -34.0,
+   "gain_db": 5.5
+  },
+  "stings": {
+   "measured": -22.9,
+   "target": -26.0,
+   "gain_db": -3.1
+  },
+  "floor": {
+   "measured": 0.3,
+   "target": -55.0,
+   "gain_db": -55.3
+  }
+ },
+ "fx_trim": {
+  "gain_db": -6.0,
+  "shelf": {
+   "gain_db": -6.0,
+   "hz": 2000.0,
+   "slope": 1
+  },
+  "response_db": {
+   "500": -6.02,
+   "1000": -6.37,
+   "2000": -9.0,
+   "4000": -11.65,
+   "8000": -11.98
+  },
+  "lufs_after": -36.8
+ },
+ "voice_limiter": {
+  "ceiling_dbfs": -2.0,
+  "release_s": 0.05,
+  "most_db": -6.62,
+  "seconds_under": 69.753,
+  "seconds_over_1db": 13.675,
+  "seconds_over_3db": 3.451,
+  "at": 50.225
+ },
+ "limiter": {
+  "ceiling_dbfs": -2.0,
+  "release_s": 0.12,
+  "most_db": -0.05,
+  "seconds_under": 19.804,
+  "seconds_over_1db": 0.0,
+  "seconds_over_3db": 0.0,
+  "at": 302.353
+ },
+ "stems": {
+  "voice": {
+   "file": "assets/audio/stems/voice.flac",
+   "bytes": 36569446,
+   "peak_dbfs": -2.4
+  },
+  "examples": {
+   "file": "assets/audio/stems/examples.flac",
+   "bytes": 2066044,
+   "peak_dbfs": -10.45
+  },
+  "fx": {
+   "file": "assets/audio/stems/fx.flac",
+   "bytes": 339307,
+   "peak_dbfs": -21.63
+  },
+  "bed": {
+   "file": "assets/audio/stems/bed.flac",
+   "bytes": 760646,
+   "peak_dbfs": -20.54
+  },
+  "stings": {
+   "file": "assets/audio/stems/stings.flac",
+   "bytes": 344709,
+   "peak_dbfs": -11.09
+  },
+  "floor": {
+   "file": "assets/audio/stems/floor.flac",
+   "bytes": 29658442,
+   "peak_dbfs": -40.75
+  }
+ },
+ "master": {
+  "before": {
+   "integrated": -15.6,
+   "range": 4.5,
+   "true_peak": -1.4
+  },
+  "target": -16.0,
+  "gain_db": -0.4,
+  "expected": {
+   "integrated": -16.0,
+   "true_peak": -1.8
+  }
+ },
+ "overlaps": [],
+ "gaps": {
+  "twinkle-col": {
+   "after_line": [
+    "o1a",
+    0.3
+   ],
+   "before_line": [
+    "b3",
+    0.3
+   ]
+  },
+  "siren": {
+   "after_line": [
+    "b8",
+    0.3
+   ],
+   "before_line": [
+    "o4",
+    0.3
+   ]
+  },
+  "siren-trill": {
+   "after_line": [
+    "b12a",
+    2.6
+   ],
+   "before_line": [
+    "b12b",
+    0.3
+   ]
+  },
+  "siren-ng": {
+   "after_line": [
+    "b13",
+    0.3
+   ],
+   "before_line": [
+    "o6",
+    0.3
+   ]
+  },
+  "climb": {
+   "after_line": [
+    "o10a",
+    0.3
+   ],
+   "before_line": [
+    "b20",
+    0.3
+   ]
+  },
+  "band-notes": {
+   "after_line": [
+    "b24",
+    0.3
+   ],
+   "before_line": [
+    "b25",
+    0.3
+   ]
+  },
+  "model-merc": {
+   "after_line": [
+    "b37",
+    0.3
+   ],
+   "before_line": [
+    "o13c",
+    0.3
+   ]
+  },
+  "model-tavi": {
+   "after_line": [
+    "o13c",
+    0.3
+   ],
+   "before_line": [
+    "b38",
+    0.3
+   ]
+  },
+  "turn": {
+   "after_line": [
+    "b38a",
+    0.0
+   ],
+   "before_line": [
+    "b39",
+    0.6
+   ]
+  }
+ },
+ "kit": {
+  "file": "assets/audio/kit-sound.json",
+  "sources": {
+   "assets/vendor/gsap-3.14.2.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+   "assets/cues.js": "938fef9bfaa27c7f3ed60c70d51220f052b4382922d470e3e89498d4dc8ecf40",
+   "assets/scenes.js": "b8f8b691a4043b6ca2b32db683b3cad20f39cb2df8467cc21d414bc98e5877a5",
+   "assets/lib/lesson.js": "00fe8b8529f2e5e68973218bee5b43b0fcfea1a5e2adbabc2b0cc3d443a87bd0",
+   "assets/lib/motion.js": "52f736945c99b939689874c32ed5fbbae330759a801658b7e6e2096ce46dc4e2",
+   "assets/lib/marks.js": "2579b3a641bd074ec30a5ea79bc3b3b3c56aecb99aa029a020e890da03ace15c",
+   "assets/lib/frames.js": "7d481c460b84a3433e4da8675e04005236f33ddc77eeed77e077004b334c6a8e",
+   "assets/lib/column.js": "6472cf5bb42d8db638a6a740852e9b3af6b6d73856bbedd1b0e122b8c9bc226e",
+   "assets/lib/slice.js": "98d1220e0cf50fd3c39bd81920d9242b099c63137a65ff06805a3ddee57a3dfb",
+   "assets/lib/chart.js": "d18819f3654f8a694e8b4dad033ca63aaf8b29afc53dcab73e11130d9e2f9ec1",
+   "assets/lib/bench.js": "ee1b8b685e9437d92efa1216c2ee54d8bc436209268d62227c8d7bdc0c900a67",
+   "assets/lib/range.js": "8645a06f1a5407fbe93db2b58f7923c59a0a51eb94df9bd19f70161f2128b265",
+   "assets/lib/gauge.js": "3507503972286e4c8ebd90681784b095d60ea260f310717694422594c865acdb",
+   "assets/lib/bands.js": "b30854be5cfaeb629541091d2f4147dddf86c7f2d85ffcb98d311d6533b34a46",
+   "assets/lib/mixup.js": "41ac9b07650d0e282cd1986b225aead68231a00993ec370fcafad0061ebb3dab",
+   "assets/lib/guide.js": "468a7e94a693cb9a4b3f175a846a3ad231aabba94d53e019d4b5b105d018a9f4",
+   "assets/lib/turn.js": "a5e94b783d0e088c51541a727f322652f119c4df36f29fc993e33da3414d3509",
+   "assets/lib/recap.js": "2dc435d00b011e5f571815bb8f902058904c382d8a7c3aa77bda729fa6ff2dc9",
+   "assets/lib/grid.js": "73db630c73f709fcceac6923ddfb0dacadb754ad9313106c324efe56feef7f89",
+   "assets/lib/folds.js": "1130189cf865abe6b13f02d96302869e2f30588cbfd258ee35f28cbcc5fd2797",
+   "assets/lib/hosts.js": "259cff2e83fff6f3287b35b9e8c991616534f0703f9fad56d5fe3e0e1002e69a",
+   "compositions/s01-cold-open.html": "df842da88ec2537177c4bb21f21ca7fb4567b9cf18aa44edb0d4baa2b6a8fa78",
+   "compositions/s05-siren.html": "758025d69670fff63e0f394b3aa6fc508953a660f879f1b898cde8cb65f75c33",
+   "compositions/s06-sounds.html": "42f1fc11f661ac20d4854703d897a5b652efd721b6139b21da1aa784ba4eca57",
+   "compositions/s08-middle.html": "8b340522c5f15f42687bbd898f231eca71317d07dfce700cc10c6ea051480bb5",
+   "compositions/s09-types.html": "601dd3ed64e970a4ab8b04e79c66f1de8236cc10357443c35abf49ccb35ca698",
+   "compositions/s11-your-turn.html": "785c133c7b14906ad52191f2f72df450494a33bd2a00479f209cb9f135ce4f08"
+  }
+ }
+}

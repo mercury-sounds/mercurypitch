@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.098,
+ "words": [
+  {
+   "w": "Why",
+   "t": 0.02,
+   "e": 0.345
+  },
+  {
+   "w": "is",
+   "t": 0.42,
+   "e": 0.545
+  },
+  {
+   "w": "that",
+   "t": 0.595,
+   "e": 0.77
+  },
+  {
+   "w": "worth",
+   "t": 0.845,
+   "e": 1.12
+  },
+  {
+   "w": "more",
+   "t": 1.195,
+   "e": 1.345
+  },
+  {
+   "w": "than",
+   "t": 1.37,
+   "e": 1.445
+  },
+  {
+   "w": "my",
+   "t": 1.47,
+   "e": 1.645
+  },
+  {
+   "w": "highest",
+   "t": 1.72,
+   "e": 2.195
+  },
+  {
+   "w": "note?",
+   "t": 2.245,
+   "e": 2.57
+  }
+ ]
+}

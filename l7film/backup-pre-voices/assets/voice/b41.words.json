@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.07,
+ "words": [
+  {
+   "w": "Keep",
+   "t": 0.02,
+   "e": 0.2
+  },
+  {
+   "w": "it",
+   "t": 0.25,
+   "e": 0.372
+  },
+  {
+   "w": "gentle:",
+   "t": 0.448,
+   "e": 1.03
+  },
+  {
+   "w": "rest",
+   "t": 1.365,
+   "e": 1.75
+  },
+  {
+   "w": "before",
+   "t": 1.815,
+   "e": 2.098
+  },
+  {
+   "w": "you",
+   "t": 2.147,
+   "e": 2.248
+  },
+  {
+   "w": "sing",
+   "t": 2.348,
+   "e": 2.547
+  },
+  {
+   "w": "again.",
+   "t": 2.598,
+   "e": 3.065
+  }
+ ]
+}

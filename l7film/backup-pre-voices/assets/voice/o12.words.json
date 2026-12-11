@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.11,
+ "words": [
+  {
+   "w": "So",
+   "t": 0.02,
+   "e": 0.188
+  },
+  {
+   "w": "am",
+   "t": 0.238,
+   "e": 0.312
+  },
+  {
+   "w": "I",
+   "t": 0.363,
+   "e": 0.488
+  },
+  {
+   "w": "a",
+   "t": 0.512,
+   "e": 0.562
+  },
+  {
+   "w": "tenor,",
+   "t": 0.637,
+   "e": 1.16
+  },
+  {
+   "w": "or",
+   "t": 1.38,
+   "e": 1.463
+  },
+  {
+   "w": "an",
+   "t": 1.488,
+   "e": 1.538
+  },
+  {
+   "w": "alto?",
+   "t": 1.588,
+   "e": 2.28
+  }
+ ]
+}

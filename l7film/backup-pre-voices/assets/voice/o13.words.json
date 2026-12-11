@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.061,
+ "words": [
+  {
+   "w": "One",
+   "t": 0.02,
+   "e": 0.345
+  },
+  {
+   "w": "range,",
+   "t": 0.42,
+   "e": 0.99
+  },
+  {
+   "w": "two",
+   "t": 1.275,
+   "e": 1.445
+  },
+  {
+   "w": "comfortable",
+   "t": 1.52,
+   "e": 2.02
+  },
+  {
+   "w": "middles,",
+   "t": 2.07,
+   "e": 2.56
+  },
+  {
+   "w": "two",
+   "t": 2.62,
+   "e": 2.77
+  },
+  {
+   "w": "labels?",
+   "t": 2.82,
+   "e": 3.465
+  }
+ ]
+}

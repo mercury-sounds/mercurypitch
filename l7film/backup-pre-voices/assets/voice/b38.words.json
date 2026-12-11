@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.085,
+ "words": [
+  {
+   "w": "Now",
+   "t": 0.02,
+   "e": 0.355
+  },
+  {
+   "w": "you.",
+   "t": 0.455,
+   "e": 0.68
+  },
+  {
+   "w": "Notice",
+   "t": 0.755,
+   "e": 1.08
+  },
+  {
+   "w": "where",
+   "t": 1.13,
+   "e": 1.255
+  },
+  {
+   "w": "it",
+   "t": 1.28,
+   "e": 1.33
+  },
+  {
+   "w": "feels",
+   "t": 1.38,
+   "e": 1.695
+  },
+  {
+   "w": "easiest.",
+   "t": 1.77,
+   "e": 2.485
+  },
+  {
+   "w": "Breathe",
+   "t": 2.88,
+   "e": 3.305
+  },
+  {
+   "w": "in.",
+   "t": 3.355,
+   "e": 3.685
+  }
+ ]
+}

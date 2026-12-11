@@ -1,0 +1,602 @@
+{
+ "units": {
+  "column": "L.COLUMN lines n (n 0 the lowest)",
+  "guide": "L.GUIDE lines j",
+  "midi": "MIDI (L.BANDS.LO)"
+ },
+ "sounds": {
+  "twinkle-col": {
+   "sound": "twinkle",
+   "scene": "s01-cold-open",
+   "start": 22.36,
+   "voices": [
+    {
+     "voice": "merc",
+     "unit": "column",
+     "where": [
+      "compositions/s01-cold-open.html:27",
+      "compositions/s01-cold-open.html:30",
+      "compositions/s01-cold-open.html:32",
+      "compositions/s01-cold-open.html:53",
+      "assets/lib/slice.js:44",
+      "assets/lib/slice.js:50",
+      "assets/lib/slice.js:57",
+      "compositions/s01-cold-open.html:239"
+     ],
+     "notes": [
+      {
+       "row": 7,
+       "on": 0,
+       "off": 0.5
+      },
+      {
+       "row": 7,
+       "on": 0.5,
+       "off": 1
+      },
+      {
+       "row": 14,
+       "on": 1,
+       "off": 1.5
+      },
+      {
+       "row": 14,
+       "on": 1.5,
+       "off": 2
+      },
+      {
+       "row": 16,
+       "on": 2,
+       "off": 2.5
+      },
+      {
+       "row": 16,
+       "on": 2.5,
+       "off": 3
+      },
+      {
+       "row": 14,
+       "on": 3,
+       "off": 4
+      }
+     ]
+    }
+   ]
+  },
+  "siren": {
+   "sound": "siren-oo",
+   "scene": "s05-siren",
+   "start": 80.445,
+   "voices": [
+    {
+     "voice": "merc",
+     "unit": "column",
+     "where": [
+      "compositions/s05-siren.html:20",
+      "compositions/s05-siren.html:23",
+      "compositions/s05-siren.html:46",
+      "compositions/s05-siren.html:47",
+      "compositions/s05-siren.html:79",
+      "compositions/s05-siren.html:158",
+      "compositions/s05-siren.html:162",
+      "compositions/s05-siren.html:164",
+      "compositions/s05-siren.html:169",
+      "compositions/s05-siren.html:249",
+      "assets/lib/chart.js:189",
+      "assets/lib/chart.js:49",
+      "assets/lib/chart.js:67"
+     ],
+     "path": [
+      [
+       0,
+       7
+      ],
+      [
+       2.8,
+       16
+      ],
+      [
+       3.2,
+       16
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    }
+   ]
+  },
+  "siren-trill": {
+   "sound": "siren-trill",
+   "scene": "s06-sounds",
+   "start": 119.035,
+   "voices": [
+    {
+     "voice": "merc",
+     "unit": "column",
+     "where": [
+      "compositions/s06-sounds.html:18",
+      "compositions/s06-sounds.html:21",
+      "compositions/s06-sounds.html:45",
+      "compositions/s06-sounds.html:93",
+      "compositions/s06-sounds.html:235",
+      "compositions/s06-sounds.html:238",
+      "compositions/s06-sounds.html:298",
+      "assets/lib/chart.js:189",
+      "assets/lib/chart.js:49",
+      "assets/lib/chart.js:67"
+     ],
+     "path": [
+      [
+       0,
+       7
+      ],
+      [
+       2.8,
+       16
+      ],
+      [
+       3.2,
+       16
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    }
+   ]
+  },
+  "siren-ng": {
+   "sound": "siren-ng",
+   "scene": "s06-sounds",
+   "start": 135.955,
+   "voices": [
+    {
+     "voice": "merc",
+     "unit": "column",
+     "where": [
+      "compositions/s06-sounds.html:18",
+      "compositions/s06-sounds.html:21",
+      "compositions/s06-sounds.html:56",
+      "compositions/s06-sounds.html:236",
+      "compositions/s06-sounds.html:238",
+      "compositions/s06-sounds.html:341",
+      "compositions/s06-sounds.html:346",
+      "assets/lib/chart.js:189",
+      "assets/lib/chart.js:49",
+      "assets/lib/chart.js:67"
+     ],
+     "path": [
+      [
+       0,
+       7
+      ],
+      [
+       2.8,
+       16
+      ],
+      [
+       3.2,
+       16
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    }
+   ]
+  },
+  "climb": {
+   "sound": "climb",
+   "scene": "s08-middle",
+   "start": 218.105,
+   "voices": [
+    {
+     "voice": null,
+     "unit": "column",
+     "where": [
+      "compositions/s08-middle.html:20",
+      "compositions/s08-middle.html:23",
+      "compositions/s08-middle.html:67",
+      "compositions/s08-middle.html:348",
+      "assets/lib/gauge.js:46",
+      "assets/lib/gauge.js:47",
+      "assets/lib/gauge.js:43"
+     ],
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0
+      ],
+      [
+       0.27,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.52,
+       2
+      ],
+      [
+       0.75,
+       2
+      ],
+      [
+       0.77,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1.02,
+       4
+      ],
+      [
+       1.25,
+       4
+      ],
+      [
+       1.27,
+       5
+      ],
+      [
+       1.5,
+       5
+      ],
+      [
+       1.52,
+       6
+      ],
+      [
+       1.75,
+       6
+      ],
+      [
+       1.77,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2.02,
+       8
+      ],
+      [
+       2.75,
+       8
+      ],
+      [
+       2.77,
+       9
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       3.02,
+       10
+      ],
+      [
+       3.25,
+       10
+      ],
+      [
+       3.27,
+       11
+      ],
+      [
+       3.5,
+       11
+      ],
+      [
+       3.52,
+       12
+      ],
+      [
+       3.75,
+       12
+      ],
+      [
+       3.77,
+       13
+      ],
+      [
+       4,
+       13
+      ],
+      [
+       4.02,
+       14
+      ],
+      [
+       4.25,
+       14
+      ],
+      [
+       4.27,
+       15
+      ],
+      [
+       4.5,
+       15
+      ],
+      [
+       4.52,
+       16
+      ],
+      [
+       4.75,
+       16
+      ],
+      [
+       4.77,
+       17
+      ],
+      [
+       5,
+       17
+      ],
+      [
+       5.02,
+       18
+      ],
+      [
+       5.25,
+       18
+      ],
+      [
+       5.27,
+       19
+      ],
+      [
+       5.5,
+       19
+      ],
+      [
+       5.52,
+       20
+      ],
+      [
+       5.75,
+       20
+      ],
+      [
+       5.77,
+       21
+      ],
+      [
+       6,
+       21
+      ],
+      [
+       6.02,
+       22
+      ],
+      [
+       6.25,
+       22
+      ],
+      [
+       6.27,
+       23
+      ],
+      [
+       6.5,
+       23
+      ],
+      [
+       6.52,
+       24
+      ],
+      [
+       7,
+       24
+      ]
+     ]
+    }
+   ]
+  },
+  "band-notes": {
+   "sound": "band-notes",
+   "scene": "s09-types",
+   "start": 271.19,
+   "voices": [
+    {
+     "voice": null,
+     "unit": "midi",
+     "where": [
+      "compositions/s09-types.html:20",
+      "compositions/s09-types.html:23",
+      "compositions/s09-types.html:25",
+      "compositions/s09-types.html:52",
+      "compositions/s09-types.html:313",
+      "assets/lib/bands.js:56",
+      "assets/lib/bands.js:60",
+      "assets/lib/bands.js:129"
+     ],
+     "notes": [
+      {
+       "row": 52,
+       "on": 0,
+       "off": 0.5
+      },
+      {
+       "row": 55,
+       "on": 0.5,
+       "off": 1
+      },
+      {
+       "row": 60,
+       "on": 1,
+       "off": 1.5
+      },
+      {
+       "row": 65,
+       "on": 1.5,
+       "off": 2
+      },
+      {
+       "row": 69,
+       "on": 2,
+       "off": 2.5
+      },
+      {
+       "row": 72,
+       "on": 2.5,
+       "off": 3
+      }
+     ],
+     "light": {
+      "down": 0.44,
+      "out": 0.06,
+      "note": "off is where the light is out: ON[i] + down + out"
+     }
+    }
+   ]
+  },
+  "model-merc": {
+   "sound": "siren-ng",
+   "scene": "s11-your-turn",
+   "start": 376.14,
+   "voices": [
+    {
+     "voice": "merc",
+     "unit": "guide",
+     "where": [
+      "compositions/s11-your-turn.html:21",
+      "compositions/s11-your-turn.html:24",
+      "compositions/s11-your-turn.html:92",
+      "compositions/s11-your-turn.html:26",
+      "compositions/s11-your-turn.html:293",
+      "compositions/s11-your-turn.html:294",
+      "compositions/s11-your-turn.html:309",
+      "compositions/s11-your-turn.html:335",
+      "assets/lib/guide.js:50",
+      "assets/lib/guide.js:69",
+      "assets/lib/guide.js:48",
+      "assets/lib/chart.js:49",
+      "assets/lib/chart.js:67"
+     ],
+     "path": [
+      [
+       0,
+       2
+      ],
+      [
+       2.8,
+       11
+      ],
+      [
+       3.2,
+       11
+      ],
+      [
+       6,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  "model-tavi": {
+   "sound": "siren-ng-tavi",
+   "scene": "s11-your-turn",
+   "start": 384.925,
+   "voices": [
+    {
+     "voice": "tavi",
+     "unit": "guide",
+     "where": [
+      "compositions/s11-your-turn.html:21",
+      "compositions/s11-your-turn.html:24",
+      "compositions/s11-your-turn.html:98",
+      "compositions/s11-your-turn.html:26",
+      "compositions/s11-your-turn.html:295",
+      "compositions/s11-your-turn.html:310",
+      "assets/lib/guide.js:50",
+      "assets/lib/guide.js:69",
+      "assets/lib/guide.js:48",
+      "assets/lib/chart.js:49",
+      "assets/lib/chart.js:67"
+     ],
+     "path": [
+      [
+       0,
+       14
+      ],
+      [
+       2.8,
+       23
+      ],
+      [
+       3.2,
+       23
+      ],
+      [
+       6,
+       14
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "trill": {
+  "rate": 22,
+  "where": "assets/lib/chart.js:51"
+ },
+ "title": {
+  "chime": [
+   0.05,
+   0.14,
+   0.23,
+   0.32,
+   0.41
+  ],
+  "where": "assets/lib/lesson.js:685"
+ },
+ "sources": {
+  "assets/vendor/gsap-3.14.2.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+  "assets/cues.js": "938fef9bfaa27c7f3ed60c70d51220f052b4382922d470e3e89498d4dc8ecf40",
+  "assets/scenes.js": "b8f8b691a4043b6ca2b32db683b3cad20f39cb2df8467cc21d414bc98e5877a5",
+  "assets/lib/lesson.js": "00fe8b8529f2e5e68973218bee5b43b0fcfea1a5e2adbabc2b0cc3d443a87bd0",
+  "assets/lib/motion.js": "52f736945c99b939689874c32ed5fbbae330759a801658b7e6e2096ce46dc4e2",
+  "assets/lib/marks.js": "2579b3a641bd074ec30a5ea79bc3b3b3c56aecb99aa029a020e890da03ace15c",
+  "assets/lib/frames.js": "7d481c460b84a3433e4da8675e04005236f33ddc77eeed77e077004b334c6a8e",
+  "assets/lib/column.js": "6472cf5bb42d8db638a6a740852e9b3af6b6d73856bbedd1b0e122b8c9bc226e",
+  "assets/lib/slice.js": "98d1220e0cf50fd3c39bd81920d9242b099c63137a65ff06805a3ddee57a3dfb",
+  "assets/lib/chart.js": "d18819f3654f8a694e8b4dad033ca63aaf8b29afc53dcab73e11130d9e2f9ec1",
+  "assets/lib/bench.js": "ee1b8b685e9437d92efa1216c2ee54d8bc436209268d62227c8d7bdc0c900a67",
+  "assets/lib/range.js": "8645a06f1a5407fbe93db2b58f7923c59a0a51eb94df9bd19f70161f2128b265",
+  "assets/lib/gauge.js": "3507503972286e4c8ebd90681784b095d60ea260f310717694422594c865acdb",
+  "assets/lib/bands.js": "b30854be5cfaeb629541091d2f4147dddf86c7f2d85ffcb98d311d6533b34a46",
+  "assets/lib/mixup.js": "41ac9b07650d0e282cd1986b225aead68231a00993ec370fcafad0061ebb3dab",
+  "assets/lib/guide.js": "468a7e94a693cb9a4b3f175a846a3ad231aabba94d53e019d4b5b105d018a9f4",
+  "assets/lib/turn.js": "a5e94b783d0e088c51541a727f322652f119c4df36f29fc993e33da3414d3509",
+  "assets/lib/recap.js": "2dc435d00b011e5f571815bb8f902058904c382d8a7c3aa77bda729fa6ff2dc9",
+  "assets/lib/grid.js": "73db630c73f709fcceac6923ddfb0dacadb754ad9313106c324efe56feef7f89",
+  "assets/lib/folds.js": "1130189cf865abe6b13f02d96302869e2f30588cbfd258ee35f28cbcc5fd2797",
+  "assets/lib/hosts.js": "259cff2e83fff6f3287b35b9e8c991616534f0703f9fad56d5fe3e0e1002e69a",
+  "compositions/s01-cold-open.html": "df842da88ec2537177c4bb21f21ca7fb4567b9cf18aa44edb0d4baa2b6a8fa78",
+  "compositions/s05-siren.html": "758025d69670fff63e0f394b3aa6fc508953a660f879f1b898cde8cb65f75c33",
+  "compositions/s06-sounds.html": "42f1fc11f661ac20d4854703d897a5b652efd721b6139b21da1aa784ba4eca57",
+  "compositions/s08-middle.html": "8b340522c5f15f42687bbd898f231eca71317d07dfce700cc10c6ea051480bb5",
+  "compositions/s09-types.html": "601dd3ed64e970a4ab8b04e79c66f1de8236cc10357443c35abf49ccb35ca698",
+  "compositions/s11-your-turn.html": "785c133c7b14906ad52191f2f72df450494a33bd2a00479f209cb9f135ce4f08"
+ }
+}

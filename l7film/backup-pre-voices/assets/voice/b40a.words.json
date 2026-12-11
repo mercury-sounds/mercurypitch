@@ -1,0 +1,36 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.065,
+ "words": [
+  {
+   "w": "Where",
+   "t": 0.02,
+   "e": 0.208
+  },
+  {
+   "w": "did",
+   "t": 0.233,
+   "e": 0.333
+  },
+  {
+   "w": "the",
+   "t": 0.358,
+   "e": 0.408
+  },
+  {
+   "w": "glide",
+   "t": 0.483,
+   "e": 0.908
+  },
+  {
+   "w": "feel",
+   "t": 1.008,
+   "e": 1.345
+  },
+  {
+   "w": "easiest?",
+   "t": 1.445,
+   "e": 2.145
+  }
+ ]
+}

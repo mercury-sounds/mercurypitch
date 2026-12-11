@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.031,
+ "words": [
+  {
+   "w": "Then",
+   "t": 0.02,
+   "e": 0.35
+  },
+  {
+   "w": "the",
+   "t": 0.4,
+   "e": 0.475
+  },
+  {
+   "w": "widest",
+   "t": 0.575,
+   "e": 1.125
+  },
+  {
+   "w": "range",
+   "t": 1.2,
+   "e": 1.695
+  },
+  {
+   "w": "doesn't",
+   "t": 1.95,
+   "e": 2.225
+  },
+  {
+   "w": "make",
+   "t": 2.25,
+   "e": 2.425
+  },
+  {
+   "w": "the",
+   "t": 2.475,
+   "e": 2.565
+  },
+  {
+   "w": "best",
+   "t": 2.62,
+   "e": 2.9
+  },
+  {
+   "w": "singer?",
+   "t": 2.975,
+   "e": 3.38
+  }
+ ]
+}

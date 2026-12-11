@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.074,
+ "words": [
+  {
+   "w": "Why",
+   "t": 0.02,
+   "e": 0.317
+  },
+  {
+   "w": "lip",
+   "t": 0.392,
+   "e": 0.542
+  },
+  {
+   "w": "trills,",
+   "t": 0.617,
+   "e": 1.17
+  },
+  {
+   "w": "and",
+   "t": 1.415,
+   "e": 1.468
+  },
+  {
+   "w": "why",
+   "t": 1.542,
+   "e": 1.718
+  },
+  {
+   "w": "the",
+   "t": 1.742,
+   "e": 1.843
+  },
+  {
+   "w": "\"ng\"",
+   "t": 1.918,
+   "e": 2.317
+  },
+  {
+   "w": "sound?",
+   "t": 2.417,
+   "e": 2.95
+  }
+ ]
+}

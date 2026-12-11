@@ -1,0 +1,26 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.115,
+ "words": [
+  {
+   "w": "Do",
+   "t": 0.02,
+   "e": 0.088
+  },
+  {
+   "w": "they",
+   "t": 0.113,
+   "e": 0.263
+  },
+  {
+   "w": "help",
+   "t": 0.338,
+   "e": 0.605
+  },
+  {
+   "w": "singers?",
+   "t": 0.655,
+   "e": 1.37
+  }
+ ]
+}

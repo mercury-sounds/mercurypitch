@@ -1,0 +1,16 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.147,
+ "words": [
+  {
+   "w": "Not",
+   "t": 0.02,
+   "e": 0.22
+  },
+  {
+   "w": "always?",
+   "t": 0.27,
+   "e": 1.035
+  }
+ ]
+}

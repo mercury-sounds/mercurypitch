@@ -1,0 +1,66 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.067,
+ "words": [
+  {
+   "w": "Less",
+   "t": 0.02,
+   "e": 0.29
+  },
+  {
+   "w": "than",
+   "t": 0.34,
+   "e": 0.49
+  },
+  {
+   "w": "half:",
+   "t": 0.565,
+   "e": 1.03
+  },
+  {
+   "w": "the",
+   "t": 1.555,
+   "e": 1.59
+  },
+  {
+   "w": "whole",
+   "t": 1.64,
+   "e": 1.92
+  },
+  {
+   "w": "tune",
+   "t": 1.98,
+   "e": 2.365
+  },
+  {
+   "w": "stays",
+   "t": 2.415,
+   "e": 2.765
+  },
+  {
+   "w": "inside",
+   "t": 2.815,
+   "e": 3.365
+  },
+  {
+   "w": "nine",
+   "t": 3.465,
+   "e": 3.79
+  },
+  {
+   "w": "semitones",
+   "t": 3.89,
+   "e": 4.175
+  },
+  {
+   "w": "of",
+   "t": 4.64,
+   "e": 4.715
+  },
+  {
+   "w": "twenty-four.",
+   "t": 4.8,
+   "e": 5.65
+  }
+ ]
+}

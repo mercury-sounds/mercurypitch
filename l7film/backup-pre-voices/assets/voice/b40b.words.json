@@ -1,0 +1,31 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.054,
+ "words": [
+  {
+   "w": "That's",
+   "t": 0.02,
+   "e": 0.385
+  },
+  {
+   "w": "near",
+   "t": 0.485,
+   "e": 0.86
+  },
+  {
+   "w": "your",
+   "t": 0.995,
+   "e": 1.145
+  },
+  {
+   "w": "comfortable",
+   "t": 1.21,
+   "e": 1.71
+  },
+  {
+   "w": "middle.",
+   "t": 1.76,
+   "e": 2.11
+  }
+ ]
+}

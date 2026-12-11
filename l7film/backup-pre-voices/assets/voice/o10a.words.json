@@ -1,0 +1,21 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.122,
+ "words": [
+  {
+   "w": "At",
+   "t": 0.02,
+   "e": 0.285
+  },
+  {
+   "w": "the",
+   "t": 0.35,
+   "e": 0.36
+  },
+  {
+   "w": "bottom?",
+   "t": 0.385,
+   "e": 1.1
+  }
+ ]
+}

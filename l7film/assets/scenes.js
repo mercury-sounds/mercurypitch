@@ -2,72 +2,72 @@
 window.SCENES = {
  "s01-cold-open": {
   "start": 0.0,
-  "end": 46.505,
+  "end": 48.71,
   "title": "Cold open: how much of two octaves?"
  },
  "s02-title": {
-  "start": 46.505,
-  "end": 50.105,
+  "start": 48.71,
+  "end": 52.31,
   "title": "Title"
  },
  "s03-promise": {
-  "start": 50.105,
-  "end": 59.74,
+  "start": 52.31,
+  "end": 62.545,
   "title": "The promise"
  },
  "s04-recall": {
-  "start": 59.74,
-  "end": 73.17,
+  "start": 62.545,
+  "end": 76.24,
   "title": "Chapter 1 opens: from Lesson 3"
  },
  "s05-siren": {
-  "start": 73.17,
-  "end": 105.865,
+  "start": 76.24,
+  "end": 110.1,
   "title": "What does a siren do?"
  },
  "s06-sounds": {
-  "start": 105.865,
-  "end": 167.195,
+  "start": 110.1,
+  "end": 171.125,
   "title": "Why lip trills and \"ng\"?"
  },
  "s07-range": {
-  "start": 167.195,
-  "end": 192.025,
+  "start": 171.125,
+  "end": 196.015,
   "title": "How many notes can my voice reach?"
  },
  "s08-middle": {
-  "start": 192.025,
-  "end": 258.27,
+  "start": 196.015,
+  "end": 262.87,
   "title": "So why is the middle worth more?"
  },
  "s09-types": {
-  "start": 258.27,
-  "end": 308.03,
+  "start": 262.87,
+  "end": 314.915,
   "title": "So am I a tenor, or an alto?"
  },
  "s10-sing": {
-  "start": 308.03,
-  "end": 340.89,
+  "start": 314.915,
+  "end": 350.695,
   "title": "Sing it: listen along if you need to"
  },
  "s11-your-turn": {
-  "start": 340.89,
-  "end": 451.36,
+  "start": 350.695,
+  "end": 461.985,
   "title": "Your turn: one gentle siren"
  },
  "s12-recap": {
-  "start": 451.36,
-  "end": 530.545,
+  "start": 461.985,
+  "end": 542.21,
   "title": "Quick check and practise"
  },
  "s13-next": {
-  "start": 530.545,
-  "end": 543.235,
+  "start": 542.21,
+  "end": 554.73,
   "title": "Next time"
  },
  "s14-end": {
-  "start": 543.235,
-  "end": 549.435,
+  "start": 554.73,
+  "end": 560.93,
   "title": "End card"
  }
 };

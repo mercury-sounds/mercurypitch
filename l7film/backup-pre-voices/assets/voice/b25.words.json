@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.059,
+ "words": [
+  {
+   "w": "Two",
+   "t": 0.02,
+   "e": 0.215
+  },
+  {
+   "w": "singers",
+   "t": 0.315,
+   "e": 0.715
+  },
+  {
+   "w": "have",
+   "t": 0.765,
+   "e": 0.94
+  },
+  {
+   "w": "the",
+   "t": 0.965,
+   "e": 1.04
+  },
+  {
+   "w": "same",
+   "t": 1.14,
+   "e": 1.39
+  },
+  {
+   "w": "range.",
+   "t": 1.44,
+   "e": 2.02
+  },
+  {
+   "w": "Same",
+   "t": 2.415,
+   "e": 2.765
+  },
+  {
+   "w": "voice",
+   "t": 2.815,
+   "e": 3.205
+  },
+  {
+   "w": "type?",
+   "t": 3.265,
+   "e": 3.575
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.091,
+ "words": [
+  {
+   "w": "Will",
+   "t": 0.02,
+   "e": 0.17
+  },
+  {
+   "w": "the",
+   "t": 0.22,
+   "e": 0.295
+  },
+  {
+   "w": "line",
+   "t": 0.345,
+   "e": 0.67
+  },
+  {
+   "w": "change?",
+   "t": 0.72,
+   "e": 1.4
+  }
+ ]
+}

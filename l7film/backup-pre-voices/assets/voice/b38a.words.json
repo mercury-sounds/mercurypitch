@@ -1,0 +1,16 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.141,
+ "words": [
+  {
+   "w": "And",
+   "t": 0.02,
+   "e": 0.145
+  },
+  {
+   "w": "glide.",
+   "t": 0.22,
+   "e": 0.975
+  }
+ ]
+}

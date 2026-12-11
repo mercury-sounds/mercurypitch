@@ -1,0 +1,56 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.055,
+ "words": [
+  {
+   "w": "A",
+   "t": 0.02,
+   "e": 0.085
+  },
+  {
+   "w": "smooth",
+   "t": 0.185,
+   "e": 0.585
+  },
+  {
+   "w": "hill,",
+   "t": 0.635,
+   "e": 1.005
+  },
+  {
+   "w": "up",
+   "t": 1.275,
+   "e": 1.41
+  },
+  {
+   "w": "and",
+   "t": 1.435,
+   "e": 1.51
+  },
+  {
+   "w": "back",
+   "t": 1.56,
+   "e": 1.81
+  },
+  {
+   "w": "down,",
+   "t": 1.86,
+   "e": 2.21
+  },
+  {
+   "w": "with",
+   "t": 2.26,
+   "e": 2.385
+  },
+  {
+   "w": "no",
+   "t": 2.435,
+   "e": 2.71
+  },
+  {
+   "w": "steps.",
+   "t": 2.71,
+   "e": 3.02
+  }
+ ]
+}

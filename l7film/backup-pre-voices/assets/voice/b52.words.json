@@ -1,0 +1,61 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.079,
+ "words": [
+  {
+   "w": "Free,",
+   "t": 0.02,
+   "e": 0.443
+  },
+  {
+   "w": "in",
+   "t": 0.517,
+   "e": 0.568
+  },
+  {
+   "w": "your",
+   "t": 0.592,
+   "e": 0.693
+  },
+  {
+   "w": "browser:",
+   "t": 0.742,
+   "e": 1.44
+  },
+  {
+   "w": "mercurypitch",
+   "t": 1.985,
+   "e": 2.643
+  },
+  {
+   "w": "dot",
+   "t": 2.717,
+   "e": 3.035
+  },
+  {
+   "w": "com",
+   "t": 3.105,
+   "e": 3.393
+  },
+  {
+   "w": "slash",
+   "t": 3.493,
+   "e": 3.967
+  },
+  {
+   "w": "vocal",
+   "t": 4.043,
+   "e": 4.393
+  },
+  {
+   "w": "range",
+   "t": 4.443,
+   "e": 4.86
+  },
+  {
+   "w": "test.",
+   "t": 4.925,
+   "e": 5.445
+  }
+ ]
+}

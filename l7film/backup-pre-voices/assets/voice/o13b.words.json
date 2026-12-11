@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.145,
+ "words": [
+  {
+   "w": "What",
+   "t": 0.02,
+   "e": 0.115
+  },
+  {
+   "w": "if",
+   "t": 0.165,
+   "e": 0.29
+  },
+  {
+   "w": "my",
+   "t": 0.34,
+   "e": 0.565
+  },
+  {
+   "w": "voice",
+   "t": 0.64,
+   "e": 1.04
+  },
+  {
+   "w": "flips",
+   "t": 1.115,
+   "e": 1.41
+  },
+  {
+   "w": "on",
+   "t": 1.46,
+   "e": 1.62
+  },
+  {
+   "w": "the",
+   "t": 1.62,
+   "e": 1.69
+  },
+  {
+   "w": "way",
+   "t": 1.765,
+   "e": 1.99
+  },
+  {
+   "w": "up?",
+   "t": 2.04,
+   "e": 2.29
+  }
+ ]
+}

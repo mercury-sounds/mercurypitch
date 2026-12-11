@@ -1,0 +1,16 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.164,
+ "words": [
+  {
+   "w": "Listen",
+   "t": 0.02,
+   "e": 0.42
+  },
+  {
+   "w": "first.",
+   "t": 0.545,
+   "e": 1.13
+  }
+ ]
+}

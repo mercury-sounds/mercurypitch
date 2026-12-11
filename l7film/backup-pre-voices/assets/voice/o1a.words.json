@@ -1,0 +1,21 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.192,
+ "words": [
+  {
+   "w": "Most",
+   "t": 0.02,
+   "e": 0.495
+  },
+  {
+   "w": "of",
+   "t": 0.545,
+   "e": 0.645
+  },
+  {
+   "w": "it?",
+   "t": 0.72,
+   "e": 1.07
+  }
+ ]
+}

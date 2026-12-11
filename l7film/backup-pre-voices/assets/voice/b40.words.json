@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.06,
+ "words": [
+  {
+   "w": "Easy",
+   "t": 0.02,
+   "e": 0.445
+  },
+  {
+   "w": "or",
+   "t": 0.52,
+   "e": 0.67
+  },
+  {
+   "w": "workable?",
+   "t": 0.77,
+   "e": 0.98
+  },
+  {
+   "w": "That's",
+   "t": 1.59,
+   "e": 2.15
+  },
+  {
+   "w": "it:",
+   "t": 2.22,
+   "e": 2.42
+  },
+  {
+   "w": "one",
+   "t": 2.62,
+   "e": 2.895
+  },
+  {
+   "w": "gentle",
+   "t": 2.945,
+   "e": 3.32
+  },
+  {
+   "w": "siren,",
+   "t": 3.42,
+   "e": 3.87
+  },
+  {
+   "w": "done.",
+   "t": 3.945,
+   "e": 4.315
+  }
+ ]
+}

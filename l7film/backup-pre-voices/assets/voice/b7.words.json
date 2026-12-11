@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.08,
+ "words": [
+  {
+   "w": "Stretched",
+   "t": 0.02,
+   "e": 0.427
+  },
+  {
+   "w": "longer",
+   "t": 0.502,
+   "e": 0.877
+  },
+  {
+   "w": "and",
+   "t": 0.928,
+   "e": 1.003
+  },
+  {
+   "w": "tighter,",
+   "t": 1.078,
+   "e": 1.55
+  },
+  {
+   "w": "they",
+   "t": 1.885,
+   "e": 2.003
+  },
+  {
+   "w": "vibrate",
+   "t": 2.078,
+   "e": 2.603
+  },
+  {
+   "w": "faster.",
+   "t": 2.678,
+   "e": 3.07
+  }
+ ]
+}

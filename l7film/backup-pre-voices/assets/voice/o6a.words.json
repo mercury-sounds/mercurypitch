@@ -1,0 +1,26 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.099,
+ "words": [
+  {
+   "w": "Then",
+   "t": 0.02,
+   "e": 0.245
+  },
+  {
+   "w": "why",
+   "t": 0.32,
+   "e": 0.57
+  },
+  {
+   "w": "those",
+   "t": 0.62,
+   "e": 0.895
+  },
+  {
+   "w": "two?",
+   "t": 0.97,
+   "e": 1.405
+  }
+ ]
+}

@@ -30,6 +30,44 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final voices, part 2: all 79 imported, the film re-timed, the listening copies; LEAD-ANSWERS 176 to 180)
+
+Working notes, logs and every command: `$S/l7-voices/` (`NOTES.md`). Backups of everything this step rewrites:
+`backup-pre-voices/` (46 MB, `before.sha256` per file; not the mixes and stems, which `mix.py` rebuilds). No tool
+changed: each ran as the sound step and Lesson 6 left it.
+
+- **`tools/import.py`, all 79 takes** (`W2V_MODEL=$S/l5film/models/w2v`, through the heavy helper): every line in
+  `assets/voice/_elevenlabs.json`, no stand-ins. Speech 433.8 s against the scratch takes' 422.3 s (1.03). The words
+  check (`voice-takes/ASR.md`): 20 lines with a word to hear first, 26 spelling only, 33 as written. 24 edges in 22
+  takes cut by the service in the sound (`voice-takes/IMPORT.md`). `voice-takes/DECISIONS.md` written for this import
+  (the director's leave, LEAD-ANSWERS 180), carried into IMPORT.md by `import.py --report`.
+- **`tools/cues.py --no-tts`**: 560.930 s (9:20.9) against the scratch clock's 549.435 s, +11.495 s. `PACING.md` is
+  "the voiced clock": 143 words a minute while speaking (Merc 139, Tavi 163), 20 lines faster and 30 slower than 140
+  to 165. No scratch take copied in (`assets/voice/` sha256 equal before and after).
+- **`MIX=full tools/gen-root.py`, in place**: `assets/scenes.js`, `index.html` (now on `assets/audio/full.wav`; it
+  played `voice.wav`) and twelve scenes' root `data-duration`, nothing else in a scene (`$S/l7-voices/scene-diff.txt`,
+  `scene-lengths.md`): s01 46.505 to 48.710, s03 9.635 to 10.235, s04 13.430 to 13.695, s05 32.695 to 33.860, s06
+  61.330 to 61.025, s07 24.830 to 24.890, s08 66.245 to 66.855, s09 49.760 to 52.045, s10 32.860 to 35.780, s11
+  110.470 to 111.290, s12 79.185 to 80.225, s13 12.690 to 12.520; s02 3.600 and s14 6.200 unchanged.
+- **The sound step's rebuild, without `--let`**: `mix.py` (sound-kit 8 sound cues from 6 scenes, 0 let through, no
+  stop; 18 pad windows; gain -0.90 dB to -16.0 LUFS, 4.3 LU, -2.8 dBTP), `sound-measure.py --out $S/l7-voices/sound-measure`
+  (19 voices and notes, max 0.93 cents; pad missing none; 0 lines over a sound; `review/sound-01/` as it was),
+  `captions.py` (142 captions, 20 sound; two warnings, new: "MERC: Yes." at 151.15 s for 0.78 s and "MERC: Right."
+  at 250.06 s for 0.73 s, under the 5/6 s floor), `chapters.py` (12); `assets/audio/cache` removed. Then `script-md.py`
+  ("Script (voiced)", 9:20).
+- **Checks.** `hyperframes@0.8.97 check`: 0 errors (lint 23 warnings, runtime 1: `L.mercGate s12-recap` at film
+  501.934, a pass on the old clock; contrast 68 of 68; layout 0). `clock-lint.py` silent. `merc-tags.py --check`:
+  56 tags, 0 stale, 52 problems (s02 to s13: no chunk holds the pass frames; s14: the passes miss the scene), the
+  hosts' passes being on the old clock. `board-clock.py` read-only: +11.50 s (+2.1 %); the hook (o2) ends at 0:47.4
+  against BRIEF § Hook's 0:42.5 to 0:45.2. `board-geom.py` and `board-sweep.py` 0 failures on the frozen board clock
+  (`board-cues.json` unchanged). The check left 28 media files (20.6 MB) in `.transcode-cache/`.
+- **Listening copies**: `renders/voices-final-listen.mp3` (the full mix) and `renders/voices-final-voice-only.mp3`
+  (the voice stem), libmp3lame 192 kbps, each raised 0.26 dB, the level the encoder takes off (measured on a test
+  encode: RMS -19.73 to -19.99 dB). Full: -16.0 LUFS, 4.3 LU, -2.8 dBTP, against the sound step's mix's -16.0, 4.5,
+  -1.8. Voice: -15.9 LUFS, 4.9 LU, -2.8 dBTP.
+- Regenerate, the next step: the hosts' passes on this clock (`merc-tags.py`'s 52 problems), then every render; the
+  storyboard's typed times map through `board-clock.py`.
+
 ## 2026-12-11 (Lesson 7, the sound step: brief `briefs/l7-sound.md`)
 
 Working notes: `review/sound-01/NOTES.md`; Lesson 6's versions of the six tools, as copied, and scratch work in
