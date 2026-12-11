@@ -1,35 +1,37 @@
-"""Build the soundtrack from cues.json: the narration, every sung example in the one "ooh" at its
-exact pitches (FACTS 81 and 82), the quiet open fifth on C only where FACTS 83 lets it sound, room
-tone under the whole film, one soft whoosh per act change, and Lesson 1's chimes.
+"""Build Lesson 7's soundtrack from cues.json: the narration; every sung example as FACTS 101 gives its voice
+(the app's "ooh", its "ng" and its lip trill, and the soft tone that is no voice) on the notes and paths of
+FACTS 102; the quiet open fifth on E only where FACTS 103 lets it sound; room tone under the whole film; one
+soft whoosh per act change; and Lesson 1's chimes.
 
-  python tools/mix.py            (a Python with numpy and soundfile)
+  python tools/mix.py               (a Python with numpy and soundfile; ffmpeg on the path)
+  python tools/mix.py --let climb   the same, letting through a sound whose picture differs from SOUNDS: the
+                                    sound still follows SOUNDS, the difference is printed and kept in the report
 
-Writes assets/audio/full.wav (everything), assets/audio/music-only.wav (the bed, the room tone and
-the stings: what the effects are measured against), assets/audio/stems/*.flac (voice, examples, fx,
-bed, stings, floor: lossless, so the long silences cost almost nothing) and
-assets/audio/mix-report.json (every level and time it chose). The stems carry the limiter's gain and
-the final gain, so they add up to full.wav (to the 24-bit step), and bed + stings + floor is
-music-only.wav. Reads cues.json, assets/voice/<line>.wav, tools/facts-check.py's SOUNDS (in code)
-and, through tools/sound-kit.mjs (run here first), the notes the scenes light for each sound:
-assets/audio/kit-sound.json.
+Writes assets/audio/full.wav (everything), assets/audio/music-only.wav (the bed, the room tone and the stings:
+what the effects are measured against), assets/audio/stems/*.flac (voice, examples, fx, bed, stings, floor:
+lossless) and assets/audio/mix-report.json (every level and time it chose, and each voice's synthesis). The
+stems carry the limiter's gain and the final gain, so they add up to full.wav (to the 24-bit step), and bed +
+stings + floor is music-only.wav. Reads cues.json, assets/voice/<line>.wav, tools/facts-check.py (SOUNDS and
+the page's constants, in code) and, through tools/sound-kit.mjs (run here first), what the scenes draw for
+each sound: assets/audio/kit-sound.json.
 
-Every time is a cue's, so a re-voice re-times the sound with the picture: no second is typed here
-but a sound's own shape (an attack, a release, a margin round a line, the whoosh's lead). The notes,
-their onsets and lengths are SOUNDS's, never typed; each sound's length must equal its cue's, and
-its notes and onsets must equal the ones its scene lights (kit-sound.json), or the run stops and
-names the difference with the scene's file and line (FACTS 82: sound and picture from the same
-numbers).
+Every time is a cue's, so a re-voice re-times the sound with the picture: no second is typed here but a
+sound's own shape (an attack, a release, a margin round a line, the whoosh's lead). The notes, paths, onsets
+and lengths are SOUNDS's, never typed; each sound's length must equal its cue's, and its notes or path must
+equal what its scene draws (kit-sound.json), or the run stops and names the difference with the scene's and
+the kit's files and lines.
 
-Everything is generated here: the "ooh" is the app's demo voice (kit/sound.ts: MERC_PARTIALS, its
-2,600 Hz lowpass, MERC_VIBRATO), the pad is Lesson 2's on C, the chimes Lesson 1's, the voice lines
-local Kokoro until the owner's ElevenLabs takes are imported. No downloaded music or sound.
+Everything is generated here: the voices are the page's (kit/sound.ts, kit/timbre.ts, read by facts-check.py:
+the partials, the lowpasses at Q 0.5, the vibrato, the trill's wobble and its breath from the page's own seed),
+the pad is Lesson 2's on E, the chimes Lesson 1's, the voice lines local Kokoro until the owner's ElevenLabs
+takes are imported. No downloaded music or sound.
 
-Lesson 6 (tools/CHANGES.md, the sound step): rewritten from Lesson 5's. Gone: its contours, starts,
-gauge, tease, ticks, Merc's two landings in `break` (this film's STORYBOARD gives no beat a sound of
-its own) and the Echo samples. New: SOUNDS from facts-check.py, the check against the scenes, the
-bed's silent pauses, the chimes' ring against the pad's next swell, and FLAC stems.
+Lesson 7 (tools/CHANGES.md, the sound step): rewritten from Lesson 6's. Gone: its steady-note "ooh", its duet
+and count-ins (LEAD-ANSWERS 145's -3 dB), the pad on C and its lists. New: a voice on a path (the vibrato
+swinging round it), the "ng" and lip-trill timbres and the soft tone, SOUNDS in its Lesson 7 shape, paths
+checked against the scenes as functions of time, the pad on E with FACTS 103's lists, and `--let`.
 """
-import importlib.util, json, os, subprocess
+import importlib.util, json, os, subprocess, sys
 import numpy as np
 import soundfile as sf
 
@@ -40,21 +42,15 @@ CACHE = os.path.join(ROOT, 'assets/audio/cache')
 
 
 def facts():
-    """tools/facts-check.py, as a module: SOUNDS (FACTS 82's table as data), length(), hz()."""
+    """tools/facts-check.py, as a module: SOUNDS (FACTS 102's table as data), length(), the page's constants."""
     spec = importlib.util.spec_from_file_location('facts_check', os.path.join(HERE, 'facts-check.py'))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
 
 
-def hz(name):
-    names = {'C': -9, 'D': -7, 'E': -5, 'F': -4, 'G': -2, 'A': 0, 'B': 2}
-    n = names[name[0]]
-    rest = name[1:]
-    if rest.startswith('#'):
-        n += 1
-        rest = rest[1:]
-    return 440.0 * 2 ** ((n + 12 * (int(rest) - 4)) / 12)
+def hz(midi):
+    return 440.0 * 2 ** ((np.asarray(midi, dtype=np.float64) - 69) / 12)
 
 
 def load(path):
@@ -83,55 +79,193 @@ def place(buf, x, t, gain=1.0):
     buf[i:j] += gain * x[: j - i]
 
 
-# ---------------------------------------------------------------- the "ooh" (FACTS 81)
-OOH_PARTIALS = (1, 0.62, 0.38, 0.24, 0.14, 0.08, 0.045, 0.025)   # kit/sound.ts MERC_PARTIALS
-OOH_LOWPASS = 2600.0          # its lowpass (a biquad at Q 0.5: 1 / (1 + (f / 2600)^2) on each partial)
-VIB_RATE, VIB_CENTS, VIB_GROW = 5.5, 14.0, 0.35                   # MERC_VIBRATO, from 0 at the note's start
-ATTACK, RELEASE = 0.09, 0.18  # the films' "ooh" (Lesson 4 film FACTS 67): its release inside its own length
-MERC, TAVI = 0.32, 0.28       # the "ooh" levels: Lesson 2's slides, Tavi a little under
 
 
-def ooh(midi, dur, amp):
-    """One sung note, its own voice: the partials through the lowpass on the note's frequency, the
-    vibrato grown in from its start (phase 0 there, as the page's LFO), a linear attack and a release
-    that closes on its last sample, so a repeated note is heard as two and no tail runs on."""
-    base = 440.0 * 2 ** ((midi - 69) / 12)
-    n = int(round(dur * SR))
+# ---------------------------------------------------------------- the voices (FACTS 101)
+# Every number of the timbres is the page's, read from facts-check.py (which checks it against kit/sound.ts and
+# kit/timbre.ts): MERC_PARTIALS, OOH_LOWPASS, MERC_VIBRATO, NG_LOWPASS_HZ, TRILL_HZ, TRILL_DEPTH, AIR_HZ, AIR_Q,
+# AIR_LEVEL, SOFT_PARTIALS, SOFT_LOWPASS, MERC_GAIN, NOTE_GAIN. Only the envelope is the films' own:
+ATTACK = {'merc': 0.09, 'soft': 0.035}   # the page's attacks (kit/sound.ts build: merc 0.09, soft 0.035), linear here
+RELEASE = 0.18                           # the films' "ooh" (Lesson 4 film FACTS 67): the release closes on the sound's
+                                         # last sample, so no tail runs past its cue (the page's 0.34 rings after it)
+AIR_SEED = 0x7a11                        # kit/timbre.ts airBuffer: one second of white noise from mulberry32(0x7a11)
+
+
+def mulberry32(seed, n):
+    """kit/dom.ts mulberry32, sample for sample: n uniforms in [0, 1)."""
+    a, out = seed & 0xffffffff, np.empty(n)
+    imul = lambda x, y: (x * y) & 0xffffffff
+    for i in range(n):
+        a = (a + 0x6D2B79F5) & 0xffffffff
+        t = imul(a ^ (a >> 15), a | 1)
+        t ^= (t + imul(t ^ (t >> 7), t | 61)) & 0xffffffff
+        out[i] = ((t ^ (t >> 14)) & 0xffffffff) / 4294967296
+    return out
+
+
+def rbj(kind, f, f0, q):
+    """An RBJ cookbook biquad's complex response at the frequencies f, as the Web Audio BiquadFilterNode makes it."""
+    w0 = 2 * np.pi * f0 / SR
+    al, cw = np.sin(w0) / (2 * q), np.cos(w0)
+    if kind == 'lowpass':
+        b = ((1 - cw) / 2, 1 - cw, (1 - cw) / 2)
+    else:                                   # 'bandpass': constant 0 dB peak gain
+        b = (al, 0.0, -al)
+    a = (1 + al, -2 * cw, 1 - al)
+    z = np.exp(-1j * 2 * np.pi * np.asarray(f, dtype=np.float64) / SR)
+    return (b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z)
+
+
+_AIR = {}
+
+
+def breath(n, F):
+    """The trill's breath: the page's one-second loop of white noise (mulberry32 from AIR_SEED, -1 to 1) through
+    its bandpass (AIR_HZ, AIR_Q). The loop is filtered circularly, which is the looped source's steady state; it
+    starts from the buffer's first sample at the voice's start (breath.start(at))."""
+    if 'loop' not in _AIR:
+        x = mulberry32(AIR_SEED, SR) * 2 - 1
+        X = np.fft.rfft(x)
+        _AIR['loop'] = np.fft.irfft(X * rbj('bandpass', np.fft.rfftfreq(SR, 1 / SR), F.AIR_HZ, F.AIR_Q), SR)
+    return np.resize(_AIR['loop'], n)
+
+
+def sing(F, timbre, midi, amp, vibrato=True):
+    """One voice, its own: `midi` is its pitch at every sample (a path is linear in semitones between its points,
+    so exponential in hertz: kit/sound.ts contourVoice). The page's oscillator plays a normalised periodic wave
+    (its partials, peak 1), the vibrato on its detune grown in from 0 at the voice's start (phase 0 there, as the
+    page's LFO), through a lowpass at Q 0.5. A Q 0.5 lowpass's magnitude is 1 / (1 + (f / fc)^2) (its two poles
+    meet), so each partial takes that gain at its own instantaneous frequency, and the lowpass follows the glide.
+    "ng" is the same at NG_LOWPASS_HZ; the trill wobbles the filtered tone and its breath together. Then the
+    envelope: a linear attack, a release that closes on the last sample."""
+    n = len(midi)
     t = np.arange(n) / SR
-    cents = VIB_CENTS * np.minimum(1.0, t / VIB_GROW) * np.sin(2 * np.pi * VIB_RATE * t)
-    fi = base * 2 ** (cents / 1200)
-    phase = 2 * np.pi * (np.cumsum(fi) - fi) / SR
-    parts = [(k, p / (1 + (base * k / OOH_LOWPASS) ** 2)) for k, p in enumerate(OOH_PARTIALS, start=1) if base * k < SR / 2]
-    theta = np.linspace(0, 2 * np.pi, 4096, endpoint=False)
-    peak = np.abs(sum(a * np.sin(k * theta) for k, a in parts)).max()   # one cycle's peak: every note at the same level
-    x = sum(a * np.sin(k * phase) for k, a in parts) / peak
-    e = np.minimum(1.0, t / ATTACK) * np.clip((dur - t) / RELEASE, 0, 1)
+    kind = 'soft' if timbre == 'soft' else 'merc'
+    parts = F.SOFT_PARTIALS if kind == 'soft' else F.MERC_PARTIALS
+    fc = F.SOFT_LOWPASS if kind == 'soft' else (F.NG_LOWPASS_HZ if timbre == 'ng' else F.OOH_LOWPASS)
+    cents = np.zeros(n)
+    if vibrato and kind == 'merc':
+        v = F.MERC_VIBRATO
+        cents = v['extent'] * np.minimum(1.0, t / v['growIn']) * np.sin(2 * np.pi * v['rate'] * t)
+    f = hz(midi) * 2 ** (cents / 1200)
+    phase = 2 * np.pi * (np.cumsum(f) - f) / SR
+    theta = np.linspace(0, 2 * np.pi, 8192, endpoint=False)
+    peak = np.abs(sum(a * np.sin(k * theta) for k, a in enumerate(parts, start=1))).max()   # the periodic wave's normalisation
+    x = np.zeros(n)
+    for k, a in enumerate(parts, start=1):
+        fk = k * f
+        x += np.where(fk < SR / 2, a / (1 + (fk / fc) ** 2), 0.0) * np.sin(k * phase)
+    x /= peak
+    if timbre == 'trill':
+        wob = (1 - F.TRILL_DEPTH / 2) + (F.TRILL_DEPTH / 2) * np.sin(2 * np.pi * F.TRILL_HZ * t)
+        x = (x + F.AIR_LEVEL * breath(n, F)) * wob
+    e = np.minimum(1.0, t / ATTACK[kind]) * np.clip((n / SR - t) / RELEASE, 0, 1)
     return (amp * x * e).astype(np.float32)
 
 
+def curve(path, n):
+    """A path's pitch at each of n samples: straight in semitones between its [seconds, MIDI] points."""
+    p = np.asarray(path, dtype=np.float64)
+    return np.interp(np.arange(n) / SR, p[:, 0], p[:, 1])
+
+
+def sound_for(F, name):
+    """A sound as SOUNDS holds it, rendered: each voice of each sound on its own (a note its own voice, a path one
+    voice), at the page's level (MERC_GAIN or NOTE_GAIN times the voice's level against the "ooh"). Returns the
+    sound's samples, its length, and what each voice is."""
+    total = int(round(F.length(name) * SR))
+    out, made = np.zeros(total, dtype=np.float32), []
+    for v in F.SOUNDS[name]:
+        amp = F.MERC_GAIN * v['level']
+        if v['path']:
+            n = int(round(v['path'][-1][0] * SR))
+            out[:n] += sing(F, v['timbre'], curve(v['path'], n), amp)
+            made.append({'host': v['host'], 'timbre': v['timbre'], 'level': round(v['level'], 4), 'path': v['path']})
+        else:
+            for m, at, d in v['notes']:
+                i, n = int(round(at * SR)), int(round(d * SR))
+                out[i:i + n] += sing(F, v['timbre'], np.full(n, float(m)), amp)
+            made.append({'host': v['host'], 'timbre': v['timbre'], 'level': round(v['level'], 4), 'notes': v['notes']})
+    return out, made
+
+
+# ---------------------------------------------------------------- the sound against its picture (FACTS 102)
+def picture_midi(K, F, cue, voice):
+    """What a scene draws, in MIDI: the column's line n on the page's columnOf (n 0 is COLUMN's low end), the
+    guide's line j with Merc's hill on the first note of the sound sung on it at `model-merc` (the guide names no
+    note: its intervals are what is checked), the bands' own MIDI."""
+    unit = voice['unit']
+    if unit == 'column':
+        return lambda r: F.COLUMN[0] + r
+    if unit == 'guide':
+        anchor = K['sounds']['model-merc']
+        base = F.SOUNDS[anchor['sound']][0]['path'][0][1] - anchor['voices'][0]['path'][0][1]
+        return lambda r: base + r
+    return lambda r: r
+
+
+def as_fn(path):
+    p = np.asarray(path, dtype=np.float64)
+    return lambda t: np.interp(t, p[:, 0], p[:, 1])
+
+
 def check_sound(cue, c, F, K):
-    """The sound's notes: SOUNDS's, as long as the cue, and the very notes its scene lights."""
+    """The sound's notes or path: SOUNDS's, as long as the cue, and the very ones its scene draws. Returns a list
+    of differences, each naming the scene's and the kit's lines; empty when they agree."""
     name = c['sound']
     if name not in F.SOUNDS:
         raise SystemExit(f'mix.py: {cue} plays `{name}`, which tools/facts-check.py SOUNDS does not hold')
     if abs(F.length(name) - c['dur']) > 1e-6:
         raise SystemExit(f'mix.py: {cue} ({name}) is {F.length(name):.3f} s by SOUNDS and {c["dur"]:.3f} s on the cue sheet')
-    want = sorted((round(at, 6), v, m, round(at + d, 6)) for v, m, at, d in F.SOUNDS[name])
     if cue not in K['sounds']:
         raise SystemExit(f'mix.py: tools/sound-kit.mjs read no picture for {cue}')
     pic = K['sounds'][cue]
-    got = sorted((n['on'], n['voice'], n['midi'], n['off'], n['part']) for n in pic['notes'])
+    want = F.SOUNDS[name]
     bad = []
-    if len(got) != len(want):
-        bad.append(f'{len(got)} notes drawn, {len(want)} in SOUNDS')
-    for i, (w, g) in enumerate(zip(want, got)):
-        if abs(w[0] - g[0]) > 1e-6 or w[1] != g[1] or w[2] != g[2] or abs(w[3] - g[3]) > 1e-6:
-            where = pic['parts'][g[4]]['where']
-            bad.append(f'note {i + 1}: SOUNDS {w[1]} MIDI {w[2]} at {w[0]} to {w[3]}; the picture {g[1]} MIDI {g[2]} at {g[0]} to {g[3]} '
-                       f'(onsets: {", ".join(where["on"])}; notes: {", ".join(where["rows"])})')
-    if bad:
-        raise SystemExit(f'mix.py: {cue} ({name}): sound and picture differ: ' + '; '.join(bad))
-    return F.SOUNDS[name]
+    if len(pic['voices']) != len(want):
+        return [f'{len(pic["voices"])} voices drawn, {len(want)} in SOUNDS']
+    for k, (w, g) in enumerate(zip(want, pic['voices'])):
+        where = ', '.join(g['where'])
+        mid = picture_midi(K, F, cue, g)
+        if w['host'] != g['voice']:
+            bad.append(f'voice {k + 1}: SOUNDS sings it as {w["host"]}, the picture as {g["voice"]} ({where})')
+        if w['notes']:
+            if 'notes' not in g:
+                bad.append(f'voice {k + 1}: SOUNDS has notes, the picture a path ({where})')
+                continue
+            got = [(mid(n['row']), n['on'], n['off']) for n in g['notes']]
+            if len(got) != len(w['notes']):
+                bad.append(f'voice {k + 1}: {len(got)} notes drawn, {len(w["notes"])} in SOUNDS ({where})')
+            for i, ((m, at, d), (gm, gon, goff)) in enumerate(zip(w['notes'], got)):
+                if abs(m - gm) > 1e-6 or abs(at - gon) > 1e-6 or abs(at + d - goff) > 1e-6:
+                    bad.append(f'note {i + 1}: SOUNDS MIDI {m} at {at} to {round(at + d, 6)}; the picture MIDI {gm:g} at {gon} to {goff} ({where})')
+        else:
+            if 'path' not in g:
+                bad.append(f'voice {k + 1}: SOUNDS has a path, the picture notes ({where})')
+                continue
+            gp = [[t, mid(r)] for t, r in g['path']]
+            end_w, end_g = w['path'][-1][0], gp[-1][0]
+            if abs(end_w - end_g) > 1e-6:
+                bad.append(f'voice {k + 1}: SOUNDS\'s path ends at {end_w} s, the picture\'s at {end_g} s ({where})')
+            ts = np.arange(0, max(end_w, end_g) + 1e-9, 0.001)
+            d = as_fn(gp)(ts) - as_fn(w['path'])(ts)
+            off = np.abs(d) > 1e-3
+            if off.any():
+                # the spans where they differ, each with the two pitches at its middle
+                idx = np.flatnonzero(off)
+                cuts = np.flatnonzero(np.diff(idx) > 1)
+                spans = [(idx[a], idx[b]) for a, b in zip(np.r_[0, cuts + 1], np.r_[cuts, len(idx) - 1])]
+                desc = []
+                for a, b in spans[:4]:
+                    mtime = ts[(a + b) // 2]
+                    desc.append(f'{ts[a]:.3f} to {ts[b]:.3f} s (at {mtime:.3f}: SOUNDS MIDI {as_fn(w["path"])(mtime):.2f}, the picture {as_fn(gp)(mtime):.2f})')
+                # and the first point where the two paths part
+                first = next((i for i, (a, b) in enumerate(zip(w['path'], gp)) if abs(a[0] - b[0]) > 1e-6 or abs(a[1] - b[1]) > 1e-6), None)
+                fp = '' if first is None else (f'; the first point that differs is point {first + 1}: SOUNDS MIDI {w["path"][first][1]:g} at '
+                                               f'{w["path"][first][0]} s, the picture MIDI {gp[first][1]:g} at {gp[first][0]} s')
+                bad.append(f'voice {k + 1}: the path differs over {len(spans)} span(s), {off.sum() / 1000:.3f} s in all, at most '
+                           f'{np.abs(d).max():.2f} semitones: ' + '; '.join(desc) + (' ...' if len(spans) > 4 else '') + fp + f' ({where})')
+    return bad
 
 
 # ---------------------------------------------------------------- effects, stings, bed, room tone
@@ -165,8 +299,8 @@ def chime(freqs, dur, amp=0.32, stagger=0.06):
 
 
 def pad(t, freqs, amp=0.07):
-    """A quiet open-fifth pad (FACTS 83): slow detuned sines, breathing. Lesson 2's pad; Lesson 4's was
-    on D, Lesson 5's on A. `t` is an array of seconds: the pad's own time, whose zero is where its three
+    """A quiet open-fifth pad (FACTS 103): slow detuned sines, breathing. Lesson 2's pad; Lesson 4's was
+    on D, Lesson 5's on A, Lesson 6's on C, this film's on E. `t` is an array of seconds: the pad's own time, whose zero is where its three
     detuned sines of each note meet (its swell's top; they part and meet again every 1.5 s or so)."""
     n = len(t)
     x = np.zeros(n)
@@ -191,31 +325,31 @@ def room_tone(n, seed=29, lo=150.0, hi=3000.0):
     return x.astype(np.float32)
 
 
-# The bed (FACTS 83): the open fifth on C, C3 G3 C4, only in the eight act transitions and under the
-# five pauses where nothing is judged by ear. Silent under every line and sound, and in the twelve
-# pauses that keep only the room tone (the nine holds where the viewer judges, `lift`, and both turns).
-PAD_NOTES = ('C3', 'G3', 'C4')
+
+
+# The bed (FACTS 103): the open fifth on E, the film's home note (E3, B3 7 semitones over it, E4 5 over that),
+# only in the eight act transitions and under the eleven pauses where nothing is judged by ear and nobody sings.
+# Silent under every line and sound, and in the five pauses that keep only the room tone.
+PAD_FROM = lambda F: (F.DO, F.DO + 7, F.DO + 12)      # E3 B3 E4: DO is E3, where Merc sings (twinkleDo)
 ACT_MARKS = ('act1', 'act2', 'act3', 'act4', 'act5', 'sing', 'recap', 'next')
-BED_PAUSES = ('hook', 'q0', 'q1', 'break', 'card')
-SILENT = ('predict', 'q-jumps', 'q-slide', 'predict2', 'q-auld', 'rest', 'feel', 'q2', 'q3', 'lift', 'turn-d', 'turn-f')
+BED_PAUSES = ('predict', 'hook', 'q0', 'q-trill', 'predict2', 'predict3', 'q1', 'q2', 'q3', 'break', 'card')
+SILENT = ('breathe', 'turn', 'feel', 'rest', 'notice')
+TURNS = ('turn',)             # the viewer's turn: no line may overlap it (BRIEF § Audio)
 LINE_MARGIN, SOUND_MARGIN = (0.35, 0.25), (0.6, 0.5)   # seconds of no pad after and before a line; a sound
 SILENT_MARGIN = (0.2, 0.2)    # after and before a room-tone pause: the swell's half (0.175 s) and 25 ms to spare
 BED_FADE = 0.35               # the pad's swell: a raised cosine across each edge
 WHOOSH = 0.7                  # seconds; it peaks 0.39 s in, 0.09 s after the cut
 WHOOSH_LEAD = 0.45            # it leads the mark, as the cut does by 0.15 (gen-root.py)
 RING_FLOOR = -60.0            # dB under a chime's peak: where its ring has ended
-# LEAD-ANSWERS 145 (item 1): the duet and its count-ins 3 dB under the solos, set as they are placed, before the stem's
-# balance, so the guide never jumps over the speech straight after "Sing at about speaking volume"
-DUET, DUET_DB = ('sing-d', 'count-d', 'sing-f', 'count-f'), -3.0
-# LEAD-ANSWERS 145 (item 4): the whooshes 6 dB under the series' level (the fx stem's target), with a -6 dB high shelf
-# at 2 kHz (an RBJ biquad, slope 1: -3 dB at 2 kHz, the full -6 dB from about 5 kHz), set after the balance
+# Lesson 6's LEAD-ANSWERS 145 (item 4), kept as the series' level: the whooshes 6 dB under the fx stem's target, with a
+# -6 dB high shelf at 2 kHz (an RBJ biquad, slope 1: -3 dB at 2 kHz, the full -6 dB from about 5 kHz), after the balance
 FX_DB, FX_SHELF_DB, FX_SHELF_HZ = -6.0, -6.0, 2000.0
 
 
 def bed_windows(C):
-    """Where the pad sounds: each gap between two lines, sounds, stings or room-tone pauses that holds
-    an act mark or a dressed pause, less the margins. The pad runs up to a sting's start (the chime's
-    first note) and never under a line, a sound or a room-tone pause."""
+    """Where the pad sounds: each gap between two lines, sounds, stings or room-tone pauses that holds an act mark
+    or a dressed pause, less the margins. The pad runs up to a sting's start (the chime's first note) and never
+    under a line, a sound or a room-tone pause."""
     solid = sorted((c['start'], c['end'], k, 'silent' if k in SILENT else c['type']) for k, c in C.items()
                    if c['type'] in ('line', 'sound', 'sting') or k in SILENT)
     margin = {'line': LINE_MARGIN, 'sound': SOUND_MARGIN, 'silent': SILENT_MARGIN, 'sting': (0.0, 0.0)}
@@ -306,28 +440,33 @@ def limiter_report(g, ceiling_db, release):
             'seconds_over_3db': round(float((g < 10 ** (-3 / 20)).sum()) / SR, 3), 'at': round(float(np.argmin(g)) / SR, 3)}
 
 
+
+
 def overlaps(C):
-    """No line over a sound or a turn (BRIEF § Audio): every line whose span meets one, on the cue sheet."""
+    """No line over a sound or the viewer's turn (BRIEF § Audio): every line whose span meets one, on the cue sheet;
+    and the nearest line each side of each."""
     lines = [(k, c) for k, c in C.items() if c['type'] == 'line']
-    held = [(k, c) for k, c in C.items() if c['type'] == 'sound' or k in ('turn-d', 'turn-f')]
+    held = [(k, c) for k, c in C.items() if c['type'] == 'sound' or k in TURNS]
     out = []
     for k, c in held:
         for lk, lc in lines:
             if lc['start'] < c['end'] - 1e-6 and lc['end'] > c['start'] + 1e-6:
                 out.append({'line': lk, 'line_span': [lc['start'], lc['end']], 'sound': k, 'sound_span': [c['start'], c['end']],
                             'overlap': round(min(lc['end'], c['end']) - max(lc['start'], c['start']), 3)})
-    # the nearest line each side of every sound: a tune plays only once its line has landed
     near = {}
     for k, c in held:
-        before = max((lc['end'] for _, lc in lines if lc['end'] <= c['start'] + 1e-6), default=None)
-        after = min((lc['start'] for _, lc in lines if lc['start'] >= c['end'] - 1e-6), default=None)
-        near[k] = {'after_line': None if before is None else round(c['start'] - before, 3),
-                   'before_line': None if after is None else round(after - c['end'], 3)}
+        before = max(((lc['end'], lk) for lk, lc in lines if lc['end'] <= c['start'] + 1e-6), default=None)
+        after = min(((lc['start'], lk) for lk, lc in lines if lc['start'] >= c['end'] - 1e-6), default=None)
+        near[k] = {'after_line': None if before is None else [before[1], round(c['start'] - before[0], 3)],
+                   'before_line': None if after is None else [after[1], round(after[0] - c['end'], 3)]}
     return out, near
 
 
 def main():
-    subprocess.run(['node', os.path.join(HERE, 'sound-kit.mjs')], check=True)   # the picture's notes, fresh
+    let = set()
+    if '--let' in sys.argv:
+        let = set(sys.argv[sys.argv.index('--let') + 1].split(','))
+    subprocess.run(['node', os.path.join(HERE, 'sound-kit.mjs')], check=True)   # the picture's notes and paths, fresh
     K = json.load(open(os.path.join(ROOT, 'assets/audio/kit-sound.json')))
     F = facts()
     cues = json.load(open(os.path.join(ROOT, 'cues.json')))
@@ -339,27 +478,45 @@ def main():
         raise SystemExit(f'mix.py: the act marks are {marks}, not {sorted(ACT_MARKS)}')
     pauses = {k for k, c in C.items() if c['type'] == 'pause'}
     if pauses != set(BED_PAUSES) | set(SILENT):
-        raise SystemExit('mix.py: the pauses are not FACTS 83\'s: ' + ', '.join(
+        raise SystemExit('mix.py: the pauses are not FACTS 103\'s: ' + ', '.join(
             [f'{k} is in neither list' for k in sorted(pauses - set(BED_PAUSES) - set(SILENT))] +
             [f'{k} is not on the cue sheet' for k in sorted(set(BED_PAUSES) | set(SILENT) - pauses)]))
+    if K['trill']['rate'] != F.TRILL_HZ:
+        raise SystemExit(f'mix.py: the trill\'s dashes run at {K["trill"]["rate"]} a second ({K["trill"]["where"]}), its buzz at {F.TRILL_HZ}')
     n = int(np.ceil(total * SR))
     stems = {k: np.zeros(n, dtype=np.float32) for k in ('voice', 'examples', 'fx', 'bed', 'stings', 'floor')}
-    report = {'total': total, 'sounds': {}, 'whooshes': {}, 'stings': {}}
+    report = {'total': total, 'sounds': {}, 'differences': {}, 'whooshes': {}, 'stings': {}}
     lines = sorted((c['start'], k) for k, c in C.items() if c['type'] == 'line')
     rings = {}
+    made = {}
+
+    # every sound first: a difference between a sound and its picture stops the run before anything is written
+    for k, c in sorted(C.items(), key=lambda kv: kv[1]['start']):
+        if c['type'] == 'sound':
+            bad = check_sound(k, c, F, K)
+            if bad and k not in let:
+                raise SystemExit(f'mix.py: {k} ({c["sound"]}): sound and picture differ: ' + '; '.join(bad) +
+                                 f'\n  (the sound follows SOUNDS; fix the picture, or run with --let {k} to mix it and keep the difference in the report)')
+            if bad:
+                print(f'  LET THROUGH, {k} ({c["sound"]}): sound and picture differ: ' + '; '.join(bad))
+                report['differences'][k] = bad
+    for k in sorted(let - set(report['differences'])):
+        print(f'  --let {k}: no difference to let through')
 
     for k, c in sorted(C.items(), key=lambda kv: kv[1]['start']):
         if c['type'] == 'line':
             place(stems['voice'], load(os.path.join(ROOT, 'assets/voice', k + '.wav')), c['start'], 0.9)
         elif c['type'] == 'sound':
-            notes = check_sound(k, c, F, K)
-            for v, m, at, d in notes:
-                place(stems['examples'], ooh(m, d, MERC if v == 'merc' else TAVI), c['start'] + at, 10 ** (DUET_DB / 20) if k in DUET else 1.0)
-            report['sounds'][k] = {'sound': c['sound'], 'start': c['start'], 'end': c['end'], 'notes': len(notes), 'picture': 'same notes and onsets',
-                                   'gain_db': DUET_DB if k in DUET else 0.0}
+            if c['sound'] not in made:
+                made[c['sound']] = sound_for(F, c['sound'])
+            x, voices = made[c['sound']]
+            place(stems['examples'], x, c['start'])
+            report['sounds'][k] = {'sound': c['sound'], 'start': c['start'], 'end': c['end'], 'voices': voices,
+                                   'picture': 'differs: see differences' if k in report['differences'] else 'same notes, paths and onsets',
+                                   'scene': K['sounds'][k]['scene']}
         elif c['type'] == 'sting':
-            # Lesson 1's chimes, an A major chord (the series' sound, never moved to the pad's C); the
-            # title's five on the times s02 hops its notes in (L.TITLE.CHIME)
+            # Lesson 1's chimes, an A major chord (the series' sound, never moved to the pad's E); the title's five on
+            # the times s02 hops its notes in (L.TITLE.CHIME)
             if k == 'title':
                 at, gap = K['title']['chime'][0], K['title']['chime'][1] - K['title']['chime'][0]
                 x, notes = chime([220.0, 329.63, 440.0, 554.37, 659.25], 3.0, amp=0.42, stagger=gap), 'A3 E4 A4 C#5 E5'
@@ -380,9 +537,9 @@ def main():
             place(stems['fx'], w, at)
             report['whooshes'][k] = {'from': round(at, 3), 'to': round(at + WHOOSH, 3), 'mark': c['start'], 'next_line': round(nxt, 3)}
 
-    # The bed: quiet, only in its windows (FACTS 83), swelling in and out over BED_FADE so it never
-    # clicks; silent to the sample under every line, sound and room-tone pause. Each window holds the
-    # same pad on its own time, zero at the window's middle, where the pad's swell tops.
+    # The bed: quiet, only in its windows (FACTS 103), swelling in and out over BED_FADE so it never clicks; silent to
+    # the sample under every line, sound and room-tone pause. Each window holds the same pad on its own time, zero at
+    # the window's middle, where the pad's swell tops.
     wins = bed_windows(C)
     # A chime that is still ringing when the pad's next swell would begin: that swell waits for the ring
     for k, end in rings.items():
@@ -400,25 +557,26 @@ def main():
             report['stings'][k]['next_swell'] = None
             report['stings'][k]['overlap'] = 0.0
     edge = lambda u: np.clip(u, 0, 1) - np.sin(2 * np.pi * np.clip(u, 0, 1)) / (2 * np.pi)   # a Hann kernel's running sum
+    pad_notes = PAD_FROM(F)
     for w in wins:
         i0, i1 = max(0, int((w['from'] - BED_FADE) * SR)), min(n, int((w['to'] + BED_FADE) * SR))
         t = np.arange(i0, i1) / SR
         gate = edge((t - w['from']) / BED_FADE + 0.5) - edge((t - w['to']) / BED_FADE + 0.5)
-        stems['bed'][i0:i1] = pad(t - (w['from'] + w['to']) / 2, freqs=tuple(hz(p) for p in PAD_NOTES)) * gate
+        stems['bed'][i0:i1] = pad(t - (w['from'] + w['to']) / 2, freqs=tuple(float(hz(m)) for m in pad_notes)) * gate
         w['sounds'] = [round(w['from'] - BED_FADE / 2, 3), round(w['to'] + BED_FADE / 2, 3)]
         w['full'] = [round(w['from'] + BED_FADE / 2, 3), round(w['to'] - BED_FADE / 2, 3)]
     report['bed'] = wins
-    report['pad'] = {'notes': PAD_NOTES, 'hz': [round(hz(p), 2) for p in PAD_NOTES], 'acts': ACT_MARKS, 'pauses': BED_PAUSES, 'silent': SILENT}
+    report['pad'] = {'notes': [F.name(m) for m in pad_notes], 'midi': list(pad_notes), 'hz': [round(float(hz(m)), 2) for m in pad_notes],
+                     'acts': ACT_MARKS, 'pauses': BED_PAUSES, 'silent': SILENT}
     # Under it all, the room tone: in from the first 50 ms, out over the last 0.5 s
     tt = np.arange(n) / SR
     stems['floor'] = room_tone(n) * (np.minimum(1, tt / 0.05) * np.minimum(1, (n / SR - tt) / 0.5)).astype(np.float32)
     del tt
 
-    # Balance by loudness, with the voice as the reference (Lessons 4 and 5's targets, unchanged): the
-    # examples a little under the speech, stings and whooshes well under, the bed far under (16 LU
-    # below the voice: present in the gaps, never competing), the room tone 37 LU under the voice.
-    # Measured per stem (EBU R128, gated), then scaled.
-    # examples at -19.0, not Lesson 5's -21.0: this lesson is heard (LEAD-ANSWERS 141, item 7)
+    # Balance by loudness, with the voice as the reference: Lesson 6's targets, unchanged, so the series plays as one
+    # (the examples a little under the speech, stings and whooshes well under, the bed 16 LU under the voice, the room
+    # tone 37 LU under it). Measured per stem (EBU R128, gated), then scaled. Examples at -19.0 (Lesson 6's, not Lesson
+    # 5's -21.0): this lesson is heard too.
     TARGET = {'voice': -18.0, 'examples': -19.0, 'stings': -26.0, 'fx': -30.0, 'bed': -34.0, 'floor': -55.0}
     report['balance'] = {}
     for name, x in stems.items():
@@ -429,7 +587,7 @@ def main():
         stems[name] = (x * g).astype(np.float32)
         report['balance'][name] = {'measured': I, 'target': TARGET[name], 'gain_db': round(20 * np.log10(g), 2)}
         print(f'  {name:9s} {I:6.1f} LUFS -> {TARGET[name]:6.1f}  ({20 * np.log10(g):+.1f} dB)')
-    # the whooshes under the series' level, and their top end shelved (LEAD-ANSWERS 145, item 4)
+    # the whooshes under the series' level, and their top end shelved (Lesson 6's LEAD-ANSWERS 145, item 4)
     stems['fx'] = fx_trim(stems['fx'], [(w['from'], w['to']) for w in report['whooshes'].values()])
     fr = (500, 1000, 2000, 4000, 8000)
     report['fx_trim'] = {'gain_db': FX_DB, 'shelf': {'gain_db': FX_SHELF_DB, 'hz': FX_SHELF_HZ, 'slope': 1},
@@ -437,23 +595,21 @@ def main():
                          'lufs_after': lufs(stems['fx'])}
     print(f"  fx trim {FX_DB:+.1f} dB, shelf {FX_SHELF_DB:+.1f} dB at {FX_SHELF_HZ:.0f} Hz: {report['fx_trim']['response_db']} -> {report['fx_trim']['lufs_after']:.1f} LUFS")
 
-    # The voice's own peaks first (Lesson 6): this film's scratch takes peak 4 dB higher than Lesson 5's
-    # for the same loudness (a median crest of 19.4 dB against 15.6), so on the bus the limiter took up
-    # to 6.8 dB on the voice's peaks and ducked the room tone and the examples' tails with them. On the
-    # voice alone it touches nothing else; with the owner's takes it acts only as their peaks need.
+    # The voice's own peaks first (Lesson 6): the scratch takes peak high for their loudness, so on the bus a limiter
+    # would duck the room tone and the examples' tails with them. On the voice alone it touches nothing else; with the
+    # owner's takes it acts only as their peaks need.
     gv = limiter(stems['voice'], VOICE_CEIL, VOICE_RELEASE)
     report['voice_limiter'] = limiter_report(gv, VOICE_CEIL, VOICE_RELEASE)
     stems['voice'] = (stems['voice'] * gv).astype(np.float32)
     del gv
     full = sum(stems.values())
-    # then the bus: a soft peak limiter (2 ms attack, 120 ms release, 5 ms look-ahead) so the loudness
-    # target is not held hostage by a few example transients
+    # then the bus: a soft peak limiter (instant attack, 120 ms release, 5 ms look-ahead)
     g = limiter(full, -2.0, 0.12)
     report['limiter'] = limiter_report(g, -2.0, 0.12)
     full = (full * g).astype(np.float32)
 
-    # One loudness gain for everything, measured on the full mix: Lesson 5's final level (-16.0 LUFS),
-    # so the series plays at one level, or as near as a true peak of -1.2 dBTP allows.
+    # One loudness gain for everything, measured on the full mix: Lesson 6's final level (-16.0 LUFS), so the series
+    # plays at one level, or as near as a true peak of -1.2 dBTP allows.
     I, LRA, TP = lufs(full, peak=True)
     target = -16.0
     g_db = min(target - I, -1.2 - TP)
@@ -486,9 +642,9 @@ def main():
         print(f"  line over a sound: {o['line']} ({o['line_span'][0]}-{o['line_span'][1]}) over {o['sound']} ({o['sound_span'][0]}-{o['sound_span'][1]}), {o['overlap']} s")
     for k, s in report['stings'].items():
         print(f"  {k} chime rings to {s['ring_end']} s; the pad's next swell {s['next_swell']}; overlap {s['overlap']} s")
-    print(f'mix: {total:.2f}s, {len(report["sounds"])} sounds as their scenes light them, {len(wins)} pad windows; integrated {I:.1f} LUFS, '
-          f'range {LRA:.1f} LU, true peak {TP:.1f} dBTP before; gain {g_db:+.2f} dB -> {I + g_db:.1f} LUFS, {TP + g_db:.1f} dBTP '
-          f'(target {target} LUFS, -1.2 dBTP or lower)')
+    print(f'mix: {total:.2f}s, {len(report["sounds"])} sounds ({len(report["differences"])} let through with a difference), {len(wins)} pad windows; '
+          f'integrated {I:.1f} LUFS, range {LRA:.1f} LU, true peak {TP:.1f} dBTP before; gain {g_db:+.2f} dB -> {I + g_db:.1f} LUFS, '
+          f'{TP + g_db:.1f} dBTP (target {target} LUFS, -1.2 dBTP or lower)')
 
 
 if __name__ == '__main__':

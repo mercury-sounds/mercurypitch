@@ -7268,3 +7268,22 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   film-draft-01 (L6's render-pieces.sh/finish-film.sh copied), keep pieces + per-piece scene hashes.
   Part C re-render only changed pieces after the critic fixes, then the deliverables. Launch after the
   import's Part 2 is accepted (agent count: kit pass and sound must be done by then).
+- briefs/l7-critic-F-01.md WRITTEN (from l6-critic-F-01.md): the 60 fps draft with everything final
+  (judge the hosts' animation too; the voices' performance is the owner's). Replace FILL_LENGTH with
+  the draft's length before launching (motion-critic, fresh). F-02 brief to write from l6-critic-F-02.md.
+- Import part 1 accepted (call 176 in L7 LEAD-ANSWERS; backup $S/l7-LEAD-ANSWERS-pre176.md): constants
+  unchanged (+35/+5; L7's own +35/+7), starts 10/47 ms, ends 17/67 ms. Part 2 waits for the kit pass and
+  the sound step. When resuming (builder) for part 2, say: V/DECISIONS.md may be written; take the
+  rebuild sequence from review/sound-01/NOTES.md and add its outputs to the backup list.
+
+## 11 Dec 07:20 UTC: L5 and L6 film branches are up and verified
+- feat/lesson-05-films 87b4e24ea: master 569.75 s, web 1080p30 and 720p30 569.767 s (moov first),
+  SSIM 0.9989 / 0.9927 against the master at 100-120 s, poster 44.22 s, 13 chapters, 139 cues.
+- feat/lesson-06-films 061bc9301: master 562.117 s, web 562.133 s (190 / 79 / 44 MB), SSIM 0.9984 /
+  0.9931, poster 43.84 s, 12 chapters, 139 cues.
+- Both: commits as Komediruzecki, LFS objects VERIFIED by the batch upload query, trees checked by
+  gh api (pointers 133-134 bytes; README, .gitattributes, VTT, SRT, chapters, poster). The "push
+  negotiation failed; proceeding anyway" warning is benign (refs verified on origin after).
+- Links: https://github.com/mercurypitch/mercurypitch/tree/feat/lesson-05-films
+         https://github.com/mercurypitch/mercurypitch/tree/feat/lesson-06-films
+- /dev/shm/films-{w,r}0{5,6} still hold the work copies (RAM): remove them once L7's branch is up.

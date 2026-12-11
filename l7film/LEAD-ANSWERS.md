@@ -1790,3 +1790,21 @@ critic 02 is the stage's last (the owner's rule).
      - **Still on the owner's list:** the one 520 px bar (9e and 12e), S12's 79 s wide shot, and the
        30 px card notes and the ink-2 to ink step on a phone.
      - **Disk:** group E uses about 97 MB.
+
+## Calls on the final voices' import, part 1 (`$S/l7-voices/NOTES.md`), 11 December
+
+176. **The aligner's calibration stands** (the import's part 1, brief `$S/briefs/l7-voices-import.md`).
+     - `assets/voice/` and `assets/voice-kokoro/` hold the same 79 scratch takes, byte for byte;
+       `script.json`, `batch.json`, the word files, `cues.json` and the frozen board clock agree
+       (549.435 s).
+     - On this film's 79 Kokoro takes (1,032 words) the file's constants (+35.0 and +5.0 ms) place
+       starts at 10 ms median and 47 ms at the 90th percentile, and ends at 17 and 67 ms. This film's
+       own constants (+35.0 and +7.0 ms) are within 2 ms. `tools/ctc-calibration.json` is unchanged.
+     - The lead checked `calib.log` and the entry at the top of `tools/CHANGES.md`. Nothing else in
+       the film was written.
+     - **For part 2:**
+       - `voice-takes/DECISIONS.md` is the import's own file: part 2 may write it, so `import.py
+         --report` keeps its decisions in `IMPORT.md`.
+       - The rebuild sequence is the sound step's, from `review/sound-01/NOTES.md` once that step
+         is accepted, with its new outputs added to the backup.
+       - Part 2 starts when the kit pass and the sound step are both accepted.
