@@ -1877,3 +1877,30 @@ critic 02 is the stage's last (the owner's rule).
      - **The sound step** reruns `sound-kit.mjs` and `mix.py` without `--let climb` (its kit check
        must pass), and reads S8's sync on stills rendered on the fixed kit, not on S8's old clips.
      - The fix agent is retired.
+
+## Calls on the sound step's hand-back (`review/sound-01/`), 11 December
+
+180. **The sound step is accepted** (brief `$S/briefs/l7-sound.md`; all nine items).
+     - **Measured, and standing:** the 19 sung voices and notes within 0.93 cents of their paths
+       (RMS 0.06), onsets within 2.8 ms of `SOUNDS`; the vibrato 5.50 Hz, 13.98 cents, 0.35 s;
+       the pad in 18 windows over FACTS 103's 19 places (`next` and `card` share one), silent
+       elsewhere; room tone alone in the five quiet pauses; one whoosh per act mark; Lesson 1's
+       chimes, with no ring under a pad swell; no line over a sound or the turn; the full mix at
+       -16.0 LUFS, 4.5 LU, -1.8 dBTP, no clipping; 142 captions (20 for sounds) and 12 chapters.
+       The kit check passes without `--let` since call 179. The lead checked `mix-report.json`,
+       the captions' head and the chapters.
+     - **The renders' one-frame lag:** in a 30 fps render, frame k shows what the stills show at
+       frame k - 1 (S9, bead by bead), so a render reads about 33 ms later than its stills. The
+       final run measures it on the 60 fps draft with `sync-check.py --film` and reports it per
+       event. If the picture is late by a whole frame everywhere, the director decides whether the
+       audio is muxed one frame later; nothing is shifted before that.
+     - **S1's third note** reads 38.7 ms early on stills: its line reaches the bead first, and the
+       bead lights after its onset. It stands. With the render's lag it falls inside 33 ms.
+     - **The whooshes' 2 to 8 kHz lift** (+5.9 to +6.9 dB, against the bar's 4) is measured over
+       room tone alone in their band, as in Lesson 6. It goes on the list for a person's ear.
+     - **For the series' pipeline notes** (Lesson 8's first step): hyperframes 0.8.97 snapshots
+       floor a still to the 30 fps grid; renders show the picture one frame after the stills.
+     - **The voice import's part 2 starts now** (call 176), with this step's rebuild sequence
+       (`review/sound-01/NOTES.md`) without `--let`. Its per-scene sync stills and listening copies
+       are skipped there: the film draft measures sync on the final clock.
+     - The sound agent is retired. Its stills in `review/sound-01/` (106 MB) stay until delivery.

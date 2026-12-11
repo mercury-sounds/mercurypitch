@@ -30,6 +30,49 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the sound step: brief `briefs/l7-sound.md`)
+
+Working notes: `review/sound-01/NOTES.md`; Lesson 6's versions of the six tools, as copied, and scratch work in
+`$S/sound-work-l7/`. Every tool below was Lesson 6's; each now reads this film's numbers, none typed.
+
+- `tools/sound-kit.mjs`, rewritten: the picture's numbers for every sound, read in node from the scenes and the kit
+  (each scene's own statements, resolved and run; never edited): the tune's cells (slice), the sirens' charts
+  (chart.js's own `pathOf`), the models' hills (guide), the climb (`L.GAUGE.climb`, by bisection) and the six beads
+  (bands), each with the file and line it came from, plus the trill's rate and the title chime's offsets. Writes
+  `assets/audio/kit-sound.json` with the sha256 of every file it read. Its resolver no longer takes an arrow
+  function's own parameter for a scene name (S6's `off`).
+- `tools/mix.py`, rewritten for FACTS 101 to 103: each note its own voice, each path one voice, in the page's timbres
+  (`ooh`, `ng`, `trill` with its breath from the page's own seed, `soft`), from `facts-check.py`'s `SOUNDS`; a
+  sound's length must equal its cue's, and its notes and paths must equal `kit-sound.json`'s or the run stops naming
+  the file and line (`--let <cue>` lets a named difference through and records it; the sound still follows
+  `SOUNDS`). The bed is the open fifth on E in the 8 act transitions and under 11 pauses only, room tone alone in
+  the five quiet pauses; one whoosh per act mark; Lesson 1's chimes as they were (A major). Lesson 6's duet trim
+  and its pad lists are gone. Levels, limiters and the master target are Lesson 6's (the series' level).
+- `tools/sound-measure.py`, rewritten: each voice's pitch tracked at a 10 ms hop along its own drawn path (cents
+  error per note, max and RMS; each onset against `SOUNDS`; the path's lag; the climb's moves where the pitch
+  crosses half-way), the vibrato's rate, depth and growth, the pad's windows against FACTS 103, the five silences,
+  lines against sounds and the viewer's turn, stem levels, the full mix's loudness, and `measure.py audio`. Section 9
+  says whether any sound was mixed with `--let`.
+- `tools/captions.py`, `tools/chapters.py`: this film's words, kept quotes, sound captions (STORYBOARD's, word for
+  word), quiet pauses and sung colours; 12 chapters as STORYBOARD gives them.
+- `tools/sync-check.py`, rewritten: lights (the hosts masked: they react to the sound they sing; read within 10 px
+  of the rise's peak, on the pixels that were still dark at the onset, the ramp fitted from 25 %), a moving path's
+  set-off (its head found where the last two frames differ, followed back, and the start of its motion fitted by a
+  hinge), its turns by a hinge against the pitch's own, and the climb's moves (the k-th jump of the picture against
+  the k-th move of the sound). `--times` prints the scene times its stills need, and it reads a lab still at the
+  frame it shows: hyperframes 0.8.97's snapshot floors every time to its canonical 30 fps (`renderSeek`), so a
+  still asked for at t shows floor(30 t) / 30. `--from` places a cut lab clip's frames on the render's own grid.
+  Found with it, for the director (`review/sound-01/sync/SYNC.md`): a render shows in its frame k what a still shows
+  at frame k - 1, so every clip reads about 33 ms later than its stills.
+- `tools/sync-stills.py`, new (read-only): renders the stills `--times` asks for through an unchanged copy of
+  `tools/lab.mjs` run from a mirror root outside the project (compositions/ and assets/ linked to the live ones), so
+  it never writes in `lab/`; a scene's stills are all made again when its file or the kit is newer than them.
+- `tools/listen.py`, new (read-only): the listening copies, each on the newest 30 fps lab clip that covers its whole
+  scene (video copied), for every scene that plays a sound or a sting in `mix-report.json`.
+- Outputs (regenerate after the re-time): `assets/audio/` full.wav, music-only.wav, stems/*.flac,
+  kit-sound.json, mix-report.json; `captions/lesson-07.en.srt`, `.vtt`, `chapters.json`; `review/sound-01/`;
+  `renders/listen/`; and mix.py's ffmpeg cache, `assets/audio/cache/` (about 39 MB, safe to delete after a run).
+
 ## 2026-12-11 (Lesson 7, the climb's picture onto its sound: LEAD-ANSWERS 178; brief `briefs/l7-fix-gauge.md`)
 
 Working files, proofs and crops: `$S/l7-fix-gauge/` (the kit file as it was: `gauge.pre.js`).

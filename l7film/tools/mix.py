@@ -23,7 +23,7 @@ the kit's files and lines.
 
 Everything is generated here: the voices are the page's (kit/sound.ts, kit/timbre.ts, read by facts-check.py:
 the partials, the lowpasses at Q 0.5, the vibrato, the trill's wobble and its breath from the page's own seed),
-the pad is Lesson 2's on E, the chimes Lesson 1's, the voice lines local Kokoro until the owner's ElevenLabs
+the pad is Lesson 2's on E, the chimes Lesson 1's, the voice lines the local scratch takes until the owner's final
 takes are imported. No downloaded music or sound.
 
 Lesson 7 (tools/CHANGES.md, the sound step): rewritten from Lesson 6's. Gone: its steady-note "ooh", its duet

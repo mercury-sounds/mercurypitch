@@ -242,3 +242,7 @@ sines (E3, B3, E4, all under 330 Hz). Against the narration, as Lessons 5 and 6 
 | `sing` | 307.730 to 308.430 | 308.076 | 308.030 | 309.880 | -21.6 | -32.0 | 21.2 | 32.3 | 0.0 % | 0.0 % | 200 ms |
 | `recap` | 451.060 to 451.760 | 451.389 | 451.360 | 451.810 | -22.0 | -32.0 | 21.2 | 32.0 | 0.0 % | 0.0 % | 210 ms |
 | `next` | 530.195 to 530.895 | 530.582 | 530.545 | 530.895 | -22.0 | -32.6 | 21.7 | 32.1 | 0.0 % | 0.0 % | 284 ms |
+
+## 9. Sound against picture, from the same numbers
+
+None differs: mix.py ran without `--let`, and every sound's notes and paths as the scenes and the kit draw them (`assets/audio/kit-sound.json`, read in node) equal `SOUNDS`. Files read, with their sha256 in `mix-report.json`: 27; `assets/lib/gauge.js` 350750397228.

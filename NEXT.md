@@ -7310,3 +7310,17 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   final-run brief now keeps piece starts out of S7 12.5-13.3 and the S8 residual, and re-keys the two
   probe rows. Sound agent told (SendMessage): rerun sound-kit.mjs + mix.py WITHOUT --let; S8's sync on
   fresh stills on the fixed kit.
+
+## 11 Dec 08:35 UTC: sound step accepted (180); the voice import's part 2 is running
+- Sound agent (builder) handed back and is RETIRED. Call 180: accepted (19 voices within 0.93 c,
+  onsets within 2.8 ms, vibrato 5.50 Hz/13.98 c/0.35 s, 18 pad windows, 5 room-tone pauses, 8 whooshes,
+  L1 chimes, no line over a sound, -16.0 LUFS 4.5 LU -1.8 dBTP, 142 captions, 12 chapters, kit check
+  passes without --let). Findings: renders show the picture one frame after stills (~33 ms at 30 fps):
+  the final run measures it on the 60 fps draft, the director decides an audio offset (brief updated);
+  the whooshes' 2-8 kHz lift +6 dB over room tone alone -> the owner's ear; snapshots floor to the
+  30 fps grid (pipeline notes, Lesson 8). review/sound-01 stills (106 MB) stay until delivery.
+- Import (builder) RESUMED for part 2 (07:5x): V/DECISIONS.md allowed; rebuild = mix.py (no
+  --let), sound-measure --out $S/l7-voices/sound-measure, captions, chapters, rm assets/audio/cache;
+  skip sync stills and listen.py; backup adds captions/, kit-sound.json, mix-report.json.
+- Next after its hand-back: the lead's call, then launch briefs/l7-final-run.md Part A (fresh agent,
+  (model) xhigh). Disk 3.9 GB free.

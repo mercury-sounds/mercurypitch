@@ -123,8 +123,11 @@ never by a typed second.
      the longest, by time and scene; the events; loudness and true peak;
    - the cuts table (`tools/film-cuts.py`), to `L7/review/film-01/cuts/`, naming any cut that does
      not hold what its HANDOFFS row says;
-   - `tools/sync-check.py` (the sound step's): every note whose light is more than 33 ms from its
-     onset;
+   - `tools/sync-check.py --film` (the sound step's; read `review/sound-01/sync/SYNC.md` first):
+     every note whose light is more than 33 ms from its onset. The sound step found that a 30 fps
+     render shows the picture one frame after its stills (LEAD-ANSWERS 180). Measure that lag on
+     this 60 fps draft, event by event, and report it. Do not shift the audio: if the picture is
+     late by a whole frame everywhere, the director decides whether it is muxed one frame later;
    - two contact sheets: one frame every 2 s, and a small one every 6 s (JPEG, at most 2,000 px
      wide), in `L7/review/film-01/`.
 4. **Hand back Part B**, then wait. A fresh critic watches the draft, and a fix step may change
