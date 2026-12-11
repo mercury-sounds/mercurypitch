@@ -1,0 +1,73 @@
+{
+ "D": 20,
+ "windows": [
+  [
+   0,
+   20
+  ]
+ ],
+ "frames": 1201,
+ "rows": [
+  {
+   "a": "\"push\" #6",
+   "b": "path in push-gauge #8",
+   "min": 12.684,
+   "at": 6.066666666666666,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    20
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"comfortable middle = tessitura\" #14",
+   "b": "its own outline (rect in term-chip #16)",
+   "min": 19.563,
+   "at": 16.65,
+   "w": [
+    0,
+    20
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"where singing feels easiest\" #15",
+   "b": "its own outline (rect in term-chip #16)",
+   "min": 19.5,
+   "at": 16.65,
+   "w": [
+    0,
+    20
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"push\" #6",
+   "b": "path in push-gauge #8",
+   "min": 12.684,
+   "at": 6.066666666666666,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    20
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,32 @@
+| Scene | Pass | Pass fps | Render fps | Film frames | Nearest pass-frame boundary | On another pass frame | Cut index from a whole frame |
+| ----- | ---- | -------- | ---------- | ----------- | --------------------------- | --------------------- | ---------------------------- |
+| s01-cold-open | m01-blue | 60 | 60 | 2892 | 7.83 ms | 0 | 0.0010 |
+| s01-cold-open | m01-orange | 60 | 60 | 2892 | 7.83 ms | 0 | 0.0010 |
+| s02-title | m-blue | 60 | 60 | 52 | 7.83 ms | 0 | 0.4810 |
+| s02-title | m-orange | 60 | 60 | 52 | 7.83 ms | 0 | 0.4810 |
+| s03-promise | m-blue | 60 | 60 | 614 | 7.50 ms | 0 | 0.4010 |
+| s03-promise | m-orange | 60 | 60 | 614 | 7.50 ms | 0 | 0.4010 |
+| s04-recall | m-blue | 60 | 60 | 822 | 7.50 ms | 0 | 0.3010 |
+| s04-recall | m-orange | 60 | 60 | 822 | 7.50 ms | 0 | 0.3010 |
+| s05-siren | m-blue | 60 | 60 | 2031 | 7.50 ms | 0 | 0.3990 |
+| s05-siren | m-orange | 60 | 60 | 2031 | 7.50 ms | 0 | 0.3990 |
+| s06-sounds | m-blue | 60 | 60 | 3662 | 7.50 ms | 0 | 0.0010 |
+| s06-sounds | m-orange | 60 | 60 | 3662 | 7.50 ms | 0 | 0.0010 |
+| s07-range | m-blue | 60 | 60 | 1493 | 7.50 ms | 0 | 0.4990 |
+| s07-range | m-orange | 60 | 60 | 1493 | 7.50 ms | 0 | 0.4990 |
+| s08-middle | m-blue | 60 | 60 | 4012 | 7.50 ms | 0 | 0.1010 |
+| s08-middle | m-orange | 60 | 60 | 4012 | 7.50 ms | 0 | 0.1010 |
+| s09-types | m-blue | 60 | 60 | 3122 | 7.50 ms | 0 | 0.1990 |
+| s09-types | m-orange | 60 | 60 | 3122 | 7.50 ms | 0 | 0.1990 |
+| s10-sing | m-blue | 60 | 60 | 2147 | 7.50 ms | 0 | 0.1010 |
+| s10-sing | m-orange | 60 | 60 | 2147 | 7.50 ms | 0 | 0.1010 |
+| s11-your-turn | m-blue | 60 | 60 | 6678 | 7.50 ms | 0 | 0.3010 |
+| s11-your-turn | m-orange | 60 | 60 | 6678 | 7.50 ms | 0 | 0.3010 |
+| s12-recap | m-blue | 60 | 60 | 4813 | 7.50 ms | 0 | 0.0990 |
+| s12-recap | m-orange | 60 | 60 | 4813 | 7.50 ms | 0 | 0.0990 |
+| s13-next | m-blue | 60 | 60 | 749 | 7.50 ms | 0 | 0.4010 |
+| s13-next | m-orange | 60 | 60 | 749 | 7.50 ms | 0 | 0.4010 |
+| s14-end | m-blue | 60 | 60 | 372 | 7.50 ms | 0 | 0.3010 |
+| s14-end | m-orange | 60 | 60 | 372 | 7.50 ms | 0 | 0.3010 |
+60 fps passes in a 60 fps render: 66918 film frames over 28 tags, the nearest boundary 7.50 ms away, 0 on another pass frame
+56 Merc tags, 0 updated, 0 problems

@@ -39,8 +39,10 @@ window.__checks = (t, p) => {
   }
   if (p.climb && Math.abs(t - p.climb[0]) < 0.01) {
     // every 1/60 s of the climb: the fill's end, the tick, the newest dot and the hairline on one x; the hairline to the
-    // field's top line; the fill least from 220.105 to 220.855 (film time)
-    const tl = window.__timelines['s08-middle'], T0 = 192.025
+    // field's top line; the fill least from n 8's arrival to n 9's leaving, the climb's start + 2.02 to + 2.75 s (scene
+    // time; re-keyed by the final run from the scratch clock's 220.105 to 220.855 film, LEAD-ANSWERS 179: the board's
+    // check starts at the arrival, the note sliding onto n 8 over the facts' 0.02 s)
+    const tl = window.__timelines['s08-middle'], NL0 = p.climb[0] + 2.02, NL1 = p.climb[0] + 2.75
     let dx = 0, dy = 0, notLeast = 0, ks = new Set(), n = 0
     for (let u = p.climb[0]; u < p.climb[0] + p.climb[1] - 1e-6; u += 1 / 60) {
       tl.seek(u, false)
@@ -50,15 +52,15 @@ window.__checks = (t, p) => {
       dx = Math.max(dx, Math.abs(fx - tx), Math.abs(fx - g(d, 'cx')), Math.abs(fx - hx))
       const pl = L.COLUMN.place('P4'), top = pl.yF - pl.h * 24
       dy = Math.max(dy, Math.abs(hy - top))
-      const film = T0 + u
-      if (film >= 220.105 && film < 220.855 && Math.abs(fx - (p.G.x0 + p.G.len(p.G.LEAST.n))) > 0.01) { notLeast++; rows.push({ name: `  not least at film ${film.toFixed(4)}`, got: fx }) }
+      if (u >= NL0 - 1e-6 && u < NL1 - 1e-6 && Math.abs(fx - (p.G.x0 + p.G.len(p.G.LEAST.n))) > 0.01) { notLeast++; rows.push({ name: `  not least at scene ${u.toFixed(4)}`, got: fx }) }
     }
     tl.seek(t, false)
     rows.push({ name: `climb frames ${n}, notes seen`, got: ks.size }, { name: '  largest x apart (fill end, tick, dot, hair)', got: dx, want: 0, tol: 0.5 },
-      { name: '  hair top off the top line', got: dy, want: 0, tol: 0.5 }, { name: '  frames 220.105-220.855 not least', got: notLeast, want: 0, tol: 0 })
+      { name: '  hair top off the top line', got: dy, want: 0, tol: 0.5 }, { name: `  frames ${NL0.toFixed(3)}-${NL1.toFixed(3)} (n 8 to n 9) not least`, got: notLeast, want: 0, tol: 0 })
   }
-  if (Math.abs(t - 33.5) < 0.01) {
-    // F-climb landed (HANDOFFS § Framings): screen boxes
+  if (p.climb && Math.abs(t - (p.climb[0] + p.climb[1] + 0.42)) < 0.01) {
+    // F-climb landed (HANDOFFS § Framings): screen boxes, 0.42 s after the climb's zoom lands (re-keyed by the final
+    // run from the scratch clock's 33.5, which was the landing at 33.08 + 0.42)
     const r = (el) => el.getBoundingClientRect(), c = (el) => { const b = r(el); return [(b.left + b.right) / 2, (b.top + b.bottom) / 2] }
     const sL = r(p.co.el.sides[0]), sR = r(p.co.el.sides[1])
     rows.push({ name: 'F column x0', got: sL.left + sL.width / 2, want: 390 }, { name: 'F column x1', got: sR.left + sR.width / 2, want: 692 },

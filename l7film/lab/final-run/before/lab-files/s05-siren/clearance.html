@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s05-siren.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s05-siren-scene" data-composition-id="s05-siren" data-start="0" data-duration="32.695" data-width="1920" data-height="1080">
+      <video id="s05-siren-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+      <video id="s05-siren-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+      <video id="s05-siren-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+      <video id="s05-siren-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+      <script>
+        ;(function () {
+          // S5, the siren (STORYBOARD 5a to 5f; HANDOFFS § The chart at P1, § The cuts S4 to S5 and S5 to S6; PASSES s05).
+          // From S4's last frame (the column at C0, the note on the line n 14, the folds stretched, the answer) the
+          // chart opens to P1, the note glides with the folds' stretch and parks as the siren's head, the siren sweeps
+          // the chart under its slow zoom (signature 2), the pull brings chapter 1's marks, the care card and the
+          // stanza. The kit draws the chart (L.rangeChart), the folds (L.folds) and the marks' type; built here (BUILD-
+          // NOTES): the lights on parts of the hill, the band's light, the ends' hatch light and the care card; "turns round
+          // here" inside the band and its bracket's end ticks (LEAD-ANSWERS 151, item 4); the motions tied to the words that
+          // break the holds inside speech (item 3).
+          const SID = 's05-siren'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (id, edge, off) => L.at(SID, id, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, CO = L.COLUMN, CH = L.CHART, M = CH.MARKS, FO = L.FOLDS, P = L.prog, Z = CO.ZONE
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+
+          // ---- the clock: every time from a cue or a word
+          const tAns = at('o3', 'start', 0.03)              // 73.20: the answer leaves up fast, the folds' label fades
+          const tOpen = word('o3', 'siren')                 // 73.59: the chart opens (1.2 s)
+          const OPEN = 1.2
+          const tZones = word('o3', 'do')                   // 74.19: the zones come up (0.3 s), the words land after
+          const tStr = word('b8', 'stretches')              // 74.99: the folds stretch and back, the note glides
+          const STR = 0.8
+          const tFoldOut = tStr + 2 * STR                   // 76.59: the folds fade (0.3 s)
+          const tRun = tFoldOut + 0.3                       // 76.89: the lines run on to x 1660 (0.6 s)
+          const tOne = word('b8', 'one')                    // 76.92: the chip
+          const tUp = word('b8', 'up')                      // 78.00: the note pulses once (a hold in speech)
+          const tLow = word('b8', 'low')                    // 78.47: the note slides to the field's edge (0.6 s)
+          const tDown = word('b8', 'down')                  // 79.64: the parked ring pulses once (a hold in speech)
+          const tS = at('siren'), tE = at('siren', 'end'), SIR = tE - tS
+          const tZ = tS - 0.2                               // 80.245: the band and the hatch across the field
+          const tPull = word('o4', 0)                       // 86.77: the pull to F0 (1.2 s); the chip leaves up fast
+          const tNo = word('o4', 'no')                      // 88.31: "no steps" and the light along the hill
+          const tTurned = word('o4', 'turned')              // 89.88: the level top lights, the bracket draws
+          const tInside = word('o4', 'inside')              // 90.73: "turns round here"
+          const tLit = word('o4', 'lit')                    // 91.38: the band's fill lights once
+          const tPurp = word('o4', 'purpose')               // 92.63: the bracket and its label scale 1.08
+          const tMid = word('o4', 'middle')                 // 91.58: "middle" (the column's word) scales 1.08 once (a hold)
+          const tOn = word('b11', 0)                        // 93.56: the care card's comfort line (its panel 0.2 s before)
+          const tPurp2 = word('b11', 'purpose')             // 93.80: the bracket and its label scale once more (a hold)
+          const tL3 = word('b11', 'purpose', 'end')         // 94.45: Lesson 3's care line
+          const tA = word('b11', 'a')                       // 94.95: "no steps" leaves up fast
+          const tSir2 = word('b11', 'siren')                // 95.12: "turns round here" and its bracket leave up fast
+          const tWhole = word('b11', 'whole')               // 96.84: "never the whole range"
+          const tRange = word('b11', 'range')               // 97.20: both hatched ends light once
+          const tTurn = word('b11', 'turn')                 // 98.98: the care card's outline lights once (a hold in speech)
+          const tWhen = word('b11', 'When')                 // 98.44: and on "When" (a hold)
+          const tSt = [word('b11', 'gentle'), word('b11', 'about'), word('b11', 'only')]   // the stanza
+          // the holds inside speech (LEAD-ANSWERS 151, item 3): the chip's parts lit as said, the note's small glide on
+          // "glide,"; the stanza's parts lit as said, each line's light on the hill travelling while it is said
+          const tGlide = word('b8', 'glide'), tBack = word('b8', 'back')
+          // fix pass 02 (LEAD-ANSWERS 158, item 2): on "down." the parked note dips 22 px and back (0.6 s); on "turn, keep it"
+          // a light travels the whole hill at a constant pace (every 0.1 s lights new pixels, as the critic's measure reads)
+          const runL = (t, t0, dur) => (t < t0 || t > t0 + dur + 0.2 ? null : { u: P(t, t0, dur, 'none'), a: L.envA(t, t0, 0.1, dur - 0.1, 0.2) })
+          const tStW = [[], [word('b11', 'speaking'), word('b11', 'volume')], [word('b11', 'as#1'), word('b11', 'high'), word('b11', 'as#2'), word('b11', 'easy')]]
+          // "light once" (0.75 s: the board's 97.195 to 97.945); a crisp one (0.5 s, every ramp linear) for the holds
+          const once = (t, t0) => L.envA(t, t0, 0.15, 0.15, 0.45)
+          const blink = (t, t0) => L.envA(t, t0, 0.15, 0.1, 0.25)
+          // "turns round here" inside the band, no plate (LEAD-ANSWERS 151, item 4): 12 px under the band's top edge and
+          // clear over the falling line. The kit's L.CHART.MARKS.turn (x 1144, baseline 234) is its old place
+          const TURN = { x: 1200, y: 292 }, TICK = 5
+
+          cam.to(tS, SIR, 'F-siren', L.steady(SIR)).to(tPull, OPEN, 'F0')
+          // rastered at S6's largest scale (F-listen, 1.1), so the world type stands on the same pixels both sides of the cut
+          const types = L.typeLayer(room, { max: L.FRAMES['F-listen'].s })
+
+          // the band's light (under the chart): ink over the band's rows, column and field
+          const bandLit = L.svg('rect', { fill: C.ink, 'fill-opacity': 0.1, opacity: 0 }, world)
+          const ch = L.rangeChart(world, { typeLayer: types })
+          // the hill's lights (local): a 5 px amber line with its halo over a part of the path
+          const light = () => {
+            const g = L.svg('g', { opacity: 0 }, world)
+            const halo = L.svg('path', { fill: 'none', stroke: C.amber, 'stroke-opacity': 0.18, 'stroke-width': CH.PLAIN.lit + CH.PLAIN.halo, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-clear-skip': '' }, g)
+            const core = L.svg('path', { fill: 'none', stroke: C.amber, 'stroke-width': CH.PLAIN.lit, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g)
+            return (sp, a0, a1, a) => {
+              L.show(g, a)
+              if (a <= 0.0005) return
+              const ta = L.clamp(a0, 0, sp.dur), tb = L.clamp(a1, 0, sp.dur)
+              let d = ''
+              if (tb - ta > 1e-3) {
+                const xy = (p) => L.f2(p[0]) + ' ' + L.f2(p[1])
+                d = 'M' + xy(sp.at(ta))
+                for (let k = 1; k <= 2; k++) if (sp.T[k] > ta && sp.T[k] < tb) d += 'L' + xy(sp.pts[k])
+                d += 'L' + xy(sp.at(tb))
+              }
+              halo.setAttribute('d', d); core.setAttribute('d', d)
+            }
+          }
+          const runLight = light(), partLight = light(), stLight = [light(), light()]
+          // the ends' hatch lit (local): the kit's own hatch lines, column and field, drawn again over them
+          const hatchLit = L.svg('path', { fill: 'none', stroke: C.chrome, 'stroke-opacity': 0.45, opacity: 0, 'data-clear-zone': '' }, world)
+          // the turn's bracket, with a 10 px tick across each end (local, LEAD-ANSWERS 151, item 4)
+          const brG = L.svg('g', { opacity: 0 }, world)
+          const br = L.svg('line', { x1: M.turn.bracket.x, x2: M.turn.bracket.x, y1: M.turn.bracket.y0, y2: M.turn.bracket.y0, stroke: C.chrome, 'stroke-width': 2 }, brG)
+          const brT = [M.turn.bracket.y0, M.turn.bracket.y1].map((yy) => L.svg('line', { x1: M.turn.bracket.x - TICK, x2: M.turn.bracket.x + TICK, y1: yy, y2: yy, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, brG))
+          // the folds, carried from S4 at their place and full size, and their label
+          const fo = L.folds(world)
+          const foLab = L.label(world, FO.LABEL.text, { x: FO.LABEL.x, y: FO.LABEL.y, size: FO.LABEL.size, fill: C.ink2, anchor: 'middle' })
+          // chapter 1's marks and the stanza (world type)
+          const noSteps = L.label(types.g, M.noSteps.text, { x: M.noSteps.x, y: M.noSteps.y, size: M.noSteps.size })
+          const turns = L.label(types.g, M.turn.text, { x: TURN.x, y: TURN.y, size: M.turn.size })
+          const never = L.plate(types.g, M.never.text, { x: M.never.x, y: M.never.y, size: M.never.size })
+          // the stanza's lines in parts, each part at ink-2 until it is said (the holds; the last frame all ink)
+          const stanza = L.para(types.g, [['gentle'], ['about ', 'speaking ', 'volume'], ['only ', 'as ', 'high ', 'as is ', 'easy']], { x: M.stanza.x, y: M.stanza.y, pitch: M.stanza.pitch, size: M.stanza.size, anchor: 'middle' })
+          // frame-fixed: the answer carried from S4, the siren's chip, the care card of chapter 1
+          const ans = L.label(hud, 'longer and tighter: faster', { x: 960, y: 192, size: 64, family: 'serif', anchor: 'middle', float: true })
+          const chip = L.chip(hud, 'siren: one smooth glide, up and back down', { x: 960, anchor: 'middle', y: 730, size: 36, h: 62, pad: 18 })
+          const chipLit = L.parts(chip.el, ['siren: one smooth ', 'glide, ', 'up and ', 'back down'])
+          const care = L.svg('g', { opacity: 0, 'data-own': 'care', 'data-plate': '' }, hud)
+          const panel = L.svg('rect', { fill: C.ground, 'fill-opacity': 0.85, stroke: C.chrome, 'stroke-opacity': 0.4, 'stroke-width': 2, 'data-outline': '' }, care)
+          L.outlineRect(panel, 440, 690, 1040, 132, 2, 16)
+          const leaf = L.icon(care, 'leaf', { x: 464, y: 712, size: 36 })
+          const comfort = L.label(care, 'Sore, hoarse or unwell today? Just listen along.', { x: 516, y: 738, size: 34, weight: 700 })
+          const l3 = L.label(care, 'Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse.', { x: 472, y: 794, size: 30, weight: 500, fill: C.ink2 })
+          // the hosts at Corners, 300 (PASSES s05)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.corners.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.corners.tavi })
+          const box = { merc: null, tavi: null }
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            const px = 1 / cam.scale(t)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            // 5a: the opening, C0 to P1; the lines out to x 1150, then on to x 1660 once the folds have gone
+            const u = P(t, tOpen, OPEN, 'power2.inOut')
+            const place = CO.mix('C0', 'P1', u)
+            const x1 = t < tRun ? L.lerp(CO.P.C0.xL + CO.P.C0.w, CH.FIELD.OPEN1, u) : L.lerp(CH.FIELD.OPEN1, CH.FIELD.x1, P(t, tRun, 0.6, 'power2.inOut'))
+            const zin = P(t, tZones, 0.3, 'none')
+            // the note: rides down to the line n 7 (r 12 to the head's r 10), glides with the folds' stretch, slides
+            // out to the field's edge on "low" and parks as an amber ring; then it is the siren's head
+            const glide = P(t, tStr, STR, 'sine.inOut') - P(t, tStr + STR, STR, 'sine.inOut')
+            const slide = P(t, tLow, 0.6, 'power2.inOut'), ring = P(t, tLow + 0.6, 0.2, 'none')
+            const sOn = P(t, tS, 0.2, 'none'), settle = P(t, tE, 0.6, 'sine.inOut')
+            const kp = L.pulse(t, [tUp, tDown], 'bead')
+            const gl = 24 * (P(t, tGlide, 0.32, 'sine.inOut') - P(t, tGlide + 0.32, 0.32, 'sine.inOut'))   // "glide,": a small one, up and back
+            const gd = 22 * (P(t, tDown, 0.3, 'sine.inOut') - P(t, tDown + 0.3, 0.3, 'sine.inOut'))         // "down.": a small dip and back
+            const head = t < tS
+              ? { x: L.lerp(L.lerp(480, 470, u), 580, slide), y: L.lerp(470, 494, u) - 198 * glide - gl + gd, scale: L.lerp(1.2, 1, u) * kp, color: L.mixHex(C.chrome, C.amber, ring), ring, a: 1 }
+              : { ts: t - tS, lit: sOn * (1 - settle), ring: 1 - sOn, a: 1 - settle }
+            ch.draw({
+              place, px, keep,
+              column: { look: 1, band: zin, hatch: zin, words: P(t, tZones + 0.3, 0.2, 'none') },
+              field: { x1 }, zones: P(t, tZ, 0.2, 'none'),
+              siren: { plain: { a: t >= tS ? 1 : 0, upto: t - tS, lit: t < tS ? 0 : 1 - settle } },
+              head,
+            })
+            const sp = ch.path('P1')
+            // 5d: a light travels the whole hill, up and back down; the level top lights on "turned"
+            // and again on "siren" (b11: the hill the siren is, a hold)
+            const r = L.run(t, tNo, 1.4) || L.run(t, tSir2, 1.4) || runL(t, tTurn, 1.05)   // and over "turn, keep it" (158)
+            runLight(sp, r ? r.u * SIR - 0.6 : 0, r ? r.u * SIR + 0.6 : 0, r ? r.a : 0)
+            // 5d: the top on "turned", and on "inside" as "turns round here" lands (a hold); 5f: the top with the
+            // stanza's last line
+            const parts = [[once(t, tTurned), CH.RISE, CH.RISE + CH.TOP], [blink(t, tInside), CH.RISE, CH.RISE + CH.TOP], [once(t, tSt[2]), CH.RISE, CH.RISE + CH.TOP]]
+            const pk = parts.reduce((m, p) => (p[0] > m[0] ? p : m), [0, 0, 0])
+            partLight(sp, pk[1], pk[2], pk[0])
+            // 5f: the stanza's first two lines light their parts of the hill travelling while they are said: the start
+            // over "gentle, at" (1.1 s), the whole length over "about speaking volume," (1.6 s)
+            const r1 = L.run(t, tSt[0], 1.1), r2 = L.run(t, tSt[1], 1.6)
+            stLight[0](sp, r1 ? r1.u * 0.8 - 0.15 : 0, r1 ? r1.u * 0.8 + 0.15 : 0, r1 ? r1.a : 0)
+            stLight[1](sp, r2 ? r2.u * SIR - 0.6 : 0, r2 ? r2.u * SIR + 0.6 : 0, r2 ? r2.a : 0)
+            // the band's fill lights once on "lit"
+            const pl = CO.place('P1'), y = (n) => pl.yF - pl.h * n
+            L.show(bandLit, once(t, tLit))
+            bandLit.setAttribute('x', pl.xL); bandLit.setAttribute('y', y(Z.n1)); bandLit.setAttribute('width', CH.FIELD.x1 - pl.xL); bandLit.setAttribute('height', y(Z.n0) - y(Z.n1))
+            // both hatched ends light once on "range."
+            const hl = once(t, tRange)
+            L.show(hatchLit, hl)
+            if (hl > 0.0005 && !hatchLit.__d) {
+              const xa = pl.xL + pl.w, b = [[pl.xL, xa], [xa, CH.FIELD.x1]]
+              hatchLit.__d = b.map(([a0, a1]) => L.hatchD(a0, y(CO.N), a1, y(Z.n1), Z.gap) + L.hatchD(a0, y(Z.n0), a1, y(0), Z.gap)).join('')
+              hatchLit.setAttribute('d', hatchLit.__d)
+            }
+            hatchLit.setAttribute('stroke-width', px.toFixed(4))
+            // the folds: easing back from their stretch as the chart opens, stretching and back once with the note's
+            // glide, then fading; the shimmer at S4's rate on film time (27 a second from "faster.")
+            const st = 1 - u + glide
+            fo.draw({ a: 1 - P(t, tFoldOut, 0.3, 'none'), cx: FO.PLACE.cx, cy: FO.PLACE.cy, s: 1, state: 'slit', vib: 1, T, grow: 1, stretch: st, fastFrom: T0 + word('b7', 'faster') })
+            foLab.draw({ a: 1 - P(t, tAns, 0.2, 'none') })
+            ans.draw(L.fade(t, null, tAns, { upFast: true }))
+            const cf = L.fade(t, tOne, tPull, { upFast: true })
+            chip.draw({ alpha: cf.a, dy: cf.dy, lit: 1 })
+            chipLit((i) => (i === 0 ? 1 : P(t, [tGlide, tUp, tBack][i - 1], 0.15, 'none')))
+            // chapter 1's marks: the first two leave up fast, one after the other, before the third lands
+            noSteps.draw(L.fade(t, tNo, tA, { upFast: true }))
+            // the bracket draws up with its foot tick, its top tick as it arrives; it and its label scale 1.08 on
+            // "purpose?" and again on Merc's "purpose:" (a hold)
+            const bu = P(t, tTurned, 0.4, 'power2.out'), k = L.pulse(t, [tPurp, tPurp2], 'chip')
+            // inside the band (151, item 4) the label and its bracket fade in place: a 16 px rise would cross the band's edge
+            const tf = L.fade(t, tInside, tSir2, { dOut: 0.3, easeOut: 'none' })
+            const brA = t < tTurned ? 0 : t < tSir2 ? 1 : 1 - P(t, tSir2, 0.3, 'none'), brDy = 0
+            L.show(brG, brA)
+            br.setAttribute('y2', L.f2(L.lerp(M.turn.bracket.y0, M.turn.bracket.y1, bu)))
+            L.show(brT[0], 1); L.show(brT[1], bu >= 0.999 ? 1 : 0)
+            // the pulse about the bracket's top on the band's edge (1120, 252): inside the band the label scales away from
+            // the edge (about the bracket's middle it came to 11.9 px of it)
+            const PV = [M.turn.bracket.x, M.turn.bracket.y1]
+            brG.setAttribute('transform', `translate(0 ${L.f2(brDy)}) translate(${PV[0]} ${PV[1]}) scale(${k.toFixed(4)}) translate(${-PV[0]} ${-PV[1]})`)
+            turns.draw({ a: tf.a, dy: tf.dy, scale: k, ox: PV[0], oy: PV[1] })
+            // "middle" (the column's word) scales 1.08 once on "middle:" (a hold), about its right end
+            const km = L.pulse(t, [tMid], 'chip'), mw = ch.column.el.words[0]
+            mw.setAttribute('transform', km > 1.0001 ? `translate(${mw.getAttribute('x')} ${mw.getAttribute('y')}) scale(${km.toFixed(4)}) translate(${-mw.getAttribute('x')} ${-mw.getAttribute('y')})` : '')
+            never.draw({ a: P(t, tWhole, 0.2, 'none') })
+            stanza.draw({ a: 1, lineA: (i) => P(t, tSt[i], 0.2, 'none'), parts: (i, j) => (j === 0 ? 1 : P(t, tStW[i][j - 1], 0.15, 'none')) })
+            // its last line scales once on "easy." (done by 105.72, before the cut)
+            const kE = L.pulse(t, [tStW[2][3]], 'chip'), yE = M.stanza.y + 2 * M.stanza.pitch - 0.35 * M.stanza.size
+            if (Math.abs(kE - 1) > 1e-4) stanza.els[2].setAttribute('transform', `translate(${M.stanza.x} ${L.f2(yE)}) scale(${kE.toFixed(4)}) translate(${-M.stanza.x} ${L.f2(-yE)})`)
+            else stanza.els[2].removeAttribute('transform')
+            // the care card of chapter 1: its panel in the 0.2 s before "On", its comfort line on "On", Lesson 3's line
+            // after "purpose:"; its outline lights once on "turn,"
+            L.show(care, P(t, tOn - 0.2, 0.2, 'none'))
+            panel.setAttribute('stroke-opacity', (0.4 + 0.45 * Math.max(blink(t, tWhen), L.envA(t, tTurn, 0.15, 0.15, 0.6))).toFixed(3))
+            L.show(leaf, P(t, tOn, 0.2, 'none'))
+            comfort.draw({ a: P(t, tOn, 0.2, 'none') })
+            l3.draw({ a: P(t, tL3, 0.2, 'none') })
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // the opening; the glide and the folds leaving; the lines run on and the note parks; the siren and the
+          // pull; chapter 1's marks; the care card and the marks leaving; "never" and the stanza
+          window.__clearance[SID] = { windows: [[0, tOpen], [tOpen, tStr], [tStr, tRun + 0.6], [tRun + 0.6, tS], [tS, tPull + OPEN], [tPull + OPEN, tOn - 0.2], [tOn - 0.2, tWhole], [tWhole, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, ch, fo }
+        })()
+      </script>
+    </div>
+  </div></body></html>

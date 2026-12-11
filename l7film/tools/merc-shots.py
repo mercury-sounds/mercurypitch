@@ -84,17 +84,15 @@ Reads cues.json, assets/scenes.js, tools/board-clock.py (its frozen board clock)
 tools/facts-check.py (SOUNDS) and assets/voice/<line>.env.json (by path, in the shots); writes
 merc/shots/<pass>.json (only those that changed). It leaves no __pycache__ in tools/.
 
-`--final` is still Lesson 6's profile (below) and stops here: the final passes' step adapts it to
-this film's scoring (the rides, the turns, the sung breath's length) after the final voices.
-
 The final passes (`--final`; Lesson 5 DECISIONS 189, 201, 203, 225 and 227, proved and accepted in
 its 244 and 245) are the same performances with what those decisions sent to them, at 60 fps. Every
 DECISIONS number in this file is Lesson 5's (`l5film/DECISIONS.md`) unless it names another lesson.
-Added by this film's final run (LEAD-ANSWERS 141, 142 and 147; tools/CHANGES.md, 28 November), under
-`--final` only: Lesson 5's 245 breath in before a host's own sung sound (the same small o for
-BREATH_IN before its first note; twenty-one sung cues), and Merc's entrance with Tavi's (MERC_IN: his
-leap in from the left on her leap, 1.38 s before b4a, so he is on screen for his own b4a, the voice
-over of b4 running when he comes in left alone, as a line the other host is speaking is).
+This film's final run (brief `briefs/l7-final-run.md`; tools/CHANGES.md, 11 December) adapted the
+profile Lesson 6's final run left here: Lesson 6's own additions are gone (its Merc entrance, MERC_IN,
+and its sung cues' 0.15 s breath; this film's leaps and its 0.3 s sung breath are the scratch path's,
+which the final path shares), and the scratch path's own scoring now reaches the final path too (the
+turns and looks as the pose bias, the rides, the rise of `breathe`, the chunks' `floorOff`, light and
+mouths). What the final path does:
 
   python3 tools/merc-shots.py --final            the final shots: merc/shots/, merc/talk/, merc/final-report.md
   python3 tools/merc-shots.py --final --fps=30 --out=lab/passes-proto/shots     a lab's copy, elsewhere
@@ -107,12 +105,24 @@ over of b4 running when he comes in left alone, as a line the other host is spea
     every pause of PAUSE_MIN or more (DECISIONS 189);
   - a blink in every pause of PAUSE_MIN or more that the renderer's blinks can reach (`plan_blinks`):
     a state's blinks run from its start (sim-choreo.ts), so a cue of the state a host is already in
-    restarts them, and such a cue BLINK_AT[state] before the pause puts a blink in it;
+    restarts them, and such a cue BLINK_AT[state] before the pause puts a blink in it; no such cue
+    inside the rise of `breathe` (`frozen`: it would restart the idle breath the rise is made of);
   - eyes at rest across every cut (CUT_CLEAR): a `listen` that would start on a cut starts after it
-    (DECISIONS 203), and no blink or glance crosses a cut;
-  - S13's chunks at S14's size (CHUNK_SIZE_FINAL; Lesson 5 DECISIONS 225, there S14 and S15);
-  - a breath in before each host's own sung sound (BREATH_IN before the first note) and Merc's
-    entrance with Tavi's (MERC_IN), this film's final run's additions (above).
+    (DECISIONS 203), and no blink or glance crosses a cut (Tavi's blink on S4's first frame, A-02);
+  - S13's chunks at S14's size (CHUNK_SIZE_FINAL; Lesson 5 DECISIONS 225): this film's S13 shows the
+    hosts at 300 and S14 at 300 growing to 400, as Lesson 5's and 6's did, so they would sharpen on
+    the cut on `end`;
+  - a breath in before each host's own sung or sounded cue: the scratch path's SUNG_BREATH (0.3 s, the
+    small o, no arcs) on every sound in SINGER, as written without --final;
+  - the jumps the scene lifts without the floor light (`floorOff`, LEAD-ANSWERS 141), as the scratch path;
+  and this film's items (LEAD-ANSWERS 150, 152, 156, 159, 164, 170; the brief's items 2 to 6):
+  - Merc `idle`, turned to Tavi, through o1 and o2 (FINAL_NO_LISTEN), not in `listen`'s wink;
+  - the S2 leaps' expression off the S2 to S3 cut (LAND_CUT): each leap's `celebrate` ends just after
+    touchdown, so the landing face turns to the next state's 0.2 s or more before the cut;
+  - Tavi's eyes up-left on the column's top bead at frame 0 (TOP_BEAD_T), so her turn to Merc over
+    0.15 to 0.55 reads; her turn to the right as o2 ends stays (EXIT_T, the scratch path's);
+  - Tavi out of `listen` before her first look to the card in b31 (LISTEN_END: the board's 320.73),
+    and each of her six looks a turn of the head (CARD_T_FINAL), not only of her eyes.
 Without `--final` the tool writes today's shots, byte for byte.
 """
 import importlib.util
@@ -130,8 +140,6 @@ C = CUES['cues']
 END = CUES['total']
 
 FINAL = '--final' in sys.argv   # the final passes' profile (below); without it, today's shots
-if FINAL:
-    sys.exit("merc-shots.py: --final is still Lesson 6's profile; the final passes' step adapts it to this film (see the docstring)")
 FINAL_FPS = 60      # DECISIONS 224, 225: the final passes are at the film's 60 fps
 # this step's passes are at 30 (the brief: 30 fps for labs and critic rounds); --fps=<n> sets another
 FPS = next((int(a[6:]) for a in sys.argv[1:] if a.startswith('--fps=')), FINAL_FPS if FINAL else 30)
@@ -193,6 +201,9 @@ BREATH_STEP_CUT = 0.012 # a cue that takes an eye move off a cut may step an idl
 # boundary to CUT_CLEAR after it. 0.2 s is 12 frames at 60 fps and a listener's own reaction time,
 # so a `listen` moved off a cut still reads as an answer to the line's first word.
 CUT_CLEAR = 0.20
+# The final run (Track.shift_entry): a `listen` may end this much earlier or later than its 3 s cap when that
+# takes the eye moves of it and of the `idle` after it off a cut, and no cue of `idle`'s own can.
+SHIFT_LISTEN = (2.0, 3.25)
 
 # Both render facing screen right; Tavi's passes are mirrored by the scenes (see the docstring).
 FACE = [{'t': 0, 'yaw': 0.32, 'lookX': 0.35}]
@@ -219,6 +230,16 @@ MERC_T = {'yaw': 0.5, 'lookX': 0.5, 'lookY': 0.0}
 GUIDE_T = {'yaw': 0.22, 'lookX': 0.25, 'lookY': 0.35}
 GUIDE_M = {'yaw': 0.32, 'lookX': 0.35, 'lookY': 0.2}
 CARD_T = {'yaw': 0.4, 'lookX': 0.5, 'lookY': 0.12}
+# The final passes (the brief's item 6; LEAD-ANSWERS 164, 170): each look to the card turns her head, not
+# only her eyes. CARD_T's yaw is 0.18 from GUIDE_T's, about 10 degrees, which the critics read as a pupil
+# shift; the card is over Merc's corner, so the head turns as far as it turns to Merc in S1 (MERC_T, 0.5)
+# and a little further, the eyes with it, still about 10 degrees up.
+CARD_T_FINAL = {'yaw': 0.58, 'lookX': 0.62, 'lookY': 0.12}
+# Tavi at frame 0 in the final passes (the brief's item 5; LEAD-ANSWERS 150, items 12 and 13; 156, item 6):
+# her eyes up-left on the column's top bead (C0: x 525 to 570, y 426, from her eyes at about (1800, 735):
+# well left and up), so her turn to Merc over the board's 0.15 to 0.55, left and down to his level, reads.
+# The head as COLUMN_T; the eyes further up and left than COLUMN_T's, which the critics read as no turn.
+TOP_BEAD_T = {'yaw': 0.32, 'lookX': 0.55, 'lookY': 0.32}
 # Tavi's way out (LEAD-ANSWERS 116): turned to screen right, the way she slides, from o2's end (the
 # board's 45.2) over 0.3 s, 0.1 s before the slide starts; her passes are mirrored, so in render space
 # it is FACE turned the other way.
@@ -348,6 +369,12 @@ GLIDE_MOUTH = {('m-blue', 's05-siren'): 'open'}
 # rides S5's siren with the fast ripple, and he stopped talking only 0.32 s before the boundary).
 BUZZ = {('m-blue', 's06-sounds'): 'siren-trill'}
 SPLIT_QUIET = 0.6
+# On the final clock his longest silence between the trill and his next sound is 0.40 s (inside b13, 134.955
+# to 135.355), so the final passes put the closed part's boundary there, its three frames 0.36 s into the
+# silence. The ripple's difference (critically damped at 3 Hz) is then about 0.5 % of what it is as the
+# silence starts, against about 0.002 % at the scratch clock's 0.73 s; tools/merc-pass.mjs records the three
+# frames' bytes in both parts (`partJoins`) and tools/merc-joins.py reports them.
+SPLIT_QUIET_FINAL = 0.35
 # S12's chunk of m-blue lights its hops without the renderer's dotted arc (the `dots` slot at 0, over
 # the pass's own `light`; LEAD-ANSWERS 111): the board draws no trail, and the scene carries him. The
 # slot lights nothing but a hop's dots, so the chunk still joins its neighbours.
@@ -361,16 +388,34 @@ CHUNK_LIGHT = {('m-blue', 's12-recap'): {'dots': [0, 0, 0]}}
 # Tavi's end-card hop, which the scene carries but does not lift.
 JUMP_AIR = {'celebrate': (0.15, 0.43), 'hop': (0.12, 0.41)}
 FILM_FPS = 60
-MERC_IN = LEAP_AT   # (Lesson 6's --final names it)
+# The S2 leaps' landing face off the S2 to S3 cut (the final passes; the brief's item 3; LEAD-ANSWERS 150 item
+# 6, 152, 156 item 5, 159). The cut is b5's start, 0.85 s after the leap opens; a whole `celebrate` cycle
+# (LEAP_LEN) holds its closed-arc eyes to 0.05 s before b5, and its turn to the next state's open eyes (about
+# 0.07 s, critic A-02) fell on the cut. In the final passes each S2 leap's cycle ends LAND_CUT after its
+# start: the touchdown (crouch + air, JUMP_AIR) and two of the renderer's 1/240 s steps, so the landing
+# (its squash and its splash, which the cycle fires on touchdown) is the cycle's own and the eyes open about
+# 0.27 s before the cut. Tavi's end-card cycle is whole, as before.
+LAND_CUT = round(sum(JUMP_AIR['celebrate']) + 2 * STEP, 3)
+LEAP_HOLD = LAND_CUT if FINAL else LEAP_LEN
+# Merc's lines through which the final passes keep him `idle`, turned to Tavi, as the scratch passes'
+# `no_listen` keeps Tavi through b38 and b38a (the brief's item 2; LEAD-ANSWERS 150 item 8, 156 item 1):
+# o1 and o2, Tavi's opening question and the hook; the `listen` wink is the owner's series call.
+FINAL_NO_LISTEN = {'m01-blue': ('o1', 'o2')}
+# Tavi's `listen` to b31 ends at the board's 320.73 (keyed to its word) in the final passes, 0.25 s before her
+# first look to the card on the ring's fill, so the look starts with both eyes open (the brief's item 6;
+# LEAD-ANSWERS 164, 170: the scratch passes' `listen` ran 3 s and its lean and shut eye read as the look)
+LISTEN_END = {'m-orange': {'b31': board(320.73)}} if FINAL else {}
 
 
 def looks():
     """Tavi's six looks to the care card (10d; LEAD-ANSWERS 56, 92): on each ring's fill, the board's
-    times, each keyed to its word of b31 by tools/board-clock.py."""
+    times, each keyed to its word of b31 by tools/board-clock.py. The final passes turn her head with
+    them (CARD_T_FINAL)."""
+    card = CARD_T_FINAL if FINAL else CARD_T
     out = []
     for t in (320.93, 323.61, 327.77, 331.01, 332.86, 336.57):
         t = board(t)
-        out += [(t, LOOK_TURN, CARD_T), (round(t + LOOK_TURN + LOOK_HOLD, 3), LOOK_TURN, GUIDE_T)]
+        out += [(t, LOOK_TURN, card), (round(t + LOOK_TURN + LOOK_HOLD, 3), LOOK_TURN, GUIDE_T)]
     return out
 
 
@@ -384,7 +429,7 @@ PASSES = [
          turns=[(cue('o1', 'end'), TURN, COLUMN_M),
                 (cue('o1a'), TURN, TOWARD), (cue('o1a', 'end'), SUNG_BREATH, COLUMN_M),
                 (cue('o2'), TURN, TOWARD)]),
-    dict(id='m01-orange', who='orange', span=(0.0, M01_END), size=300, quiet=QUIET, base=COLUMN_T,
+    dict(id='m01-orange', who='orange', span=(0.0, M01_END), size=300, quiet=QUIET, base=TOP_BEAD_T if FINAL else COLUMN_T,
          turns=[(board(0.15), round(board(0.55) - board(0.15), 3), MERC_T),
                 (cue('b2', 'end'), 0.3, COLUMN_T), (cue('predict', 'end'), 0.3, MERC_T),
                 (cue('o1a', 'end'), SUNG_BREATH, COLUMN_T), (cue('twinkle-col', 'end'), 0.3, MERC_T),
@@ -393,7 +438,7 @@ PASSES = [
     # idles through every pause and both sounds with no singer, hops twice right before b53, without
     # the hop's floor stop marks (the `stops` light at 0).
     dict(id='m-blue', who='blue', span=(LEAP_AT, round(END + 0.1, 3)), size=300,
-         fixed=[('celebrate', LEAP_AT, LEAP_LEN), ('hop', HOP1, HOP_GAP), ('hop', HOP2, HOP_LEN)],
+         fixed=[('celebrate', LEAP_AT, LEAP_HOLD), ('hop', HOP1, HOP_GAP), ('hop', HOP2, HOP_LEN)],
          quiet=QUIET, chunked=True, light={'stops': [0, 0, 0]}, watch=('turn',), base=TOWARD, lifted=(LEAP_AT, HOP1, HOP2),
          turns=[(cue('b30', 'end'), TURN, VIEWER), (cue('b31', 'end'), TURN, TOWARD),
                 (cue('o13c', 'end'), TURN, GUIDE_M), (cue('model-tavi', 'end'), TURN, VIEWER),
@@ -401,7 +446,7 @@ PASSES = [
     # Tavi from her leap in from the right edge (in the title) to past the end: rides `model-tavi`,
     # looks six times to the care card in b31, idles through every pause, hops left on the end card.
     dict(id='m-orange', who='orange', span=(LEAP_AT, round(END + 0.1, 3)), size=300,
-         fixed=[('celebrate', LEAP_AT, LEAP_LEN), ('celebrate', TAVI_HOP, LEAP_LEN)],
+         fixed=[('celebrate', LEAP_AT, LEAP_HOLD), ('celebrate', TAVI_HOP, LEAP_LEN)],
          quiet=QUIET, chunked=True, watch=('turn',), base=TOWARD, no_listen=('b38', 'b38a'), rise=('breathe',), lifted=(LEAP_AT,),
          turns=[(cue('b29', 'start', LISTEN_CAP), TURN, GUIDE_T), *looks(), (cue('b32', 'end'), TURN, TOWARD),
                 (cue('b37', 'end'), SUNG_BREATH, GUIDE_T), (cue('model-merc', 'end'), 0.3, TOWARD),
@@ -493,10 +538,19 @@ def score(p, t0, t1):
         elif c['type'] == 'line' and c['who'] == other:
             if c['start'] < t0 - 1e-9:
                 continue                                     # already running when the host comes in
-            if cid in p.get('no_listen', ()):
-                # not listened to (11g to 11i: Tavi is turned to the viewer, then the guide, with Merc):
-                # `idle`, the eyes held where the pass turns them while the line runs
+            if cid in p.get('no_listen', ()) or (FINAL and cid in FINAL_NO_LISTEN.get(p['id'], ())):
+                # not listened to (11g to 11i: Tavi is turned to the viewer, then the guide, with Merc;
+                # in the final passes Merc through o1 and o2, turned to Tavi): `idle`, the eyes held
+                # where the pass turns them while the line runs
                 heard.append((a, b + 0.12))
+            elif cid in LISTEN_END.get(p['id'], {}):
+                # the final passes: `listen` only to a set time (Tavi before her first look to the card),
+                # then `idle`, the eyes held, to the line's end
+                e = LISTEN_END[p['id']][cid] - t0
+                assert a + 0.5 < e < b, (p['id'], cid, 'LISTEN_END outside the line')
+                iv.append((a, e, 1, 'listen'))
+                iv.append((e, b + 0.12, 1, 'idle'))
+                heard.append((e, b + 0.12))
             elif b - a <= LISTEN_CAP:
                 iv.append((a, b + 0.12, 1, 'listen'))
             else:
@@ -794,8 +848,9 @@ class Track:
     is already in restarts them: that is how a blink is put where it is wanted, and how one is taken
     off a cut. Such a cue changes nothing else but the breath's phase (under 2 % of the squash)."""
 
-    def __init__(self, runs, t0, heard, talk=()):
+    def __init__(self, runs, t0, heard, talk=(), frozen=()):
         self.cues = [[t0 + a, st] for a, st, b in runs]
+        self.frozen = list(frozen)  # film-time windows no added cue may fall in (the rise of `breathe`)
         self.end = t0 + runs[-1][2]
         self.heard = [(t0 + a, t0 + b) for a, b in heard]     # the listening idles' lines (DECISIONS 161)
         self.talk = list(talk)                                # when the host's own voice sounds, film time
@@ -865,6 +920,8 @@ class Track:
         `glance_ok`) send the eyes back from a glance early? With `moved` (a list), a planned blink that
         was the state's own may move to the new cue's first blink if that is in the same pause; the
         list gets those."""
+        if any(a - 1e-6 <= r <= b + 1e-6 for a, b in self.frozen):
+            return True
         if any(bs - 1e-6 < r < be + 0.02 for bs, be in self.blinks(i)):
             return True
         if not glance_ok and self.glancing(i, r):
@@ -945,6 +1002,43 @@ class Track:
             out += [(a, b, 'glance', i) for a, b in self.glances(i)]
         return [m for m in out if m[0] < hi and m[1] > lo]
 
+    def shift_entry(self, i, cuts, why):
+        """The final run's addition (the brief's item 4: no blink or glance crosses a cut): when cue i is the
+        `listen` to `idle` change and no cue of `idle`'s own can take its blink or glance off a cut, move the
+        change itself, so that `listen` runs SHIFT_LISTEN[0] to SHIFT_LISTEN[1] s (DECISIONS 161's 3 s, a
+        little either way; never into `listen`'s own blink at 3.3 s): the nearest time at which neither state
+        moves an eye within CUT_CLEAR of a cut, nor the change itself. The idle's own planned blink moves with
+        it. True if moved."""
+        if i < 1 or self.cues[i][1] != 'idle' or self.cues[i - 1][1] != 'listen':
+            return False
+        l0, orig = self.cues[i - 1][0], self.cues[i][0]
+        s1 = self.cues[i + 1][0] if i + 1 < len(self.cues) else self.end
+        near = [c for c in cuts if l0 - 1 < c < s1 + 10]
+
+        def clear_at(x):
+            self.cues[i][0] = x
+            bad = any(k in (i - 1, i) for c in near for a, b, what, k in self.moves(c - CUT_CLEAR, c + CUT_CLEAR))
+            short = any(k == i - 1 for bs, t, k in self.cut_blinks())
+            return not bad and not short
+        best = None
+        for j in range(1, 200):
+            for x in (orig - j * 0.01, orig + j * 0.01):
+                if l0 + SHIFT_LISTEN[0] - 1e-9 <= x <= min(l0 + SHIFT_LISTEN[1], s1 - 0.3) + 1e-9 and clear_at(x):
+                    best = x
+                    break
+            if best is not None:
+                break
+        self.cues[i][0] = orig
+        if best is None:
+            return False
+        for k in self.kept:
+            if orig - 1e-6 <= k['t'] < s1:
+                k['t'] += best - orig
+                k['how'] += ', moved with its `idle`'
+        self.cues[i][0] = best
+        self.added.append((best, 'idle', why + f' (`listen` to `idle` moved from {orig:.3f})'))
+        return True
+
     def cut_blinks(self):
         """The blinks a later cue cuts short: (the blink's start, the cue's time, the cue's index)."""
         out = []
@@ -1009,13 +1103,29 @@ def plan_final(tracks, who_of, span_of):
         """Nothing moves an eye across a cut, and no cue cuts a blink short."""
         # a `listen` never starts or ends on a cut (DECISIONS 203): it starts CUT_CLEAR after it
         for c in cuts:
-            for i in range(1, len(tr.cues)):
+            i = 0
+            while i + 1 < len(tr.cues):
+                i += 1
                 t, st = tr.cues[i]
                 prev = tr.cues[i - 1][1]
+                if prev in FIXED and st == 'listen' and t < c + CUT_CLEAR - 1e-6 and t + LISTEN_MOVE > c - CUT_CLEAR:
+                    # (the final run) a `listen` joined to a leap's end by the short-run rule, leaning in and
+                    # shutting an eye on a cut (Tavi as S2's leap lands, b5 starting on the cut): `idle` from
+                    # the leap's end, `listen` from CUT_CLEAR after the cut
+                    nxt = tr.cues[i + 1][0] if i + 1 < len(tr.cues) else tr.end
+                    if nxt - (c + CUT_CLEAR) >= 0.3:
+                        tr.cues[i][1] = 'idle'
+                        tr.cues.insert(i + 1, [c + CUT_CLEAR, 'listen'])
+                        tr.added.append((c + CUT_CLEAR, 'listen', f'after the cut at {c:.3f}'))
+                        notes.append((c, pid, f'`{prev}` to `listen` at {t:.3f}: `idle` from {t:.3f}, `listen` from {c + CUT_CLEAR:.3f}'))
+                    continue
                 if prev == st or 'listen' not in (prev, st) or ({prev, st} & FIXED):
                     continue
                 if t < c + CUT_CLEAR - 1e-6 and t + LISTEN_MOVE > c - CUT_CLEAR:
                     nxt = tr.cues[i + 1][0] if i + 1 < len(tr.cues) else tr.end
+                    if st == 'idle' and (st == 'sing' or nxt - (c + CUT_CLEAR) < 0.3) and tr.shift_entry(i, cuts, f'off the cut at {c:.3f}'):
+                        notes.append((c, pid, f'`{prev}` to `{st}` at {t:.3f} moved to {tr.cues[i][0]:.3f}, clear of the cut'))
+                        continue
                     if st == 'sing' or nxt - (c + CUT_CLEAR) < 0.3:
                         if (c, pid, i, 'left') not in seen:
                             seen.add((c, pid, i, 'left'))
@@ -1037,6 +1147,8 @@ def plan_final(tracks, who_of, span_of):
                 c, a, what, i = found
                 if tr.recue(i, c, f'{what} at {a:.2f} off the cut at {c:.3f}'):
                     notes.append((c, pid, f'{what} at {a:.3f} taken off the cut by a cue of its state'))
+                elif tr.shift_entry(i, cuts, f'{what} at {a:.2f} off the cut at {c:.3f}'):
+                    notes.append((c, pid, f'{what} at {a:.3f} taken off the cut: `listen` to `idle` moved to {tr.cues[i][0]:.3f}'))
                 else:
                     left.add((c, round(a, 3)))
                     if (c, pid, round(a, 3)) not in seen:
@@ -1199,7 +1311,7 @@ def buzz_parts(who, cid, P0, a, b):
     for lo, top, mouth in ((quiet_from, s0, 'buzz'), (C[cid]['end'] + SING_PAD, hi, 'closed')):
         q0, q1 = longest_quiet(who, lo, top)
         last = math.ceil(q1 * FPS - 1e-6) - 1                  # the last film frame before the voice is back
-        assert (last - 2) / FPS - q0 >= SPLIT_QUIET - 1e-9, (cid, 'no silence long enough to change mouths', q0, q1)
+        assert (last - 2) / FPS - q0 >= (SPLIT_QUIET_FINAL if FINAL else SPLIT_QUIET) - 1e-9, (cid, 'no silence long enough to change mouths', q0, q1)
         parts.append({'from': last - 1 - P0, 'glideMouth': mouth})
     assert a < parts[1]['from'] - 1 and parts[1]['from'] + 1 < parts[2]['from'] - 1 and parts[2]['from'] + 1 < b, parts
     return parts
@@ -1227,6 +1339,7 @@ def main_final():
     """The final passes' shots (see the docstring): merc/shots/<pass>.json (or --out), the talk cycle's
     envelopes beside them (talk/<line>.env.json) and final-report.md, the pauses and the cuts."""
     check = '--check' in sys.argv
+    print('frame 0, Merc turned as', check_l6())
     scored, tracks, who_of, span_of = {}, {}, {}, {}
     for p in PASSES:
         t0 = round(p['span'][0] * FPS) / FPS
@@ -1235,7 +1348,10 @@ def main_final():
         scored[p['id']] = (p, t0, t1, voice, windows)
         talk = [(c['start'] + a, c['start'] + b) for cid, c in C.items() if c['type'] == 'line' and c['who'] == p['who']
                 for a, b in voiced_runs(cid, TALK['gap'])]
-        tracks[p['id']] = Track(runs, t0, heard, talk)
+        # the rise of `breathe` (11h): no cue added from RISE_PRE before the pause to its end, in either pass
+        # (a cue of `idle` restarts the breath the rise is made of; Merc's idle starts as the pause starts)
+        frozen = [(C[k]['start'] - RISE_PRE, C[k]['end']) for k in ('breathe',) if t0 < C[k]['start'] < t1]
+        tracks[p['id']] = Track(runs, t0, heard, talk, frozen)
         # a breath in before a sung sound never lies over the host's own voice
         for v in voice:
             if 't0' in v and v['level'] == BREATH_LEVEL:
@@ -1261,12 +1377,18 @@ def main_final():
             'id': pid, 'variant': p['who'], 'size': p['size'], 'quality': 'medium', 'fps': FPS, 'profile': 'final',
             'duration': round(dur, 6), 'filmStart': round(t0, 6), 'view': 'front', 'mirror': MIRROR[p['who']],
             'cues': cues, 'voice': voice, 'arcs': arc_keys(windows, dur),
-            'bias': glance_bias(listening, dur, FPS), 'sparkles': 'none',
+            'bias': glance_bias(listening, dur, FPS, lambda t, f=facing(p), t0=t0: f(t0 + t)), 'sparkles': 'none',
         }
         if 'light' in p:
             shot['light'] = p['light']
         if p.get('chunked'):
-            shot['chunks'] = chunks(p, P0, N)
+            # the jumps the scene lifts, as the scratch path finds them (their states are fixed: the cues
+            # planned around them leave them where they were scored)
+            lifts = [T - t0 for T in p.get('lifted', ())]
+            lifted = [(c['t'], c['state']) for c in cues if c['state'] in JUMP_AIR and any(abs(c['t'] - x) < 0.5 / FPS for x in lifts)]
+            assert len(lifted) == len(lifts), (pid, lifted, lifts)
+            shot['chunks'] = chunks(p, P0, N, lifted)
+        check_pauses(p, t0, t1, shot)
         files[os.path.join(OUT_DIR, pid + '.json')] = json.dumps(shot, indent=1)
         made = sum(1 for r in rows if pid in r['blinks'])
         print(f"{pid:11s} {t0:7.2f}-{t1:7.2f} {N:6d} fr at {FPS} fps  {len(cues):3d} cues ({len(cues) - before[pid]} added) "
@@ -1274,6 +1396,7 @@ def main_final():
     for cid, tk in sorted(_TALK.items()):
         files[os.path.join(ROOT, TALK_DIR, cid + '.env.json')] = json.dumps(tk, separators=(',', ':'))
     files[REPORT] = final_report(rows, notes, cuts, tracks, who_of, span_of)
+    print('pauses a talker enters in a silent `sing` (a blink after his line):', ', '.join(f'{a} {b}' for a, b in sorted(QUIET_SING)) or 'none')
     changed = [f for f, text in files.items() if not (os.path.exists(f) and open(f).read() == text)]
     if not check:
         for f in changed:
@@ -1291,13 +1414,13 @@ def final_report(rows, notes, cuts, tracks, who_of, span_of):
     on = lambda t: [pid for pid in tracks if span_of[pid][0] <= t and t + 1.0 <= span_of[pid][1]]
     seen = [r for r in rows if on(r['p0'])]
     with_blink = [r for r in seen if r['blinks']]
-    sung = {cid for cid in NOTES}                    # every sound has a singer: a breath in before it too
+    sung = {cid for cid, by in SINGER.items() if by}   # the sounds a host makes: a breath in before each
     breath = [r for r in seen if r['after'] in C and (C[r['after']]['type'] == 'line' or r['after'] in sung)]
     L = ['# The final passes: pauses and cuts', '',
          f'Generated by `tools/merc-shots.py --final` at {FPS} fps from `cues.json` and the lines\' envelopes. Do not edit.',
          '', '## Constants', '',
          f'- Talk cycle: {TALK["hz"]} Hz, open {TALK["open"]} of each cycle, gain {TALK["gain"]}, power {TALK["power"]}; arcs {SPEECH_ARCS_FINAL} while talking.',
-         f'- Breath in: the mouth opens {BREATH_IN} s before the first word after a pause of {PAUSE_MIN} s or more, and before a host\'s own sung sound ({len(sung)} sounds).',
+         f'- Breath in: the mouth opens {BREATH_IN} s before the first word after a pause of {PAUSE_MIN} s or more, and {SUNG_BREATH} s before a host\'s own sound ({len(sung)} sounds).',
          f'- Blinks: the talker\'s {BLINK_AFTER} s after the voice stops; the listener\'s {BLINK_PAIR} s after that one, in a pause of {PAIR_MIN} s or more (or when the talker has none).',
          f'- Cuts: no eye move from {CUT_CLEAR} s before a cut to {CUT_CLEAR} s after it.',
          '', '## Pauses', '',
@@ -1329,6 +1452,9 @@ def final_report(rows, notes, cuts, tracks, who_of, span_of):
     return '\n'.join(L) + '\n'
 
 
+QUIET_SING = set()   # (pass, pause) where a final pass holds a silent `sing` into a pause (check_pauses)
+
+
 def check_pauses(p, t0, t1, shot):
     """Every pause of the script inside the pass: on each of its frames the state is `idle` (or one
     of the pass's own leaps and hops), and the sound arcs are 0."""
@@ -1355,7 +1481,13 @@ def check_pauses(p, t0, t1, shot):
             # the last 0.1 s of `break` before b53, the mouth shut and the arcs 0 until the first word)
             lead = state(t) == 'sing' and t > b - t0 - GAP and not any(
                 'env' not in v and v['t0'] < b - t0 and v['t1'] > a - t0 for v in shot['voice'])
-            assert state(t) in ('idle', 'celebrate', 'hop') or lead, (p['id'], cid, round(t0 + t, 3), state(t))
+            # (the final passes: a talker's blink planned just after his line may hold `sing` a little into
+            # the pause, the state after it waiting for the blink's end (plan_final); the mouth is shut
+            # there, no voice of his sounds and the arcs are 0, as checked here and below)
+            waits = FINAL and state(t) == 'sing' and not any(x0 - BREATH_IN - 1e-6 <= t0 + t <= x1 + 1e-6 for x0, x1 in own_voice(p['who']))
+            assert state(t) in ('idle', 'celebrate', 'hop') or lead or waits, (p['id'], cid, round(t0 + t, 3), state(t))
+            if waits:
+                QUIET_SING.add((p['id'], cid))
             assert arc(t) == 0, (p['id'], cid, round(t0 + t, 3), arc(t))
     # the breath before every sung sound (LEAD-ANSWERS 116): no arcs on any of its frames, in either pass
     for cid, by in SINGER.items():

@@ -30,6 +30,82 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final run, Part A: the hosts' final passes at 60 fps; brief `briefs/l7-final-run.md`)
+
+The run's notes and state: `lab/final-run/NOTES.md`. Copies of everything it rewrites, as they stood:
+`lab/final-run/before/` (`before.sha256`).
+
+- **The clock:** the import (part 3) reported no clock-lint coincidence, so nothing was marked; `clock-lint.py` is
+  silent (`lab/final-run/logs/01-clock-lint.txt`, empty). `check`: 0 errors, 23 warnings, among them the runtime
+  warning `L.mercGate s12-recap` of the passes on the old clock (`logs/01-check.txt`).
+- **`merc-shots.py --final`, adapted to this film.** It stopped with Lesson 6's profile; now it runs. What the tool
+  already did under `--final` and keeps: Lesson 5's DECISIONS 245 profile (the talk cycle, the breath in before a
+  phrase, the blinks in the pauses, no eye move within 0.2 s of a cut, S13's chunks at S14's size, 60 fps). What
+  the scratch path already did and the final path now shares: the 0.3 s sung breath before every sound a host
+  makes (the brief's item 8; Lesson 6's 0.15 s `BREATH_IN` before sung cues is not this film's), the turns and
+  Tavi's looks as the pose bias (`facing`, which the final path left out), the rides and their mouths, S6's
+  three parts, S12's light, the rise of `breathe`, and the chunks' `floorOff` (item 1, LEAD-ANSWERS 141).
+  Dropped as Lesson 6's only: `MERC_IN` (its Merc entrance; this film has none) and the docstring's "twenty-one
+  sung cues". Kept: `CHUNK_SIZE_FINAL` (S13 at 400), since this film's S13 shows the hosts at 300 and S14 at 300
+  growing to 400, as Lesson 6's did.
+  Added, under `--final` only:
+  - item 2: `FINAL_NO_LISTEN`: Merc `idle`, turned to Tavi, through o1 and o2 (the eyes held on her);
+  - item 3: `LAND_CUT` (0.588 s): each S2 leap's `celebrate` ends at touchdown plus two renderer steps, so the
+    landing face turns to the next state's (Merc's talk for b5, Tavi's `idle`) at 52.038, 0.27 s before the cut
+    (52.31). The landing's squash and splash are the cycle's, fired on touchdown, so they stay;
+  - item 4: Tavi's blink on S4's first frame was the profile's own case; on the final clock nothing moves an eye at
+    S3 to S4 (62.545). Four eye moves were left on cuts by the profile itself (Tavi's blinks at 76.04 and 350.58,
+    her glance at 314.50, her `listen` to `idle` at 461.36); they are cleared by two additions to `plan_final`:
+    `Track.shift_entry` moves a `listen` to `idle` change (the `listen` kept 2.0 to 3.25 s, `SHIFT_LISTEN`) where no
+    cue of `idle`'s own can clear the cut, and a `listen` the short-run rule joins to a leap's end (Tavi, on the
+    S2 to S3 cut) starts `CUT_CLEAR` after the cut, `idle` before it. `merc/final-report.md`: no eye move left
+    within 0.2 s of any cut;
+  - item 5: `TOP_BEAD_T`: Tavi's eyes at frame 0 up and left, on the column's top bead (lookX 0.55, lookY 0.32
+    against `COLUMN_T`'s 0.35 and 0.15); her turn to Merc over 0.15 to 0.55 and her turn right as o2 ends are the
+    scratch path's (`EXIT_T`), unchanged. Looked at on stills (`lab/final-run/stills/sheet.png`);
+  - item 6: `LISTEN_END`: Tavi's `listen` to b31 ends at the board's 320.73 (329.924, keyed to its word), 0.25 s
+    before her first look (330.17); `CARD_T_FINAL` (yaw 0.58, lookX 0.62, lookY 0.12, against `CARD_T`'s 0.4, 0.5,
+    0.12) turns her head with each of the six looks. Looked at on stills: the head turns, both eyes open;
+  - `frozen`: no cue the blink planner adds may fall in the rise of `breathe` (2.25 s before the pause to its end),
+    where a cue of `idle` would restart the breath the rise is made of;
+  - `SPLIT_QUIET_FINAL` (0.35 s): on the final clock Merc's longest silence between the trill and his next sound is
+    0.40 s (134.955 to 135.355, in b13), under `SPLIT_QUIET`'s 0.6, so the final path puts S6's `buzz` to closed
+    part boundary there. The non-final path keeps 0.6 and so stops on the final clock, as the old tool does;
+  - `check_pauses` now runs on the final shots too. A final pass may hold a silent `sing` a little into a pause
+    while the talker's planned blink ends (the state after it waits); allowed only where none of his voice
+    sounds, the arcs 0 as before. One place: Merc into `card` (540.36 to 540.40);
+  - `final_report`'s count of sung sounds is the sounds a host makes (6), not every sound.
+  Proof without `--final` (`lab/final-run/nonfinal-check/result.txt`): on the scratch inputs the old and the new tool
+  write the four shots byte for byte the same, and the same as `merc/shots/` before the run; on the final clock both
+  stop on the same `buzz_parts` assertion.
+- **The shots, written:** `merc/shots/` (four), `merc/talk/` (79 talk envelopes), `merc/final-report.md`. 66,994
+  frames in 28 jobs at 60 fps (`lab/final-run/plan-A.md`, about 4.1 h by the queue's estimate).
+- **The tags:** `merc-tags.py` on every scene: 56 tags rewritten (only the `<video>` lines changed:
+  `logs/02-scene-diff.txt`); `--check` 56 tags, 0 stale, 0 problems; `--margins` 66,918 film frames over 28 tags,
+  the nearest pass-frame boundary 7.50 ms away, none on another pass frame.
+- **The jobs:** `lab/final-run/run-passes-A.sh` (lock and state of its own), started 09:27:05 UTC detached under
+  `timeout 10h`: `merc-queue.py --order=final` (each job through `bin/heavy`), then roots, joins, verify, extents,
+  the tags check and margins, PASSES.md and the sheet, each logged in `lab/final-run/logs/03-*.txt`.
+- **S8's probe re-keyed** (`lab/s08-middle/checks.js`; the old one in `lab/final-run/before/lab-files/s08-middle/`):
+  the "not least" window held film times of the scratch clock (192.025 as the scene's start, 220.105 to 220.855);
+  it is now scene time from the climb's own start, `p.climb[0] + 2.02` to `+ 2.75` (n 8's arrival to n 9's leaving,
+  LEAD-ANSWERS 179), so it follows the scene wherever the clock puts it. The F-climb row's trigger was the scratch
+  clock's 33.5 (the landing at 33.08 + 0.42); it is now `p.climb[0] + p.climb[1] + 0.42` (33.72 on the final clock,
+  the climb from 26.30 scene, 222.315 film). No typed film time is left in the file.
+- **The checks:** `lab/final-run/run-checks-A.sh` (lock, state, resumable; waits on the passes' lock and runs only
+  if they finished): the root's `check`; the kit's gauge probe (`lab/kit-src/probe.mjs gauge`, the probe step of
+  `prove.sh gauge probe` without its last line, which removes `lab/kit-gauge/proj`, not this run's); seek order with
+  `--dom` on the moves the scenes draw from the new roots (S2's leap and its floor light, S12's hops); for each scene
+  the probe, clearance (its reports kept in `lab/final-run/checks-A/<id>/`, the scene's own put back), a 60 fps
+  draft clip of the whole scene, `measure.py`, masked holds (`lab/final-run/mholds.py`: the critic B-02 method at
+  any frame rate, the hosts' places masked: corners, right of the column in S1, S13 and S14, both in S12) and
+  contrast at ten even times. The lab projects it builds are put back as they were at the end.
+- **Item 3, the landing's drops (a finding, not changed):** the leap is the board's (title + 2.745, 51.45 film, in
+  sync with the bead's lift), so Merc lands at 52.03 and his landing splash runs about 0.27 to 0.29 s, to about
+  52.32: some 0.01 s past the S2 to S3 cut at 52.31 (strip of the S2 chunk, `lab/final-run/look/s02-blue-drops.png`).
+  Ending them before the cut needs the leap about 0.25 s earlier, which moves a board time: the director's call.
+  The talk after the landing is off the cut (`LAND_CUT`, eyes open by about 52.10 to 52.12).
+
 ## 2026-12-11 (Lesson 7, the final voices, part 3: b54 "Next time." retaken once; LEAD-ANSWERS 181)
 
 Working notes and logs: `$S/l7-voices/NOTES.md` and `$S/l7-voices/part3/`. No tool changed.

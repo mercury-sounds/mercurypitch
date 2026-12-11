@@ -7345,3 +7345,8 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   scene lengths sum 560.895 (only s13 12.520 -> 12.485; s14 at 554.695); full.wav/music-only 560.895 s;
   captions/chapters rebuilt 09:03. Import agent (builder) retired.
 - Launching the final run Part A (briefs/l7-final-run.md) as a fresh agent, (model) xhigh, background.
+
+## 11 Dec 09:11 UTC: final run Part A launched
+- Agent (builder) (general-purpose, (model), xhigh, background): briefs/l7-final-run.md Part A only
+  (hosts' final passes at 60 fps on the final clock + checks), then hand back; Part B on the lead's word.
+  If it stops part-way: resume from l7film/lab/final-run/NOTES.md (its state table); never two queues.

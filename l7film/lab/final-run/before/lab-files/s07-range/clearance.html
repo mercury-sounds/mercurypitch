@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s07-range.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s07-range-scene" data-composition-id="s07-range" data-start="0" data-duration="24.830" data-width="1920" data-height="1080">
+      <video id="s07-range-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+      <video id="s07-range-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+      <video id="s07-range-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+      <video id="s07-range-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+      <script>
+        ;(function () {
+          // S7, your range (STORYBOARD 7a to 7d; HANDOFFS § The column alone, § The cuts S6 to S7 and S7 to S8; PASSES
+          // s07). Card 03 over the hidden workbench and the dimmed chart; the three strokes fade, the field closes into
+          // the column and it grows to P3; the range: its two ends, its bracket and its two labels; then the drift with
+          // its ghost ticks and the two chips. Built here (BUILD-NOTES): the card's ink crossing, the column outline's
+          // light, the first bead before its bracket draws, the bracket halves' light, the ends' stir, the ticks' light.
+          const SID = 's07-range'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (id, edge, off) => L.at(SID, id, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, CO = L.COLUMN, CH = L.CHART, R = L.RANGE, W = R.WORDS, P = L.prog
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+
+          // ---- the clock
+          const tCardIn = at('act3', 'start')              // 167.345: card 03 (the cut + 0.15); the key dims. From the cut
+                                                           // the grown panel, the key's words and what crosses the card's ink
+                                                           // hide over 0.1 s linearly (LEAD-ANSWERS 158, item 1)
+          const tCardOut = at('o8', 'start', -0.48)        // 168.565: the card leaves up fast
+          const tO8 = at('o8')                             // 169.045: the strokes fade, the field closes, the chart up
+          const tGrow = at('o8', 'start', 0.2)             // 169.245: the column grows to P3 (1.2 s)
+          const tReach = word('o8', 'reach')               // 170.91: its top line and outline light once
+          const tRange = word('b16', 'range')              // 171.85: "range: lowest note to highest"
+          const tLowest = word('b16', 'lowest')            // 173.23: the foot line, the first bead, "lowest note"
+          const tHighest = word('b16', 'highest')          // 174.20: the top line, "to highest", the bracket (1.2 s)
+          const tTwo = word('b16', 'Two')                  // 175.47: "2 octaves: a guide, not a rule"
+          const tOct = word('b16', 'octaves')              // 175.75: the bracket's halves light in turn
+          const tStir = word('b16', 'voices', 'start', -0.195)   // 178.52: the two ends stir once, 6 px (0.88 s)
+          const tAnd = word('b17', 0)                      // 180.13: the two labels leave up fast
+          const tChipR = tAnd + 0.32                       // 180.45: the chip "range"
+          const tMove = word('b17', 'move')                // 181.19: the drift; the chip "illustration"
+          const tRec = word('b17', 'recordings')           // 182.76: the study's label
+          const tLow2 = word('b17', 'lowest'), tHigh2 = word('b17', 'highest')   // the foot's ticks, the top's
+          const tVaried = word('b17', 'varied')            // 189.46: "varied by several semitones"
+          // fix pass 01 (LEAD-ANSWERS 151, item 3): a motion on the word being said in each still stretch of speech
+          const tVoice = word('o8', 'voice'), tRuns = word('b16', 'runs'), tNote = word('b16', 'note'), tTo = word('b16', 'to')
+          const tGuide = word('b16', 'guide'), tNot = word('b16', 'not'), tRule = word('b16', 'rule'), tDiffer = word('b16', 'differ')
+          const tSemi = word('b17', 'semitones')
+          const once = (t, t0) => L.envA(t, t0, 0.15, 0.15, 0.45)
+          // a light up the column's lines, foot to top, over `dur`
+          // fix pass 02 (LEAD-ANSWERS 158, item 2): lights that travel at a constant pace, so every 0.1 s lights new pixels:
+          // up the column's two sides over "my voice reach?", down them from "runs" as "lowest" lands; up the bracket over
+          // "Two octaves is a guide,", down it over "guide, not a rule:", and down it once after "semitones." (gone by the cut)
+          const runL = (t, t0, dur) => (t < t0 || t > t0 + dur + 0.2 ? null : { u: P(t, t0, dur, 'none'), a: L.envA(t, t0, 0.1, dur - 0.1, 0.2) })
+          const tYour = word('b16', 'Your'), tRuleE = word('b16', 'rule', 'end'), tSemiE = word('b17', 'semitones', 'end')
+          const BR = 1.2
+
+          const types = L.typeLayer(room, { max: 1 })
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const co = ch.column
+          // a light on a vertical stroke, a band 90 px long: an ink halo 12 px across under a 3 px core (local)
+          const barLight = () => {
+            const g = L.svg('g', { opacity: 0, 'data-clear-skip': '' }, world)
+            const halo = L.svg('line', { stroke: C.ink, 'stroke-opacity': 0.25, 'stroke-linecap': 'round' }, g), core = L.svg('line', { stroke: C.ink, 'stroke-linecap': 'round' }, g)
+            return (x, ya, yb, r, px) => {
+              L.show(g, r ? r.a : 0)
+              if (!r) return
+              const yc = L.lerp(ya, yb, r.u), lo = Math.min(ya, yb), hi = Math.max(ya, yb)
+              for (const [el, w] of [[halo, 12], [core, 3]]) {
+                el.setAttribute('x1', L.f2(x)); el.setAttribute('x2', L.f2(x)); el.setAttribute('stroke-width', (w * px).toFixed(4))
+                el.setAttribute('y1', L.f2(L.clamp(yc - 45, lo, hi))); el.setAttribute('y2', L.f2(L.clamp(yc + 45, lo, hi)))
+              }
+            }
+          }
+          const colLight = [barLight(), barLight()], brLight = [barLight(), barLight()]
+          // the column outline's light (local): its two sides drawn again in ink
+          const sides = [0, 1].map(() => L.svg('line', { stroke: C.ink, 'stroke-opacity': 0.6, opacity: 0 }, world))
+          // the range's bracket, the first bead before it draws (local, the kit's own bead), its halves' light (local)
+          const rb = L.rangeBracket(world)
+          const fb = L.bead(world, { r: R.r, color: C.chrome })
+          fb.halo.setAttribute('visibility', 'hidden')
+          const mid = (R.top + R.foot) / 2
+          const halves = [[R.foot, mid], [mid, R.top]].map(([y1, y2]) => L.svg('line', { x1: R.x, x2: R.x, y1, y2, stroke: C.ink, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 }, world))
+          // the labels and chips (frame-fixed)
+          const r1 = L.label(hud, W.range.parts.join(''), { x: W.range.x, y: W.range.y, size: W.range.size, float: true })
+          // their parts light as they are said (the same text as the kit's parts, split at its words)
+          const r1lit = r1.parts(['range: ', 'lowest ', 'note', ' to ', 'highest'])
+          const r2 = L.label(hud, W.guide.text, { x: W.guide.x, y: W.guide.y, size: W.guide.size, float: true })
+          const r2lit = r2.parts(['2 octaves: ', 'a guide,', ' not a ', 'rule'])
+          const chipR = L.chip(hud, W.chipRange.text, { x: W.chipRange.x, y: W.chipRange.y }), chipI = L.chip(hud, W.chipIll.text, { x: W.chipIll.x, y: W.chipIll.y })
+          const study = L.label(hud, W.study.text, { x: W.study.x, y: W.study.y, size: W.study.size })
+          const varied = L.label(hud, W.varied.text, { x: W.varied.x, y: W.varied.y, size: W.varied.size })
+          // what S6 leaves standing: the key with its summary, the grown workbench with the open question
+          const key = L.key(hud)
+          const wb = L.workbench(hud)
+          // S6's last frame has the open question in parts, all lit: the same text here, for the cut
+          L.parts(wb.el.q1, ['do they ', 'help ', 'singers?'])(() => 1)
+          L.parts(wb.el.q2, ['studies ', 'that ', 'test ', 'singers: ', 'still few'])(() => 1)
+          const card = L.chapterCard(hud, { num: 3, title: 'How many notes?', tIn: tCardIn, tOut: tCardOut })
+          let ink = null
+          L.afterFonts(() => {
+            const s = card.fit() * 1.03, oy = 420, b = [1e9, 1e9, -1e9, -1e9]
+            for (const el of [card.numEl, card.titleEl]) {
+              const size = parseFloat(el.style.fontSize), x = parseFloat(el.getAttribute('x')), m = L.measure(el.textContent, { size, family: 'serif' })
+              const box = [x + m.left, 480 - m.top, x + m.right, 480 + m.bot].map((v, i) => (i % 2 ? oy + s * (v - oy) : 960 + s * (v - 960)))
+              b[0] = Math.min(b[0], box[0]); b[1] = Math.min(b[1], box[1]); b[2] = Math.max(b[2], box[2]); b[3] = Math.max(b[3], box[3])
+            }
+            ink = [b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2]
+          })
+          const crosses = (x0, y0, x1, y1) => !!ink && x1 >= ink[0] && x0 <= ink[2] && y1 >= ink[1] && y0 <= ink[3]
+          const scaleShow = (el, k) => { if (k < 1) L.show(el, Number(el.getAttribute('opacity') ?? 1) * k) }
+          // the hosts at Small, 240 (PASSES s07)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.small.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.small.tavi })
+          const box = { merc: null, tavi: null }
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            const px = 1 / cam.scale(t)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            // 7a: dim under the grown panel (S6) and under the card; what crosses the card's ink at 0 until the chart
+            // comes back up (the strokes never: they fade out)
+            const hide = P(t, tCardIn, 0.2, 'none'), up = P(t, tO8, 0.3, 'none')
+            const hideC = P(t, 0, 0.1, 'none'), xA = 1 - hideC + up
+            // 7b: the strokes fade, the field closes right to left, the column grows to P3
+            const place = CO.mix('P1', 'P3', P(t, tGrow, BR, 'power2.inOut'))
+            const y = (n) => place.yF - place.h * n, xa = place.xL + place.w
+            const fieldX = L.lerp(CH.FIELD.x1, xa, P(t, tO8, 1.0, 'power2.inOut'))
+            const lineX = (n) => crosses(place.xL, y(n), fieldX, y(n))
+            // the lines: the top line on "reach?" and "highest.", the foot line on "lowest"
+            const lit = (n) => (n === CO.N ? Math.max(once(t, tReach), once(t, tHighest)) : n === 0 ? once(t, tLowest) : 0)
+            ch.draw({
+              place, px, keep, dim: 1 - up,
+              column: { look: 1, band: 1, hatch: 1, words: 1, lit, lineA: (n) => (lineX(n) ? xA : 1), outlineA: crosses(place.xL, y(CO.N), xa, y(0)) ? xA : 1 },
+              field: { x1: fieldX, a: fieldX > xa + 0.5 ? 1 : 0 }, zones: 1,
+              siren: null,   // the strokes went to 0 under S6's grown workbench (158, item 6)
+            })
+            ch.el.fieldLines.forEach((el, n) => L.show(el, lineX(n) ? xA : 1))
+            ch.el.fieldEdges.forEach((el, i) => { const ye = y(i ? CO.ZONE.n1 : CO.ZONE.n0); if (crosses(place.xL, ye, fieldX, ye)) scaleShow(el, xA) })
+            co.el.edges.forEach((el, i) => { const ye = y(i ? CO.ZONE.n1 : CO.ZONE.n0); if (crosses(place.xL, ye, fieldX, ye)) scaleShow(el, xA) })
+            const hb = [[y(CO.N), y(CO.ZONE.n1)], [y(CO.ZONE.n0), y(0)]]
+            ch.el.fieldHatch.forEach((el, i) => { if (crosses(xa, hb[i][0], fieldX, hb[i][1])) scaleShow(el, xA) })
+            co.el.hatch.forEach((el, i) => { if (crosses(place.xL, hb[i][0], xa, hb[i][1])) scaleShow(el, xA) })
+            // 7b: the column's outline lights once on "reach?"
+            const ol = once(t, tReach)
+            sides.forEach((el, i) => {
+              L.show(el, ol)
+              el.setAttribute('x1', L.f2(place.xL + i * place.w)); el.setAttribute('x2', L.f2(place.xL + i * place.w))
+              el.setAttribute('y1', L.f2(y(CO.N))); el.setAttribute('y2', L.f2(y(0))); el.setAttribute('stroke-width', (1.5 * px).toFixed(4))
+            })
+            // 158, item 2: the column's two sides lit up and down; the bracket's
+            const colR = runL(t, tVoice, tYour - tVoice), colD = runL(t, tRuns - 0.2, tLowest - tRuns + 0.2)
+            colLight.forEach((f, i) => f(place.xL + i * place.w, colR ? y(0) : y(CO.N), colR ? y(CO.N) : y(0), colR || colD, px))
+            brLight[0](R.x, R.foot, R.top, runL(t, tTwo, tGuide - tTwo), px)
+            const brD = runL(t, tGuide, tRuleE - tGuide) || runL(t, tSemiE, 0.35)
+            brLight[1](R.x, R.top, R.foot, brD, px)
+            // 7c: the bracket draws up on "highest."; its first bead lands on "lowest"; its two ends stir once; 7d: the
+            // drift and its ghost ticks
+            const bu = P(t, tHighest, BR, 'power2.inOut')
+            const e = L.env(t, tStir, 0.44, 0, 0.44)
+            const drift = t < tMove ? { top: -6 * e, foot: 6 * e, ghosts: [], home: false } : R.drift(t, tMove)
+            rb.draw({ a: 1, draw: bu, drift })
+            L.bead4.place(fb, t < tHighest ? (t >= tLowest ? { x: R.x, y: R.foot, a: P(t, tLowest, 0.2, 'none') } : null) : bu < 0.1 ? { x: R.x, y: R.foot, a: 1 } : null)
+            // the halves in turn on "octaves"; the upper half again on "guide," (LEAD-ANSWERS 147)
+            halves.forEach((el, i) => L.show(el, Math.max(once(t, tOct + 0.25 * i), i ? once(t, tGuide) : 0)))
+            // the ticks: the foot's on "lowest", the top's on "highest", all on "semitones."
+            const tk = { foot: Math.max(once(t, tLow2), once(t, tSemi)), top: Math.max(once(t, tHigh2), once(t, tSemi)) }
+            for (const end of ['top', 'foot']) for (const d of [-50.6, -25.3, 25.3, 50.6]) {
+              const el = rb.tick(end, d), k = tk[end]
+              el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, k))
+              const a0 = Number(el.getAttribute('opacity'))        // the kit's ghost alpha, set afresh each frame
+              if (k > 0 && a0 > 0) L.show(el, Math.min(1, a0 * (1 + 1.6 * k)))
+            }
+            // the two labels (7c), the chips and the study's two labels (7d)
+            const f1 = L.fade(t, tRange, tAnd, { upFast: true }), f2 = L.fade(t, tTwo, tAnd, { upFast: true })
+            r1.draw(f1)
+            const r1At = [null, tLowest, tNote, tTo, tHighest], r2At = [null, tGuide, tNot, tRule]
+            r1lit((i) => (i === 0 ? 1 : P(t, r1At[i], 0.3, 'none')))
+            r2.draw({ ...f2, scale: L.pulse(t, [tDiffer], 'chip') })
+            r2lit((i) => (i === 0 ? 1 : P(t, r2At[i], 0.3, 'none')))
+            chipR.draw({ alpha: P(t, tChipR, 0.2, 'none'), lit: 1, scale: L.pulse(t, [tChipR], 'chip') })
+            chipI.draw({ alpha: P(t, tMove, 0.2, 'none'), lit: 1 })
+            study.draw({ a: P(t, tRec, 0.2, 'none') })
+            varied.draw({ a: P(t, tVaried, 0.2, 'none'), scale: L.pulse(t, [tSemi], 'chip') })   // done by 191.44, before the cut
+            // S6's key and grown panel: hidden under the card (the key dims, its names and summary hidden), then gone
+            const kd = hide, kGone = 1 - P(t, tO8, 0.2, 'none')
+            key.draw({ a: kGone, entries: () => ({ a: L.lerp(1, 0.1, kd) }), summary: { a: 1 - hideC } })
+            key.el.names.forEach((el) => L.show(el, 1 - hideC))
+            wb.draw({ a: 1 - hideC, grow: 1, q: 1, qLit: 1 })
+            card.draw(t)
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // the card; the field closing and the growth; the range and its bracket; the labels leaving and the drift
+          window.__clearance[SID] = { windows: [[0, tO8], [tO8, tGrow + BR], [tGrow + BR, tAnd], [tAnd, tMove], [tMove, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, ch, rb, ink: () => ink }
+        })()
+      </script>
+    </div>
+  </div></body></html>

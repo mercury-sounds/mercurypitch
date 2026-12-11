@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s14-end.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s14-end-scene" data-composition-id="s14-end" data-start="0" data-duration="6.200" data-width="1920" data-height="1080">
+      <video id="s14-end-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+      <video id="s14-end-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+      <video id="s14-end-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+      <video id="s14-end-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+      <!-- python3 tools/merc-tags.py s14-end writes each tag's src, data-start, data-duration, data-media-start -->
+      <script>
+        ;(function () {
+          // S14, the end card (STORYBOARD 14; HANDOFFS § The tease and the end card, F-end, the end card's zoom, § The
+          // cuts S13 to S14; PASSES s14). The grid finishes its shrink to the top right (L.GRID.shrink, from film time,
+          // its numbers and "?" fading as S13 drew them); the room and the grid ride a 3 % zoom to F-end (L.ZOOM: no
+          // parting) over the whole scene; the lockup's wipe, the address and the free line, frame-fixed, at rest by
+          // 544.40 and complete for 5.0 s; the hosts' end moves (L.HOSTS.endMoves). The clear zone, x 80 to 1100,
+          // y 460 to 880, carries nothing of the scene's. Nothing is built locally.
+          const SID = 's14-end'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const P = L.prog, GR = L.GRID, E = GR.END
+
+          // ---- the clock (the board's time for each in brackets)
+          const SHRINK0 = L.cue('end', 'start', -0.31)       // film 542.925: the shrink (L.GRID.shrink's own t0)
+          const NUMS = L.cue('end', 'start', 0.30) - SHRINK0 // the numbers fade with the shrink to 543.535, as S13: gone before it brings them within 12 px of the lines
+          const ZOOM = at('end')                             // 543.235: the zoom in 3 % to the last frame
+          const MOVES = at('end', 'start', 0.05)             // 543.285: the hosts' end moves (0.7 s)
+          const WIPE = L.cue('end', 'start', -0.3)           // film 542.935: the lockup's wipe (0.5 s), begun in S13 as the hook
+                                                             // leaves, across the cut (film time on both sides): no dip
+          const ADDR = at('end', 'start', 0.55)              // 543.785: the address
+          const FREE = at('end', 'start', 0.95)              // 544.185: the free line, at rest 544.385
+
+          // ---- the room, the camera and the makers, in drawing order
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(ZOOM, D - ZOOM, 'F-end', 'sine.inOut', { rates: L.ZOOM })
+          const gr = L.grid(world)
+          const lock = L.lockup(hud, E.lockup)
+          const addr = L.label(hud, E.address.text, { x: E.address.x, y: E.address.y, size: E.address.size })
+          const free = L.label(hud, E.free.text, { x: E.free.x, y: E.free.y, size: E.free.size, weight: E.free.weight })
+
+          // the hosts: Merc grows in place to 400 at (1290, 840); Tavi is carried 190 px left to (1610, 840) in her hop,
+          // growing to 400 (both from `end` + 0.05)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.mercRight.merc, moves: L.HOSTS.endMoves(MOVES, 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.mercRight.tavi, moves: L.HOSTS.endMoves(MOVES, 'tavi') })
+
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const px = 1 / cam.scale(t)
+
+            /* the grid on its shrink, from film time, as S13 drew it (its numbers and "?" fading, its lines 1 px) */
+            const sh = GR.shrink(T), gone = 1 - P(T, SHRINK0, 0.4, 'none')
+            gr.draw({ a: 1, lines: 1, place: GR.place(sh), px, numbers: 1 - P(T, SHRINK0, NUMS, 'none'), claps: () => ({ a: 1 }), carried: null, row: { a: 1, draw: 1 }, q: { a: gone } })
+
+            /* the end card's type, frame-fixed */
+            lock.draw({ wipe: P(T, WIPE, 0.5, 'power2.inOut'), a: T >= WIPE ? 1 : 0 })
+            addr.draw({ a: P(t, ADDR, 0.2, 'none') })
+            free.draw({ a: P(t, FREE, 0.2, 'none') })
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[SID] = { windows: [[0, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, gr, lock, addr, free, cam, T0, SHRINK0 }
+        })()
+      </script>
+    </div>
+  </div></body></html>

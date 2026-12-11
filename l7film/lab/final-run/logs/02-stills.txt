@@ -1,0 +1,13 @@
+[heavy] slot 1: node tools/merc-pass.mjs lab/final-run/shots-lab/shots/m01-orange.json --stills=0,0.35,0.6 --out=lab/final-run/stills/new
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m01-orange-0.00.png
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m01-orange-0.35.png
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m01-orange-0.60.png
+[heavy] slot 1: node tools/merc-pass.mjs merc/shots/m01-orange.json --stills=0,0.6 --out=lab/final-run/stills/old
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/old/m01-orange-0.00.png
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/old/m01-orange-0.60.png
+[heavy] slot 1: node tools/merc-pass.mjs lab/final-run/shots-lab/shots/m-orange.json --stills=278.45,279.0,281.535 --out=lab/final-run/stills/new
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m-orange-278.45.png
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m-orange-279.00.png
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/new/m-orange-281.54.png
+[heavy] slot 1: node tools/merc-pass.mjs merc/shots/m-orange.json --stills=271.963 --out=lab/final-run/stills/old
+still /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/stills/old/m-orange-271.96.png

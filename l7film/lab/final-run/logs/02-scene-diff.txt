@@ -1,0 +1,154 @@
+diff -r lab/final-run/before/compositions/s01-cold-open.html compositions/s01-cold-open.html
+6,9c6,9
+<       <video id="s01-cold-open-m01-blue" data-merc="m01-blue" class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="45.983" data-media-start="0.017"></video>
+<       <video id="s01-cold-open-m01-blue-refl" data-merc="m01-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="45.983" data-media-start="0.017"></video>
+<       <video id="s01-cold-open-m01-orange" data-merc="m01-orange" class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="45.983" data-media-start="0.017"></video>
+<       <video id="s01-cold-open-m01-orange-refl" data-merc="m01-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="45.983" data-media-start="0.017"></video>
+---
+>       <video id="s01-cold-open-m01-blue" data-merc="m01-blue" class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+>       <video id="s01-cold-open-m01-blue-refl" data-merc="m01-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+>       <video id="s01-cold-open-m01-orange" data-merc="m01-orange" class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+>       <video id="s01-cold-open-m01-orange-refl" data-merc="m01-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+diff -r lab/final-run/before/compositions/s02-title.html compositions/s02-title.html
+6,9c6,9
+<       <video id="s02-title-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="2.745" data-duration="0.900" data-media-start="0.017"></video>
+<       <video id="s02-title-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="2.745" data-duration="0.900" data-media-start="0.017"></video>
+<       <video id="s02-title-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="2.745" data-duration="0.900" data-media-start="0.017"></video>
+<       <video id="s02-title-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="2.745" data-duration="0.900" data-media-start="0.017"></video>
+---
+>       <video id="s02-title-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+>       <video id="s02-title-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+>       <video id="s02-title-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+>       <video id="s02-title-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+diff -r lab/final-run/before/compositions/s03-promise.html compositions/s03-promise.html
+6,9c6,9
+<       <video id="s03-promise-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s03-merc.webm" data-start="0.000" data-duration="9.678" data-media-start="0.050"></video>
+<       <video id="s03-promise-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s03-merc.webm" data-start="0.000" data-duration="9.678" data-media-start="0.050"></video>
+<       <video id="s03-promise-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="0.000" data-duration="9.678" data-media-start="0.050"></video>
+<       <video id="s03-promise-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="0.000" data-duration="9.678" data-media-start="0.050"></video>
+---
+>       <video id="s03-promise-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s03-merc.webm" data-start="0.000" data-duration="10.248" data-media-start="0.025"></video>
+>       <video id="s03-promise-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s03-merc.webm" data-start="0.000" data-duration="10.248" data-media-start="0.025"></video>
+>       <video id="s03-promise-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="0.000" data-duration="10.248" data-media-start="0.025"></video>
+>       <video id="s03-promise-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="0.000" data-duration="10.248" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s04-recall.html compositions/s04-recall.html
+6,9c6,9
+<       <video id="s04-recall-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="13.477" data-media-start="0.050"></video>
+<       <video id="s04-recall-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="13.477" data-media-start="0.050"></video>
+<       <video id="s04-recall-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="13.477" data-media-start="0.050"></video>
+<       <video id="s04-recall-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="13.477" data-media-start="0.050"></video>
+---
+>       <video id="s04-recall-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="13.713" data-media-start="0.025"></video>
+>       <video id="s04-recall-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="13.713" data-media-start="0.025"></video>
+>       <video id="s04-recall-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="13.713" data-media-start="0.025"></video>
+>       <video id="s04-recall-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="13.713" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s05-siren.html compositions/s05-siren.html
+6,9c6,9
+<       <video id="s05-siren-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+<       <video id="s05-siren-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+<       <video id="s05-siren-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+<       <video id="s05-siren-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="32.713" data-media-start="0.050"></video>
+---
+>       <video id="s05-siren-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="33.868" data-media-start="0.025"></video>
+>       <video id="s05-siren-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="33.868" data-media-start="0.025"></video>
+>       <video id="s05-siren-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="33.868" data-media-start="0.025"></video>
+>       <video id="s05-siren-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="33.868" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s06-sounds.html compositions/s06-sounds.html
+6,9c6,9
+<       <video id="s06-sounds-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.352" data-media-start="0.050"></video>
+<       <video id="s06-sounds-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.352" data-media-start="0.050"></video>
+<       <video id="s06-sounds-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.352" data-media-start="0.050"></video>
+<       <video id="s06-sounds-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.352" data-media-start="0.050"></video>
+---
+>       <video id="s06-sounds-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+>       <video id="s06-sounds-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+>       <video id="s06-sounds-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+>       <video id="s06-sounds-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="61.042" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s07-range.html compositions/s07-range.html
+6,9c6,9
+<       <video id="s07-range-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+<       <video id="s07-range-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+<       <video id="s07-range-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+<       <video id="s07-range-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.855" data-media-start="0.050"></video>
+---
+>       <video id="s07-range-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.900" data-media-start="0.025"></video>
+>       <video id="s07-range-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="24.900" data-media-start="0.025"></video>
+>       <video id="s07-range-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.900" data-media-start="0.025"></video>
+>       <video id="s07-range-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="24.900" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s08-middle.html compositions/s08-middle.html
+6,9c6,9
+<       <video id="s08-middle-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.292" data-media-start="0.050"></video>
+<       <video id="s08-middle-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.292" data-media-start="0.050"></video>
+<       <video id="s08-middle-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.292" data-media-start="0.050"></video>
+<       <video id="s08-middle-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.292" data-media-start="0.050"></video>
+---
+>       <video id="s08-middle-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+>       <video id="s08-middle-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+>       <video id="s08-middle-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+>       <video id="s08-middle-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.877" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s09-types.html compositions/s09-types.html
+6,9c6,9
+<       <video id="s09-types-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="49.780" data-media-start="0.050"></video>
+<       <video id="s09-types-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="49.780" data-media-start="0.050"></video>
+<       <video id="s09-types-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="49.780" data-media-start="0.050"></video>
+<       <video id="s09-types-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="49.780" data-media-start="0.050"></video>
+---
+>       <video id="s09-types-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+>       <video id="s09-types-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+>       <video id="s09-types-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+>       <video id="s09-types-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s10-sing.html compositions/s10-sing.html
+6,9c6,9
+<       <video id="s10-sing-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="32.887" data-media-start="0.050"></video>
+<       <video id="s10-sing-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="32.887" data-media-start="0.050"></video>
+<       <video id="s10-sing-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="32.887" data-media-start="0.050"></video>
+<       <video id="s10-sing-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="32.887" data-media-start="0.050"></video>
+---
+>       <video id="s10-sing-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+>       <video id="s10-sing-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+>       <video id="s10-sing-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+>       <video id="s10-sing-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s10-merc.webm" data-start="0.000" data-duration="35.793" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s11-your-turn.html compositions/s11-your-turn.html
+6,9c6,9
+<       <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+<       <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+<       <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+<       <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+---
+>       <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+>       <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+>       <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+>       <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s12-recap.html compositions/s12-recap.html
+6,9c6,9
+<       <video id="s12-recap-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="79.223" data-media-start="0.050"></video>
+<       <video id="s12-recap-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="79.223" data-media-start="0.050"></video>
+<       <video id="s12-recap-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s12-merc.webm" data-start="0.000" data-duration="79.223" data-media-start="0.050"></video>
+<       <video id="s12-recap-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s12-merc.webm" data-start="0.000" data-duration="79.223" data-media-start="0.050"></video>
+---
+>       <video id="s12-recap-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="80.240" data-media-start="0.025"></video>
+>       <video id="s12-recap-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="80.240" data-media-start="0.025"></video>
+>       <video id="s12-recap-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s12-merc.webm" data-start="0.000" data-duration="80.240" data-media-start="0.025"></video>
+>       <video id="s12-recap-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s12-merc.webm" data-start="0.000" data-duration="80.240" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s13-next.html compositions/s13-next.html
+6,9c6,9
+<       <video id="s13-next-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+<       <video id="s13-next-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+<       <video id="s13-next-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+<       <video id="s13-next-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+---
+>       <video id="s13-next-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.498" data-media-start="0.025"></video>
+>       <video id="s13-next-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.498" data-media-start="0.025"></video>
+>       <video id="s13-next-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.498" data-media-start="0.025"></video>
+>       <video id="s13-next-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.498" data-media-start="0.025"></video>
+diff -r lab/final-run/before/compositions/s14-end.html compositions/s14-end.html
+6,9c6,9
+<       <video id="s14-end-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+<       <video id="s14-end-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+<       <video id="s14-end-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+<       <video id="s14-end-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.248" data-media-start="0.050"></video>
+---
+>       <video id="s14-end-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.213" data-media-start="0.025"></video>
+>       <video id="s14-end-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.213" data-media-start="0.025"></video>
+>       <video id="s14-end-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.213" data-media-start="0.025"></video>
+>       <video id="s14-end-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.213" data-media-start="0.025"></video>

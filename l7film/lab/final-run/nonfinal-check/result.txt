@@ -1,0 +1,9 @@
+Non-final output (the final run, 11 December)
+- Scratch inputs (backup-pre-voices/: cues.json, assets/scenes.js, assets/voice/ envelopes; today's other tools),
+  run without --final in two copies of the project (old/: the tool as it stood, lab/final-run/before/tools/;
+  new/: the adapted tool): the four shots m01-blue, m01-orange, m-blue, m-orange are byte for byte the same
+  (cmp), and the same as merc/shots/ on disk before the run (lab/final-run/before/merc/shots/).
+- The final clock (cues.json as it is), without --final, --check: the old and the new tool both stop on the
+  same assertion in buzz_parts (siren-trill: his longest silence after the trill is 0.40 s, under
+  SPLIT_QUIET 0.6): final-clock-old.out (old-final/: a copy of the project with the old tool),
+  final-clock-new.out. The final path takes its own limit there (SPLIT_QUIET_FINAL).
