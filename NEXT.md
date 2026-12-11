@@ -7337,3 +7337,11 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - For the owner's ear (DELIVERY and the ping): the 20 words-check lines (o15 "Why does" weak, o1a, b54 if
   kept), the cut edges (b34 at -4 dB on "Otherwise"), the whooshes' brightness, the hook ending 0:47.4.
 - Next: Part 3's hand-back -> the final run Part A (briefs/l7-final-run.md, fresh agent).
+
+## 11 Dec 09:09 UTC: part 3 accepted (182): b54's retake kept; film 560.895 s; final run Part A next
+- ONE call, 5 credits (2,811 in all; ledger row 80). Retake's start clean (35 ms silence, -82 dBFS); end
+  still cut by the service (both files 0.640 s; its word times run "time." to 0.800 s): no third call.
+  b54 heads the owner's listening list. Verified: assets b54.mp3 sha = take2 (946b7d6e), take1 kept;
+  scene lengths sum 560.895 (only s13 12.520 -> 12.485; s14 at 554.695); full.wav/music-only 560.895 s;
+  captions/chapters rebuilt 09:03. Import agent (builder) retired.
+- Launching the final run Part A (briefs/l7-final-run.md) as a fresh agent, (model) xhigh, background.

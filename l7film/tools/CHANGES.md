@@ -30,6 +30,28 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final voices, part 3: b54 "Next time." retaken once; LEAD-ANSWERS 181)
+
+Working notes and logs: `$S/l7-voices/NOTES.md` and `$S/l7-voices/part3/`. No tool changed.
+
+- **One generation call, the only one this step made** (the director's leave for this line alone): Merc
+  `Ivp5Jej5rXt8Jl5NLW1B`, `eleven_v3`, flow `YmvpZYopfZwUxvEpeF4Q`, one take, prompt "Next time.", 5 credits
+  (`voice-takes/ledger.jsonl` row 80, `report.md` § Retake; 2,811 credits in all). The first take is kept as
+  `voice-takes/takes/b54.take1.mp3`, the retake also as `b54.take2.mp3`.
+- **The retake kept** (`voice-takes/DECISIONS.md` item 6; measured as `import.py` measures a take, `$S/l7-voices/b54-edges.json`):
+  the first take starts inside "Next" (1.5 dB under its loudest at the cut, its first 10 ms at -10 dBFS) and ends
+  15 dB under (-22 dBFS); the retake starts after 35 ms of silence (-82 dBFS) and ends 17 dB under (-27 dBFS). Both
+  files are 0.640 s; the service's own word times put the end of "time." at 0.80 s, so the end stays cut in both. The
+  words check hears the retake as "NEXT GOT" (the first: "NEXT DOT").
+- **Re-imported** (`import.py b54`, then `--report`): b54 0.65 s (was 0.68 s); 23 edges cut in 22 takes.
+- **The clock again, as part 2**: `cues.py --no-tts` 560.895 s (part 2: 560.930); only b54's end and the three events
+  after it move, by -0.035 s. `MIX=full gen-root.py` in place: only s13-next's `data-duration`, 12.520 to 12.485 (the
+  pre-voices backup's 12.690); the diff against the backup still passes, only `data-duration`. `mix.py` without
+  `--let` (0 let through, -16.0 LUFS, -2.8 dBTP), `sound-measure.py` (same summary as part 2), `captions.py` (the same
+  two short-caption warnings), `chapters.py` (unchanged), the audio cache removed, `script-md.py`. Checks as part 2:
+  0 errors (runtime warning now at film 501.903), clock-lint silent, merc-tags 52 problems, the board tools 0 failures.
+- **Listening copies** rebuilt: full -16.0 LUFS, 4.3 LU, -2.8 dBTP; voice -15.9 LUFS, 4.9 LU, -2.8 dBTP; 560.928 s.
+
 ## 2026-12-11 (Lesson 7, the final voices, part 2: all 79 imported, the film re-timed, the listening copies; LEAD-ANSWERS 176 to 180)
 
 Working notes, logs and every command: `$S/l7-voices/` (`NOTES.md`). Backups of everything this step rewrites:

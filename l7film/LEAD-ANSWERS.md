@@ -1927,3 +1927,25 @@ critic 02 is the stage's last (the owner's rule).
      - **The hook ends at 0:47.4**, after BRIEF § Hook's 0:42.5 to 0:45.2: the final voices make the
        cold open 2.2 s longer. It stands. The window was set on the scratch voices.
      - `l7film/.transcode-cache/` (the renderer's, 21 MB) stays: the renders use it.
+
+## Calls on the final voices' import, part 3 (`$S/l7-voices/NOTES.md`, `$S/l7-voices/part3/`), 11 December
+
+182. **Part 3 is accepted: the retake of b54 is kept.** One call, 5 credits (2,811 in all: Merc
+     2,404, Tavi 407; `voice-takes/ledger.jsonl` row 80). The retake starts on 35 ms of silence
+     (its first 10 ms at -82 dBFS), where the first take started inside "Next" at -10 dBFS. Its end
+     is still cut (the last 10 ms at -26.6 dBFS, 17 dB under its loudest). Both files are 0.640 s
+     long, and the service's own word times run "time." to 0.800 s, so the service stops its file
+     before the word ends. A further call would meet the same limit, and the rule allows none.
+     - **b54 heads the owner's listening list** (does "time" sound whole?), then o15 and o1a. If the
+       owner hears it cut, what to do about it (another take, another reading) is the owner's call.
+     - The film is **560.895 s** (9:20.9). Only S13 moved (12.520 to 12.485 s), so S14 starts at
+       554.695 s. The scene diff passes (`data-duration` only). Mix -16.0 LUFS, 4.3 LU, -2.8 dBTP;
+       142 captions, 12 chapters; check 0 errors, contrast 68 of 68; clock-lint silent; board tools
+       0 failures.
+     - The runtime warning `L.mercGate s12-recap` (film 501.903 s) and merc-tags' 52 problems are
+       the hosts' passes on the old clock. The final run's Part A moves them.
+     - **Next: the final run, Part A** (`$S/briefs/l7-final-run.md`), a fresh agent. Two notes on
+       top of the brief: the S7 and S8 seek windows its Part B names are scene times measured before
+       the voices. Find them again on the final clock by their moves (the range beads' rims in S7,
+       the climb's zoom landing in S8) before choosing piece boundaries. And Part 3 changed S13 and
+       S14 only; Part A starts from this state.

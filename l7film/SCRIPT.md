@@ -146,7 +146,7 @@ captions and the picture write them as on screen ("tessitura", "mezzo-soprano", 
 
 - `9:02.6` **MERC:** Next time.
 - `9:03.5` **MERC:** Same song, same speed. Only the claps move.
-- `9:07.6` **TAVI:** Why does the same song feel different when you clap on 2 and 4 instead of 1 and 3?
+- `9:07.5` **TAVI:** Why does the same song feel different when you clap on 2 and 4 instead of 1 and 3?
 
 ## s14-end: End card (9:14.7)
 

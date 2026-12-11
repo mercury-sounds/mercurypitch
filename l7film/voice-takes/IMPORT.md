@@ -3,7 +3,7 @@
 Written by `tools/import.py`. One row a take: what the service gave, what the film now holds, and the scratch take it replaces. Every take is 24 kHz mono 16-bit, from 0.02 s before its first sound to 0.02 s after its last, faded over 5 ms at each cut, at -22.8 LUFS under a peak of 0.97.
 
 - Takes imported: 79; Merc 58; Tavi 21.
-- Speech: 433.8 s against the scratch takes' 422.3 s (1.03 times).
+- Speech: 433.7 s against the scratch takes' 422.3 s (1.03 times).
 - Aligner: wav2vec2-base-960h (ONNX, quantised), CTC forced alignment; constants +35 ms (starts) and +5 ms (ends) from 71 Kokoro takes, 1034 words (`tools/ctc-calibration.json`).
 
 ## Lines still on the scratch take (stand-ins)
@@ -19,8 +19,9 @@ Written by hand for this import (11 December) and copied here by `tools/import.p
 1. **The tools are this film's copies of Lesson 6's, unchanged.** `tools/ctc_align.py`, `tools/import.py` and `tools/ctc-calibration.json` came from Lesson 6 with the rest of the tools on 3 December (sha256 in `tools/l6-tools.sha256`); every path in them is this project's own. The aligner's model is Lesson 5's copy, named with `W2V_MODEL` (`$S/l5film/models/w2v`), not copied.
 2. **The calibration's constants stand.** On this film's 79 Kokoro takes (1,032 words) the aligner's own constants come out at +35 ms for starts and +7 ms for ends, against the file's +35 and +5 ms (0 and 2 ms apart, under the 10 ms that would call for a new calibration). The line "Aligner" above names the file's calibration set, 71 takes and 1,034 words, because the file is Lesson 5's, kept by Lesson 6. Placed with the file's constants on this film's scratch takes: starts off by 10 ms for the median word and 47 ms for nine in ten; ends 17 ms and 67 ms (`$S/l7-voices/calibration-l7.json`).
 3. **All 79 takes imported in one run; no stand-ins.** `voice-takes/report.md`: 79 of 79 generated and downloaded on 11 December, one generation per line, none repeated, none failed. They went in with `tools/import.py`, then `tools/cues.py --no-tts` and the rebuild that follows the clock (`$S/l7-voices/NOTES.md`).
-4. **The words check is a prompt to listen.** Twenty lines are listed to hear first (b2, o1a, o4, b11, o5, b13, b14, o10, b22, o12, o13, b29, b34, o13a, b41, b43, b48, b52, b54, o15); none was re-taken or changed here, and no other service heard the takes. Hear first the three the model hears least of: o15, where it hears nothing for "Why does" (the line's weakest word, "Why", at -9.07); o1a "Most of it?" heard as "NOTO ET"; and b54 "Next time." heard as "NEXT DOT", a take the service cut at both edges (-2 dB at its start). Most of the rest are the model's ear on "ng" (b13, b14, b29, b34, o5), as on the scratch takes' spelling.
-5. **The pad is filled where the service cut.** Twenty-four edges in twenty-two takes have the voice above -30 dB at the file's edge (the table above); the importer fades 5 ms there and fills the 0.02 s pad with silence. Whether each word sounds whole is for the ear; b34 (-4 dB at its start) and b54 (-2 dB) are the closest cuts.
+4. **The words check is a prompt to listen.** Twenty lines are listed to hear first (b2, o1a, o4, b11, o5, b13, b14, o10, b22, o12, o13, b29, b34, o13a, b41, b43, b48, b52, b54, o15); none was re-taken or changed here, and no other service heard the takes. Hear first the three the model hears least of: o15, where it hears nothing for "Why does" (the line's weakest word, "Why", at -9.07); o1a "Most of it?" heard as "NOTO ET"; and b54 "Next time.", heard as "NEXT DOT" on the first take and "NEXT GOT" on the retake the film now plays (item 6), its end cut by the service in both. Most of the rest are the model's ear on "ng" (b13, b14, b29, b34, o5), as on the scratch takes' spelling.
+5. **The pad is filled where the service cut.** Twenty-three edges in twenty-two takes have the voice above -30 dB at the file's edge (the table above; twenty-four before b54's retake, item 6); the importer fades 5 ms there and fills the 0.02 s pad with silence. Whether each word sounds whole is for the ear; b34 (-4 dB at its start) is the closest cut.
+6. **b54 "Next time." retaken once; the retake kept.** The first take, the film's last line, was cut by the service at both edges: its first 10 ms at -10 dBFS (1.5 dB under its loudest frame: the file starts inside "Next"), its last 10 ms at -22 dBFS (15 dB under), 0.64 s of sound against the scratch take's 1.04 s, and the words check heard "NEXT DOT". The director authorised exactly one more call (LEAD-ANSWERS 181): same voice, model and flow, prompt "Next time.", one take, 5 credits (`report.md`, ledger row 80). Measured as this report measures a take (`$S/l7-voices/b54-edges.json`): the retake starts clean (35 ms of silence before "Next", its first 10 ms at -82 dBFS) and its end is cut a little lower (-17 dB under its loudest at the cut, its last 10 ms at -27 dBFS, against the first take's -15 dB and -22 dBFS). Its cleaner edges decide: `takes/b54.mp3` is the retake, and the first take stays as `takes/b54.take1.mp3`. The end is still cut in both: each file is exactly 0.640 s, and the service's own word times put the end of "time." at 0.80 s, so the cut is the service's, not the take's. The words check hears the retake as "NEXT GOT" (support -1.82 against the first take's -1.25): the line stays first on the listening list. No third call.
 
 ## Takes the service cut in the sound
 
@@ -49,8 +50,7 @@ A take that gives no silence at an edge, with the voice above -30 dB (under the 
 | b35 | Merc | start | -24 | Let |
 | b36 | Merc | start | -16 | Stop |
 | b52 | Merc | start | -20 | Free, |
-| b54 | Merc | start | -2 | Next |
-| b54 | Merc | end | -15 | time. |
+| b54 | Merc | end | -17 | time. |
 | o15 | Tavi | end | -20 | 3? |
 
 ## Takes with sound before the first word or after the last
@@ -165,6 +165,6 @@ Lead and tail: the silence the service gave before the first sound and after the
 | b50 | Merc | 14.16 | 0.01 | 0.22 | 5/0 ms | 13.96 | 13.57 | 1.03 | 137 | -16.1 | -6.7 | 0.41 | -22.5 | 11/32 | 50 |  |
 | b51 | Merc | 6.96 | 0.05 | 0.14 | 0/0 ms | 6.81 | 7.03 | 0.97 | 132 | -16.5 | -6.3 | 0.36 | -22.5 | 6/15 | 32 |  |
 | b52 | Merc | 5.84 | 0.00 | 0.03 | 20/0 ms | 5.86 | 5.46 | 1.07 | 113 | -15.5 | -7.3 | 0.38 | -22.2 | 7/11 | 55 |  |
-| b54 | Merc | 0.64 | 0.00 | 0.00 | 20/20 ms | 0.68 | 1.04 | 0.65 | 176 | -15.2 | -7.6 | 0.33 | -22.5 | 1/2 | 80 |  |
+| b54 | Merc | 0.64 | 0.04 | 0.00 | 0/20 ms | 0.65 | 1.04 | 0.62 | 186 | -17.2 | -5.6 | 0.39 | -21.6 | 1/2 | 65 |  |
 | b55 | Merc | 3.92 | 0.00 | 0.09 | 20/0 ms | 3.87 | 3.62 | 1.07 | 124 | -15.4 | -7.4 | 0.34 | -22.4 | 4/8 | 102 |  |
 | o15 | Tavi | 5.92 | 0.09 | 0.00 | 0/20 ms | 5.87 | 5.92 | 0.99 | 194 | -17.9 | -4.9 | 0.41 | -22.3 | 6/19 | 50 |  |

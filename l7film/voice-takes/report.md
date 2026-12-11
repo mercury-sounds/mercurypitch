@@ -105,3 +105,11 @@ Generated 11 December 2026 on ElevenLabs, flow `YmvpZYopfZwUxvEpeF4Q` ("Find You
 | 79 | o15 | Tavi | 82 | 5.96 | 41 | none |
 
 Durations are from `ffprobe -v error -show_entries format=duration`. Credits per line are the `credit_costs` that `creative_generate_speech` returned, as recorded in `ledger.jsonl`.
+
+## Retake (11 December, after the import; the director's one authorised call, LEAD-ANSWERS 181)
+
+| # | id | host | chars | duration (s) | credits | problem |
+| ---: | --- | --- | ---: | ---: | ---: | --- |
+| 80 | b54 (retake) | Merc | 10 | 0.68 | 5 | none from the service; the file is cut at its end (below) |
+
+One call, same voice (`Ivp5Jej5rXt8Jl5NLW1B`), model (`eleven_v3`) and flow, prompt "Next time.", `generations_count` 1: node `VawSaGozBTXd0nGKAOkL`, session `OkpQZmeMzFJ06ldUugBA` (ledger row 80). The first take is kept as `takes/b54.take1.mp3`, the retake also as `takes/b54.take2.mp3`; `takes/b54.mp3` is the retake (`DECISIONS.md` item 6). Credits now 2811 in all (Merc 2404, Tavi 407). Both files are 0.640 s of sound; the service's own word times for the retake put "time." at 0.336 to 0.800 s, so its file stops 0.16 s before the word it reports ends.

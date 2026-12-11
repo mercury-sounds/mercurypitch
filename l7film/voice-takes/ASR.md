@@ -36,7 +36,7 @@ The mean log-probability of the script's own letters on the take (nearer 0 is su
 | o7 | Tavi | -0.02 | "singers?" (-0.06) | as written |
 | o13b | Tavi | -0.02 | "voice" (-0.05) | as written |
 | o14 | Tavi | -0.02 | "Not" (-0.03) | as written |
-| b54 | Merc | -1.25 | "time." (-2.50) | words differ |
+| b54 | Merc | -1.82 | "time." (-3.52) | words differ |
 | b43 | Merc | -1.21 | "check." (-2.34) | words differ |
 | b41 | Merc | -0.41 | "it" (-3.21) | words differ |
 | b52 | Merc | -0.39 | "dot" (-2.80) | words differ |
@@ -247,9 +247,9 @@ A stretch here is missing, added, or under 0.6 alike in its letters, and the scr
 
 - Script: Next time.
 - As the model spells it: `NEXT TIME`
-- Heard: `NEXT DOT`
-- Differs: `TIME` heard as `DOT` (words)
-- Weakest word: "time." (-2.50); the line's mean -1.25.
+- Heard: `NEXT GOT`
+- Differs: `TIME` heard as `GOT` (words)
+- Weakest word: "time." (-3.52); the line's mean -1.82.
 
 ### o15 (Tavi)
 

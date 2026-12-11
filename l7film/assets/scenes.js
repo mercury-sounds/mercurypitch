@@ -62,12 +62,12 @@ window.SCENES = {
  },
  "s13-next": {
   "start": 542.21,
-  "end": 554.73,
+  "end": 554.695,
   "title": "Next time"
  },
  "s14-end": {
-  "start": 554.73,
-  "end": 560.93,
+  "start": 554.695,
+  "end": 560.895,
   "title": "End card"
  }
 };
