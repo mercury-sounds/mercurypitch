@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s08-middle/probe.mjs s11-your-turn 70.305,70.505,70.605,70.705,70.905,71.305 --shots
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

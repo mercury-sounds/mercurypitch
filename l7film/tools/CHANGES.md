@@ -30,6 +30,64 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final run, LEAD-ANSWERS 185: critic F-01's calls, film-draft-02; brief `briefs/l7-final-run.md`)
+
+Copies first of every file the round touches: `lab/final-run/before-185/` (`before-185.sha256`). Every edit carries a
+comment naming LEAD-ANSWERS 185 and its item. No kit file, `script.json`, FACTS, STORYBOARD or HANDOFFS was changed: each
+fix is made in its scene (or in `merc-shots.py` and `mix.py`).
+
+- **Item 1, `tools/merc-shots.py`: no listening wink on the care lines.** `NO_WINK` (Tavi on Merc's lines from b30
+  to b42a and on b41; Merc on o10 and o11) keeps `listen` off those lines in `score()`, so the listener holds both eyes
+  open; `NO_WINK_TURNS` turns Tavi to Merc for b30 to b32 (TOWARD, the guide's GUIDE_T from b30 + 3 s), and in S11 she
+  already faces Merc from `turn`'s end. New `plan_final` step 2b and `Track.one_blink`: where a NO_WINK line's window
+  (its start to the earlier of start + 3 s and its end + 0.12 s, `listen`'s own reach) held more than one idle blink,
+  the track's cue is moved back (0.02 s steps) to a place with at most one, adding no move at a cut and no cut-short
+  blink; three were moved (o10 at 197.865, b34 at 350.695, b39 at 415.415). Every blink is 0.22 s (BLINK_LEN), under the
+  call's 0.25. Checks: `lab/final-run/nowink-blinks.py merc/shots` (each line: one blink or none, no `listen`) and the
+  eye measure `lab/final-run/eyes.py` (a held one-eyed run is a ONE class of 0.3 s or more; on the old chunks it finds
+  the critic's 3 runs in S10, 9 in S11 and 2 for Merc in S8: `eyes-185/old-*.txt`). The 12 chunks the shots change
+  rendered again by `run-passes-185.sh` (16 marked current: `logs/185-merc-inputs.md`).
+- **Item 2, `s06-sounds.html`: the siren strokes in lanes.** The kit lays the trill's dashes on the oo line and the
+  ng's two lines astride it; S6 draws both again after the kit's draw (`ch.el.trill`, `ch.el.ng`), on lanes offset
+  from the path (`LANE`, `laneOf`: points moved along each segment's normal, mitred at the corners, cut to the path's
+  own x): the dashes centred 14 px below the oo line (edge 7 px clear), the ng's pair 10.25 and 17.75 px above it
+  (the nearer 7 px clear). The path, the oo line and its head stay the kit's, so the head's turns are where they were.
+  The light along the strokes covers the lanes (2 x 19 px).
+- **Item 3, `s09-types.html` and `s10-sing.html`: the shaded overlaps.** Each neighbouring pair's shared stretch (the
+  kit's `overlaps(k)`) gets the kit's tint and a fine hatch (`OVERHATCH`: 45 degrees, 8 px apart, chrome 30 %, 1 px,
+  feathered as the tint), its lines on one grid for the whole frame, so where two stretches meet in a band their lines
+  fall on each other. In from "spans" (310.25) to "overlap." (310.83), standing to the cut; S10's frame 0 draws the same
+  and dims them with the fills (Tenor's and Alto's parts with their bands).
+- **Item 4, landings on their words.** `s03-promise.html`: the three labels on "warm", "start" and "know", lit as
+  they land; the kicker now leaves from "know" - 0.25 (KOUT; it left after "know"), so with the three labels up no more
+  than 20 words stand (STORYBOARD § Type). `s01-cold-open.html`: the "comfortable middle" chip on "comfortable"
+  (43.37). `s11-your-turn.html`: the question on "How" (415.435; it was "feel?"), the care card's lines leaving from
+  "How" - 0.44 (CCOUT), gone by 415.395.
+- **Item 5, `s09-types.html`:** the six band beads land one by one, each on its note's onset (`ON[i]`, over 0.08 s),
+  lit as it lands (they landed together).
+- **Item 6, `s01-cold-open.html`:** the hatch and the words "middle" and "the ends" fade in from 1.6 to 2.0 s (`ZW`,
+  keyed to "more" - 0.07, so clock-lint reads no typed time) and stay while the column is lit and dimmed (the hatch
+  as two paths of its own over the end boxes, faded with the look; the words not); they no longer land again at about
+  14 and 16 s. Frame 0 is unchanged.
+- **Item 7.** (a) `s09-types.html`: Tenor's and Alto's bands, names and beads leave from `band-notes`' end over 0.25 s
+  (TAOUT), gone before Singer A's bar draws up on its word. (b) `s12-recap.html`: the practise card's items show as its
+  panel's foot passes each (PFOOT, `rv`), so the outline never stands empty. (c) `s11-your-turn.html`: the soft light
+  that passed over the four capsules in turn in the `feel` pause is gone; the four pulse once together (the pill's
+  long pulse, 0.1 s into `feel`) and share one light (`L.envA`, 0.3 / 0.2 / 1.1 s, no fill). The together pulse is about
+  the row's centre (x 960), set after the block's draw: about each capsule's own centre two neighbours growing at once
+  closed the 24 px gap ("Effortful" touched "Uncomfortable" in the first probe). (d) The end card's clap grid: Lesson
+  6's end card does not label its carried column, so nothing changed; it goes on the owner's look list.
+- **Item 8, `tools/mix.py`: the whooshes' high shelf** is -9 dB from 1.5 kHz (it was -6 dB from 2 kHz); FX_DB is
+  unchanged. `lab/final-run/whoosh-shelf.py` tried shelves on the stems first: measure.py's 2-8 kHz lift sits against its
+  -50 dBFS floor there (the music under a whoosh is quieter), and reads about 2.9 dB higher on a stereo file than on one
+  channel, so -9 dB at 1.5 kHz was chosen for the critic's worst (act2, 6.6 dB) to come under 4 with a margin.
+- **Item 9: the sound one frame later.** `lab/final-run/finish-film-02.sh` muxes both films with
+  `adelay=delays=800S:all=1,atrim=end_sample=<the WAV's samples>`; `lab/final-run/mux-lag.py` reads where a film's sound
+  sits against its WAV by cross-correlation (draft-01: 0 samples at all six times; a 10 s test: +800, the length kept).
+- **New in `lab/final-run/`:** `run-185.sh` (the changed scenes' checks, as `run-183.sh`), `run-seek-185.sh` (the seek
+  rule at the piece starts in the changed scenes), `pieces-stale.py` (which piece records no longer match),
+  `finish-film-02.sh` (Part B's `finish-film.sh` for draft-02, with item 9), `quick-probe-185.sh`, `sheet185.py`.
+
 ## 2026-12-11 (Lesson 7, the final run, Part B: the 60 fps film in pieces, film-draft-01; brief `briefs/l7-final-run.md`)
 
 - **The six scripts, copied from Lesson 6's `lab/final-run/` into `lab/final-run/`** (each read before it runs):

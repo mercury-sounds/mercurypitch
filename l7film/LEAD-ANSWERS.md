@@ -2138,3 +2138,15 @@ critic 02 is the stage's last (the owner's rule).
      5. Run Part B's checks on draft-02: joins, frames 0 and 1, measure.py, cuts, sync with the muxed
         sound, and the sheets.
      6. Hand back. Part C waits for the F-02 critic.
+
+     **185, addendum (disk, 19:55).** Disk is 1,634 MB free, and draft-02's join and its two muxes
+     need about 550 MB more, which would cross the 1,100 MB floor. Draft-01 is superseded: critic
+     F-01's report and crops are saved. The builder may delete these of its own outputs, each by its
+     literal path, recording each in NOTES.md:
+     1. `renders/film-draft-01.mp4` and `renders/film-draft-01-music-only.mp4` (372 MB), once
+        draft-02's picture is joined and its joins check out. If the floor would be crossed sooner,
+        delete them before the mux.
+     2. The frames under `review/film-01-measure/` (about 234 MB), once draft-02's measure is written.
+        Keep its `.md` reports.
+     Keep `lab/final-run/before-185/` until the F-02 critic has handed back. Nothing else is deleted
+     to make room; if space still runs short, stop and report.

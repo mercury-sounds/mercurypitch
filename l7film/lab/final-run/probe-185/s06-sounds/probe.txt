@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s08-middle/probe.mjs s06-sounds 9.9,17.9,25.5,30.9,39.9,54.9 --shots
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

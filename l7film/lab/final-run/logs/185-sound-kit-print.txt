@@ -1,0 +1,18 @@
+twinkle-col (s01-cold-open, 24.215) merc [column]: 7@0-0.5 7@0.5-1 14@1-1.5 14@1.5-2 16@2-2.5 16@2.5-3 14@3-4
+    compositions/s01-cold-open.html:34 compositions/s01-cold-open.html:37 compositions/s01-cold-open.html:39 compositions/s01-cold-open.html:61 assets/lib/slice.js:44 assets/lib/slice.js:50 assets/lib/slice.js:57 compositions/s01-cold-open.html:265
+siren (s05-siren, 83.78) merc [column]: 7@0 -> 16@2.8 -> 16@3.2 -> 7@6
+    compositions/s05-siren.html:20 compositions/s05-siren.html:23 compositions/s05-siren.html:46 compositions/s05-siren.html:47 compositions/s05-siren.html:79 compositions/s05-siren.html:158 compositions/s05-siren.html:162 compositions/s05-siren.html:164 compositions/s05-siren.html:169 compositions/s05-siren.html:249 assets/lib/chart.js:189 assets/lib/chart.js:49 assets/lib/chart.js:67
+siren-trill (s06-sounds, 124.13) merc [column]: 7@0 -> 16@2.8 -> 16@3.2 -> 7@6
+    compositions/s06-sounds.html:22 compositions/s06-sounds.html:25 compositions/s06-sounds.html:49 compositions/s06-sounds.html:97 compositions/s06-sounds.html:301 compositions/s06-sounds.html:304 compositions/s06-sounds.html:308 compositions/s06-sounds.html:368 assets/lib/chart.js:189 assets/lib/chart.js:49 assets/lib/chart.js:67
+siren-ng (s06-sounds, 140.61) merc [column]: 7@0 -> 16@2.8 -> 16@3.2 -> 7@6
+    compositions/s06-sounds.html:22 compositions/s06-sounds.html:25 compositions/s06-sounds.html:60 compositions/s06-sounds.html:302 compositions/s06-sounds.html:304 compositions/s06-sounds.html:309 compositions/s06-sounds.html:411 compositions/s06-sounds.html:416 assets/lib/chart.js:189 assets/lib/chart.js:49 assets/lib/chart.js:67
+climb (s08-middle, 222.315) no host [column]: 0@0 -> 0@0.25 -> 1@0.27 -> 1@0.5 -> 2@0.52 -> 2@0.75 -> 3@0.77 -> 3@1 -> 4@1.02 -> 4@1.25 -> 5@1.27 -> 5@1.5 -> 6@1.52 -> 6@1.75 -> 7@1.77 -> 7@2 -> 8@2.02 -> 8@2.75 -> 9@2.77 -> 9@3 -> 10@3.02 -> 10@3.25 -> 11@3.27 -> 11@3.5 -> 12@3.52 -> 12@3.75 -> 13@3.77 -> 13@4 -> 14@4.02 -> 14@4.25 -> 15@4.27 -> 15@4.5 -> 16@4.52 -> 16@4.75 -> 17@4.77 -> 17@5 -> 18@5.02 -> 18@5.25 -> 19@5.27 -> 19@5.5 -> 20@5.52 -> 20@5.75 -> 21@5.77 -> 21@6 -> 22@6.02 -> 22@6.25 -> 23@6.27 -> 23@6.5 -> 24@6.52 -> 24@7
+    compositions/s08-middle.html:20 compositions/s08-middle.html:23 compositions/s08-middle.html:67 compositions/s08-middle.html:349 assets/lib/gauge.js:46 assets/lib/gauge.js:47 assets/lib/gauge.js:43
+band-notes (s09-types, 278.005) no host [midi]: 52@0-0.5 55@0.5-1 60@1-1.5 65@1.5-2 69@2-2.5 72@2.5-3
+    compositions/s09-types.html:25 compositions/s09-types.html:28 compositions/s09-types.html:30 compositions/s09-types.html:58 compositions/s09-types.html:359 assets/lib/bands.js:56 assets/lib/bands.js:60 assets/lib/bands.js:129
+model-merc (s11-your-turn, 385.055) merc [guide]: 2@0 -> 11@2.8 -> 11@3.2 -> 2@6
+    compositions/s11-your-turn.html:25 compositions/s11-your-turn.html:28 compositions/s11-your-turn.html:96 compositions/s11-your-turn.html:30 compositions/s11-your-turn.html:301 compositions/s11-your-turn.html:302 compositions/s11-your-turn.html:317 compositions/s11-your-turn.html:343 assets/lib/guide.js:50 assets/lib/guide.js:69 assets/lib/guide.js:48 assets/lib/chart.js:49 assets/lib/chart.js:67
+model-tavi (s11-your-turn, 393.56) tavi [guide]: 14@0 -> 23@2.8 -> 23@3.2 -> 14@6
+    compositions/s11-your-turn.html:25 compositions/s11-your-turn.html:28 compositions/s11-your-turn.html:102 compositions/s11-your-turn.html:30 compositions/s11-your-turn.html:303 compositions/s11-your-turn.html:318 assets/lib/guide.js:50 assets/lib/guide.js:69 assets/lib/guide.js:48 assets/lib/chart.js:49 assets/lib/chart.js:67
+trill {"rate":22,"where":"assets/lib/chart.js:51"}
+title {"chime":[0.05,0.14,0.23,0.32,0.41],"where":"assets/lib/lesson.js:685"}

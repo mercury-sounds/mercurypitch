@@ -1,0 +1,2 @@
+[heavy] slot 2: node tools/clearance.mjs s01-cold-open
+s01-cold-open: 2933 frames over 48.71 of 48.71 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 4 inside their own outline, least 11.7 px; lab/s01-cold-open/CLEARANCE.md

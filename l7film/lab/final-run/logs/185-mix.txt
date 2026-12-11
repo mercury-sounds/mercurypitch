@@ -1,0 +1,12 @@
+[heavy] slot 2: /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l5film/.venv/bin/python -I tools/mix.py
+sound-kit: assets/audio/kit-sound.json (8 sound cues from 6 scenes; 27 files read)
+  voice      -23.9 LUFS ->  -18.0  (+5.9 dB)
+  examples   -22.6 LUFS ->  -19.0  (+3.6 dB)
+  fx         -30.3 LUFS ->  -30.0  (+0.3 dB)
+  bed        -39.5 LUFS ->  -34.0  (+5.5 dB)
+  stings     -22.9 LUFS ->  -26.0  (-3.1 dB)
+  floor        0.3 LUFS ->  -55.0  (-55.3 dB)
+  fx trim -6.0 dB, shelf -9.0 dB at 1500 Hz: {'500': -6.13, '1000': -7.62, '2000': -12.71, '4000': -14.81, '8000': -14.99} -> -38.1 LUFS
+  title chime rings to 51.72 s; the pad's next swell 62.37; overlap 0.0 s
+  end chime rings to 559.606 s; the pad's next swell None; overlap 0.0 s
+mix: 560.89s, 8 sounds (0 let through with a difference), 18 pad windows; integrated -15.1 LUFS, range 4.3 LU, true peak -1.9 dBTP before; gain -0.90 dB -> -16.0 LUFS, -2.8 dBTP (target -16.0 LUFS, -1.2 dBTP or lower)

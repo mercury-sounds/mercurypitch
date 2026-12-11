@@ -1,0 +1,24 @@
+{
+ "piece": 17,
+ "grid": [
+  1800,
+  17
+ ],
+ "frames": [
+  30600,
+  32399
+ ],
+ "film_s": [
+  510.0,
+  540.0
+ ],
+ "scenes": {
+  "compositions/s12-recap.html": "1cd8e2cfd3db137c97b1f4a2b00123655f23e31716bdcf320ca51b2859448831"
+ },
+ "passes": {
+  "assets/merc/m-blue-s12-merc.webm": "1d9d4d046600a5741b5609954a110ac8df37c718ba3667395e0f1167bcc051b5",
+  "assets/merc/m-orange-s12-merc.webm": "c2fd9ae88e6752d359e6ec67c260d68808c9825c41abb275b45cc82bbb526fac"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

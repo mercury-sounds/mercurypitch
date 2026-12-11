@@ -122,7 +122,10 @@ mouths). What the final path does:
   - Tavi's eyes up-left on the column's top bead at frame 0 (TOP_BEAD_T), so her turn to Merc over
     0.15 to 0.55 reads; her turn to the right as o2 ends stays (EXIT_T, the scratch path's);
   - Tavi out of `listen` before her first look to the card in b31 (LISTEN_END: the board's 320.73),
-    and each of her six looks a turn of the head (CARD_T_FINAL), not only of her eyes.
+    and each of her six looks a turn of the head (CARD_T_FINAL), not only of her eyes;
+  - (LEAD-ANSWERS 185, item 1) no `listen` wink for Tavi on Merc's lines from b30 to b42a and on b41, nor for
+    Merc on o10 and o11 (NO_WINK): `idle`, eyes on the speaker, turned to Merc in S10 (NO_WINK_TURNS),
+    with at most one blink where `listen` held its shut eye (plan_final, step 2b; Track.one_blink).
 Without `--final` the tool writes today's shots, byte for byte.
 """
 import importlib.util
@@ -405,6 +408,21 @@ FINAL_NO_LISTEN = {'m01-blue': ('o1', 'o2')}
 # first look to the card on the ring's fill, so the look starts with both eyes open (the brief's item 6;
 # LEAD-ANSWERS 164, 170: the scratch passes' `listen` ran 3 s and its lean and shut eye read as the look)
 LISTEN_END = {'m-orange': {'b31': board(320.73)}} if FINAL else {}
+# LEAD-ANSWERS 185, item 1 (critic F-01, item 1): no listening wink on the care, stop and doctor lines, nor on Tavi's two
+# range beliefs. `listen` holds one eye shut (sim-choreo.ts), and on a stop or doctor line that reads as "not serious".
+# In the final passes Tavi does not `listen` to Merc's lines from the start of b30 to the end of b42a, nor to b41, and
+# Merc does not `listen` to o10 or o11: each idles through them as through a line not listened to (`no_listen`), both
+# eyes open, held on the speaker (`glance_bias`), with idle's own blinks (0.22 s). Where the board has Tavi turned to
+# the guide (S10: b30, b31, b32), she turns to Merc as each starts (NO_WINK_TURNS), as `listen`'s own look did, and
+# back to the guide where its 3 s cap ended it (b30), at her first look to the card (b31), or not at all (b32, whose
+# own turn to Merc is at its end). Everywhere else `listen` stays: a series trait, on the owner's look list.
+NO_WINK = {
+    'm-orange': tuple(sorted(k for k, c in C.items() if c['type'] == 'line' and c['who'] == 'blue'
+                             and c['start'] >= C['b30']['start'] - 1e-9 and c['end'] <= C['b42a']['end'] + 1e-9)) + ('b41',),
+    'm-blue': ('o10', 'o11'),
+} if FINAL else {}
+NO_WINK_TURNS = [(cue('b30'), TURN, TOWARD), (cue('b30', 'start', LISTEN_CAP), TURN, GUIDE_T), (cue('b31'), TURN, TOWARD),
+                 (cue('b32'), TURN, TOWARD)] if FINAL else []
 
 
 def looks():
@@ -448,7 +466,7 @@ PASSES = [
     dict(id='m-orange', who='orange', span=(LEAP_AT, round(END + 0.1, 3)), size=300,
          fixed=[('celebrate', LEAP_AT, LEAP_HOLD), ('celebrate', TAVI_HOP, LEAP_LEN)],
          quiet=QUIET, chunked=True, watch=('turn',), base=TOWARD, no_listen=('b38', 'b38a'), rise=('breathe',), lifted=(LEAP_AT,),
-         turns=[(cue('b29', 'start', LISTEN_CAP), TURN, GUIDE_T), *looks(), (cue('b32', 'end'), TURN, TOWARD),
+         turns=[(cue('b29', 'start', LISTEN_CAP), TURN, GUIDE_T), *NO_WINK_TURNS, *looks(), (cue('b32', 'end'), TURN, TOWARD),
                 (cue('b37', 'end'), SUNG_BREATH, GUIDE_T), (cue('model-merc', 'end'), 0.3, TOWARD),
                 (cue('model-tavi', 'end'), TURN, VIEWER), (cue('b38a'), TURN, GUIDE_T),
                 (cue('turn', 'end'), TURN, TOWARD)]),
@@ -538,7 +556,8 @@ def score(p, t0, t1):
         elif c['type'] == 'line' and c['who'] == other:
             if c['start'] < t0 - 1e-9:
                 continue                                     # already running when the host comes in
-            if cid in p.get('no_listen', ()) or (FINAL and cid in FINAL_NO_LISTEN.get(p['id'], ())):
+            if cid in p.get('no_listen', ()) or (FINAL and cid in FINAL_NO_LISTEN.get(p['id'], ())) or cid in NO_WINK.get(p['id'], ()):
+                # (LEAD-ANSWERS 185, item 1: NO_WINK's lines too)
                 # not listened to (11g to 11i: Tavi is turned to the viewer, then the guide, with Merc;
                 # in the final passes Merc through o1 and o2, turned to Tavi): `idle`, the eyes held
                 # where the pass turns them while the line runs
@@ -1039,6 +1058,35 @@ class Track:
         self.added.append((best, 'idle', why + f' (`listen` to `idle` moved from {orig:.3f})'))
         return True
 
+    def one_blink(self, lo, hi, why):
+        """(LEAD-ANSWERS 185, item 1) At most one blink starting in [lo, hi): where the state has more
+        (idle's double blink at 3.9 and 4.18 s, or two of its blinks), a cue of the state's own, the
+        latest that works, restarts its blinks so that one or none is left there. A cue works when it
+        cuts no blink short, cancels no planned blink, leaves the breath where it is, ends no glance
+        early, and puts no eye move within CUT_CLEAR of a cut. True when the window ends with one blink
+        or none."""
+        def count():
+            return sum(1 for k in range(len(self.cues)) for bs, be in self.blinks(k) if lo - 1e-6 <= bs < hi)
+
+        def at_cuts():
+            return {(round(a, 3), what) for c in self.cuts for a, b, what, k in self.moves(c - CUT_CLEAR, c + CUT_CLEAR)}
+        if count() <= 1:
+            return True
+        cuts0, short0 = at_cuts(), {round(bs, 3) for bs, t, k in self.cut_blinks()}
+        r = hi
+        while r > lo - RECUE_BACK:
+            r -= 0.02
+            i, s0, st, s1 = self.at(r)
+            if st not in BLINK_AT or st == 'listen' or r < s0 + 0.05 or self.busy(i, r) or self.jolt(i, r) > 0:
+                continue
+            self.cues.insert(i + 1, [r, st])
+            ok = count() <= 1 and at_cuts() <= cuts0 and {round(bs, 3) for bs, t, k in self.cut_blinks()} <= short0
+            del self.cues[i + 1]
+            if ok:
+                self.add(i, r, why)
+                return True
+        return False
+
     def cut_blinks(self):
         """The blinks a later cue cuts short: (the blink's start, the cue's time, the cue's index)."""
         out = []
@@ -1220,9 +1268,24 @@ def plan_final(tracks, who_of, span_of):
             # no cue fits after the talker's blink: with it, from the pause's start
             row['why'].pop(pid, None)
             ask(row, pid, p0 + BLINK_AFTER, lo)
+    # 2b. (LEAD-ANSWERS 185, item 1) in place of the wink on NO_WINK's lines: both eyes open on the
+    #     speaker with at most one blink where `listen` held its shut eye: from the line's start to
+    #     LISTEN_CAP after it, or to the line's end (+ 0.12 s, as `listen` ran) if that is sooner. Idle's
+    #     double blink there loses its second half to a cue of its own state
+    win = lambda cid: (C[cid]['start'], min(C[cid]['start'] + LISTEN_CAP, C[cid]['end'] + 0.12))
+    one = lambda pid, tr: [(cid, *win(cid)) for cid in NO_WINK.get(pid, ())
+                           if sum(1 for k in range(len(tr.cues)) for bs, be in tr.blinks(k)
+                                  if win(cid)[0] - 1e-6 <= bs < win(cid)[1]) > 1]
+    for pid, tr in tracks.items():
+        for cid, a, e in one(pid, tr):
+            if tr.one_blink(a, e, f'one blink in place of the wink on {cid}'):
+                notes.append((a, pid, f'{cid}: idle\'s second blink from {a:.3f} to {e:.3f} taken off by a cue of its state (185, item 1)'))
     # 3. the cuts again, for what the planned cues brought (a state's later blinks, a state that waits)
     for pid, tr in tracks.items():
         clear_cuts(pid, tr)
+    for pid, tr in tracks.items():
+        for cid, a, e in one(pid, tr):
+            notes.append((a, pid, f'{cid}: MORE THAN ONE BLINK from {a:.3f} to {e:.3f}, in place of the wink (185, item 1)'))
     return rows, notes, cuts
 
 

@@ -24,6 +24,13 @@
           // pulses; the light runs back down over "tenor or alto," before the ticks light.
           // Fix pass 02 (LEAD-ANSWERS 156, 3): the bracket rests at 60 % from the end of b1 (7.09 to 7.39: after the
           // push lands, before the light on "voice type,", in no camera move) and lights to full with a 4 px halo.
+          // LEAD-ANSWERS 185, item 6 (critic F-01, item 7): lit and dimmed carry a word and a pattern by 2.0 s: the hatch
+          // over both ends and the words "middle" and "the ends" fade in from 1.6 to 2.0 s (ZW) and stay while the
+          // column is lit and dimmed; they no longer land on "octaves," and "semitones." (about 14 and 16 s). Frame 0
+          // stays Lesson 6's. The kit draws its hatch only with the lines look (from "Books"), so S1 draws the same
+          // hatch itself through frame 0's look (zHatch), handing over to the kit's as the look turns.
+          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): the chip "comfortable middle:" lands on "comfortable"
+          // (43.365), not on "singing" (41.26).
           const SID = 's01-cold-open'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -36,9 +43,10 @@
           const KOUT = word('b1', 0, 'start', -0.21), PUSH = word('b1', 0)                     // 1b: kicker out 4.10, push 4.31
           const TWINKLE = word('b1', 'Twinkle'), ASKS = word('b1', 'asks')
           const BOOKS = word('b2', 'Books')                                                    // 1c
-          // the zone words after "alto," on the span's words (LEAD-ANSWERS 150, item 11): "middle" on "octaves,",
-          // the hatch and "the ends" on "semitones."
-          const MIDW = word('b2', 'octaves'), ENDSW = word('b2', 'semitones')
+          // the zone words and the hatch: LEAD-ANSWERS 185, item 6, from 1.6 to 2.0 s, and they stay (they landed after
+          // "alto," on the span's words, "middle" on "octaves," and the hatch and "the ends" on "semitones.": LEAD-ANSWERS
+          // 150, item 11). The 1.6 s is keyed to "more" (1.67), not typed (clock-lint)
+          const ZW = { at: word('o1', 'more', 'start', -0.07), dur: 0.4 }
           const TWO = word('b2', 'two'), OCT = word('b2', 'octaves'), TW24 = word('b2', 'twenty-four')
           const TICKS = word('b2', 'two', 'start', -0.57)                                     // 11.05: the ticks light
           // the light on "voice type," (LEAD-ANSWERS 152, 1): it runs up the whole bracket from its foot, from 0.45 s
@@ -97,6 +105,19 @@
           const haloLine = (o = {}) => L.svg('line', { stroke: C.ink, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0, 'data-clear-skip': '', ...o }, gHalo)
           const haloH = [0, 1].map(() => haloLine()), haloT = [0, 1, 2].map(() => haloLine())
           const haloRun = haloLine({ x1: brX, x2: brX, y1: CO.y('C0', 0), y2: CO.y('C0', 24), stroke: `url(#${SID}-brlit)` })
+          // LEAD-ANSWERS 185, item 6: the hatch through frame 0's look, the kit's own (its two end boxes, 45 degrees, 8 px
+          // apart, chrome 30 %, 1 px on screen), in the column's layer beside the kit's paths; the kit multiplies its
+          // hatch by the look, so this one is drawn at (1 - look) and the two hand over as the look turns on "Books"
+          const zHatch = (() => {
+            const pl = CO.place('C0'), Z = CO.ZONE, y = (n) => pl.yF - pl.h * n
+            const boxes = [[pl.xL, y(CO.N), pl.xL + pl.w, y(Z.n1)], [pl.xL, y(Z.n0), pl.xL + pl.w, y(0)]]
+            const after = co.el.hatch[1].nextSibling, host = co.el.hatch[1].parentNode
+            return boxes.map((b) => {
+              const el = L.svg('path', { fill: 'none', stroke: C.chrome, 'stroke-opacity': Z.hatch, 'data-clear-zone': '', d: L.hatchD(...b, Z.gap, 1) }, host)
+              host.insertBefore(el, after)
+              return el
+            })
+          })()
           const copyLine = (el, src) => ['x1', 'x2', 'y1', 'y2', 'transform'].forEach((k) => { const v = src.getAttribute(k); el.setAttribute(k, v == null ? '' : v) })
           // 0 (none lit) to 1 (all lit), and how lit a place u on the bracket is (0 its foot, 1 its top)
           const vtFront = (t) => (t < VTYPE.down ? P(t, VTYPE.up, VTYPE.top - VTYPE.up, 'none') : 1 - P(t, VTYPE.down, VTYPE.dur, 'none'))
@@ -179,6 +200,8 @@
             const zdim = P(t, SINGING, 0.3, 'none')            // the zones to 25 % on "singing"
             const wHide = 1 - P(t, PULL, 0.3, 'none')          // the two words cannot ride the pull
             const colA = 1 - P(t, FADE1, 0.4, 'none')
+            const zw = P(t, ZW.at, ZW.dur, 'none')             // LEAD-ANSWERS 185, item 6
+            const lk = P(t, BOOKS, 0.6, 'power2.inOut')        // the look (as co.draw's below)
             const [o1, n1] = L.swap(t, TW24, 0), [o2, n2] = L.swap(t, NINE, 0)
             const tuneLit = (k) => Math.max(0, ...SL.N.map((nn, i) => (nn === k ? P(t, ON[i][0], 0.15, 'none') * (1 - P(t, ON[i][1], 0.6, 'none')) : 0)))
             const runLit = CO.runLit(t, TW24)
@@ -186,10 +209,11 @@
             const hLit = [0, 1].map((i) => L.clamp(L.lit(t, [i ? OCT : TWO, TW24B])))
             const kLit = [0, 1, 2].map((i) => L.clamp(Math.max(L.lit(t, TICKS + 0.18 * i), vtLit(vf, i / 2))))
             co.draw({
-              place: 'C0', a: colA, px, look: P(t, BOOKS, 0.6, 'power2.inOut'), wordSize: 48 / 1.3,
+              place: 'C0', a: colA, px, look: lk, wordSize: 48 / 1.3,
               linesA: lift.lines,
-              band: 1 - 0.75 * zdim, hatch: P(t, ENDSW, 0.2, 'none') * (1 - 0.75 * zdim), hatchDraw: P(t, ENDSW, 0.4, 'none'),
-              words: [P(t, MIDW, 0.2, 'none') * wHide, P(t, ENDSW, 0.2, 'none') * wHide],
+              // (LEAD-ANSWERS 185, item 6: the hatch and both words from ZW, the hatch whole, not drawn on)
+              band: 1 - 0.75 * zdim, hatch: zw * (1 - 0.75 * zdim), hatchDraw: 1,
+              words: [zw * wHide, zw * wHide],
               lit: (n) => Math.max(runLit(n), tuneLit(n)),
               beads: { a: 1, slide: CO.slideAt(t, ASKS), scale: (i) => (i === 2 ? L.pulse(t, [MORE], 'bead') : 1) },
               bracket: { a: 1, ticks: 0, tickLit: (i) => kLit[i], halfLit: (i) => hLit[i] },
@@ -199,6 +223,8 @@
               t, rings: [{ t: MORE, at: 'bead', i: 2 }, { t: HIGHEST, at: 'tick', i: 2 }],
             })
             closeBands(t, px)
+            // LEAD-ANSWERS 185, item 6: S1's own hatch through frame 0's look (the column's alpha is its layer's)
+            zHatch.forEach((el) => { L.show(el, zw * (1 - lk) * (1 - 0.75 * zdim)); el.setAttribute('stroke-width', px.toFixed(4)) })
             // the light on "voice type,": the two halves lit below its front (the ticks through tickLit above), and
             // "2 octaves" pulsing 1.2 about its left baseline on "type," (52 px on screen: the board's counted pulse)
             const vOn = vf > 0.0005
@@ -272,7 +298,8 @@
             const yf = L.fade(t, CHOOSE, null)
             ycw.draw({ a: yf.a * (1 - P(t, LIFT.down, 0.3, 'none')), dy: yf.dy })
             const sp = [SINGING, SINGING, FEELS, EASIEST]
-            chip.draw({ a: P(t, SINGING, 0.2, 'none') * colA, lit: (i, j) => (i === 0 ? P(t, COMF, 0.3, 'none') : P(t, sp[j], 0.15, 'none')) })
+            // (LEAD-ANSWERS 185, item 4: the chip lands on "comfortable", its second line's words lit, all said by then)
+            chip.draw({ a: P(t, COMF, 0.2, 'none') * colA, lit: (i, j) => (i === 0 ? P(t, COMF, 0.3, 'none') : P(t, sp[j], 0.15, 'none')) })
             hookF.place({ a: 1 }); L.showDiv(hookF.div, P(t, WHY, 0.2, 'none'))
             hook.forEach((h, i) => h.draw({ a: P(t, [WHY, WORTH][i], 0.2, 'none') }))
 

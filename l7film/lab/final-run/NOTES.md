@@ -21,6 +21,28 @@ the voice import's part 3 left it (560.895 s, S14 from 554.695; LEAD-ANSWERS 182
 | B2 | `finish-film.sh [step]` (join, mux, joins, frames, measure, cuts, sync, sheets; state `finish-film.state`; lock `finish-film.lock`; outputs `renders/film-draft-01*.mp4`, `review/film-01/`, `review/film-01-measure/`) | done 17:50 UTC (all steps exit 0); `joins-motion.py` 17:52; `run-straddle-B.sh` (joins 9000, 10500, 21600) 17:50 to 18:04; `tools-B/sync-lag.py` (`review/film-01/sync/LAG.md`). Results in CHANGES.md |
 | B3 | hand back Part B (SubagentHandback) | handing back 18:10 UTC; no Part C |
 
+## LEAD-ANSWERS 185 (critic F-01's calls, ONE MORE PASS), from 19:00 UTC
+
+| Step | What | State |
+| ---- | ---- | ----- |
+| 185.0 | copies of every file the round touches: `before-185/` (7 scene files and S14's, `merc-shots.py`, `mix.py`, `merc/shots/`, `merc/review/`, the 12 chunks the shots change and their dumps, `roots.js`, the stems, `full.wav` and `music-only.wav` as lossless FLAC (samples proved identical; `audio/wav.sha256` holds the WAVs' own hashes), the 19 piece records, the lab files the checks touch; `before-185.sha256`, 376 files). The pieces' MP4s are not copied: `film-draft-01.mp4` holds their video stream as joined | done 19:03 |
+| 185.1 | item 1: `merc-shots.py` (NO_WINK: no `listen` for Tavi on Merc's lines from b30 to b42a and b41, none for Merc on o10, o11; NO_WINK_TURNS; plan_final step 2b and `Track.one_blink`: at most one blink where `listen` held its shut eye; `lab/final-run/nowink-blinks.py merc/shots`: 0 lines bad); the eye measure `eyes.py` calibrated on the old chunks (`eyes-185/old-*.txt`: 3 held runs in S10, 9 in S11, 2 for Merc in S8, as the critic found); shots written 19:14 (`logs/185-merc-shots-final.txt`); `logs/185-merc-inputs.md` (12 chunks, 16 touched current); the queue `run-passes-185.sh` (state `run-passes-185.state`; resume: rerun it, it skips done jobs) started 19:14:38 | running |
+| 185.2 | items 2 to 7: the scene edits (S1, S3, S6, S9, S10, S11, S12); S14 unchanged (item 7d: Lesson 6 does not label its carried column). Quick probes `quick-probe-185.sh` (shots in `probe-185/`), all exit 0, 0 FAIL; S11's together pulse moved about the row's centre after the first probe (two capsules touched) | done 19:30 |
+| 185.3 | the changed scenes' checks as in 183 (`run-185.sh <scenes>`, lock, state `run-185.state`, `checks-185/`, `clips-185/`): S1, S3, S6 started 19:30 (beside the merc queue, through heavy's other slot); S9 to S12 once their chunks are rendered. Seek rule at the changed scenes' piece starts: `run-seek-185.sh` (state `run-seek-185.state`, `seek-185/`) | running |
+| 185.4 | item 8: the whoosh shelf in `mix.py` (-9 dB from 1.5 kHz, tried first with `whoosh-shelf.py`), `full.wav` re-mixed through heavy (`logs/185-mix.txt`), measured | running |
+| 185.5 | the seek rules at the changed scenes' piece starts; the pieces whose records no longer match, re-rendered | todo |
+| 185.6 | join; mux with item 9 (800 samples later) into `renders/film-draft-02.mp4` and its music-only; Part B's checks on draft-02 (`finish-film-02.sh`, `review/film-02/`) | todo |
+| 185.7 | hand back | todo |
+
+Disk (LEAD-ANSWERS 185, addendum, from the coordinator): draft-01's two films may be deleted, by literal path, once
+draft-02's picture is joined and its joins check out (before the mux if the 1,100 MB floor would be crossed sooner),
+and the frames under `review/film-01-measure/` once draft-02's measure is written (its .md reports kept). Nothing else
+is deleted for room; `before-185/` stays until the F-02 critic hands back. Draft-01's frame 0 and its sound offset
+(0 samples) are kept first in `lab/final-run/draft-01-keep/` for draft-02's checks. Deletions, as made:
+
+| When (UTC) | Deleted (literal path) | Free before / after |
+| ---------- | ---------------------- | ------------------- |
+
 ## How to resume
 
 - Part B: each queue script resumes from its state and refuses a second copy (its lock). render-pieces.sh keeps any

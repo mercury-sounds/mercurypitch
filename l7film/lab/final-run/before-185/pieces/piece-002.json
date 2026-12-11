@@ -1,0 +1,30 @@
+{
+ "piece": 2,
+ "grid": [
+  1800,
+  2
+ ],
+ "frames": [
+  3600,
+  5399
+ ],
+ "film_s": [
+  60.0,
+  90.0
+ ],
+ "scenes": {
+  "compositions/s03-promise.html": "f805dd9de19646faacddd4bc3223a7ce8941809ad130d7ebd1b90eb0a6ffbdff",
+  "compositions/s04-recall.html": "01759e5307585bfd0c6be84cc227a26c79b125dad35af7951045ca119e7b9fa7",
+  "compositions/s05-siren.html": "e558a7612b8406731e80b37f90858dd8a40b66b8231c782ea9a74b143a2d3419"
+ },
+ "passes": {
+  "assets/merc/m-blue-s03-merc.webm": "dfec95bf8b0e9c66da953f6b40ac1b7c5130baadc40b164d33718523f0892a37",
+  "assets/merc/m-orange-s03-merc.webm": "a155bbabfc0fa9fecb2e70d4c91d1e3b86cd879c31fba994efe68eb86111f475",
+  "assets/merc/m-blue-s04-merc.webm": "cbcb1f810484ab8aef37b034c60f1c2a1d71d09e05ebebd2fba2de260a3a8b79",
+  "assets/merc/m-orange-s04-merc.webm": "3030d637c4b33d8b4cefe6dd2ff11986612786b3d7f7cbb79372d14cc104e6a5",
+  "assets/merc/m-blue-s05-merc.webm": "0feef67237796377ea87b1bdd010c0240862dc7219bf1b00d330368d33a650cd",
+  "assets/merc/m-orange-s05-merc.webm": "940a1690624a4a1e6dbffaba71b08db341dd356c9ceadad9fb18209784e4be4b"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

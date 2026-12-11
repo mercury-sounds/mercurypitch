@@ -15,6 +15,10 @@
           // grown workbench and its siren (6h); the pull and the key; both sounds on the grown workbench; the open
           // question. Built here (BUILD-NOTES): the card's ink crossing, the lights on the path and the key, the lips
           // drawn on, the arrow's light, the two closing arrows at the back of the mouth.
+          // LEAD-ANSWERS 185, item 2 (critic F-01, item 3): no siren stroke hides another. The kit lays the trill's dashes
+          // on the oo line (a zipper that hid it) and the ng's two lines either side of it; S6 moves both into lanes of
+          // their own beside it (LANE): the dashes below, the ng's pair above, each 7 px clear of the oo line's edge.
+          // The path, the oo line and the head that rides it are the kit's, so the head's turns stay on the corners.
           const SID = 's06-sounds'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start
@@ -113,7 +117,69 @@
               halo.setAttribute('d', d); core.setAttribute('d', d)
             }
           }
-          const softRun = light(CH.PLAIN.lit), wideRun = light(2 * CH.NG.off + CH.NG.w)
+          // LEAD-ANSWERS 185, item 2: the lanes, centred off the path (+ to the left of travel: above). The oo line is
+          // 4 px (5 lit): the trill's 10 px dashes centred 14 px below it (their edge 7 px clear of its edge, 6.5 lit),
+          // the ng's 2.5 px lines centred 10.25 and 17.75 px above it (the nearer 7 px clear; 5 px between the two). The
+          // strokes take 19 px either side (`half`), which the light along all three covers
+          const LANE = { trill: -14, ng: [10.25, 17.75], half: 19 }
+          // a lane `off` px from the path: its points moved along their segment's normal, mitred at the corners (on a
+          // bend's inside a moved point stops on the mitre), cut to the path's own x (the column's right edge to the
+          // field's end, so no lane reaches into the column). d(upto) its line drawn to `upto` s of the siren's time;
+          // dashes(upto) the kit's trill dashes (one every 1 / rate s, `dash` px long in x) laid on it
+          const laneOf = (sp, off) => {
+            const { pts, T, dur } = sp, xA = pts[0][0], xB = pts[3][0], clamp = L.clamp
+            const dirs = [0, 1, 2].map((k) => { const dx = pts[k + 1][0] - pts[k][0], dy = pts[k + 1][1] - pts[k][1], l = Math.hypot(dx, dy); return [dx / l, dy / l] })
+            const nrm = dirs.map(([dx, dy]) => [dy, -dx])
+            const ln = (k) => [[pts[k][0] + off * nrm[k][0], pts[k][1] + off * nrm[k][1]], dirs[k]]
+            const meet = ([p, r], [q, v]) => { const u = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / (r[0] * v[1] - r[1] * v[0]); return [p[0] + u * r[0], p[1] + u * r[1]] }
+            const J = [ln(0)[0], meet(ln(0), ln(1)), meet(ln(1), ln(2)), [pts[3][0] + off * nrm[2][0], pts[3][1] + off * nrm[2][1]]]
+            const seg = (t) => (t < T[1] ? 0 : t <= T[2] ? 1 : 2)
+            const on = (ts) => {
+              const t = clamp(ts, 0, dur), k = seg(t), p = sp.at(t), q = [p[0] + off * nrm[k][0], p[1] + off * nrm[k][1]]
+              const len = Math.hypot(J[k + 1][0] - J[k][0], J[k + 1][1] - J[k][1])
+              const u = clamp((q[0] - J[k][0]) * dirs[k][0] + (q[1] - J[k][1]) * dirs[k][1], 0, len)
+              return [J[k][0] + u * dirs[k][0], J[k][1] + u * dirs[k][1]]
+            }
+            // a polyline (x rising) cut to xA <= x <= xB
+            const cut = (ps) => {
+              const out = []
+              ps.forEach((p, i) => {
+                const a = ps[i - 1]
+                if (a) for (const xc of [xA, xB]) if ((a[0] - xc) * (p[0] - xc) < 0) { const u = (xc - a[0]) / (p[0] - a[0]); out.push([xc, a[1] + u * (p[1] - a[1])]) }
+                if (p[0] >= xA - 1e-9 && p[0] <= xB + 1e-9) out.push(p)
+              })
+              return out
+            }
+            const path = (ps) => { const c = cut(ps); return c.length < 2 ? '' : 'M' + c.map((p) => L.f2(p[0]) + ' ' + L.f2(p[1])).join('L') }
+            return {
+              d: (upto = dur) => {
+                const t = clamp(upto, 0, dur)
+                if (t <= 0) return ''
+                const ps = [J[0]]
+                for (let k = 1; k <= seg(t); k++) ps.push(J[k])
+                ps.push(on(t))
+                return path(ps)
+              },
+              dashes: (upto = dur, rate = CH.TRILL.rate, dash = CH.TRILL.dash) => {
+                const t = clamp(upto, 0, dur), len = dash / sp.v
+                let s = ''
+                for (let k = 0; k / rate < t - 1e-9; k++) {
+                  const ta = k / rate, tb = Math.min(ta + len, t, dur)
+                  if (tb <= ta) break
+                  const ps = [on(ta)]
+                  for (let c = 1; c <= 2; c++) if (T[c] > ta + 1e-9 && T[c] < tb - 1e-9) ps.push(J[c])
+                  ps.push(on(tb))
+                  if (Math.hypot(ps[ps.length - 1][0] - ps[0][0], ps[ps.length - 1][1] - ps[0][1]) > 0.3) s += path(ps)
+                }
+                return s
+              },
+            }
+          }
+          const sp1 = ch.path('P1')
+          const lanes = { trill: laneOf(sp1, LANE.trill), ng: LANE.ng.map((o) => laneOf(sp1, o)) }
+          // (LEAD-ANSWERS 185, item 2: the light along all three strokes covers their lanes, 2 x 19 px; it was the kit's
+          // ng pair, 2 x 11 + 2.5)
+          const softRun = light(CH.PLAIN.lit), wideRun = light(2 * LANE.half)
           // what S5 leaves standing, hidden under the card and never back
           const never = L.plate(types.g, M.never.text, { x: M.never.x, y: M.never.y, size: M.never.size })
           // the stanza in S5's parts (all lit), so its type is set the same across the cut
@@ -237,6 +303,10 @@
               },
               head: headOf(sT, sTE) || headOf(nT, nTE),
             })
+            // LEAD-ANSWERS 185, item 2: the trill's dashes and the ng's pair redrawn in their lanes (the kit's alphas and
+            // widths stand; it drew them on the path)
+            if (t >= sT && 1 - dBench > 0.0005) ch.el.trill.setAttribute('d', lanes.trill.dashes(tS(sT)))
+            if (t >= nT && 1 - dBench > 0.0005) ch.el.ng.forEach((el, i) => el.setAttribute('d', lanes.ng[i].d(tS(nT))))
             // 151, item 6: the world type laid out again on every frame, after its words show or hide, so a frame is the
             // same by any seek order (the dx is set to another value and back: the browser lays the text out again)
             types.draw(t, cam, 1.0002); types.draw(t, cam)

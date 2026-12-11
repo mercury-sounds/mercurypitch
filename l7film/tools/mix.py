@@ -342,8 +342,11 @@ WHOOSH = 0.7                  # seconds; it peaks 0.39 s in, 0.09 s after the cu
 WHOOSH_LEAD = 0.45            # it leads the mark, as the cut does by 0.15 (gen-root.py)
 RING_FLOOR = -60.0            # dB under a chime's peak: where its ring has ended
 # Lesson 6's LEAD-ANSWERS 145 (item 4), kept as the series' level: the whooshes 6 dB under the fx stem's target, with a
-# -6 dB high shelf at 2 kHz (an RBJ biquad, slope 1: -3 dB at 2 kHz, the full -6 dB from about 5 kHz), after the balance
-FX_DB, FX_SHELF_DB, FX_SHELF_HZ = -6.0, -6.0, 2000.0
+# -6 dB high shelf at 2 kHz (an RBJ biquad, slope 1: -3 dB at 2 kHz, the full -6 dB from about 5 kHz), after the balance.
+# LEAD-ANSWERS 185, item 8 (critic F-01: their 2-8 kHz lift measured 5.4 to 6.6 dB, the guide 4): the shelf is -9 dB
+# from 1.5 kHz (-4.5 dB at 1.5 kHz, the full -9 dB from about 4 kHz), so the lift measures 4 dB or less
+# (lab/final-run/whoosh-shelf.py tried it on the stems first). The whooshes' level, FX_DB, is unchanged.
+FX_DB, FX_SHELF_DB, FX_SHELF_HZ = -6.0, -9.0, 1500.0
 
 
 def bed_windows(C):

@@ -1,0 +1,7 @@
+frame 0, Merc turned as Lesson 6's m-blue-s13 frame 30102: yaw 0.32000, lookX 0.35001, lookY -0.00000
+m01-blue       0.00-  48.20   2892 fr at 60 fps   14 cues (8 added)   12 voice  9 pauses with its blink
+m01-orange     0.00-  48.20   2892 fr at 60 fps   17 cues (3 added)    3 voice  5 pauses with its blink
+m-blue        51.45- 561.00  30573 fr at 60 fps  149 cues (63 added) 1498 voice  74 pauses with its blink  13 chunks
+m-orange      51.45- 561.00  30573 fr at 60 fps  140 cues (38 added)  379 voice  47 pauses with its blink  13 chunks
+pauses a talker enters in a silent `sing` (a blink after his line): m-blue card
+3 of 84 files written under merc/ (the shots, 79 talk envelopes, final-report.md)

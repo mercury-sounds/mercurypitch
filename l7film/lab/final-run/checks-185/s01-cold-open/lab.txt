@@ -1,0 +1,1 @@
+lab project written: lab/s01-cold-open/proj (give times for stills, or --clip)

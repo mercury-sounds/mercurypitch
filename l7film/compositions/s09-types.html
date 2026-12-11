@@ -17,6 +17,11 @@
           // predict; the reveal; the parting, the brackets and labels; her summary lit part by part; the swap back to
           // the bands, the stretch, the overlaps and the shelf's three texts. Built here (BUILD-NOTES): the card's
           // knockout (S4's, its soft edge also on each mark's and text's own box), the bars' top and foot edges lit.
+          // LEAD-ANSWERS 185 (critic F-01): item 3, the shaded overlaps: each neighbouring pair's shared stretch, in both of
+          // its bands, shaded with the kit's tint and the fine hatch (OVERHATCH), landing over "spans overlap" and standing
+          // until the bands leave (S10 takes them out with the bands); item 5, the six beads land one by one on their notes'
+          // onsets, each lit as it lands; item 7, Tenor's and Alto's bands, names and beads have gone before Singer A's bar
+          // draws up over their places (TAOUT).
           const SID = 's09-types'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -48,12 +53,17 @@
           const NAME = ['bass', 'baritone', 'tenor', 'alto', 'metso-soprano', 'soprano'].map((w) => word('b24', w))
           const MEZ2 = word('b24', 'metso-soprano', 'end', -0.6)  // 269.35: "soprano", Mezzo-soprano's second line, lands and lights
           // 9d
-          const BEADS = at('band-notes', 'start', -0.34)   // 270.85: the six beads land (0.3 s)
-          const ON = B.NAMES.map((_, i) => at('band-notes', 'start', 0.5 * i))   // each middle note, half a second
+          // (LEAD-ANSWERS 185, item 5: each bead lands on its note's onset, ON[i], over BEAD_IN s, lit; the six landed together
+          // from band-notes - 0.34, 0.3 s, before the first note)
+          const ON = B.NAMES.map((_, i) => at('band-notes', 'start', 0.5 * i))   // each middle note, half a second: each bead lands
+          const BEAD_IN = 0.08
           // 9e
           // the bands leave and the bar draws up over each other, neither under 40 % at the midpoint (157 item 1)
           const LEAVE = at('band-notes', 'end', 0.16)      // 274.35: the bands, their names and the chip leave (0.5 s, linear)
           const UPBAR = at('b25', 'start', -0.04)          // 274.45: the one bar draws up on "Two singers" (0.6 s)
+          // LEAD-ANSWERS 185, item 7: Tenor and Alto (the bar's places) leave from band-notes' end over TAOUT.dur, gone 0.01 s
+          // before UPBAR; the other four keep LEAVE
+          const TAOUT = { at: at('band-notes', 'end'), dur: 0.25 }   // 274.19 to 274.44
           const TWO = word('b25', 'singers')               // 274.81: its two tags
           const HAVE = word('b25', 'have')                 // 275.25: the range bracket draws up from the foot (to "range.")
           const SAME = word('b25', 'same')                 // 275.63: "same range", word by word
@@ -143,6 +153,34 @@
           const D4Y = B.foot(0) - 12 * (62 - B.LO[0]), OVL_X0 = B.x(0), OVL_X1 = B.x(5) + B.W
           const OVL_D = 0.1 * (OVL_X1 - OVL_X0) / (B.x(1) - B.x(0))
           const ovl = L.svg('line', { x1: OVL_X0, x2: OVL_X0, y1: D4Y, y2: D4Y, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, world)
+          // LEAD-ANSWERS 185, item 3: the fine hatch over each pair's shared stretch (the kit's overlaps(k): the lower band's
+          // top to the higher's foot, inside both bands' columns), the column's own hatch (45 degrees, 8 px apart, chrome
+          // 30 %, 1 px) feathered as the tint is (OVER_FEATHER px at the stretch's top and foot), its lines on one grid
+          // for the whole frame (x + y a multiple of the step), so where two pairs' stretches meet in a band their lines
+          // fall on each other; under the bands' fills and sides, over the tint. S10 draws the same (its frame 0)
+          const OVERHATCH = { gap: 8, a: 0.3 }
+          const hatchGrid = (x0, y0, x1, y1, gap) => {
+            const step = gap * Math.SQRT2
+            let d = ''
+            for (let c = Math.ceil((x0 + y0) / step) * step; c <= x1 + y1 + 1e-6; c += step) {
+              const xa = Math.max(x0, c - y1), xb = Math.min(x1, c - y0)
+              if (xb - xa > 0.01) d += `M${L.f2(xa)} ${L.f2(c - xa)}L${L.f2(xb)} ${L.f2(c - xb)}`
+            }
+            return d
+          }
+          const overHatch = (() => {
+            const gOver = bd.el.overlaps[0].parentNode, defs = gOver.parentNode.querySelector('defs')
+            const host = L.svg('g', { class: 'band-overlap-hatch' }, gOver.parentNode)
+            gOver.parentNode.insertBefore(host, gOver.nextSibling)
+            return [0, 1, 2, 3, 4].map((k) => {
+              const y0 = B.top(k), y1 = B.foot(k + 1), id = L.uid('over-hatch'), e = B.OVER_FEATHER / (y1 - y0)
+              const gr = L.svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: y0, y2: y1 }, defs)
+              ;[[0, 0], [e, 1], [1 - e, 1], [1, 0]].forEach(([o, a]) => L.svg('stop', { offset: o.toFixed(5), 'stop-color': C.chrome, 'stop-opacity': a }, gr))
+              const g = L.svg('g', { opacity: 0, visibility: 'hidden' }, host)
+              ;[k, k + 1].forEach((j) => L.svg('path', { d: hatchGrid(B.x(j), y0, B.x(j) + B.W, y1, OVERHATCH.gap), fill: 'none', stroke: `url(#${id})`, 'stroke-opacity': OVERHATCH.a, 'stroke-width': 1, 'data-clear-zone': '' }, g))
+              return g
+            })
+          })()
           const sgG = L.svg('g', {}, world)
           const sg = L.singers(sgG)
           const edges = [0, 1].map(() => [0, 1].map(() => L.svg('line', { stroke: C.ink, 'stroke-width': 2, opacity: 0 }, sgG)))
@@ -293,7 +331,14 @@
             // 0.6 s, in place); the singers' tags and labels have left up fast before (157 item 1)
             const gone = P(t, LEAVE, 0.5, 'none'), back = P(t, SWAP, 0.6, 'none')
             const goneW = P(t, LEAVE, 0.3, 'none')          // the names, beads and chip go first (0.3 s), clear of the bar drawing up
+            // (LEAD-ANSWERS 185, item 7: Tenor and Alto, band, name and bead, by TAOUT, gone before the bar draws up)
+            const ta = (i) => i === 2 || i === 3
+            const goneTA = P(t, TAOUT.at, TAOUT.dur, 'none')
             const bandA = t < SWAP ? 1 - gone : back
+            const bandAi = (i) => (t < SWAP ? 1 - (ta(i) ? goneTA : gone) : back)
+            const goneWi = (i) => (ta(i) ? goneTA : goneW)
+            // LEAD-ANSWERS 185, item 3: the shaded overlaps over "spans overlap", standing to the cut (S10 takes them out)
+            const ovA = P(t, SPANS, OVER - SPANS, 'sine.inOut') * bandA
             const nameIn = (i) => (i === 2 || i === 3 ? L.swap(t, NAME[i], 0, '', '')[1].a : P(t, NAME[i], 0.2, 'none'))
             const nameBack = P(t, TYPEW, 0.3, 'none')
             bd.draw({
@@ -302,21 +347,24 @@
               // each outline fades in over its first 0.12 s out of the column (linear), not at once over the column's own
               // outline (a single-frame jump in the 60 fps clip at 260.20)
               bands: (i) => ({
-                a: bandA * P(t, STEP + B.STEP.stagger * RANK[i], 0.12, 'none'),
+                a: bandAi(i) * P(t, STEP + B.STEP.stagger * RANK[i], 0.12, 'none'),
                 // their fills light (157 item 6): in turn on "Voice types", together on "voice:", across on the crossing,
                 // each as named, together on "range" and "yours"
                 lit: Math.max(L.light(t, CROSS + 0.08 * i, 0.1, 0.1), L.light(t, NAME[i], 0.15, 0.6), i === 4 ? L.light(t, MEZ2, 0.15, 0.6) : 0,
                   once(t, VOICE + 0.13 * i), once(t, VOICE2), L.light(t, OVER + 0.1 * i, 0.2, 0.8), L.light(t, PRINT, 0.2, 0.8), once(t, YOURS)),
                 stretch: 24 * L.env(t, STRETCH + 0.1 * i, 0.25, 0.15, 0.45),
               }),
-              names: (i) => (t < SWAP ? nameIn(i) * (1 - goneW) : nameBack),
-              beads: (i) => ({ a: P(t, BEADS, 0.3, 'none') * (1 - goneW), lit: P(t, ON[i], 0.06, 'none') * (1 - P(t, ON[i] + 0.44, 0.06, 'none')) }),
-              overlaps: () => 0,                           // no shading: the D4 line says "overlap" (166 item 2)
+              names: (i) => (t < SWAP ? nameIn(i) * (1 - goneWi(i)) : nameBack),
+              // (LEAD-ANSWERS 185, item 5: each lands on its onset, lit as it lands)
+              beads: (i) => ({ a: P(t, ON[i], BEAD_IN, 'none') * (1 - goneWi(i)), lit: P(t, ON[i], 0.06, 'none') * (1 - P(t, ON[i] + 0.44, 0.06, 'none')) }),
+              // (LEAD-ANSWERS 185, item 3: the kit's tint, with the hatch below; 166 item 2 had none, the D4 line alone)
+              overlaps: () => ovA,
               t, rings: ON.map((o, i) => ({ t: o, i })),
             })
             // the names dim to ink-2 on "name" and come back
             // Mezzo-soprano's second line lands as its second half is said
             if (t < SWAP) L.show(bd.el.names[4][1], P(t, MEZ2, 0.2, 'none') * (1 - goneW))
+            overHatch.forEach((g) => L.show(g, ovA))        // LEAD-ANSWERS 185, item 3
             const nd = once(t, DIMN)
             bd.el.names.forEach((els) => els.forEach((el) => el.setAttribute('fill', L.mixHex(C.ink, C.ink2, nd))))
             // the D4 line draws across the six (linear), and leaves linearly on "yours."

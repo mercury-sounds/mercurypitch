@@ -1,0 +1,24 @@
+{
+ "piece": 7,
+ "grid": [
+  1800,
+  7
+ ],
+ "frames": [
+  12600,
+  14399
+ ],
+ "film_s": [
+  210.0,
+  240.0
+ ],
+ "scenes": {
+  "compositions/s08-middle.html": "ab64902ee0e2c32118d18e89c8b869b5651ecab03e08f33c916a3705caa197f5"
+ },
+ "passes": {
+  "assets/merc/m-blue-s08-merc.webm": "309e5761987d34658b2c523f89647fb86adfbf27217b7b358a3a65eb5c353f31",
+  "assets/merc/m-orange-s08-merc.webm": "fbc298f3efbf5dc46b035a4e668ae4ede448af03bcc4655e8b8e6fc287c6fe95"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

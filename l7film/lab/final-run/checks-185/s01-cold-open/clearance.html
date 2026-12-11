@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s01-cold-open.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s01-cold-open-scene" data-composition-id="s01-cold-open" data-start="0" data-duration="48.710" data-width="1920" data-height="1080">
+      <video id="s01-cold-open-m01-blue" data-merc="m01-blue" class="clip" muted playsinline src="/assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+      <video id="s01-cold-open-m01-blue-refl" data-merc="m01-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+      <video id="s01-cold-open-m01-orange" data-merc="m01-orange" class="clip" muted playsinline src="/assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+      <video id="s01-cold-open-m01-orange-refl" data-merc="m01-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="48.192" data-media-start="0.008"></video>
+      <script>
+        ;(function () {
+          // S1, the cold open (STORYBOARD 1a to 1k; HANDOFFS § The cold open, § Carried from Lesson 6, § The cuts S1 to
+          // S2). Frame 0 is Lesson 6's last tease frame (the column in frame 0's look, its three beads, its bracket and
+          // "2 octaves", both hosts at Right) with only the three differences HANDOFFS carries: no hook in type, the
+          // kicker top left, the hosts idle. The push to F-col, the column on its lines with its two words, the
+          // bracket counted, the pills and the predict, the tune drawn as it plays (signature 1), the slice framed,
+          // lifted and slid (1h), the pull, the chip, the hook, the exit right and the tune's first note in flight to
+          // the title (L.TITLE.arrive, from film time: T0 is 0 here).
+          // Fix pass 01 (LEAD-ANSWERS 150): the band's change on "Books" is a close (13); "middle" and "the ends" land
+          // after "alto," on "octaves," and "semitones." (11); the tune's lines light to ink 70 % (9); the count is
+          // S1's own, nine steps 0.16 s apart (10); "you choose where" leaves with the bracket's label (7); the hosts
+          // lean before they slide out (12); the slice holds to 46.40, so the note lifts out of it (4).
+          // Its follow-up (LEAD-ANSWERS 152, 1): on "voice type," a light runs up the whole bracket and "2 octaves"
+          // pulses; the light runs back down over "tenor or alto," before the ticks light.
+          // Fix pass 02 (LEAD-ANSWERS 156, 3): the bracket rests at 60 % from the end of b1 (7.09 to 7.39: after the
+          // push lands, before the light on "voice type,", in no camera move) and lights to full with a 4 px halo.
+          // LEAD-ANSWERS 185, item 6 (critic F-01, item 7): lit and dimmed carry a word and a pattern by 2.0 s: the hatch
+          // over both ends and the words "middle" and "the ends" fade in from 1.6 to 2.0 s (ZW) and stay while the
+          // column is lit and dimmed; they no longer land on "octaves," and "semitones." (about 14 and 16 s). Frame 0
+          // stays Lesson 6's. The kit draws its hatch only with the lines look (from "Books"), so S1 draws the same
+          // hatch itself through frame 0's look (zHatch), handing over to the kit's as the look turns.
+          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): the chip "comfortable middle:" lands on "comfortable"
+          // (43.365), not on "singing" (41.26).
+          const SID = 's01-cold-open'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, CO = L.COLUMN, SL = L.SLICE, H = L.HOSTS, TT = L.TITLE
+
+          // the times, each from the cue sheet (STORYBOARD's row for each in brackets)
+          const MORE = word('o1', 'more'), BETTER = word('o1', 'better')                       // 1a
+          const KOUT = word('b1', 0, 'start', -0.21), PUSH = word('b1', 0)                     // 1b: kicker out 4.10, push 4.31
+          const TWINKLE = word('b1', 'Twinkle'), ASKS = word('b1', 'asks')
+          const BOOKS = word('b2', 'Books')                                                    // 1c
+          // the zone words and the hatch: LEAD-ANSWERS 185, item 6, from 1.6 to 2.0 s, and they stay (they landed after
+          // "alto," on the span's words, "middle" on "octaves," and the hatch and "the ends" on "semitones.": LEAD-ANSWERS
+          // 150, item 11)
+          const ZW = { at: 1.6, dur: 0.4 }
+          const TWO = word('b2', 'two'), OCT = word('b2', 'octaves'), TW24 = word('b2', 'twenty-four')
+          const TICKS = word('b2', 'two', 'start', -0.57)                                     // 11.05: the ticks light
+          // the light on "voice type," (LEAD-ANSWERS 152, 1): it runs up the whole bracket from its foot, from 0.45 s
+          // before "voice" to "type," (8.105 to 9.005), where "2 octaves" pulses; it runs back down from "tenor" (9.98 to
+          // 10.83), so it has settled before the ticks light (11.05) and long before "middle" lands (12.005)
+          const VTYPE = { up: word('b2', 'voice', 'start', -0.45), top: word('b2', 'type,'), down: word('b2', 'tenor'), dur: 0.85, soft: 0.04 }
+          // the bracket's rest (LEAD-ANSWERS 156, 3): it eases to k as b1 ends; lit, it goes back to full with a halo
+          const BREST = { at: at('b1', 'end'), dur: 0.3, k: 0.6, halo: 0.55 }
+          const BOUT = word('b2', 'most', 'start', -0.58), MOST = word('b2', 'most'), LESS = word('b2', 'less')
+          const PREDICT = at('predict'), PREDICT_D = at('predict', 'end') - at('predict')     // 1d
+          const MOST_A = word('o1a', 'Most')                                                   // 1e
+          const ON = SL.onsets(at('twinkle-col'))                                              // 1f
+          const LESS3 = word('b3', 'Less'), HALF = word('b3', 'half')                          // 1g
+          const RUN = word('b3', 'the', 'start', -0.615), CLOSE = word('b3', 'the', 'start', -0.115)
+          const TAGOUT = word('b3', 'nine', 'start', -0.325), NINE = word('b3', 'nine'), TW24B = word('b3', 'twenty-four')
+          const SLICE = word('b4', 'slice'), OUT1 = word('b4', 'slice', 'start', 0.06)        // 1h
+          const YOU = word('b4', 'you'), CHOOSE = word('b4', 'choose')
+          const LIFT = SL.lift(0, YOU).ends                                                    // its phases' times
+          const PULL = word('b4', 'sits', 'start', 0.41)                                       // 1i (L.MOVES' pull)
+          const SINGING = word('b4', 'singing'), FEELS = word('b4', 'feels'), EASIEST = word('b4', 'easiest')
+          const GOLD2 = word('b4', 'your#2', 'start', -0.43), COMF = word('b4', 'comfortable')
+          const WHY = word('o2', 'Why'), WORTH = word('o2', 'worth'), HIGHEST = word('o2', 'highest')
+          const SLIDE = at('o2', 'end', 0.1)                                                   // 1k
+          const FADE1 = at('hook', 'start', -0.105), FADE2 = at('hook', 'start', 0.195)
+          const LIFTOFF = at('hook', 'start', TT.ARRIVE.off), HOLD = at('hook', 'end')        // 46.00; the slice to 46.40
+          const LEAN = 0.15                                                                    // the lean before the slide
+          const COUNT = { step: 0.16, up: 0.15, back: 0.6 }                                   // 1g: nine steps, the last on 31.40
+          const LIT70 = 0.7                                                                    // a tune's line lit: ink 70 %
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })       // back far under floor-layer mid near top vignette hud
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(PUSH, 1.3, 'F-col')                       // 4.31 to 5.61, power2.inOut
+          cam.to(PULL, 1.2, 'F0')                          // 37.60 to 38.80
+          const types = L.typeLayer(room, { max: 1.3 })    // the column's two words and its label ride the push
+          const co = L.column(world, { typeLayer: types })
+          const sl = L.slice(world)
+          // the light's front on the bracket: an ink stroke over its two chrome halves, lit below the front with a soft
+          // edge (VTYPE.soft of its length), in the bracket's own layer so it takes the bracket's alpha
+          const gBr = co.el.halves[0].parentNode
+          const brDefs = L.svg('defs', {}, gBr)
+          const brGrad = L.svg('linearGradient', { id: SID + '-brlit', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: CO.y('C0', 0), y2: CO.y('C0', 24) }, brDefs)
+          const brStops = [0, 1, 2, 3].map(() => L.svg('stop', { 'stop-color': C.ink }, brGrad))
+          const brX = CO.place('C0').xL + CO.place('C0').w + CO.BRACKET.dx
+          const brLit = L.svg('line', { x1: brX, x2: brX, y1: CO.y('C0', 0), y2: CO.y('C0', 24), stroke: `url(#${SID}-brlit)`, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0, visibility: 'hidden', 'data-clear-skip': '' }, gBr)
+          // the halo (LEAD-ANSWERS 156, 3): a blurred ink copy of each stroke as it lights, under the strokes, 3 px wide
+          // and blurred 1.2 in the column's units: about 4 px on screen at F-col's 1.3x, where every light falls
+          const brY0 = Math.min(CO.y('C0', 0), CO.y('C0', 24)), brY1 = Math.max(CO.y('C0', 0), CO.y('C0', 24))
+          const brHaloF = L.svg('filter', { id: SID + '-brhalo', filterUnits: 'userSpaceOnUse', x: brX - 40, y: brY0 - 30, width: 80, height: brY1 - brY0 + 60 }, brDefs)
+          L.svg('feGaussianBlur', { stdDeviation: 1.2 }, brHaloF)
+          const gHalo = L.svg('g', { filter: `url(#${SID}-brhalo)`, opacity: 0, visibility: 'hidden', 'data-clear-skip': '' }, gBr)
+          gBr.insertBefore(gHalo, co.el.halves[0])
+          const haloLine = (o = {}) => L.svg('line', { stroke: C.ink, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0, 'data-clear-skip': '', ...o }, gHalo)
+          const haloH = [0, 1].map(() => haloLine()), haloT = [0, 1, 2].map(() => haloLine())
+          const haloRun = haloLine({ x1: brX, x2: brX, y1: CO.y('C0', 0), y2: CO.y('C0', 24), stroke: `url(#${SID}-brlit)` })
+          // LEAD-ANSWERS 185, item 6: the hatch through frame 0's look, the kit's own (its two end boxes, 45 degrees, 8 px
+          // apart, chrome 30 %, 1 px on screen), in the column's layer beside the kit's paths; the kit multiplies its
+          // hatch by the look, so this one is drawn at (1 - look) and the two hand over as the look turns on "Books"
+          const zHatch = (() => {
+            const pl = CO.place('C0'), Z = CO.ZONE, y = (n) => pl.yF - pl.h * n
+            const boxes = [[pl.xL, y(CO.N), pl.xL + pl.w, y(Z.n1)], [pl.xL, y(Z.n0), pl.xL + pl.w, y(0)]]
+            const after = co.el.hatch[1].nextSibling, host = co.el.hatch[1].parentNode
+            return boxes.map((b) => {
+              const el = L.svg('path', { fill: 'none', stroke: C.chrome, 'stroke-opacity': Z.hatch, 'data-clear-zone': '', d: L.hatchD(...b, Z.gap, 1) }, host)
+              host.insertBefore(el, after)
+              return el
+            })
+          })()
+          const copyLine = (el, src) => ['x1', 'x2', 'y1', 'y2', 'transform'].forEach((k) => { const v = src.getAttribute(k); el.setAttribute(k, v == null ? '' : v) })
+          // 0 (none lit) to 1 (all lit), and how lit a place u on the bracket is (0 its foot, 1 its top)
+          const vtFront = (t) => (t < VTYPE.down ? P(t, VTYPE.up, VTYPE.top - VTYPE.up, 'none') : 1 - P(t, VTYPE.down, VTYPE.dur, 'none'))
+          const vtLit = (f, u) => L.clamp((f * (1 + 2 * VTYPE.soft) - VTYPE.soft - u) / (2 * VTYPE.soft) + 0.5)
+
+          // frame-fixed type
+          const kicker = L.kicker(hud, 'FIND YOUR PITCH · LESSON 07')
+          // her belief, where Lesson 6's last frame held its hook: in its own layer, so it leaves up fast as a move
+          const bF = L.floatStage(hud)
+          const belief = L.beliefRow(bF.g, { text: 'more notes = a better singer?', x: 860, y: 360, size: 48, underline: 14, q: false, check: false })
+          const tag = L.label(hud, '“Twinkle, Twinkle”', { x: 890, y: 180, size: 36, fill: C.ink, float: true })
+          // the pills, her tag and the kind line: one layer, which leaves up fast as one on "slice"
+          const pF = L.floatStage(hud)
+          const pill1 = L.pill(pF.g, 'Most of it', { x: 930, y: 262 })
+          const pill2 = L.pill(pF.g, 'Less than half', { x: 930, y: 336 })
+          const base1 = L.capBase(262, 32)                 // the first pill's baseline
+          const herTag = L.beliefRow(pF.g, { text: 'most of it?', x: 1132, y: base1, size: 32, q: false, check: false })
+          const kind = L.label(pF.g, 'a fair guess', { x: 1132, y: base1, size: 32, fill: C.ink, overlap: true })
+          herTag.label.el.setAttribute('data-layout-allow-overlap', '')   // the two stand in one place, never drawn at once (L.swap)
+          const ring = L.ringTimer(hud, { after: pill2 })
+          const ycw = L.label(hud, 'you choose where', { x: 890, y: 410, size: 48, family: 'serif', fill: C.ink, float: true })
+          const chip = L.termChip(hud, { x0: 756, y0: 690, x1: 1156, y1: 806, lines: [
+            { text: 'comfortable middle:', x: 776, y: 736, size: 36 },
+            { parts: ['where ', 'singing ', 'feels ', 'easiest'], x: 776, y: 780, size: 30 }] })
+          // the hook: its two lines are one paragraph (one data-own unit, as L.para's), in one layer S2 carries on the
+          // same pixels and takes out up fast with the title's type
+          const hookF = L.floatStage(hud)
+          const hookG = L.svg('g', { 'data-own': 'para' }, hookF.g)
+          const hook = TT.HOOK.lines.map((tx, i) => L.label(hookG, tx, { x: TT.HOOK.x, y: TT.HOOK.y[i], size: TT.HOOK.size, family: 'serif', fill: C.ink, anchor: 'middle' }))
+          // the tune's first note, once it leaves the slice: the same bead and layer the title carries it in (room.top);
+          // while it rests on bead 1's place it keeps that bead's keyline (the kit's slice: LEAD-ANSWERS 150, item 5)
+          const topS = L.stage(room.top)
+          const noteKey = L.svg('circle', { r: SL.R.C0 + SL.KEY, fill: C.ground, opacity: 0, visibility: 'hidden', 'data-clear-skip': '' }, topS)
+          const note = L.noteBead(topS, { r: SL.R.C0, color: C.amber })
+
+          // the hosts at Right, each with its key glow; both slide out to the right from `o2`'s end + 0.10
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm01-blue', tag: SID + '-m01-blue', ...H.mercRight.merc, glow: { rgb: H.GLOW.merc }, moves: H.slideOutRight(SLIDE, 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm01-orange', tag: SID + '-m01-orange', ...H.mercRight.tavi, glow: { rgb: H.GLOW.tavi }, moves: H.slideOutRight(SLIDE, 'tavi') })
+          // the lean (LEAD-ANSWERS 150, item 12; the gate has no lean, so it is S1's): each host's layer skewed about
+          // the floor line, so the body leans and its reflection leans the other way: back 5 deg over the 0.15 s before
+          // the slide, then into the move (to 6 deg forward over its first 0.25 s)
+          const wraps = [SID + '-m01-blue', SID + '-m01-orange'].map((id) => { const v = document.getElementById(id); return v && v.closest('.host') })
+          wraps.forEach((w) => { if (w) w.style.transformOrigin = '0px 840px' })
+          const leanAt = (t) => 5 * P(t, SLIDE - LEAN, LEAN, 'sine.out') - 11 * P(t, SLIDE, 0.25, 'power2.out')
+
+          // the band's close on "Books" (LEAD-ANSWERS 150, item 13): the kit crossfades its twelve row bands into the
+          // band's one fill, so S1 draws the change itself: the bands stay whole while the gaps between them travel
+          // out into the band's two chrome edges (the middle seam closes in place), their fill turning to the band's
+          const closeBands = (t, px) => {
+            const u = P(t, BOOKS, 0.6, 'power2.inOut')    // the look's own curve
+            if (u >= 1) return
+            const pl = CO.place('C0'), Z = CO.ZONE, K0 = CO.LOOK0, y = (n) => pl.yF - pl.h * n, mid = (Z.n0 + Z.n1) / 2
+            const Y = (k) => (k === mid ? y(k) : L.lerp(y(k), y(k > mid ? Z.n1 : Z.n0), u))
+            const e = (K0.gap / 2) * px * (1 - u)
+            L.show(co.el.bands[0].parentNode, 1)
+            co.el.bands.forEach((el, i) => {
+              const j = Z.n0 + i, top = Y(j + 1) + e, bot = Y(j) - e
+              el.setAttribute('x', L.f2(pl.xL)); el.setAttribute('width', L.f2(pl.w))
+              el.setAttribute('y', top.toFixed(3)); el.setAttribute('height', Math.max(0, bot - top).toFixed(3))
+              el.setAttribute('fill', L.mixHex(C.chrome, C.ink, u)); el.setAttribute('fill-opacity', L.lerp(K0.band, Z.band, u).toFixed(4))
+            })
+            L.show(co.el.band, 0)
+          }
+
+          // the bracket's top tick on "highest": the kit rings it but has no scale for a tick, so it is scaled here,
+          // about its own centre (1j: 1.2 with one echo ring)
+          const TICK = { x: CO.place('C0').xL + CO.place('C0').w + CO.BRACKET.dx, y: CO.y('C0', CO.BEADS.n[2]) }
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            room.setFloor(1 - P(t, SLIDE, 0.6, 'power2.in'))    // the floor leaves with the hosts (no host from 45.905)
+            const px = 1 / cam.scale(t)
+            const lift = SL.lift(t, YOU)
+
+            /* the column (1a to 1k) */
+            const zdim = P(t, SINGING, 0.3, 'none')            // the zones to 25 % on "singing"
+            const wHide = 1 - P(t, PULL, 0.3, 'none')          // the two words cannot ride the pull
+            const colA = 1 - P(t, FADE1, 0.4, 'none')
+            const zw = P(t, ZW.at, ZW.dur, 'none')             // LEAD-ANSWERS 185, item 6
+            const lk = P(t, BOOKS, 0.6, 'power2.inOut')        // the look (as co.draw's below)
+            const [o1, n1] = L.swap(t, TW24, 0), [o2, n2] = L.swap(t, NINE, 0)
+            const tuneLit = (k) => Math.max(0, ...SL.N.map((nn, i) => (nn === k ? P(t, ON[i][0], 0.15, 'none') * (1 - P(t, ON[i][1], 0.6, 'none')) : 0)))
+            const runLit = CO.runLit(t, TW24)
+            const vf = vtFront(t)                              // the light on "voice type," (152, 1)
+            const hLit = [0, 1].map((i) => L.clamp(L.lit(t, [i ? OCT : TWO, TW24B])))
+            const kLit = [0, 1, 2].map((i) => L.clamp(Math.max(L.lit(t, TICKS + 0.18 * i), vtLit(vf, i / 2))))
+            co.draw({
+              place: 'C0', a: colA, px, look: lk, wordSize: 48 / 1.3,
+              linesA: lift.lines,
+              // (LEAD-ANSWERS 185, item 6: the hatch and both words from ZW, the hatch whole, not drawn on)
+              band: 1 - 0.75 * zdim, hatch: zw * (1 - 0.75 * zdim), hatchDraw: 1,
+              words: [zw * wHide, zw * wHide],
+              lit: (n) => Math.max(runLit(n), tuneLit(n)),
+              beads: { a: 1, slide: CO.slideAt(t, ASKS), scale: (i) => (i === 2 ? L.pulse(t, [MORE], 'bead') : 1) },
+              bracket: { a: 1, ticks: 0, tickLit: (i) => kLit[i], halfLit: (i) => hLit[i] },
+              labels: (i) => (i === 0 ? { a: o1.a, dy: o1.dy }
+                : i === 1 ? { a: n1.a * o2.a, dy: n1.dy + o2.dy }
+                : { a: n2.a * (1 - P(t, LIFT.down, 0.3, 'none')), dy: n2.dy }),
+              t, rings: [{ t: MORE, at: 'bead', i: 2 }, { t: HIGHEST, at: 'tick', i: 2 }],
+            })
+            closeBands(t, px)
+            // LEAD-ANSWERS 185, item 6: S1's own hatch through frame 0's look (the column's alpha is its layer's)
+            zHatch.forEach((el) => { L.show(el, zw * (1 - lk) * (1 - 0.75 * zdim)); el.setAttribute('stroke-width', px.toFixed(4)) })
+            // the light on "voice type,": the two halves lit below its front (the ticks through tickLit above), and
+            // "2 octaves" pulsing 1.2 about its left baseline on "type," (52 px on screen: the board's counted pulse)
+            const vOn = vf > 0.0005
+            L.show(brLit, vOn ? 1 : 0)
+            if (vOn) {
+              const F = vf * (1 + 2 * VTYPE.soft) - VTYPE.soft, lo = L.clamp(F - VTYPE.soft), hi = L.clamp(F + VTYPE.soft)
+              ;[[0, 1], [lo, 1], [hi, 0], [1, 0]].forEach(([o, a], k) => { brStops[k].setAttribute('offset', o.toFixed(4)); brStops[k].setAttribute('stop-opacity', a) })
+            }
+            const lab0 = co.el.labels[0], lp = L.pulse(t, [VTYPE.top], 'label')
+            if (lp > 1.0001) {
+              const lx = +lab0.getAttribute('x'), ly = +lab0.getAttribute('y')
+              lab0.setAttribute('transform', `translate(${L.f2(lx)} ${L.f2(ly)}) scale(${lp.toFixed(4)}) translate(${L.f2(-lx)} ${L.f2(-ly)})`)
+            } else lab0.setAttribute('transform', '')
+            // a tune's line lit to ink 70 % while its note sounds (LEAD-ANSWERS 150, item 9: the kit's lit is 50 %)
+            for (const n of [SL.n0, 14, SL.n1]) {
+              const v = tuneLit(n)
+              if (v > runLit(n)) co.el.lines[n].setAttribute('fill-opacity', L.lerp(CO.LINE.a, LIT70, v).toFixed(4))
+            }
+            const ks = L.pulse(t, [HIGHEST], 'bead')
+            co.el.ticks[2].setAttribute('transform', ks > 1.0001 ? `translate(${TICK.x} ${TICK.y}) scale(${ks.toFixed(4)}) translate(${-TICK.x} ${-TICK.y})` : '')
+            // the bracket at rest, and lit to full with its halo (LEAD-ANSWERS 156, 3); frame 0 is at full, no halo
+            const rk = L.lerp(1, BREST.k, P(t, BREST.at, BREST.dur, 'sine.inOut'))
+            co.el.halves.forEach((el, i) => el.setAttribute('stroke-opacity', L.lerp(rk, 1, hLit[i]).toFixed(4)))
+            co.el.ticks.forEach((el, i) => el.setAttribute('stroke-opacity', L.lerp(rk, 1, kLit[i]).toFixed(4)))
+            haloH.forEach((el, i) => { copyLine(el, co.el.halves[i]); el.setAttribute('opacity', (BREST.halo * hLit[i]).toFixed(4)) })
+            haloT.forEach((el, i) => {
+              const src = co.el.ticks[i], ta = Number(src.getAttribute('opacity') ?? 1)
+              copyLine(el, src); el.setAttribute('opacity', (BREST.halo * kLit[i] * ta).toFixed(4))
+            })
+            haloRun.setAttribute('opacity', vOn ? BREST.halo : 0)
+            L.show(gHalo, vOn || hLit.some((v) => v > 0.0005) || kLit.some((v) => v > 0.0005) ? 1 : 0)
+
+            /* the slice (1f to 1k): bead 1 is handed to the note at FADE2; the rest hold to 46.40 (LEAD-ANSWERS 150, 4) */
+            const cl = SL.close(t, CLOSE)
+            const cLast = NINE + COUNT.step * (SL.n1 - SL.n0 - 1) + COUNT.up + 0.01   // back once the ninth is up (31.56)
+            sl.draw({
+              place: 'C0', px, a: 1 - P(t, HOLD, 0.3, 'none'),
+              beads: (i) => ({ a: P(t, ON[i][0], 0.2, 'none') * (i === 0 && t >= FADE2 ? 0 : 1), lit: P(t, ON[i][0], 0.2, 'none') * (1 - P(t, ON[i][1], 0.3, 'none')) }),
+              thread: (i) => P(t, ON[i][0], ON[i][1] - ON[i][0], 'none'), run: L.run(t, RUN),
+              frame: { a: P(t, CLOSE, 0.2, 'none'), top: cl.top, bot: cl.bot, lit: L.lit(t, [SLICE, GOLD2]) },
+              count: (k) => P(t, NINE + COUNT.step * k, COUNT.up, 'none') * (1 - P(t, cLast, COUNT.back, 'sine.inOut')), lift,
+            })
+            // the note: amber at rest on bead 1's place, turning chrome as the rest fade (45.80 to 46.00), then in
+            // flight to the title's staff on the curve S2 draws from the same film time
+            if (t >= FADE2) {
+              const u = P(t, FADE2, 0.2, 'none'), ar = TT.arrive(T)
+              const p = ar || { x: SL.x('C0', 0), y: CO.y('C0', SL.N[0]), r: SL.R.C0 }
+              note.draw({ x: p.x, y: p.y, r: p.r, a: u > 0 ? 0.7 + 0.3 * u : 1, color: u > 0 ? L.mixHex(C.amber, C.chrome, u) : C.amber })
+            } else note.draw(null)
+            const onKey = t >= FADE2 && t < LIFTOFF
+            L.show(noteKey, onKey ? 1 : 0)
+            if (onKey) { noteKey.setAttribute('cx', L.f2(SL.x('C0', 0))); noteKey.setAttribute('cy', L.f2(CO.y('C0', SL.N[0]))) }
+
+            /* frame-fixed type */
+            const ka = 1 - P(t, KOUT, 0.2, 'none')            // standing from frame 0; out 4.10 to 4.30, linear
+            kicker.layer.place({ a: ka }); L.showDiv(kicker.layer.div, ka)
+            const bf = L.fade(t, BETTER, BOUT, { upFast: true })
+            bF.place({ a: bf.a, dy: bf.dy }); L.showDiv(bF.div, bf.a)
+            belief.draw({ a: 1, line: P(t, BETTER, 0.4, 'none') })
+            const tf = L.fade(t, TWINKLE, TAGOUT, { upFast: true })
+            tag.draw({ a: tf.a, dy: tf.dy })
+            const pa = 1 - P(t, OUT1, 0.3, 'none')
+            pF.place({ a: pa, dy: -16 * P(t, OUT1, 0.3, 'power3.in') }); L.showDiv(pF.div, pa)
+            pill1.draw({ alpha: P(t, MOST, 0.2, 'none'), scale: L.pulse(t, [MOST], 'pill'), dim: P(t, LESS3, 0.3, 'none') })
+            pill2.draw({ alpha: P(t, LESS, 0.2, 'none'), scale: L.pulse(t, [LESS], 'pill'), check: P(t, LESS3, 0.3, 'none') })
+            ring.draw(t, PREDICT, PREDICT_D)
+            const [ho, hn] = L.swap(t, HALF, 0)
+            herTag.draw({ a: P(t, MOST_A, 0.2, 'none') * ho.a, dy: ho.dy, line: P(t, MOST_A, 0.3, 'none') })
+            kind.draw({ a: hn.a, dy: hn.dy })
+            // out with the bracket's label (LEAD-ANSWERS 150, item 7): alpha alone, 0.3 s linear from 37.40
+            const yf = L.fade(t, CHOOSE, null)
+            ycw.draw({ a: yf.a * (1 - P(t, LIFT.down, 0.3, 'none')), dy: yf.dy })
+            const sp = [SINGING, SINGING, FEELS, EASIEST]
+            // (LEAD-ANSWERS 185, item 4: the chip lands on "comfortable", its second line's words lit, all said by then)
+            chip.draw({ a: P(t, COMF, 0.2, 'none') * colA, lit: (i, j) => (i === 0 ? P(t, COMF, 0.3, 'none') : P(t, sp[j], 0.15, 'none')) })
+            hookF.place({ a: 1 }); L.showDiv(hookF.div, P(t, WHY, 0.2, 'none'))
+            hook.forEach((h, i) => h.draw({ a: P(t, [WHY, WORTH][i], 0.2, 'none') }))
+
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const lean = leanAt(t)
+            wraps.forEach((w) => { if (w) w.style.transform = Math.abs(lean) > 1e-3 ? `skewX(${lean.toFixed(3)}deg)` : '' })
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))              // type measured once the fonts are in; frame 0 drawn
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // the board's rows: 1a, 1b, 1c, 1d, 1e, 1f, 1g, 1h, 1i, 1j, 1k
+          const rows = [0, at('b1'), at('b2'), at('predict'), at('o1a'), at('twinkle-col'), at('b3'), at('b4'), PULL, at('o2'), at('o2', 'end'), D]
+          window.__clearance[SID] = { windows: rows.slice(0, -1).map((a, i) => [a, rows[i + 1]]) }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, co, sl, note, pill1, pill2, ring, chip, cam }
+        })()
+      </script>
+    </div>
+  </div></body></html>

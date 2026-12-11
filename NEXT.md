@@ -7446,3 +7446,18 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - the whooshes and pad on phone speakers;
   - the voice's gate to silence on headphones;
   - a coach on the care, stop and doctor lines.
+
+## 11 Dec 19:51 UTC: check-in; the fix round is under way; disk addendum to 185
+- Usage allowed. Builder (builder) is active. Its 185 work so far:
+  - before-185 backups (237 MB), audio-185, eyes-185;
+  - seek starts for S8 to S11 at 0 px;
+  - per-scene checks (run-185.state): s01's contrast passes, s03's probe has 0 FAIL lines, s03's
+    clearance has 0 failures; s03's 60 fps clip was rendering.
+- Disk is 1,634 MB free (it was 2,289 at 18:51). Draft-02's join and muxes need about 550 MB more.
+- LEAD-ANSWERS 185 addendum, also sent to the builder:
+  - It may delete its own superseded draft-01 films (372 MB) once draft-02's joins check out, or
+    before the mux if the floor would be crossed.
+  - It may delete the frames under review/film-01-measure (about 234 MB) after draft-02's measure.
+  - before-185 stays until F-02 hands back. Nothing else is deleted.
+- Not mine and not touched: /tmp temp folders (render temp, node-compile-cache, 121 chromium/puppeteer
+  profiles); /root/.npm 272 MB; /root/.cache 525 MB.

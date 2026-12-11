@@ -1,0 +1,2 @@
+compositions/s01-cold-open.html:49: a typed time as the object key at
+    const ZW = { at: 1.6, dur: 0.4 }

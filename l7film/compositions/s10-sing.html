@@ -18,6 +18,9 @@
           // leaves. The last frame is S11's first, drawn by the same makers in the same order.
           // Built here (BUILD-NOTES): the card's knockout on the bands (S4's), the bands' dim, a soft light gliding a
           // hill (the kit lights a pair only behind a head), and the motions tied to words inside speech.
+          // LEAD-ANSWERS 185, item 3: S9 now ends on the bands' shaded overlaps (the kit's tint and the fine hatch over each
+          // neighbouring pair's shared stretch), so frame 0 draws them as S9's last frame does, and they go with the bands:
+          // dimmed as the fills are, Tenor's and Alto's parts with Tenor and Alto, the rest with the card.
           const SID = 's10-sing'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -68,8 +71,37 @@
           // world type in its composited layer, rastered at 1.5 (F-sing) in both scenes, so nothing changes at the S10 cut; it
           // moves by the layer's fractional transform while the camera moves and sits on whole pixels at rest (S6's way)
           const types = L.typeLayer(room, { max: 1.5 })
-          // S9's last frame: the six bands and their names; no overlap shading (LEAD-ANSWERS 166, item 2: S9 shows none)
+          // S9's last frame: the six bands and their names, and (LEAD-ANSWERS 185, item 3) their shaded overlaps
           const bd = L.bands(world)
+          // LEAD-ANSWERS 185, item 3: S9's hatch over each pair's shared stretch, made as S9 makes it (the same grid, so the
+          // cut holds it on its pixels): 45 degrees, 8 px apart, chrome 30 %, 1 px, feathered as the kit's tint
+          const OVERHATCH = { gap: 8, a: 0.3 }
+          const hatchGrid = (x0, y0, x1, y1, gap) => {
+            const step = gap * Math.SQRT2
+            let d = ''
+            for (let c = Math.ceil((x0 + y0) / step) * step; c <= x1 + y1 + 1e-6; c += step) {
+              const xa = Math.max(x0, c - y1), xb = Math.min(x1, c - y0)
+              if (xb - xa > 0.01) d += `M${L.f2(xa)} ${L.f2(c - xa)}L${L.f2(xb)} ${L.f2(c - xb)}`
+            }
+            return d
+          }
+          const overHatch = (() => {
+            const gOver = bd.el.overlaps[0].parentNode, defs = gOver.parentNode.querySelector('defs')
+            const host = L.svg('g', { class: 'band-overlap-hatch' }, gOver.parentNode)
+            gOver.parentNode.insertBefore(host, gOver.nextSibling)
+            return [0, 1, 2, 3, 4].map((k) => {
+              const y0 = B.top(k), y1 = B.foot(k + 1), id = L.uid('over-hatch'), e = B.OVER_FEATHER / (y1 - y0)
+              const gr = L.svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: y0, y2: y1 }, defs)
+              ;[[0, 0], [e, 1], [1 - e, 1], [1, 0]].forEach(([o, a]) => L.svg('stop', { offset: o.toFixed(5), 'stop-color': C.chrome, 'stop-opacity': a }, gr))
+              const g = L.svg('g', { opacity: 0, visibility: 'hidden' }, host)
+              return [k, k + 1].map((j) => ({ j, el: L.svg('path', { d: hatchGrid(B.x(j), y0, B.x(j) + B.W, y1, OVERHATCH.gap), fill: 'none', stroke: `url(#${id})`, 'stroke-opacity': OVERHATCH.a, 'stroke-width': 1, 'data-clear-zone': '' }, g), g }))
+            })
+          })()
+          // the kit's tint: each pair's two rects (in band k's column, then k + 1's), and the hatch's paths, with their band
+          const overParts = [
+            ...bd.el.overlaps.flatMap((g, k) => [...g.querySelectorAll('rect')].map((el, m) => ({ j: k + m, el }))),
+            ...overHatch.flat(),
+          ]
           // the turn's makers, in S11's order
           const gd = L.guide(world, { typeLayer: types })
           const glider = (parent) => {
@@ -188,11 +220,15 @@
                item 2); the other four leave with the card */
             const dim = P(t, 0, 0.3, 'none')
             const hide = 1 - P(t, 0, 0.1, 'none'), knock = P(t, 0, 0.1, 'none')
-            bd.draw({ a: bandA, bands: (i) => ({ a: i === 2 || i === 3 ? hide : 1, lit: 0, stretch: 0 }), names: () => hide, beads: () => ({ a: 0 }) })   // no overlaps: the kit's default, alpha 0
+            // (LEAD-ANSWERS 185, item 3: the overlaps' tint at 1 under the bands' alpha; each part below)
+            bd.draw({ a: bandA, bands: (i) => ({ a: i === 2 || i === 3 ? hide : 1, lit: 0, stretch: 0 }), names: () => hide, beads: () => ({ a: 0 }), overlaps: () => 1 })
             const sA = lerp(1, 0.1, dim), fA = lerp(1, 0.25, dim)
             bd.el.sides.forEach((pair, i) => pair.forEach((el, k) => { L.show(el, sA); cutSide(el, k ? B.x(i) + B.W : B.x(i), B.top(i), boxes, knock) }))
             fills.forEach((el) => L.show(el, fA))
-            softEls(boxes, knock, fills)
+            // LEAD-ANSWERS 185, item 3: the overlaps (tint and hatch) dim as the fills do; Tenor's and Alto's parts go with them
+            overHatch.forEach((pr) => L.show(pr[0].g, bandA > 0 ? 1 : 0))
+            overParts.forEach(({ j, el }) => L.show(el, fA * (j === 2 || j === 3 ? hide : 1)))
+            softEls(boxes, knock, [...fills, ...overParts.map((o) => o.el)])
             last.forEach((l) => l.draw({ a: hide }))
 
             /* 10b to 10e: the guide; Merc's hill drawn behind the head (chrome: nobody sings it here), at rest after */

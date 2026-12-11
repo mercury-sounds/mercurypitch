@@ -1,0 +1,6 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips-185/s01-cold-open-60.mp4 0.0 cues.json corners
+clip lab/final-run/clips-185/s01-cold-open-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 4.2 s of 48.7 s (2.59 s per 30 s)
+    0.30-  1.10 (film    0.30-   1.10)  0.8 s SPEECH o1: If I could
+    2.30-  2.90 (film    2.30-   2.90)  0.6 s SPEECH o1: notes, would
+   46.60- 47.30 (film   46.60-  47.30)  0.7 s SPEECH o2: highest note?
+  runs of 0.4 s or more inside a line: 2.1 s

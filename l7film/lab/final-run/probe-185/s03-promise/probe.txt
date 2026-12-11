@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s08-middle/probe.mjs s03-promise 0.29,1.355,1.59,3.72,3.99,5.89,6.14,6.335,6.59,7.19 --shots
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

@@ -1,0 +1,19 @@
+# eyes: m-orange-s10 in lab/final-run/before-185/assets-merc (step 1 frame; open eye >= 60 px, second >= 0.3 of it, held >= 0.3 s)
+322.870 to 350.720: 1672 frames: open 1205, shut 27, ONE 440; ONE runs 6 (3 held >= 0.3 s); shut runs (blinks) 10
+   ONE  323.167-325.917 (2.750 s)  HELD
+   ONE  327.083-327.100 (0.017 s)
+   ONE  327.900-329.967 (2.067 s)  HELD
+   ONE  334.217-334.233 (0.017 s)
+   ONE  342.217-342.233 (0.017 s)
+   ONE  346.750-349.217 (2.467 s)  HELD
+   shut 327.050-327.083 (0.033 s)
+   shut 331.100-331.150 (0.050 s)
+   shut 333.900-333.950 (0.050 s)
+   shut 334.183-334.217 (0.033 s)
+   shut 336.600-336.650 (0.050 s)
+   shut 339.100-339.150 (0.050 s)
+   shut 341.900-341.950 (0.050 s)
+   shut 342.183-342.217 (0.033 s)
+   shut 344.600-344.650 (0.050 s)
+   shut 350.350-350.400 (0.050 s)
+held asymmetric runs in all: 3

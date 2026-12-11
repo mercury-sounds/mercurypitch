@@ -19,6 +19,8 @@
           // Built here (BUILD-NOTES): every rising leave (24 px, power2.in, full for its first 40 %, then linear), soft
           // light bands run over a drawing on its word, a light run round a card's outline, the 12e split of the field's
           // strokes inside the bar's box, the bar's edge lights, per-line and per-part lights on the cards.
+          // LEAD-ANSWERS 185, item 7 (critic F-01, small: "512.4 to 513.0"): the practise card's content comes with its
+          // outline, each item showing as the panel's foot passes it (PFOOT), so the outline never stands empty.
           const SID = 's12-recap'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -109,7 +111,10 @@
           const PANEL = word('b50', 'Felt', 'start', -0.6)   // 501.25: the practise card's panel draws (0.6 s)
           const MOVE = word('b53', 'comfortable.')           // 500.61: the rest card moves from its large place to its top-right
                                                              // one, at rest as the panel draws (to PANEL, 0.64 s; call 172, item 2)
-          const FELT2 = word('b50', 'Felt')                  // 501.85: the card lands whole, at ink-2
+          const FELT2 = word('b50', 'Felt')                  // 501.85: the card stands whole, at ink-2 (it lands with its panel: 185, 7)
+          // LEAD-ANSWERS 185, item 7: each item's top (its cap height above its baseline, or the glyph's hill top), where
+          // the panel's foot reveals it over PFOOT.soft px as it comes down (L.practiseCard: from the panel's top + 40)
+          const PFOOT = { soft: 40, top: { felt: 128, practise: 174, title: 227, glyph: 368, tasks: 364, address: 435, free: 502, notes: [570, 612, 654], care: 744 } }
           const FELTP = [FELT2, word('b50', 'easy'), word('b50', 'or')]
           const OUTL2 = word('b50', 'Practise', 'start', -0.52)   // 503.80: its outline lights once
           const PRACT = word('b50', 'Practise')              // 504.32
@@ -483,14 +488,18 @@
             rc.layer.svg.style.transform = mv < 1 ? `matrix(${rk.toFixed(5)}, 0, 0, ${rk.toFixed(5)}, ${lerp(RTX, 0, mv).toFixed(3)}, ${lerp(RTY, 0, mv).toFixed(3)})` : ''
             const PT = R.PRACTISE, PX = PT.x
             const glyphHill = L.lit(t, HILLL)
-            pc.draw({ a: t >= PANEL ? lv1.a : 0, dy: dr + lv1.dy, panel: P(t, PANEL, 0.6, 'power2.out'), lit: Math.max(L.lit(t, OUTL2), glyphHill),
+            // (LEAD-ANSWERS 185, item 7: each item revealed by the panel's foot, `rv`, in place of on(FELT2), its fade in after the
+            // panel had drawn)
+            const panU = P(t, PANEL, 0.6, 'power2.out'), pfoot = lerp(PT.panel[1] + 40, PT.panel[3], panU)
+            const rv = (top) => (t >= PANEL ? clamp((pfoot - top) / PFOOT.soft) : 0), TP = PFOOT.top
+            pc.draw({ a: t >= PANEL ? lv1.a : 0, dy: dr + lv1.dy, panel: panU, lit: Math.max(L.lit(t, OUTL2), glyphHill),
               items: (k) => ({
-                felt: { a: on(FELT2), lit: 0 }, practise: { a: on(FELT2), lit: lit(t, PRACT) }, title: { a: on(FELT2), lit: 0 },
+                felt: { a: rv(TP.felt), lit: 0 }, practise: { a: rv(TP.practise), lit: lit(t, PRACT) }, title: { a: rv(TP.title), lit: 0 },
                 rule: { a: 1, u: P(t, RULE2, 0.6, 'power2.out') },
-                glyph: { a: on(FELT2), dots: (i) => (i < 4 && T >= CARRY0 ? 0 : 1) },
-                tasks: { a: on(FELT2), parts: (j) => lit(t, TASKP[j][j === 2 ? 1 : 0]) },
-                address: { a: on(FELT2), lit: 0 }, underline: { a: 1, u: ulU(t) }, free: { a: on(FELT2), lit: 0 },
-                notes: { a: on(FELT2) }, care: { a: on(FELT2), lit: 0 },
+                glyph: { a: rv(TP.glyph), dots: (i) => (i < 4 && T >= CARRY0 ? 0 : 1) },
+                tasks: { a: rv(TP.tasks), parts: (j) => lit(t, TASKP[j][j === 2 ? 1 : 0]) },
+                address: { a: rv(TP.address), lit: 0 }, underline: { a: 1, u: ulU(t) }, free: { a: rv(TP.free), lit: 0 },
+                notes: { a: 1, lineA: (i) => rv(TP.notes[i]) }, care: { a: rv(TP.care), lit: 0 },
               })[k] })
             feltLit((j) => lit(t, FELTP[j])); titleLit((j) => lit(t, TITLEP[j])); noteLit((j) => lit(t, NOTEP[j]))
             freeLit((j) => lit(t, [FREE, BROWSER][j])); addrLit((j) => lit(t, ADDR[j]))

@@ -1,0 +1,24 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips-185/s01-cold-open-60.mp4 0.0 cues.json right
+clip lab/final-run/clips-185/s01-cold-open-60.mp4: 60 fps, a sample every 0.100 s, mask right: masked holds 21.8 s of 48.7 s (13.43 s per 30 s)
+    0.00-  1.60 (film    0.00-   1.60)  1.6 s SPEECH o1: If I could reach
+    2.30-  3.40 (film    2.30-   3.40)  1.1 s SPEECH o1: notes, would I be a better
+    5.80-  6.50 (film    5.80-   6.50)  0.7 s SPEECH b1: notes "Twinkle"
+    6.70-  7.10 (film    6.70-   7.10)  0.4 s SPEECH b1: "Twinkle"
+   11.50- 12.40 (film   11.50-  12.40)  0.9 s SPEECH b2: alto,
+   13.90- 14.30 (film   13.90-  14.30)  0.4 s SPEECH b2: 
+   14.60- 16.60 (film   14.60-  16.60)  2.0 s SPEECH b2: twenty-four semitones.
+   16.70- 17.90 (film   16.70-  17.90)  1.2 s SPEECH b2: Will "Twinkle"
+   20.30- 20.70 (film   20.30-  20.70)  0.4 s SPEECH b2: half?
+   23.40- 24.20 (film   23.40-  24.20)  0.8 s SPEECH o1a: Most of it?
+   27.50- 28.30 (film   27.50-  28.30)  0.8 s pause : 
+   30.70- 31.90 (film   30.70-  31.90)  1.2 s SPEECH b3: tune stays inside
+   34.20- 36.40 (film   34.20-  36.40)  2.2 s SPEECH b3,b4: twenty-four. This song asks for a slice
+   36.70- 37.40 (film   36.70-  37.40)  0.7 s SPEECH b4: slice of your voice,
+   37.50- 38.00 (film   37.50-  38.00)  0.5 s SPEECH b4: voice, and
+   38.90- 39.30 (film   38.90-  39.30)  0.4 s SPEECH b4: where the slice
+   41.70- 43.30 (film   41.70-  43.30)  1.6 s SPEECH b4: feels easiest: your
+   43.60- 44.70 (film   43.60-  44.70)  1.1 s SPEECH b4,o2: comfortable middle. Why
+   44.90- 45.40 (film   44.90-  45.40)  0.5 s SPEECH o2: is that
+   45.90- 46.30 (film   45.90-  46.30)  0.4 s SPEECH o2: more than my
+   46.60- 47.70 (film   46.60-  47.70)  1.1 s SPEECH o2: highest note?
+  runs of 0.4 s or more inside a line: 19.2 s

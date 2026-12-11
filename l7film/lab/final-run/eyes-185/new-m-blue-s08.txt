@@ -1,0 +1,9 @@
+# eyes: m-blue-s08 in assets/merc (step 1 frame; open eye >= 60 px, second >= 0.3 of it, held >= 0.3 s)
+197.865 to 203.645: 348 frames: open 341, shut 5, ONE 2; ONE runs 2 (0 held >= 0.3 s); shut runs (blinks) 2
+   ONE  199.750-199.767 (0.017 s)
+   ONE  199.800-199.817 (0.017 s)
+   shut 199.767-199.800 (0.033 s)
+   shut 201.117-201.167 (0.050 s)
+246.325 to 249.860: 213 frames: open 210, shut 3, ONE 0; ONE runs 0 (0 held >= 0.3 s); shut runs (blinks) 1
+   shut 247.300-247.350 (0.050 s)
+held asymmetric runs in all: 0

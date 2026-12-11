@@ -1,0 +1,24 @@
+{
+ "piece": 13,
+ "grid": [
+  1800,
+  13
+ ],
+ "frames": [
+  23400,
+  25199
+ ],
+ "film_s": [
+  390.0,
+  420.0
+ ],
+ "scenes": {
+  "compositions/s11-your-turn.html": "d5e1c1d4fdf7e31c8a12977ea09cc15e6f3c6533239e8e8efd823a645816517a"
+ },
+ "passes": {
+  "assets/merc/m-blue-s11-merc.webm": "91c8a100a1013302334fbc084b001e2140ade5393374f9349290a8fbc6d19e6f",
+  "assets/merc/m-orange-s11-merc.webm": "2065eab4ae633dcf17727abbd3f76149e831cb831559a06ee7d2804d8cd672a1"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

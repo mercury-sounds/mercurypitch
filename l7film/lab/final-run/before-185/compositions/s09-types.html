@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s09-types-scene" data-composition-id="s09-types" data-start="0" data-duration="52.045" data-width="1920" data-height="1080">
+      <video id="s09-types-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+      <video id="s09-types-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+      <video id="s09-types-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+      <video id="s09-types-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s09-merc.webm" data-start="0.000" data-duration="52.055" data-media-start="0.025"></video>
+      <script>
+        ;(function () {
+          // S9, voice types (STORYBOARD 9a to 9j; HANDOFFS § Chapter 5, § The cuts S8 to S9 and S9 to S10; PASSES s09).
+          // A plain cut from S8 (F0 both sides): card 05 over the mix-up card's dimmed figure, whose words and panel
+          // hide; under the card the trace, the slice and the zones fade; the column comes up bare where it stands and
+          // the six bands step out of it (the kit's L.bands); her two tags; the chip; the six named, each band lit as
+          // it is named; the six middle notes heard; the bands leave for the two singers' one bar, its tags, its
+          // predict; the reveal; the parting, the brackets and labels; her summary lit part by part; the swap back to
+          // the bands, the stretch, the overlaps and the shelf's three texts. Built here (BUILD-NOTES): the card's
+          // knockout (S4's, its soft edge also on each mark's and text's own box), the bars' top and foot edges lit.
+          const SID = 's09-types'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, CO = L.COLUMN, G = L.GAUGE, SL = L.SLICE, MX = L.MIXUP, B = L.BANDS, SG = L.SINGERS
+
+          // ---- the clock (the board's time for each in brackets)
+          // 9a
+          // the mix-up card's words, panel and tune label hide linearly over 0.12 s from the cut (0), before the card
+          const CIN = at('act5')                           // 258.42 (cut + 0.15): card 05 comes in; the figure dims (0.2 s)
+          const FADE = at('o12', 'start', -0.82)           // 259.30: the dim trace, slice and zones fade (0.3 s)
+          const COUT = at('o12', 'start', -0.48)           // 259.64: the card leaves up fast
+          // 9b
+          const BARE = at('o12', 'start', -0.27)           // 259.85: the column comes up bare where it stands (0.18 s, linear),
+                                                           // under the leaving card (157 item 1)
+          const STEP = at('o12', 'start', 0.08)            // 260.20: the six step out, 0.18 s apart (0.4 s each)
+          // their order, farthest first: Soprano, Bass, Mezzo-soprano, Baritone, Alto, Tenor (rank by band), so a moving
+          // outline only crosses places still empty, never a band that has landed (LEAD-ANSWERS 166, item 3)
+          const RANK = [1, 3, 5, 4, 2, 0]
+          const COLOUT = word('o12', 'or', 'start', -0.1)  // 261.40: the column fades behind them (0.3 s)
+          const TAGS = word('o12', 'alto')                 // 261.71: her two dashed tags
+          // 9c
+          // the chip comes word by word as said; the six fills light in turn on "Voice types", together on "voice:"
+          const VOICE = word('b24', 'voice'), VOICE2 = word('b24', 'voice#2')
+          const CHIP = [VOICE, word('b24', 'names'), word('b24', 'for'), word('b24', 'kinds'), word('b24', 'of')]
+          const NAMES = CHIP[1]                            // 263.50: the chip's "a name"
+          const CROSS = word('b24', 'bass', 'start', -0.57)    // 265.20: a light crosses the six (to 265.80)
+          const NAME = ['bass', 'baritone', 'tenor', 'alto', 'metso-soprano', 'soprano'].map((w) => word('b24', w))
+          const MEZ2 = word('b24', 'metso-soprano', 'end', -0.6)  // 269.35: "soprano", Mezzo-soprano's second line, lands and lights
+          // 9d
+          const BEADS = at('band-notes', 'start', -0.34)   // 270.85: the six beads land (0.3 s)
+          const ON = B.NAMES.map((_, i) => at('band-notes', 'start', 0.5 * i))   // each middle note, half a second
+          // 9e
+          // the bands leave and the bar draws up over each other, neither under 40 % at the midpoint (157 item 1)
+          const LEAVE = at('band-notes', 'end', 0.16)      // 274.35: the bands, their names and the chip leave (0.5 s, linear)
+          const UPBAR = at('b25', 'start', -0.04)          // 274.45: the one bar draws up on "Two singers" (0.6 s)
+          const TWO = word('b25', 'singers')               // 274.81: its two tags
+          const HAVE = word('b25', 'have')                 // 275.25: the range bracket draws up from the foot (to "range.")
+          const SAME = word('b25', 'same')                 // 275.63: "same range", word by word
+          const RANGE = word('b25', 'range')               // 275.93: the bracket, "same range", the edges and rows light
+          const PILL1 = word('b25', 'same#2')              // 276.90: "Yes, the same type"
+          const PILL2 = word('b25', 'type')                // 277.75: "Not always"
+          // 9f
+          const PRED = at('predict3'), PRED_D = at('predict3', 'end') - at('predict3')
+          // 9g
+          const NOT = word('b26', 'not')                   // 280.70: the check; the first pill dims
+          const ALWAYS = word('b26', 'always')             // 281.07: "Not always" pulses
+          const PILLOUT = word('b26', 'always', 'end', 0.09)   // 281.90: both pills leave up fast
+          const LISTEN = word('b26', 'teachers')           // 282.39: a light runs up the bar's rows (to "where")
+          const WHERE = word('b26', 'where')               // 284.02: "where it is most comfortable"
+          const COMF = word('b26', 'comfortable')          // 285.42: the bar's outline and rows light once
+          const WHERE_W = ['where', 'a', 'voice', 'is', 'most', 'comfortable'].map((w) => word('b26', w))
+          const HOW = word('b26', 'how')                   // 286.67: "how it sounds", word by word
+          const HOW_W = [HOW, word('b26', 'it'), word('b26', 'sounds')]
+          const LABOUT = at('b26', 'end')                  // 287.93: both leave up fast
+          // 9h
+          const PART = at('b27', 'start', 0.125)           // 288.30: the bar parts (0.8 s)
+          const COMFA = word('b27', 'comfortable')         // 288.94: Singer A's rows light once
+          const BRA = word('b27', 'up')                    // 289.49: Singer A's bracket draws (0.6 s)
+          const LABA = word('b27', 'could')                // 290.37: "could be a soprano", word by word
+          const LABA_W = [LABA, word('b27', 'be'), word('b27', 'a'), word('b27', 'soprano')]
+          const LITB = word('b27', 'the', 'start', -0.7)   // 291.55: Singer B's bar lights, outline and rows, to A's lit level
+          const BRB = word('b27', 'lower')                 // 292.94: Singer B's bracket draws (0.9 s, to "down,")
+          const LABB = word('b27', 'could#2')              // 294.01: "could be a mezzo-soprano", word by word
+          const LABB_W = [LABB, word('b27', 'be#2'), word('b27', 'a#2'), word('b27', 'metso-soprano')]
+          // 9i
+          const SUM = at('o13', 'start', -0.17)            // 295.85: her summary, whole, at ink-2
+          const ONE = word('o13', 'one'), TWO1 = word('o13', 'two'), TWO2 = word('o13', 'two#2')
+          const LABS = word('o13', 'labels')
+          const TYPEW = word('b28', 'type')                // 300.85: the bands' names come back
+          // 9j
+          const LABGO = word('b28', 'yes')                 // 299.73: the singers' tags, labels and her summary leave up fast first
+          const SWAP = word('b28', 'yes', 'start', 0.27)   // 300.00: the bars cross-fade out in place as the bands come in (0.6 s)
+          const LABEL = word('b28', 'label')               // 301.44: "a label, not a box", word by word
+          const LABEL_W = [word('b28', 'a#2'), LABEL, word('b28', 'not'), word('b28', 'a#3'), word('b28', 'box')]
+          const LABEL_WHOLE = LABEL_W[4] + 0.2             // 302.39: its last part is in; the text becomes one run (S10's frame 0)
+          const STRETCH = word('b28', 'box', 'end')        // 302.55: each band's ends stretch in turn (24 px)
+          const THE = word('b28', 'the')                   // 303.19: "the spans overlap", word by word
+          const SPANS = word('b28', 'spans')               // 303.32: "spans" in the shelf
+          const OVER = word('b28', 'overlap')              // 303.92: one chrome line at D4 draws across the six, each band's fill
+                                                           // lighting as it crosses, 0.1 s apart (166 item 2)
+          const PRINT = word('b28', 'range')               // 305.30: the small print, by its parts as said
+          const PRINT_W = [word('b28', 'a#4'), word('b28', 'alone'), word('b28', "can't")]
+          const DIMN = word('b28', 'name')                 // 306.69: the names dim to ink-2 and come back
+          const YOURS = word('b28', 'yours')               // 307.05: the bands' fills light once; the D4 line leaves (0.4 s, linear),
+                                                           // gone by 307.45, so the cut to S10 carries no line
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          // world type at S8's last raster (1.08), so "least" keeps its pixels across the cut
+          const types = L.typeLayer(room, { max: 1.08 })
+          // (157 item 7) the layer keeps the kit's will-change, is laid out again on every frame and stands on whole
+          // pixels at rest: S6's code, as S8's (the camera rests at F0 throughout here)
+          // S8's mix-up card as S8 leaves it (its makers, in S8's order)
+          const mc = L.mixupCard(world, hud)
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const co = ch.column
+          const sl = L.slice(world)
+          const pg = L.pushGauge(world, { typeLayer: types })
+          const lab8 = L.nineOf24(hud, 'card')
+          // the card's rows split by their parts as S8 splits them (the shaping is the same across the cut), all shown
+          L.parts(mc.el.k1, ['COMMON ', 'MIX-UP'], { from: C.ink2, to: C.ink2 })
+          L.parts(mc.el.belief, ['a good ', 'singer ', 'has ', 'the ', 'widest ', 'range'], { from: C.ink, to: C.ink })
+          L.parts(mc.el.idea, ['a slice,', ' sung', ' with ease,', ' in your', ' comfortable middle'], { from: C.ink, to: C.ink })
+          // the card fits what it holds, and its trace keeps an axis (157 item 8, S8's same code): the panel's right edge
+          // 40 px past the trace's end; under the trace its push axis (2 px chrome, an arrowhead) and "push"
+          const TR = MX.FIGURE.trace, AXY = 628, AXR = TR.x0 + TR.len
+          L.outlineRect(mc.el.panel, MX.PANEL[0], MX.PANEL[1], AXR + 40 - MX.PANEL[0], MX.PANEL[3] - MX.PANEL[1], 2, 16)
+          const axis = L.svg('path', { d: `M${TR.x0} ${AXY}L${AXR} ${AXY}M${AXR - 10} ${AXY - 6}L${AXR} ${AXY}L${AXR - 10} ${AXY + 6}`, fill: 'none', stroke: C.chrome, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, world)
+          const axisW = L.label(types.g, 'push', { x: AXR, y: AXY + 42, size: 30, anchor: 'end', fill: C.ink2 })
+          // chapter 5: the six bands, the singers' bar (in its own group, so it leaves up fast as one), its lit edges
+          // the bare column (9b): the bands' own look at rest, a 2 px chrome outline and the 8 % fill, on the column's box;
+          // up under the leaving card by 260.03, the six step out of it, and it gives way to Tenor's, the last (166 item 1)
+          const [BX0, BY0, BX1, BY1] = B.COLUMN
+          const bare = L.svg('rect', { x: BX0, y: BY0, width: BX1 - BX0, height: BY1 - BY0, fill: C.ink, 'fill-opacity': B.FILL, stroke: C.chrome, 'stroke-width': B.SIDE, opacity: 0 }, world)
+          const bd = L.bands(world)
+          // "overlap": one 2 px chrome line at D4 (midi 62) on the bands' own scale, across all six, which share C4 to E4
+          // (FACTS 41); no note name (LEAD-ANSWERS 34). It draws at 0.1 s a band, so it crosses each band 0.1 s after the last
+          const D4Y = B.foot(0) - 12 * (62 - B.LO[0]), OVL_X0 = B.x(0), OVL_X1 = B.x(5) + B.W
+          const OVL_D = 0.1 * (OVL_X1 - OVL_X0) / (B.x(1) - B.x(0))
+          const ovl = L.svg('line', { x1: OVL_X0, x2: OVL_X0, y1: D4Y, y2: D4Y, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, world)
+          const sgG = L.svg('g', {}, world)
+          const sg = L.singers(sgG)
+          const edges = [0, 1].map(() => [0, 1].map(() => L.svg('line', { stroke: C.ink, 'stroke-width': 2, opacity: 0 }, sgG)))
+          const brTicks = sg.el.brackets.map((el) => el.nextElementSibling)
+          // the singers' labels come word by word as said (each part's alpha)
+          const labW = sg.el.labels.map((el, i) => L.parts(el, i ? ['could ', 'be ', 'a ', 'mezzo-soprano'] : ['could ', 'be ', 'a ', 'soprano'], { from: C.ink, to: C.ink }).spans)
+          // the one bar's range bracket and "same range" (157 item 5): 3 px chrome, 14 px left of the bar, its ticks
+          // toward it, drawn up from the foot on "same"; lit with the words on "range."
+          const RB = { x: SG.BAR.x0 - SG.BRACKET.dx, y0: SG.BAR.y0, y1: SG.BAR.y1, tick: SG.BRACKET.tick }
+          const rBr = L.svg('path', { fill: 'none', stroke: C.chrome, 'stroke-width': SG.BRACKET.w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, world)
+          const rLab = L.label(hud, 'same range', { x: RB.x - 20, y: (RB.y0 + RB.y1) / 2 + 14, size: 40, anchor: 'end', fill: C.ink2, float: true })
+          const rLabW = rLab.parts(['same ', 'range'], { from: C.ink2, to: C.ink2 }).spans
+          // her two dashed tags at Tenor's and Alto's name places (world, F0 throughout)
+          const tags = B.TAGS.map((tg) => L.beliefRow(world, { text: tg.text, x: B.cx(tg.i), y: B.top(tg.i) + B.NAME.dy, size: B.TAG_SIZE, underline: 14, q: false, check: false, anchor: 'middle' }))
+          // frame-fixed type
+          const W = B.WORDS
+          const chip = L.label(hud, W.chip.text, { x: W.chip.x, y: W.chip.y, size: W.chip.size, fill: C.ink })
+          const chipW = chip.parts(['voice type: ', 'a name ', 'for ', 'a kind ', 'of voice'], { from: C.ink, to: C.ink }).spans
+          const pF1 = L.floatStage(hud), pF2 = L.floatStage(hud)
+          const pill1 = L.pill(pF1.g, 'Yes, the same type', { x: 1280, y: 330 })
+          const pill2 = L.pill(pF2.g, 'Not always', { x: 1280, y: 404 })
+          const ring = L.ringTimer(hud, { after: pill2 })
+          const where = L.label(hud, 'where it is most comfortable', { x: 1260, y: 340, size: 40, fill: C.ink, float: true })
+          const how = L.label(hud, 'how it sounds', { x: 1260, y: 400, size: 40, fill: C.ink, float: true })
+          const whereW = where.parts(['where ', 'it ', 'is ', 'most ', 'comfortable'], { from: C.ink, to: C.ink }).spans
+          const howW = how.parts(['how ', 'it ', 'sounds'], { from: C.ink, to: C.ink }).spans
+          const sum = L.label(hud, W.summary.parts.join(''), { x: W.summary.x, y: W.summary.y, size: W.summary.size, anchor: 'middle', float: true })
+          const sumLit = sum.parts(W.summary.parts)
+          const last = W.last.map((w) => L.label(hud, w.text, { x: w.x, y: w.y, size: w.size, family: w.family || 'outfit', weight: w.weight || 600, fill: w.family === 'inter' ? C.ink2 : C.ink }))
+          const lastW = [['a ', 'label, ', 'not ', 'a ', 'box'], ['the ', 'spans ', 'overlap'], ['broad bands; ', 'books draw them differently']]
+            .map((ps, k) => { const f = k === 2 ? C.ink2 : C.ink; return last[k].parts(ps, { from: f, to: f }).spans })
+          // "a label, not a box" whole, as S10 draws it: the italic's glyphs render a little differently split in parts,
+          // so once its last part is in the parts give way to one run, and the cut to S10 matches (LEAD-ANSWERS 163)
+          const lastWhole = ((w) => L.label(hud, w.text, { x: w.x, y: w.y, size: w.size, family: w.family || 'outfit', weight: w.weight || 600, fill: C.ink, overlap: true }))(W.last[0])
+          const card = L.chapterCard(hud, { num: 5, title: 'Voice types', tIn: CIN, tOut: COUT })
+          // a text's parts arrive as said: each part's alpha over 0.2 s from its word
+          const byWord = (spans, times, t) => spans.forEach((sp, j) => sp.setAttribute('fill-opacity', P(t, times[j], 0.2, 'none').toFixed(3)))
+          // the hosts at Small, 240 (PASSES s09)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.small.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.small.tavi })
+
+          // What crosses the card's ink is hidden, as S4 hides it (LEAD-ANSWERS 148; S8's same code): the card's two
+          // ink boxes measured once and moved each frame by the card's own transform; a line goes out where it meets
+          // them with a 6 px soft edge; a side is cut there with a gap; the band's edges and the hatch by their own
+          // boxes.
+          const cardWrap = card.g.closest('.chapter-card-layer')
+          let ink = []
+          const measureInk = () => {
+            ink = [[card.numEl, 250], [card.titleEl, 140]].filter(([el]) => el).map(([el, size]) => {
+              const m = L.measure(el.textContent, { size, family: 'serif' }), x = parseFloat(el.getAttribute('x')) || 0
+              return { x0: x + m.left, x1: x + m.right, y0: 480 - m.top, y1: 480 + m.bot }
+            })
+          }
+          measureInk()
+          L.afterFonts(measureInk)
+          const SOFT = 6
+          const cardBoxes = () => {
+            const m = /translate\(0px, (-?[\d.]+)px\) scale\(([\d.]+)\)/.exec(cardWrap ? cardWrap.style.transform : '')
+            const dy = m ? +m[1] : 0, s = m ? +m[2] : 1, oy = 420
+            return ink.map((b) => ({ x0: 960 + (b.x0 - 960) * s, x1: 960 + (b.x1 - 960) * s, y0: oy + (b.y0 - oy) * s + dy, y1: oy + (b.y1 - oy) * s + dy }))
+          }
+          const scaleShow = (el, k) => { if (k < 1) L.show(el, Number(el.getAttribute('opacity') ?? 1) * k) }
+          const cutSide = (el, x, top, boxes, cA) => {
+            const cut = boxes.find((b) => b.x0 < x && b.x1 > x)
+            if (cut && cA > 0.002) {
+              const a0 = Math.max(0, cut.y0 - 1 - top), g = Math.max(0, cut.y1 + 1 - Math.max(top, cut.y0 - 1))
+              el.setAttribute('stroke-dasharray', `${a0.toFixed(2)} ${g.toFixed(2)} 2000`)
+            } else el.removeAttribute('stroke-dasharray')
+          }
+          // The marks and type under the card that are not the column's lines, sides, edges or hatch (the trace's dots
+          // and segments, the slice, "least", the tune's label, the rows): S4's soft edge on each one's own box, its
+          // alpha 1 - cA (1 - d / SOFT) by its distance d to the ink (a mask keeps the raster of the frames before it)
+          const softEls = (boxes, cA, els) => {
+            if (!(cA > 0.002) || !boxes.length) return
+            const rb = root.getBoundingClientRect(), k = rb.width / 1920 || 1
+            for (const el of els) {
+              if (!el || el.style.display === 'none' || Number(el.getAttribute('opacity') ?? 1) <= 0.0005) continue
+              const r = el.getBoundingClientRect()
+              const e = { x0: (r.left - rb.left) / k, x1: (r.right - rb.left) / k, y0: (r.top - rb.top) / k, y1: (r.bottom - rb.top) / k }
+              let v = 1
+              for (const b of boxes) v = Math.min(v, 1 - cA * (1 - L.clamp(Math.max(b.x0 - e.x1, e.x0 - b.x1, b.y0 - e.y1, e.y0 - b.y1) / SOFT)))
+              scaleShow(el, v)
+            }
+          }
+
+          const once = (t, t0, o) => L.lit(t, t0, o)
+          const upFast = (t, t0) => ({ a: 1 - P(t, t0, 0.3, 'none'), dy: -16 * P(t, t0, 0.3, 'power3.in') })
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            // S6's code (151 item 6; 157 item 7): laid out again on every frame, and on whole pixels with the camera at rest
+            types.draw(t, cam, 1.0002); types.draw(t, cam)
+            const mT = cam.matrix(t, 'mid'), mP = cam.matrix(t - 0.05, 'mid')
+            if (Math.abs(mT.a - mP.a) < 1e-7 && Math.abs(mT.e - mP.e) < 1e-5 && Math.abs(mT.f - mP.f) < 1e-5) {
+              const kT = mT.a / types.max
+              types.div.style.transform = `matrix(${kT.toFixed(6)}, 0, 0, ${kT.toFixed(6)}, ${Math.round(mT.e)}, ${Math.round(mT.f)})`
+            }
+            dust(T)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            card.draw(t)
+            // what crosses the title's ink goes out with what stands, over 0.12 s from the cut, before the card comes in;
+            // as the card leaves it comes back once the card is under 40 % (157 item 2: nothing reads through a title)
+            const cA = t < COUT ? P(t, 0, 0.12, 'none') : Math.min(1, 2.5 * (parseFloat(card.g.getAttribute('opacity')) || 0))
+            const boxes = cA > 0 ? cardBoxes() : []
+
+            /* the mix-up card's figure (9a): dim under the card, its words and panel hidden; the trace, the slice and
+               the zones fade under it; the column comes up bare where it stands (9b) and fades behind the six */
+            const place = CO.mix('P4', 'card', 1)
+            const y = (n) => place.yF - place.h * n, xa = place.xL + place.w
+            const words = 1 - P(t, 0, 0.12, 'none')          // from the cut, before the card (157 item 2)
+            const fz = 1 - P(t, FADE, 0.3, 'none')
+            const ub = P(t, BARE, 0.18, 'none')
+            const dim = P(t, CIN, 0.2, 'none') * (1 - ub)
+            const dLine = L.lerp(1, 0.25, dim)
+            const bx = boxes.filter((b) => b.x0 < xa && b.x1 > place.xL)
+            const soft = (y0, y1) => { let v = 1; for (const b of bx) v = Math.min(v, 1 - cA * (1 - L.clamp(Math.max(b.y0 - y1, y0 - b.y1) / SOFT))); return v }
+            const colA = 1 - P(t, COLOUT, 0.3, 'none')
+            ch.draw({
+              place, px: 1, keep, dim, a: colA > 0 ? 1 : 0,
+              // the lines go with the bare look's coming up, their alpha falling straight from the dim 25 % to 0
+              column: { look: 1, band: fz, hatch: fz, words: 0, bare: ub, outlineA: colA * (1 - ub), linesA: t < BARE ? 1 : (0.25 * (1 - ub)) / dLine,
+                lit: () => 0, lineA: (n) => soft(y(n), y(n)) },
+              field: { x1: 1420, a: 0 }, zones: 0,
+            })
+            co.el.sides.forEach((el, i) => cutSide(el, place.xL + i * place.w, y(CO.N), bx, cA))
+            co.el.edges.forEach((el, i) => { const ye = y(i ? CO.ZONE.n1 : CO.ZONE.n0); scaleShow(el, soft(ye, ye)) })
+            co.el.hatch.forEach((el, i) => scaleShow(el, i ? soft(y(CO.ZONE.n0), y(0)) : soft(y(CO.N), y(CO.ZONE.n1))))
+
+            // the trace and its "least" as S8 left them, dimmed with the figure, then fading under the card
+            pg.draw({ a: fz > 0 ? 1 : 0, bar: 1, barA: 0, fill: null, words: 0, print: 0, dim,
+              trace: { a: fz, k: 24, n: 24, hair: 0, least: words, x0: MX.FIGURE.trace.x0, len: MX.FIGURE.trace.len, place, r: 3.5 } })
+            sl.draw({ place, r: SL.R.card, a: fz * L.lerp(1, 0.25, dim), px: 1, beads: () => ({ a: 1 }), thread: () => 1, frame: { a: 1, draw: 1, lit: 0 }, count: () => 0 })
+            mc.draw({ a: words, panel: 1, row1: { a: 1, line: 1 }, row2: { a: 1, parts: () => 1 } })
+            lab8.draw({ a: words, rule: 1 })
+            L.show(axis, fz * L.lerp(1, 0.25, dim)); axisW.draw({ a: words })
+            softEls(boxes, cA, [...pg.el.dots, ...pg.el.segs, pg.el.least, sl.g, mc.g, lab8.g || lab8.el, axis, co.el.band, ...co.el.fills, ...co.el.bands])
+
+            /* the six bands (9b to 9d; back in 9j) */
+            // the bare column: up with the bare look, out of the title's ink while the card leaves (157 item 2), gone as
+            // Tenor's outline, the last, comes in on it
+            L.show(bare, ub * (1 - cA) * (1 - P(t, STEP + B.STEP.stagger * RANK[2], 0.12, 'none')))
+            const out = (i) => P(t, STEP + B.STEP.stagger * RANK[i], B.STEP.dur, B.STEP.ease)
+            // the bands leave as the bar draws up (linear, 0.5 s), and come back as the bars leave (a linear cross-fade,
+            // 0.6 s, in place); the singers' tags and labels have left up fast before (157 item 1)
+            const gone = P(t, LEAVE, 0.5, 'none'), back = P(t, SWAP, 0.6, 'none')
+            const goneW = P(t, LEAVE, 0.3, 'none')          // the names, beads and chip go first (0.3 s), clear of the bar drawing up
+            const bandA = t < SWAP ? 1 - gone : back
+            const nameIn = (i) => (i === 2 || i === 3 ? L.swap(t, NAME[i], 0, '', '')[1].a : P(t, NAME[i], 0.2, 'none'))
+            const nameBack = P(t, TYPEW, 0.3, 'none')
+            bd.draw({
+              a: bandA > 0 || t < LEAVE ? 1 : 0,
+              out,
+              // each outline fades in over its first 0.12 s out of the column (linear), not at once over the column's own
+              // outline (a single-frame jump in the 60 fps clip at 260.20)
+              bands: (i) => ({
+                a: bandA * P(t, STEP + B.STEP.stagger * RANK[i], 0.12, 'none'),
+                // their fills light (157 item 6): in turn on "Voice types", together on "voice:", across on the crossing,
+                // each as named, together on "range" and "yours"
+                lit: Math.max(L.light(t, CROSS + 0.08 * i, 0.1, 0.1), L.light(t, NAME[i], 0.15, 0.6), i === 4 ? L.light(t, MEZ2, 0.15, 0.6) : 0,
+                  once(t, VOICE + 0.13 * i), once(t, VOICE2), L.light(t, OVER + 0.1 * i, 0.2, 0.8), L.light(t, PRINT, 0.2, 0.8), once(t, YOURS)),
+                stretch: 24 * L.env(t, STRETCH + 0.1 * i, 0.25, 0.15, 0.45),
+              }),
+              names: (i) => (t < SWAP ? nameIn(i) * (1 - goneW) : nameBack),
+              beads: (i) => ({ a: P(t, BEADS, 0.3, 'none') * (1 - goneW), lit: P(t, ON[i], 0.06, 'none') * (1 - P(t, ON[i] + 0.44, 0.06, 'none')) }),
+              overlaps: () => 0,                           // no shading: the D4 line says "overlap" (166 item 2)
+              t, rings: ON.map((o, i) => ({ t: o, i })),
+            })
+            // the names dim to ink-2 on "name" and come back
+            // Mezzo-soprano's second line lands as its second half is said
+            if (t < SWAP) L.show(bd.el.names[4][1], P(t, MEZ2, 0.2, 'none') * (1 - goneW))
+            const nd = once(t, DIMN)
+            bd.el.names.forEach((els) => els.forEach((el) => el.setAttribute('fill', L.mixHex(C.ink, C.ink2, nd))))
+            // the D4 line draws across the six (linear), and leaves linearly on "yours."
+            const ovU = P(t, OVER, OVL_D, 'none')
+            ovl.setAttribute('x2', L.f2(L.lerp(OVL_X0, OVL_X1, ovU)))
+            L.show(ovl, ovU > 0 ? 1 - P(t, YOURS, 0.4, 'none') : 0)
+            // her tags: land together, each giving way to its name (the alphas of L.swap: the name takes its place)
+            tags.forEach((tg, k) => {
+              const i = B.TAGS[k].i, sw = L.swap(t, NAME[i], 0, '', '')
+              tg.draw({ a: P(t, TAGS, 0.2, 'none') * sw[0].a, line: P(t, TAGS, 0.8, 'none') })
+            })
+
+            /* the singers (9e to 9i): one bar, parted; its tags, labels and her summary leave up fast on "Yes.", then the
+               bars cross-fade out in place as the bands come in (9j) */
+            const so = 1 - P(t, SWAP, 0.6, 'none'), lg = upFast(t, LABGO)
+            L.show(sgG, so)
+            const part = P(t, PART, SG.PART.dur, SG.PART.ease)
+            // Singer B lights to A's lit level: its outline to ink and its rows to the span's 50 % (157 item 6)
+            // (the fills' lights rise 0.2 s and fall 0.8 s, linear, with no flat top: each 0.1 s of them is a change)
+            const lin = (t0) => L.light(t, t0, 0.2, 0.8)
+            const litB = L.light(t, LITB, 0.2, 1.1)          // through "The other,"
+            const barLit = (i) => Math.max(once(t, COMF, { long: true }), once(t, RANGE, { long: true }), i === 1 ? litB : 0)
+            sg.draw({
+              a: t >= UPBAR ? 1 : 0, up: P(t, UPBAR, 0.6, 'power2.out'), part, ends: 's9',
+              tags: () => P(t, TWO, 0.2, 'none') * lg.a, lit: barLit,
+              brackets: (i) => ({ a: 1, draw: i ? P(t, BRB, 0.9, 'power2.out') : P(t, BRA, 0.6, 'power2.out') }),
+              labels: (i) => (t >= (i ? LABB : LABA) ? lg.a : 0),
+            })
+            labW.forEach((sp, i) => byWord(sp, i ? LABB_W : LABA_W, t))
+            sg.el.tags.forEach((el) => (lg.dy ? el.setAttribute('transform', `translate(0 ${L.f2(lg.dy)})`) : el.removeAttribute('transform')))
+            // the bar's rows light with its words: a light runs up them from "Teachers" to "most"; all of them on
+            // "range.", "comfortable,", "sounds." and "One range"; A's on "comfortable"; B's with its outline
+            const nR = sg.el.rows[0].length, scanD = WHERE_W[4] - LISTEN
+            const rowsLit = (i) => Math.max(lin(RANGE), lin(COMF), lin(HOW_W[2]), lin(ONE), lin(LABS), i ? litB : lin(COMFA))
+            sg.el.rows.forEach((rows, i) => {
+              const k = rowsLit(i)
+              rows.forEach((el, j) => el.setAttribute('fill-opacity', L.lerp(SG.FILL, SG.SPAN, Math.max(k, 0.6 * L.light(t, LISTEN + (scanD * j) / nR, 0.15, 0.5))).toFixed(4)))
+            })
+            // each comfortable span lights as its label's last word is said, and both with "two comfortable middles"
+            sg.el.spanRows.forEach((rows, i) => {
+              const spanT = i ? LABB_W[3] : LABA_W[3], spanD = i ? 1.2 : 0.8
+              const k = Math.max(L.light(t, spanT, 0.2, spanD), L.light(t, TWO1, 0.2, 1.2))
+              rows.forEach((el) => el.setAttribute('fill-opacity', L.lerp(SG.SPAN, 0.8, k).toFixed(4)))
+            })
+            // the range bracket and "same range": drawn up from the foot from "have" to "range.", the words as said, both
+            // lit on "range."; up fast with "where" and "how"
+            const rb = P(t, HAVE, RANGE - HAVE, 'power1.out'), ry = L.lerp(RB.y1, RB.y0, rb), ro = upFast(t, LABOUT), rl = once(t, RANGE, { long: true })
+            L.show(rBr, t >= HAVE ? ro.a : 0)
+            rBr.setAttribute('d', `M${RB.x + RB.tick} ${RB.y1}L${RB.x} ${RB.y1}L${RB.x} ${L.f2(ry)}` + (rb >= 1 ? `L${RB.x + RB.tick} ${RB.y0}` : ''))
+            rBr.setAttribute('transform', ro.dy ? `translate(0 ${L.f2(ro.dy)})` : '')
+            rBr.setAttribute('stroke', L.mixHex(C.chrome, C.ink, rl))
+            rLab.draw({ a: (t >= SAME ? 1 : 0) * ro.a, dy: ro.dy }); byWord(rLabW, [SAME, RANGE], t)
+            rLabW.forEach((sp) => sp.setAttribute('fill', L.mixHex(C.ink2, C.ink, rl)))
+            // the bar's top and foot edges light once on "range." and with "1 range" (local: L.singers lights its
+            // whole outline); the brackets light with "2 comfortable middles"; the labels pulse with "2 labels"
+            const eL = Math.max(once(t, RANGE), once(t, ONE))
+            const E = SG.ENDS.s9
+            edges.forEach((pair, i) => {
+              const x0 = L.lerp(SG.BAR.x0 + i * SG.BAR.w, E[i], part)
+              pair.forEach((el, k) => {
+                L.show(el, t >= UPBAR + 0.6 ? eL : 0)
+                const yy = k ? SG.BAR.y1 : SG.BAR.y0
+                el.setAttribute('x1', L.f2(x0)); el.setAttribute('x2', L.f2(x0 + SG.BAR.w)); el.setAttribute('y1', yy); el.setAttribute('y2', yy)
+              })
+            })
+            const bL = L.mixHex(C.chrome, C.ink, once(t, TWO1))
+            sg.el.brackets.forEach((el) => el.setAttribute('stroke', bL))
+            brTicks.forEach((el) => el && el.setAttribute('stroke', bL))
+            const lp = L.pulse(t, [TWO2, LABS], 'chip')
+            sg.el.labels.forEach((el) => {
+              const cx = parseFloat(el.getAttribute('x')) || 0, tr = []
+              if (lg.dy) tr.push(`translate(0 ${L.f2(lg.dy)})`)
+              if (lp > 1) tr.push(`translate(${L.f2(cx)} ${SG.LABELS.y}) scale(${lp.toFixed(4)}) translate(${L.f2(-cx)} ${-SG.LABELS.y})`)
+              if (tr.length) el.setAttribute('transform', tr.join(' '))
+              else el.removeAttribute('transform')
+            })
+
+            /* frame-fixed type */
+            chip.draw({ a: (t >= CHIP[0] ? 1 : 0) * (1 - goneW) }); byWord(chipW, CHIP, t)
+            // the pills (9e), the ring (9f), the check (9g); both leave up fast
+            const pu = upFast(t, PILLOUT)
+            pF1.place({ a: pu.a, dy: pu.dy }); L.showDiv(pF1.div, pu.a)
+            pF2.place({ a: pu.a, dy: pu.dy }); L.showDiv(pF2.div, pu.a)
+            // the losing pill's text goes to ink-2 with its outline (157 item 6: ink at 71.4 % on the ground is ink-2)
+            pill1.draw({ alpha: P(t, PILL1, 0.2, 'none'), scale: L.pulse(t, [PILL1], 'pill'), dim: P(t, NOT, 0.3, 'none'), textA: L.lerp(1, 0.714, P(t, NOT, 0.3, 'none')) })
+            pill2.draw({ alpha: P(t, PILL2, 0.2, 'none'), scale: L.pulse(t, [PILL2, ALWAYS], 'pill'), check: P(t, NOT, 0.3, 'none') })
+            ring.draw(t, PRED, PRED_D)
+            const lo = upFast(t, LABOUT)
+            where.draw({ a: (t >= WHERE ? 1 : 0) * lo.a, dy: lo.dy }); byWord(whereW, [WHERE, WHERE_W[1], WHERE_W[3], WHERE_W[4], COMF], t)
+            how.draw({ a: (t >= HOW ? 1 : 0) * lo.a, dy: lo.dy }); byWord(howW, HOW_W, t)
+            // her summary: whole at ink-2, lit part by part; it leaves up fast on "Yes."
+            sum.draw({ a: P(t, SUM, 0.2, 'none') * lg.a, dy: lg.dy })
+            sumLit((j) => P(t, [ONE, TWO1, TWO2][j], 0.15, 'none'))
+            // the shelf's three texts on one baseline, each by its parts as said
+            last[0].draw({ a: t >= LABEL_W[0] && t < LABEL_WHOLE ? 1 : 0 }); byWord(lastW[0], LABEL_W, t)
+            lastWhole.draw({ a: t >= LABEL_WHOLE ? 1 : 0 })
+            last[1].draw({ a: t >= THE ? 1 : 0 }); byWord(lastW[1], [THE, SPANS, OVER], t)
+            last[2].draw({ a: t >= PRINT ? 1 : 0 }); byWord(lastW[2], [PRINT, PRINT_W[2]], t)
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // 9a, 9b, 9c, 9d, 9e, 9f, 9g, 9h, 9i, 9j
+          const rows = [0, at('o12'), at('b24'), at('band-notes'), at('b25'), at('predict3'), at('b26'), at('b27'), at('o13'), at('b28'), D]
+          window.__clearance[SID] = { windows: rows.slice(0, -1).map((a, i) => [a, rows[i + 1]]) }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, ch, co, pg, sl, mc, card, cam, bd, sg, tags, pill1, pill2, ring, chip, sum, last, lab8, cardBoxes, types, B, SG, rBr, rLab, axis, axisW, bare, ovl, RANK, STEP, D4Y }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

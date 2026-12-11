@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s08-middle/probe.mjs s01-cold-open 0,1.6,1.8,2,3.04,4.1,4.3,9.13,14,15.22,16,21.31,27.4,33.49,39.58,43.37,43.6,45.67,48.6833
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

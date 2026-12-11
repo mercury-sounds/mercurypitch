@@ -1,0 +1,105 @@
+{
+ "D": 46.505,
+ "windows": [
+  [
+   0,
+   4.29
+  ],
+  [
+   4.29,
+   7.34
+  ],
+  [
+   7.34,
+   18.77
+  ],
+  [
+   18.77,
+   20.97
+  ],
+  [
+   20.97,
+   22.36
+  ],
+  [
+   22.36,
+   26.66
+  ],
+  [
+   26.66,
+   32.58
+  ],
+  [
+   32.58,
+   37.605
+  ],
+  [
+   37.605,
+   42.48
+  ],
+  [
+   42.48,
+   45.205
+  ],
+  [
+   45.205,
+   46.505
+  ]
+ ],
+ "frames": 2801,
+ "rows": [],
+ "own": [
+  {
+   "a": "\"Most of it\" #8",
+   "b": "its own outline (rect in pill #9)",
+   "min": 12.153,
+   "at": 17.186266763848394,
+   "w": [
+    7.34,
+    18.77
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Less than half\" #10",
+   "b": "its own outline (rect in pill #11)",
+   "min": 11.692,
+   "at": 18.21920845481049,
+   "w": [
+    7.34,
+    18.77
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"comfortable middle:\" #17",
+   "b": "its own outline (rect in term-chip #18)",
+   "min": 19.563,
+   "at": 38.98568941979522,
+   "w": [
+    37.605,
+    42.48
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"where singing feels easiest\" #16",
+   "b": "its own outline (rect in term-chip #18)",
+   "min": 19.5,
+   "at": 38.98568941979522,
+   "w": [
+    37.605,
+    42.48
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [],
+ "errors": []
+}

@@ -1,0 +1,24 @@
+{
+ "piece": 0,
+ "grid": [
+  1800,
+  0
+ ],
+ "frames": [
+  0,
+  1799
+ ],
+ "film_s": [
+  0.0,
+  30.0
+ ],
+ "scenes": {
+  "compositions/s01-cold-open.html": "505da2a31f53219e1457501ed7d2c1f4eb5c9565b6e0fd630324f371f09ca338"
+ },
+ "passes": {
+  "assets/merc/m01-blue-merc.webm": "f4e176603c4f6588ff67d938d88530d1a9cfb98e7343222ba35280e6de6bdc97",
+  "assets/merc/m01-orange-merc.webm": "ba4223655822bcaef027215332a89690fe6934e1fb7b0ef835fa7d6a98ca5224"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}
