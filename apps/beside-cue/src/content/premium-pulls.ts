@@ -4,19 +4,11 @@
 
 import type { BuiltInActionId } from './actions'
 import { findActionDefinition } from './actions'
+import { DELUXE_PULL_CONTENT_IDS } from './content-access'
 import type { BuiltInPullOption } from './pulls'
 import { CANONICAL_VOICE_LINES } from './voice-lines'
 
-export const PREMIUM_PULL_IDS = [
-  'the-thimble',
-  'the-tab',
-  'the-bookmark',
-  'the-match',
-  'the-pillow',
-  'the-kettle',
-  'the-ticker',
-  'the-tape',
-] as const
+export const PREMIUM_PULL_IDS = DELUXE_PULL_CONTENT_IDS
 
 interface PremiumPullDefinition {
   readonly id: (typeof PREMIUM_PULL_IDS)[number]

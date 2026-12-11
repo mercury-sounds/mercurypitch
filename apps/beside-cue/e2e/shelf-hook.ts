@@ -85,7 +85,19 @@ const SHOTS_DIR = process.env.SHELF_SHOTS_DIR
 
 export const enter = async (page: Page): Promise<void> => {
   await page.setViewportSize(PHONE)
-  await page.goto('/?devSeed')
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'beside-cue.mock-purchases',
+      JSON.stringify({
+        productId: 'besidecue.pro.yearly',
+        kind: 'yearly',
+        expiresAt: '2099-01-01T00:00:00.000Z',
+        willRenew: true,
+        billingIssue: false,
+      }),
+    )
+  })
+  await page.goto('/?devSeed&mockPurchases')
   await page.getByRole('button', { name: /B-side games/ }).click()
   await page.getByRole('button', { name: /The Top Shelf/ }).click()
   await expect

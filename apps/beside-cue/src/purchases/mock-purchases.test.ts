@@ -115,9 +115,9 @@ describe('mock purchases', () => {
     ).toBe(false)
   })
 
-  it('does not replace existing lifetime access with a test offer', async () => {
+  it('does not replace existing subscription access with a test offer', async () => {
     const harness = createHarness()
-    await buy(harness, 'lifetime')
+    await buy(harness, 'yearly')
     const redeem = harness.mock.purchases.presentCodeRedemptionSheet!()
 
     harness.pending()?.choose({ kind: 'redeem-offer' })
@@ -126,7 +126,7 @@ describe('mock purchases', () => {
     expect(
       (await harness.mock.purchases.getCustomer()).entitlements[ENTITLEMENT]
         ?.expiresAt,
-    ).toBeNull()
+    ).toEqual(new Date('2027-03-01T09:00:00.000Z'))
   })
 
   it('starts owning nothing', async () => {
@@ -138,13 +138,12 @@ describe('mock purchases', () => {
     expect(customer.anonymous).toBe(true)
   })
 
-  it('publishes the three plans the dashboard is set up with', async () => {
+  it('publishes monthly and yearly plans for the launch offering', async () => {
     const offerings = await createHarness().mock.purchases.getOfferings()
 
     expect(offerings.current?.plans.map((plan) => plan.kind)).toEqual([
       'monthly',
       'yearly',
-      'lifetime',
     ])
   })
 
@@ -160,17 +159,6 @@ describe('mock purchases', () => {
     expect(entitlement?.expiresAt?.toISOString()).toBe(
       '2027-03-01T09:00:00.000Z',
     )
-  })
-
-  it('gives lifetime no expiry and no renewal', async () => {
-    const harness = createHarness()
-    await buy(harness, 'lifetime')
-
-    const entitlement = (await harness.mock.purchases.getCustomer())
-      .entitlements[ENTITLEMENT]
-
-    expect(entitlement?.expiresAt).toBeNull()
-    expect(entitlement?.willRenew).toBe(false)
   })
 
   it('pushes every change to the customer listener', async () => {
@@ -221,6 +209,24 @@ describe('mock purchases', () => {
     expect(entitlement?.active).toBe(true)
   })
 
+  it('keeps cancelled access until the paid period ends', async () => {
+    let now = NOW
+    const harness = createHarness(() => now)
+    await buy(harness, 'monthly')
+
+    const opened = harness.mock.paywall.presentCustomerCenter()
+    harness.pending()?.choose({ kind: 'stop-renewal' })
+    await opened
+    expect(
+      (await harness.mock.purchases.getCustomer()).activeEntitlementIds,
+    ).toEqual([ENTITLEMENT])
+
+    now = new Date(NOW.getTime() + 31 * 86400000)
+    expect(
+      (await harness.mock.purchases.getCustomer()).activeEntitlementIds,
+    ).toEqual([])
+  })
+
   it('raises a billing problem from the customer center', async () => {
     const harness = createHarness()
     await buy(harness, 'monthly')
@@ -249,14 +255,16 @@ describe('mock purchases', () => {
   })
 
   it('restores a purchase made before the page reloaded', async () => {
-    await buy(createHarness(), 'lifetime')
+    await buy(createHarness(), 'yearly')
 
     // A second instance reads the same persisted state, as a reload would.
     const reloaded = createHarness()
     const restored = await reloaded.mock.purchases.restore()
 
     expect(restored.entitlements[ENTITLEMENT]?.active).toBe(true)
-    expect(restored.entitlements[ENTITLEMENT]?.expiresAt).toBeNull()
+    expect(restored.entitlements[ENTITLEMENT]?.expiresAt).toEqual(
+      new Date('2027-03-01T09:00:00.000Z'),
+    )
   })
 
   it('restores nothing for a customer who bought nothing', async () => {

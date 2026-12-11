@@ -2,6 +2,7 @@ import { preloadF0Detector, releasePreloadedDetector, } from '@irchiinnuss/pitch
 import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js'
 import './games.css'
 import { AppHeader } from '@/components/AppHeader'
+import { canAccessContent } from '@/content/content-access'
 import { JOURNEY_CONFIG } from '@/games/glass/journey-config'
 import { JourneyPrototype } from '@/games/glass/JourneyPrototype'
 import { SONGBOOK } from '@/games/glass/levels'
@@ -25,7 +26,9 @@ import { RangeFinder } from './RangeFinder'
 import { TapTuner } from './TapTuner'
 
 interface GamesScreenProps {
-  onBack: () => void
+  readonly onBack: () => void
+  readonly isDeluxe: boolean
+  readonly onUnlockDeluxe?: () => unknown
 }
 
 type LevelControl = 'flow' | 'platformer' | 'rhythm' | 'listen'
@@ -61,8 +64,10 @@ const readBias = (): number => {
   }
 }
 
-/** B-side games: small sung games, unscored and ungated. The list stays in
- * the paper world; entering a game flips the record to its own stage. */
+type GameCardPick = Extract<PlayPick, string>
+
+/** B-side games: a free introduction with Deluxe expansions. The list stays in
+ * the paper world; entering an unlocked game flips the record to its stage. */
 export function GamesScreen(props: GamesScreenProps) {
   const [playing, setPlaying] = createSignal<PlayPick>(null)
   const [rangeBias, setRangeBias] = createSignal(readBias())
@@ -109,6 +114,26 @@ export function GamesScreen(props: GamesScreenProps) {
     setVoice(writeVoiceCentre(midi))
   }
   const [measured, setMeasured] = createSignal(readMeasuredRange() !== null)
+
+  const canPlayGame = (id: string): boolean =>
+    canAccessContent('game', id, props.isDeluxe)
+  const unlockDeluxe = (): void => {
+    void props.onUnlockDeluxe?.()
+  }
+  const openGame = (id: string, pick: GameCardPick): void => {
+    if (!canPlayGame(id)) {
+      unlockDeluxe()
+      return
+    }
+    setPlaying(pick)
+  }
+  const openLevel = (level: LevelDef, control: LevelControl): void => {
+    if (!canAccessContent('game', level.id, props.isDeluxe)) {
+      unlockDeluxe()
+      return
+    }
+    setPlaying({ level, control })
+  }
 
   const [stageTheme, setStageTheme] = createSignal(readStoredTheme())
   const pickTheme = (id: string): void => {
@@ -252,7 +277,7 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('journey')}
+          onClick={() => openGame('mercs-journey', 'journey')}
         >
           <img
             class="game-card__art"
@@ -279,7 +304,8 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('cabinet3d')}
+          classList={{ 'game-card--locked': !canPlayGame('the-cabinet') }}
+          onClick={() => openGame('the-cabinet', 'cabinet3d')}
         >
           <img
             class="game-card__art"
@@ -292,6 +318,9 @@ export function GamesScreen(props: GamesScreenProps) {
             <span class="game-card__name">
               The Cabinet
               <span class="game-card__chip">3D</span>
+              <Show when={!canPlayGame('the-cabinet')}>
+                <span class="game-card__chip">Deluxe</span>
+              </Show>
             </span>
             <span class="game-card__blurb">
               One wine glass under one light. Hold the note until it rings, then
@@ -306,7 +335,8 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('hallway3d')}
+          classList={{ 'game-card--locked': !canPlayGame('the-hallway') }}
+          onClick={() => openGame('the-hallway', 'hallway3d')}
         >
           <img
             class="game-card__art"
@@ -319,6 +349,9 @@ export function GamesScreen(props: GamesScreenProps) {
             <span class="game-card__name">
               The Hallway
               <span class="game-card__chip">3D</span>
+              <Show when={!canPlayGame('the-hallway')}>
+                <span class="game-card__chip">Deluxe</span>
+              </Show>
             </span>
             <span class="game-card__blurb">
               Merc has somewhere to be, and a pane of glass disagrees. Break it
@@ -338,7 +371,10 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('chambers')}
+          classList={{
+            'game-card--locked': !canPlayGame('the-standing-wave'),
+          }}
+          onClick={() => openGame('the-standing-wave', 'chambers')}
         >
           <img
             class="game-card__art"
@@ -351,6 +387,9 @@ export function GamesScreen(props: GamesScreenProps) {
             <span class="game-card__name">
               The Standing Wave
               <span class="game-card__chip">3D</span>
+              <Show when={!canPlayGame('the-standing-wave')}>
+                <span class="game-card__chip">Deluxe</span>
+              </Show>
             </span>
             <span class="game-card__blurb">
               Rooms that answer to a note. Break the glass where the air moves
@@ -369,7 +408,8 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('line')}
+          classList={{ 'game-card--locked': !canPlayGame('the-sorting-line') }}
+          onClick={() => openGame('the-sorting-line', 'line')}
         >
           <img
             class="game-card__art"
@@ -382,6 +422,9 @@ export function GamesScreen(props: GamesScreenProps) {
             <span class="game-card__name">
               The Sorting Line
               <span class="game-card__chip">3D</span>
+              <Show when={!canPlayGame('the-sorting-line')}>
+                <span class="game-card__chip">Deluxe</span>
+              </Show>
             </span>
             <span class="game-card__blurb">
               Your voice is his body. Sing low to spread flat, high to draw up
@@ -402,7 +445,8 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('shelf')}
+          classList={{ 'game-card--locked': !canPlayGame('the-top-shelf') }}
+          onClick={() => openGame('the-top-shelf', 'shelf')}
         >
           <img
             class="game-card__art"
@@ -415,6 +459,9 @@ export function GamesScreen(props: GamesScreenProps) {
             <span class="game-card__name">
               The Top Shelf
               <span class="game-card__chip">3D</span>
+              <Show when={!canPlayGame('the-top-shelf')}>
+                <span class="game-card__chip">Deluxe</span>
+              </Show>
             </span>
             <span class="game-card__blurb">
               Hum a note, hum a higher one, and he leaps exactly that much
@@ -432,7 +479,7 @@ export function GamesScreen(props: GamesScreenProps) {
         <button
           class="game-card"
           type="button"
-          onClick={() => setPlaying('trials')}
+          onClick={() => openGame('mercs-journey', 'trials')}
         >
           <img
             class="game-card__art"
@@ -562,85 +609,111 @@ export function GamesScreen(props: GamesScreenProps) {
         </div>
 
         <For each={SONGBOOK}>
-          {(level) => (
-            <div class="game-card game-card--song">
-              <img
-                class="game-card__art"
-                src="games/merc.webp"
-                alt=""
-                width="64"
-                height="64"
-              />
-              <span class="game-card__body">
-                <span class="game-card__name">
-                  {level.title}
-                  <span class="game-card__chip">
-                    {level.chip ?? 'Songbook'}
+          {(level) => {
+            const levelIsFree = canAccessContent(
+              'game',
+              level.id,
+              props.isDeluxe,
+            )
+            return (
+              <div
+                class="game-card game-card--song"
+                classList={{ 'game-card--locked': !levelIsFree }}
+                aria-disabled={!levelIsFree}
+              >
+                <img
+                  class="game-card__art"
+                  src="games/merc.webp"
+                  alt=""
+                  width="64"
+                  height="64"
+                />
+                <span class="game-card__body">
+                  <span class="game-card__name">
+                    {level.title}
+                    <span class="game-card__chip">
+                      {level.chip ?? 'Songbook'}
+                    </span>
                   </span>
+                  <span class="game-card__blurb">
+                    {level.blurb ??
+                      'The melody is the level — every slab is the next note.'}
+                  </span>
+                  <span class="game-card__modes">
+                    <button
+                      class="game-card__mode"
+                      type="button"
+                      disabled={!levelIsFree}
+                      onClick={() => openLevel(level, 'flow')}
+                    >
+                      Sing the line
+                      <Show when={best(level, 'flow') !== null}>
+                        <span class="game-card__best">
+                          {best(level, 'flow')}%
+                        </span>
+                      </Show>
+                    </button>
+                    <button
+                      class="game-card__mode"
+                      type="button"
+                      disabled={!levelIsFree}
+                      onClick={() => openLevel(level, 'platformer')}
+                    >
+                      Jump the line
+                      <Show when={best(level, 'platformer') !== null}>
+                        <span class="game-card__best">
+                          {best(level, 'platformer')}%
+                        </span>
+                      </Show>
+                    </button>
+                    <button
+                      class="game-card__mode"
+                      type="button"
+                      disabled={!levelIsFree}
+                      onClick={() => openLevel(level, 'rhythm')}
+                    >
+                      Tap the line
+                      <Show when={best(level, 'rhythm') !== null}>
+                        <span class="game-card__best">
+                          {best(level, 'rhythm')}%
+                        </span>
+                      </Show>
+                    </button>
+                    <button
+                      class="game-card__mode"
+                      type="button"
+                      disabled={!levelIsFree}
+                      onClick={() => openLevel(level, 'listen')}
+                    >
+                      Hear the line
+                      <Show when={best(level, 'listen') !== null}>
+                        <span class="game-card__best">
+                          {best(level, 'listen')}%
+                        </span>
+                      </Show>
+                    </button>
+                  </span>
+                  <Show when={!levelIsFree}>
+                    <button
+                      class="game-card__unlock"
+                      type="button"
+                      onClick={unlockDeluxe}
+                    >
+                      Unlock Beside Cue Deluxe
+                    </button>
+                  </Show>
                 </span>
-                <span class="game-card__blurb">
-                  {level.blurb ??
-                    'The melody is the level — every slab is the next note.'}
-                </span>
-                <span class="game-card__modes">
-                  <button
-                    class="game-card__mode"
-                    type="button"
-                    onClick={() => setPlaying({ level, control: 'flow' })}
-                  >
-                    Sing the line
-                    <Show when={best(level, 'flow') !== null}>
-                      <span class="game-card__best">
-                        {best(level, 'flow')}%
-                      </span>
-                    </Show>
-                  </button>
-                  <button
-                    class="game-card__mode"
-                    type="button"
-                    onClick={() => setPlaying({ level, control: 'platformer' })}
-                  >
-                    Jump the line
-                    <Show when={best(level, 'platformer') !== null}>
-                      <span class="game-card__best">
-                        {best(level, 'platformer')}%
-                      </span>
-                    </Show>
-                  </button>
-                  <button
-                    class="game-card__mode"
-                    type="button"
-                    onClick={() => setPlaying({ level, control: 'rhythm' })}
-                  >
-                    Tap the line
-                    <Show when={best(level, 'rhythm') !== null}>
-                      <span class="game-card__best">
-                        {best(level, 'rhythm')}%
-                      </span>
-                    </Show>
-                  </button>
-                  <button
-                    class="game-card__mode"
-                    type="button"
-                    onClick={() => setPlaying({ level, control: 'listen' })}
-                  >
-                    Hear the line
-                    <Show when={best(level, 'listen') !== null}>
-                      <span class="game-card__best">
-                        {best(level, 'listen')}%
-                      </span>
-                    </Show>
-                  </button>
-                </span>
-              </span>
-            </div>
-          )}
+              </div>
+            )
+          }}
         </For>
 
         <p class="games-screen__note">
           Sung modes use the microphone while a game is open, and only then —
           Tap the line and Hear the line need no microphone at all. Runs get a
-          score so you can watch yourself improve; nothing is gated by it.
+          score so you can watch yourself improve. The introduction is free;
+          additional worlds and songbook chapters are part of Beside Cue Deluxe.
+          Input modes are never sold separately.
         </p>
       </main>
     </Show>

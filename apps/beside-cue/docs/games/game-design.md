@@ -97,11 +97,12 @@ Journey encounters ARE the Part-1 mechanics — one engine, two frames.
    fail-state platform-shatter → game over. The vertical slice of Part 2.
 5. Boss (#7), overcharge (#5), whisper (#6) as content afterward.
 
-**Deferred meta:** stars, energy/paywall triggers, leaderboards — reattach
-after the fun is proven. Monetization gate (locked earlier, unchanged):
-free = 3 arcade materials + journey chapter 1; Beside Cue Deluxe = all
-materials, full journey, bosses. Deluxe fail-states stay (Diamond/bosses can
-be lost).
+**Deferred meta:** stars, energy triggers, leaderboards — reattach after the
+fun is proven. Monetization follows the product contract: Merc's Journey and
+the first songbook chapter are free; later worlds, chapters, bosses, and
+learning arcs are bundled in Beside Cue Deluxe. Once a game is unlocked, Sing,
+Tap, and Listen are never sold separately. Deluxe fail-states stay
+(Diamond/bosses can be lost).
 
 ## Input modes (Sing / Tap / Listen)
 

@@ -1,9 +1,10 @@
-import type { EntitlementStatus } from '@irchiinnuss/mobile-runtime'
-import { Show, untrack } from 'solid-js'
+import type { EntitlementStatus, PurchasePlan, } from '@irchiinnuss/mobile-runtime'
+import { For, Show, untrack } from 'solid-js'
 import type { Copy } from '@/i18n/ui-copy'
 import { useCopy } from '@/i18n/ui-copy'
 import { Selectable } from '@/interaction/selection'
 import type { ProAccessStatus } from '@/purchases/pro-access'
+import { isDeluxeSubscriptionPlan } from '@/purchases/pro-access'
 import type { ReviewAccessState } from '@/purchases/review-access'
 import styles from './ProSection.module.css'
 import { ReviewAccessRow } from './ReviewAccessRow'
@@ -17,6 +18,7 @@ interface ProSectionProps {
   busy: boolean
   notice?: string
   error?: string
+  plans?: readonly PurchasePlan[]
   locale: string
   onUpgrade: (() => void) | (() => Promise<unknown>)
   onManage: (() => void) | (() => Promise<unknown>)
@@ -62,6 +64,7 @@ function renewalNote(
 
 export function ProSection(props: ProSectionProps) {
   const copy = useCopy()
+  const deluxePlans = () => (props.plans ?? []).filter(isDeluxeSubscriptionPlan)
 
   async function openSheet(
     trigger: HTMLButtonElement,
@@ -128,6 +131,39 @@ export function ProSection(props: ProSectionProps) {
                 {renewalNote(entitlement(), props.locale, copy)}
               </p>
             )}
+          </Show>
+
+          <Show when={!props.isPro && deluxePlans().length > 0}>
+            <div class={styles.catalog}>
+              <p class={styles.catalogIntro}>
+                {copy.t('Everything in one Beside Cue Deluxe subscription.')}
+              </p>
+              <ul class={styles.plans} aria-label="Beside Cue Deluxe plans">
+                <For each={deluxePlans()}>
+                  {(plan) => (
+                    <li
+                      class={`${styles.plan} ${
+                        plan.kind === 'yearly' ? styles.planFeatured : ''
+                      }`}
+                    >
+                      <span class={styles.planCopy}>
+                        <strong>{plan.title}</strong>
+                        <small>{plan.description}</small>
+                      </span>
+                      <span class={styles.planPrice}>
+                        <strong>{plan.priceText}</strong>
+                        <Show when={plan.kind === 'yearly'}>
+                          <small>{copy.t('Best value')}</small>
+                        </Show>
+                      </span>
+                    </li>
+                  )}
+                </For>
+              </ul>
+              <p class={styles.catalogNote}>
+                {copy.t('Prices shown by the store.')}
+              </p>
+            </div>
           </Show>
 
           <Show when={props.entitlement?.billingIssueDetectedAt != null}>

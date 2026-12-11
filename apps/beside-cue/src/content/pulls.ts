@@ -8,6 +8,7 @@
 
 import type { ActionDefinition, BuiltInActionId } from './actions'
 import { findActionDefinition } from './actions'
+import { canAccessContent, contentEntry, FREE_PULL_CONTENT_IDS, } from './content-access'
 import { PREMIUM_PULL_IDS, PREMIUM_PULL_OPTIONS } from './premium-pulls'
 
 export type PullAnchorKind =
@@ -49,14 +50,7 @@ export interface BuiltInPullOption extends PullOption {
   readonly bSideSuggestions: readonly ActionDefinition[]
 }
 
-export const FREE_PULL_IDS = [
-  'scrolling',
-  'snacking',
-  'familiar-ritual',
-  'two-minute-pause',
-  'one-tap-convenience',
-  'avoidance',
-] as const
+export const FREE_PULL_IDS = FREE_PULL_CONTENT_IDS
 
 export const BUILT_IN_PULL_IDS = [
   ...FREE_PULL_IDS,
@@ -291,13 +285,15 @@ export const pullOptions: readonly BuiltInPullOption[] = [
 ]
 
 export function isPremiumPull(option: PullOption): boolean {
+  const id = canonicalPullId(option.id)
   return (
     option.access === 'pro' ||
-    (PREMIUM_PULL_IDS as readonly string[]).includes(canonicalPullId(option.id))
+    contentEntry('pull', id)?.tier === 'deluxe' ||
+    (PREMIUM_PULL_IDS as readonly string[]).includes(id)
   )
 }
 
-/** Shared by selection and save boundaries; an unknown or pending Pro state is locked. */
+/** Shared by selection and save boundaries; cataloged Deluxe and pending Pro state are locked. */
 export function canSelectPull(
   id: string | undefined,
   isPro: boolean,
@@ -307,7 +303,15 @@ export function canSelectPull(
   if (id === undefined) return false
   const canonicalId = canonicalPullId(id)
   const option = options.find((candidate) => candidate.id === canonicalId)
-  return option !== undefined && (!isPremiumPull(option) || isPro)
+  const cataloged = contentEntry('pull', canonicalId) !== undefined
+  return (
+    option !== undefined &&
+    (option.access === 'pro'
+      ? isPro
+      : cataloged
+        ? canAccessContent('pull', canonicalId, isPro)
+        : true)
+  )
 }
 
 export function canonicalPullId(id: string): string {

@@ -1,8 +1,7 @@
 import { Show } from 'solid-js'
 import { AssetStage } from '@/components/AssetStage'
 import type { AssetSlot, CharacterStateId, ContentPack, MomentId, } from '@/content'
-import { DEFAULT_CONTENT_PACK, MOMENTS, resolveMoment } from '@/content'
-import { PREMIUM_PULL_IDS } from '@/content/premium-pulls'
+import { DEFAULT_CONTENT_PACK, isDeluxeContent, MOMENTS, resolveMoment, } from '@/content'
 
 // Kept as the app's name for the mascot's four presentation states. The art,
 // the caption and the spoken line now come from the content pack, so an art or
@@ -37,7 +36,7 @@ const STATE_MOMENTS: Readonly<Record<MascotState, MomentId>> = {
  * their own (see `.mascot-stage__pull--token`).
  */
 function isPremiumPullId(id: string): boolean {
-  return (PREMIUM_PULL_IDS as readonly string[]).includes(id)
+  return isDeluxeContent('pull', id)
 }
 
 /**

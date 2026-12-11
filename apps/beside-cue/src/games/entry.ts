@@ -25,7 +25,11 @@
 import type { Component } from 'solid-js'
 
 export type GamesScreenLoader = () => Promise<{
-  readonly default: Component<{ readonly onBack: () => void }>
+  readonly default: Component<{
+    readonly onBack: () => void
+    readonly isDeluxe: boolean
+    readonly onUnlockDeluxe?: () => unknown
+  }>
 }>
 
 /** Sets up what the games need before any of their modules runs, then loads the screen. */

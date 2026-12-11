@@ -38,6 +38,15 @@
   outline-offset: 2px;
 }
 
+.game-card--locked {
+  border-color: var(--turquoise-dark);
+  background: var(--paper-deep);
+}
+
+.game-card--locked .game-card__art {
+  filter: saturate(0.65);
+}
+
 .game-card__art {
   flex: none;
   width: 64px;
@@ -255,6 +264,31 @@
 }
 
 .game-card__mode:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+.game-card__mode:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.game-card__unlock {
+  align-self: flex-start;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--turquoise-dark);
+  border-radius: 10px;
+  background: var(--paper-light);
+  color: var(--turquoise-dark);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-card__unlock:focus-visible {
   outline: 3px solid var(--turquoise);
   outline-offset: 2px;
 }

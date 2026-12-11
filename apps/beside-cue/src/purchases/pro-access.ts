@@ -15,6 +15,12 @@ import type { PurchasesSetup } from './revenuecat-config'
 
 export type ProAccessStatus = 'loading' | 'ready' | 'unavailable'
 
+export function isDeluxeSubscriptionPlan(
+  plan: Pick<PurchasePlan, 'kind'>,
+): boolean {
+  return plan.kind === 'monthly' || plan.kind === 'yearly'
+}
+
 export interface ProAccessOptions {
   readonly runtime: Promise<MobileRuntime>
   readonly setup: PurchasesSetup
@@ -166,9 +172,12 @@ export function createProAccess(options: ProAccessOptions): ProAccess {
           : offerings.all.find((candidate) => candidate.id === offeringId)
 
       if (disposed) return
-      setPlans(offering?.plans ?? [])
+      const plans = offering?.plans.filter(isDeluxeSubscriptionPlan) ?? []
+      setPlans(plans)
       if (offering === undefined) {
         setError('No plans are published for this app yet.')
+      } else if (plans.length === 0) {
+        setError('No monthly or yearly plans are published for this app yet.')
       }
     })
   }

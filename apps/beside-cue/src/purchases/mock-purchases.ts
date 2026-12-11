@@ -36,8 +36,8 @@ const PLAN_SPECS: readonly MockPlanSpec[] = [
     kind: 'monthly',
     productId: 'besidecue.pro.monthly',
     title: 'Monthly',
-    description: 'Support the work month to month.',
-    priceText: '2.99 EUR',
+    description: 'All Deluxe content, billed monthly.',
+    priceText: '4.99 EUR',
     days: 30,
   },
   {
@@ -45,18 +45,9 @@ const PLAN_SPECS: readonly MockPlanSpec[] = [
     kind: 'yearly',
     productId: 'besidecue.pro.yearly',
     title: 'Yearly',
-    description: 'Two months free against the monthly price.',
-    priceText: '24.99 EUR',
+    description: 'All Deluxe content, with the annual value.',
+    priceText: '29.99 EUR',
     days: 365,
-  },
-  {
-    id: 'lifetime',
-    kind: 'lifetime',
-    productId: 'besidecue.pro.lifetime',
-    title: 'Lifetime',
-    description: 'One payment, yours for good.',
-    priceText: '59.99 EUR',
-    days: null,
   },
 ]
 
@@ -246,7 +237,7 @@ export function createMockPurchases(
   async function apply(choice: MockPurchaseChoice): Promise<void> {
     if (choice.kind === 'buy') return buy(choice.plan)
     if (choice.kind === 'redeem-offer') {
-      // A test offer must not shorten a paid period or replace lifetime access.
+      // A test offer must not shorten an active paid period.
       if (customer().activeEntitlementIds.includes(options.entitlementId))
         return
       return commit({

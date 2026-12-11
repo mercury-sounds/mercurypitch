@@ -1,4 +1,4 @@
-import type { MobileRuntime, PurchasePlan } from '@irchiinnuss/mobile-runtime'
+import type { MobileRuntime, PurchaseOfferings, PurchasePlan, } from '@irchiinnuss/mobile-runtime'
 import { PurchasesFailure } from '@irchiinnuss/mobile-runtime'
 import type { MobileRuntimeProbe } from '@irchiinnuss/mobile-runtime/testing'
 import { createCustomerSnapshot, createMobileRuntimeProbe, } from '@irchiinnuss/mobile-runtime/testing'
@@ -141,6 +141,32 @@ describe('pro access with a store', () => {
     await access.start()
 
     expect(access.isPro()).toBe(false)
+    dispose()
+  })
+
+  it('keeps only monthly and yearly plans from the launch offering', async () => {
+    const launchOffering = {
+      id: 'default',
+      description: 'Beside Cue Deluxe',
+      plans: [
+        plan({ id: 'monthly', kind: 'monthly' }),
+        plan(),
+        plan({ id: 'lifetime', kind: 'lifetime' }),
+      ],
+    }
+    const offerings: PurchaseOfferings = {
+      current: launchOffering,
+      all: [launchOffering],
+    }
+    const { access, dispose } = harness(NATIVE_SETUP, { offerings })
+
+    await access.start()
+    await access.loadPlans()
+
+    expect(access.plans().map((candidate) => candidate.kind)).toEqual([
+      'monthly',
+      'yearly',
+    ])
     dispose()
   })
 })

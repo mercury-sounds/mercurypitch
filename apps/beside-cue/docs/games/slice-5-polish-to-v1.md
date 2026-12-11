@@ -535,8 +535,10 @@ Line's card. _Default:_ unchanged -- the Top Shelf earns the opening
 **V4. Local progress at V1.** _Default:_ no wipe, no migration; the
 keys stay as they are (`beside-cue:games:*`).
 
-**V5. Store and RevenueCat.** Locked already: games gate nothing and
-are gated by nothing; Beside Cue Deluxe stays support-only. No decision.
+**V5. Store and RevenueCat.** Merc's Journey and the first songbook chapter
+are free. Later worlds and chapters are bundled in Beside Cue Deluxe; all
+input modes remain available within an unlocked item. Decision: one all-access
+subscription, with seasons shipped in app releases.
 
 ---
 

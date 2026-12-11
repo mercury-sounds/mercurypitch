@@ -39,6 +39,16 @@ interface Warmth {
 /** What the page does, recorded from before its first script runs. */
 const recordWarmth = (page: Page): Promise<void> =>
   page.addInitScript(() => {
+    localStorage.setItem(
+      'beside-cue.mock-purchases',
+      JSON.stringify({
+        productId: 'besidecue.pro.yearly',
+        kind: 'yearly',
+        expiresAt: '2099-01-01T00:00:00.000Z',
+        willRenew: true,
+        billingIssue: false,
+      }),
+    )
     // Vite can fill the resource-timing history before Merc loads. Keep it
     // tiny so these ownership checks cannot accidentally rely on that log.
     performance.setResourceTimingBufferSize(1)
@@ -112,7 +122,7 @@ test('the list warms Merc and the detector after its first frame, and the Hallwa
 }) => {
   const mercFetches = recordMercFetches(page)
   await recordWarmth(page)
-  await page.goto('/?devSeed')
+  await page.goto('/?devSeed&mockPurchases')
   await page.getByRole('button', { name: /B-side games/ }).click()
 
   await expect.poll(async () => (await warmth(page)).workers.length).toBe(1)
@@ -151,7 +161,7 @@ test('the list warms Merc and the detector after its first frame, and the Hallwa
 test('?cold warms nothing', async ({ page }) => {
   const mercFetches = recordMercFetches(page)
   await recordWarmth(page)
-  await page.goto('/?devSeed&cold')
+  await page.goto('/?devSeed&cold&mockPurchases')
   await page.getByRole('button', { name: /B-side games/ }).click()
   await page.locator('.games-screen').waitFor()
   // Past the longest a warm waits for an idle moment (2 s), so one that

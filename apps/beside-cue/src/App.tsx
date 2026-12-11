@@ -2119,7 +2119,9 @@ export function App(props: AppProps) {
       appServices.runtime,
       appServices.platform,
     )
-    void proAccess().start()
+    void proAccess()
+      .start()
+      .then(() => proAccess().loadPlans())
     listenForDailyCues(appServices)
     refreshLocalDay(appServices)
     stopForegroundListener = subscribeAppForeground((foreground) => {
@@ -2373,7 +2375,11 @@ export function App(props: AppProps) {
       ) : null}
 
       {screen() === 'games' && GamesScreen !== undefined ? (
-        <GamesScreen onBack={() => setScreen('home')} />
+        <GamesScreen
+          onBack={() => setScreen('home')}
+          isDeluxe={isPro()}
+          onUnlockDeluxe={() => proAccess().openPaywall()}
+        />
       ) : null}
 
       {screen() === 'cue-moment' && cue() !== undefined ? (
@@ -2422,6 +2428,7 @@ export function App(props: AppProps) {
               status={proAccess().status()}
               isPro={isPro()}
               entitlement={proAccess().entitlement()}
+              plans={proAccess().plans()}
               busy={proAccess().busy()}
               notice={proAccess().notice()}
               error={proAccess().error()}

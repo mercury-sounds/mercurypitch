@@ -3,6 +3,65 @@
   margin-block: 1rem;
 }
 
+.catalog {
+  margin-block: 1.25rem;
+}
+
+.catalogIntro,
+.catalogNote {
+  margin: 0.5rem 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.plans {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 14px;
+  background: var(--paper-deep);
+}
+
+.planFeatured {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 2px rgb(0 119 125 / 12%);
+}
+
+.planCopy,
+.planPrice {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.planCopy small,
+.planPrice small {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.planPrice {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.planPrice small {
+  color: var(--turquoise-dark);
+  font-weight: 700;
+}
+
 .storeLink,
 .support summary {
   display: flex;

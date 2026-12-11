@@ -86,14 +86,14 @@ beforeEach(() => {
 
 describe('the games list warming the detector (P7)', () => {
   it('warms one once the list is painted and the page is idle', () => {
-    render(() => <GamesScreen onBack={() => {}} />)
+    render(() => <GamesScreen onBack={() => {}} isDeluxe={false} />)
     expect(detector.spare).toBeNull()
     idle()
     expect(detector.spare).not.toBeNull()
   })
 
   it('warms another when the Range Finder closes, for the next world', () => {
-    render(() => <GamesScreen onBack={() => {}} />)
+    render(() => <GamesScreen onBack={() => {}} isDeluxe={false} />)
     idle()
     fireEvent.click(screen.getByRole('button', { name: 'Find it by singing' }))
     expect(detector.spare).toBeNull()
@@ -103,5 +103,25 @@ describe('the games list warming the detector (P7)', () => {
     // The Hallway tapped now adopts a warm detector, not a cold one.
     expect(detector.spare).not.toBeNull()
     expect(detector.spawned).toBe(2)
+  })
+
+  it('keeps the introduction free and previews locked expansions without opening a stage', () => {
+    const unlock = vi.fn()
+    render(() => (
+      <GamesScreen onBack={() => {}} isDeluxe={false} onUnlockDeluxe={unlock} />
+    ))
+
+    fireEvent.click(screen.getByRole('button', { name: /Merc's Journey/ }))
+    expect(screen.getByRole('button', { name: 'Leave' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }))
+    fireEvent.click(screen.getByRole('button', { name: /The Cabinet/ }))
+    expect(unlock).toHaveBeenCalledOnce()
+    expect(
+      screen.queryByRole('button', { name: 'Leave' }),
+    ).not.toBeInTheDocument()
+
+    const odeModes = screen.getAllByRole('button', { name: 'Sing the line' })
+    expect(odeModes[1]).toBeDisabled()
   })
 })

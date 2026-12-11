@@ -2,6 +2,7 @@
 // Pro controls — store-specific redemption, honest beta labels and copyable ID
 // ============================================================
 
+import type { PurchasePlan } from '@irchiinnuss/mobile-runtime'
 import { fireEvent, render, screen } from '@solidjs/testing-library'
 import { describe, expect, it, vi } from 'vitest'
 import { ProSection } from './ProSection'
@@ -23,7 +24,43 @@ function props() {
   }
 }
 
+const plans: readonly PurchasePlan[] = [
+  {
+    id: 'monthly',
+    kind: 'monthly',
+    offeringId: 'default',
+    productId: 'besidecue.pro.monthly',
+    title: 'Monthly',
+    description: 'All Deluxe content, billed monthly.',
+    priceText: '4.99 EUR',
+    currencyCode: 'EUR',
+    handle: {} as PurchasePlan['handle'],
+  },
+  {
+    id: 'yearly',
+    kind: 'yearly',
+    offeringId: 'default',
+    productId: 'besidecue.pro.yearly',
+    title: 'Yearly',
+    description: 'All Deluxe content, with the annual value.',
+    priceText: '29.99 EUR',
+    currencyCode: 'EUR',
+    handle: {} as PurchasePlan['handle'],
+  },
+]
+
 describe('premium settings', () => {
+  it('presents store prices with the annual value anchor', () => {
+    render(() => <ProSection {...props()} plans={plans} />)
+
+    expect(screen.getByText('4.99 EUR')).toBeInTheDocument()
+    expect(screen.getByText('29.99 EUR')).toBeInTheDocument()
+    expect(screen.getByText('Best value')).toBeInTheDocument()
+    expect(
+      screen.getByText('Everything in one Beside Cue Deluxe subscription.'),
+    ).toBeInTheDocument()
+  })
+
   it('opens Apple code redemption without offering the Google link on iOS', () => {
     const callbacks = props()
     render(() => <ProSection {...callbacks} platform="ios" />)

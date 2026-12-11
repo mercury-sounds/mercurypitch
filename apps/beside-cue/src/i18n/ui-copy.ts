@@ -53,7 +53,11 @@ const english = {
     'Purchases need the Android or iOS app.',
   'Checking your purchases…': 'Checking your purchases…',
   'The six original Pulls, your own words, and the cue loop stay free. {name} unlocks the extra character cast and supports the work.':
-    'The six original Pulls, your own words, and the cue loop stay free. {name} unlocks the extra character cast and supports the work.',
+    'The six original Pulls, your own words, and the cue loop stay free. {name} unlocks the growing all-access library: new characters, voices, alternative habits, game chapters, and learning seasons.',
+  'Best value': 'Best value',
+  'Prices shown by the store.': 'Prices shown by the store.',
+  'Everything in one Beside Cue Deluxe subscription.':
+    'Everything in one Beside Cue Deluxe subscription.',
   'Thank you for supporting Beside Cue.':
     'Thank you for supporting Beside Cue.',
   'The store could not take the last payment. Manage your subscription to keep {name} active.':
@@ -409,7 +413,11 @@ const spanish = {
     'Las compras requieren la app para Android o iOS.',
   'Checking your purchases…': 'Comprobando tus compras…',
   'The six original Pulls, your own words, and the cue loop stay free. {name} unlocks the extra character cast and supports the work.':
-    'Los seis impulsos originales, tus propias palabras y el ciclo de señales siguen siendo gratis. {name} desbloquea al elenco adicional y apoya el proyecto.',
+    'Los seis impulsos originales, tus propias palabras y el ciclo de señales siguen siendo gratis. {name} desbloquea la biblioteca completa y creciente: nuevos personajes, voces, alternativas a los hábitos, capítulos de juegos y temporadas de aprendizaje.',
+  'Best value': 'Mejor valor',
+  'Prices shown by the store.': 'Los precios los muestra la tienda.',
+  'Everything in one Beside Cue Deluxe subscription.':
+    'Todo en una suscripción de Beside Cue Deluxe.',
   'Thank you for supporting Beside Cue.': 'Gracias por apoyar Beside Cue.',
   'The store could not take the last payment. Manage your subscription to keep {name} active.':
     'La tienda no pudo cobrar el último pago. Gestiona tu suscripción para mantener {name} activo.',
@@ -764,7 +772,11 @@ const german = {
     'Käufe benötigen die Android- oder iOS-App.',
   'Checking your purchases…': 'Käufe werden geprüft…',
   'The six original Pulls, your own words, and the cue loop stay free. {name} unlocks the extra character cast and supports the work.':
-    'Die sechs ursprünglichen Impulse, deine eigenen Worte und der Auslöser-Ablauf bleiben kostenlos. {name} schaltet das zusätzliche Figurenensemble frei und unterstützt die Arbeit.',
+    'Die sechs ursprünglichen Impulse, deine eigenen Worte und der Auslöser-Ablauf bleiben kostenlos. {name} schaltet die wachsende Komplettbibliothek frei: neue Figuren, Stimmen, Alternativen zu Gewohnheiten, Spielkapitel und Lernstaffeln.',
+  'Best value': 'Bester Wert',
+  'Prices shown by the store.': 'Preise werden vom Store angezeigt.',
+  'Everything in one Beside Cue Deluxe subscription.':
+    'Alles in einem Beside Cue Deluxe-Abonnement.',
   'Thank you for supporting Beside Cue.':
     'Danke, dass du Beside Cue unterstützt.',
   'The store could not take the last payment. Manage your subscription to keep {name} active.':

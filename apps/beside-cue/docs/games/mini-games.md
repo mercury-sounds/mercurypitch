@@ -1,8 +1,9 @@
 # B-side games
 
-Small sung mini-games inside Beside Cue. Free, unscored, and never part of
-the plan-and-cue contract: they are an optional B-side move someone can pick
-as their tiny replacement action.
+Small sung mini-games inside Beside Cue. The free introduction is unscored and
+never part of the plan-and-cue contract: it is an optional B-side move someone
+can pick as their tiny replacement action. Beside Cue Deluxe bundles the later
+worlds, songbook chapters, and learning arcs.
 
 ## Not in v1
 
@@ -96,8 +97,13 @@ wall, glass-crumble fall and both orientations.
 
 ## Design contract
 
-- Games gate nothing and are gated by nothing; Beside Cue Deluxe stays
-  support-only.
+- Merc's Journey and the first songbook chapter are free. Later worlds,
+  chapters, and learning packs require active Beside Cue Deluxe access.
+- Once a game or chapter is unlocked, Sing, Tap, and Listen are all available;
+  no input mode is paywalled separately. A locked preview never acquires the
+  microphone.
+- Deluxe is one all-access subscription. Seasons are bundled app releases,
+  not promised downloadable content or per-chapter purchases.
 - Silence is rest, not failure — only glass platforms give way, after their
   configured timeout. This holds at the moment of success too: every pane
   approach spot sits over a platform, and for `pane.rescueMs` after a pane

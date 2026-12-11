@@ -6,6 +6,8 @@
 // hashes bind a recording manifest to the exact NFC UTF-8 text without asking
 // browser runtime code to calculate a digest asynchronously.
 
+import { canAccessContent } from './content-access'
+
 export const VOICE_SPEAKER_IDS = [
   'corky',
   'the-scroll',
@@ -662,4 +664,11 @@ export function findCanonicalVoiceLine(
   id: string,
 ): CanonicalVoiceLine | undefined {
   return CANONICAL_VOICE_LINES.find((line) => line.id === id)
+}
+
+export function canAccessVoiceLine(
+  line: Pick<CanonicalVoiceLine, 'speakerId'>,
+  hasDeluxe: boolean,
+): boolean {
+  return canAccessContent('voice-pack', line.speakerId, hasDeluxe)
 }

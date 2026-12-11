@@ -4,6 +4,7 @@
 export * from './assets'
 export * from './actions'
 export * from './audio-manifest'
+export * from './content-access'
 export * from './moments'
 export * from './pack'
 export * from './pulls'

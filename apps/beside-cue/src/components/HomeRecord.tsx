@@ -22,8 +22,7 @@
 
 import { createEffect, createUniqueId, For, onCleanup } from 'solid-js'
 import type { ContentPack } from '@/content'
-import { DEFAULT_CONTENT_PACK, findPullCharacter } from '@/content'
-import { PREMIUM_PULL_IDS } from '@/content/premium-pulls'
+import { DEFAULT_CONTENT_PACK, findPullCharacter, isDeluxeContent, } from '@/content'
 import styles from './HomeRecord.module.css'
 
 export type RecordSide = 'A' | 'B'
@@ -77,7 +76,7 @@ const GROOVES = [
  * circle, as on the landing.
  */
 function labelArtBox(pullId: string): { offset: number; size: number } {
-  const tight = (PREMIUM_PULL_IDS as readonly string[]).includes(pullId)
+  const tight = isDeluxeContent('pull', pullId)
   return tight ? { offset: 158, size: 84 } : { offset: 152, size: 96 }
 }
 

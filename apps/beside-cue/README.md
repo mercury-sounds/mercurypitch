@@ -47,10 +47,13 @@ in `@irchiinnuss/mobile-runtime`. No screen imports the billing SDK, so the
 web build has no store code on any path a browser can reach.
 
 Beside Cue Deluxe (the RevenueCat entitlement is still spelled `BeSideCue Pro`)
-unlocks the extra character cast: `canSelectPull` is the gate, and every caller
-reads one memo, `isPro` in `App.tsx`. Everything else -- the six original Pulls,
-your own words, the cue loop -- stays free. The name people see lives in
-`PRO_DISPLAY_NAME`; the entitlement id must keep matching the dashboard.
+is one all-access subscription for the extra character cast, their 24 launch
+voice lines, alternative-habit content, game expansions, learning arcs, and
+future bundled seasons. The typed catalog in `src/content/content-access.ts`
+is the access boundary shared by every content surface. Everything else -- the
+six original Pulls, your own words, the cue loop, history, reminders, and
+accessibility -- stays free. The name people see lives in `PRO_DISPLAY_NAME`;
+the entitlement id must keep matching the dashboard.
 
 ### Configuration
 
@@ -74,13 +77,12 @@ Identifiers live in one file, `src/purchases/revenuecat-config.ts`.
 1. **Entitlement** — create `BeSideCue Pro`. That is the dashboard id, not
    what the app shows (Beside Cue Deluxe). Renaming it means setting
    `VITE_REVENUECAT_ENTITLEMENT_ID` to match; nothing else in the code moves.
-2. **Products** — `lifetime`, `yearly` and `monthly`, attached to that
-   entitlement. On Play these are one non-consumable and two subscription base
-   plans.
-3. **Offering** — one offering holding the three products as packages. The
-   adapter reads either the standard package types (`$rc_lifetime`,
-   `$rc_annual`, `$rc_monthly`) or plain `lifetime` / `yearly` / `monthly`
-   identifiers, so both dashboard conventions work.
+2. **Products** — `yearly` and `monthly`, attached to that entitlement. The
+   launch app offering intentionally has no lifetime product.
+3. **Offering** — one offering holding the monthly and yearly products as
+   packages. The adapter reads either the standard package types (`$rc_annual`,
+   `$rc_monthly`) or plain `yearly` / `monthly` identifiers, so both dashboard
+   conventions work.
 4. **Paywall** — design a Paywall v2 on that offering. `presentPaywall` is
    template-driven, so pricing and copy change in the dashboard without an app
    release.
@@ -122,7 +124,7 @@ pnpm beside-cue:dev
 ```
 
 `VITE_MOCK_PURCHASES=1` does the same without the query parameter. The fake
-store publishes the same three plans, and its overlay stands in for the native
+store publishes the same monthly and yearly plans, and its overlay stands in for the native
 paywall and Customer Center, so the whole loop is walkable: unlock, the renewal
 note, turning off renewal, a billing problem, expiry, and restore. A purchase
 survives a reload.

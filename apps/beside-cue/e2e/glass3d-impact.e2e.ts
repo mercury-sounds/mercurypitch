@@ -60,7 +60,19 @@ const openWorld = async (
   card: RegExp,
   hook: string,
 ): Promise<void> => {
-  await page.goto('/?devSeed')
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'beside-cue.mock-purchases',
+      JSON.stringify({
+        productId: 'besidecue.pro.yearly',
+        kind: 'yearly',
+        expiresAt: '2099-01-01T00:00:00.000Z',
+        willRenew: true,
+        billingIssue: false,
+      }),
+    )
+  })
+  await page.goto('/?devSeed&mockPurchases')
   await page.getByRole('button', { name: /B-side games/ }).click()
   await page.getByRole('button', { name: card }).click()
   await expect

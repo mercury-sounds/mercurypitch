@@ -26,15 +26,23 @@ Beside Cue helps someone notice an unhelpful pull and begin one tiny action they
 - Choosing Side B records one local outcome. **Not now** is neutral.
 - Progress shows today's and the trailing seven days' Side B choices without streaks or failure states.
 - Plan content and history remain on-device. No account, ads, analytics, or cloud sync.
-- The six original Pulls, custom words, and the plan-and-cue loop stay free.
-  **Beside Cue Deluxe** unlocks eight additional character Pulls. An optional
-  “Show Deluxe” disclosure previews them without allowing free users to select
-  them. Purchases and restore remain in Settings; the store owns entitlement
-  truth. Expiry blocks new Deluxe selections, never deletes existing plans.
-- **B-side games**: small optional sung mini-games (first: Merc's Journey),
-  reachable from a discreet Home entry. They are free, unscored, gate nothing,
-  and can serve as someone's chosen Side B action. The microphone is used only
-  while a game is open, analyzed on-device, and never recorded or uploaded.
+- The six original Pulls, custom words, and the complete plan-and-cue loop stay
+  free. **Beside Cue Deluxe** is one all-access subscription for the eight
+  additional character Pulls and their 24 voice lines, future characters,
+  alternative-habit packs, game chapters, learning arcs, and seasonal art.
+  An optional “Show Deluxe” disclosure previews locked Pulls without allowing
+  free users to select them. Purchases and restore remain in Settings; the
+  store owns entitlement truth. Expiry blocks new Deluxe selections, never
+  deletes existing plans or local history. Cancellation keeps access through
+  the paid period. Deluxe seasons ship as bundled app releases; the product
+  does not promise downloadable content.
+- **B-side games**: small optional sung mini-games, reachable from a discreet
+  Home entry. Merc's Journey and the first songbook chapter are the free
+  introduction; additional worlds and chapters are Beside Cue Deluxe
+  expansions. Once an item is available, Sing, Tap, and Listen modes are never
+  paywalled separately. The microphone is used only while a game is open,
+  analyzed on-device, and never recorded or uploaded. Guitar learning is a
+  later seasonal line unless its surface is ready.
 - The app is not treatment, diagnosis, abstinence monitoring, or a medical device.
 
 ## Initial implementation slice
