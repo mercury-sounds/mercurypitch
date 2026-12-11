@@ -8,11 +8,21 @@
 // shipped: the file is there and parses, every entry opens a text or (for
 // proprietary software) its terms, every MPL-2.0 entry links its source,
 // every shipped file that an entry in third-party/entries.mjs covers has
-// that entry, and the owner's parts of the app's notice hold answers, not
-// stand-ins. Each check is { ok, label, fix }, the shape assert-bundle
-// records.
+// that entry, the owner's parts of the app's notice hold answers, not
+// stand-ins, and no JS file holds a text of the list. Each check is
+// { ok, label, fix }, the shape assert-bundle records.
+//
+// The last one keeps the list where the screen reads it: Licenses and
+// credits fetches the file when it opens
+// (src/shell/settings/licenses-list.ts), and the texts are about half a
+// megabyte that no chunk should carry. A text counts as held when the whole
+// of it is in a file, compared with every escape, space and non-ASCII letter
+// taken out of both, so a JSON import, a `?raw` import and a template literal
+// all count. A library's licence comment is a line or two of a text, not the
+// whole of it; texts under MIN_PROBE characters are too short to tell from
+// one and are left alone.
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ENTRIES } from '../third-party/entries.mjs'
 
@@ -20,6 +30,41 @@ const FILE = 'third-party-notices.json'
 
 /** What a stand-in for an owner's answer looks like. */
 const STAND_IN = /^\s*$|<[^>]*>|\{[^}]*\}|\bTODO\b|\bTBD\b|\bplaceholder\b/i
+
+/** The shortest text, squashed, that the JS check looks for. */
+const MIN_PROBE = 100
+
+/**
+ * A text with every JS escape, space and non-ASCII letter taken out, so the
+ * same words compare equal however a chunk spelled them.
+ *
+ * @param {string} text
+ */
+function squash(text) {
+  return text
+    .replace(
+      /\\+(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[nrtvfb])/g,
+      '',
+    )
+    .replace(/\\+/g, '')
+    .replace(/[^\x21-\x7e]/g, '')
+}
+
+/**
+ * Every .js and .mjs file under a bundle root, by its path from the root.
+ *
+ * @param {string} root
+ * @returns {string[]}
+ */
+function scripts(root, dir = '') {
+  return readdirSync(join(root, dir), { withFileTypes: true }).flatMap(
+    (item) => {
+      const path = dir === '' ? item.name : `${dir}/${item.name}`
+      if (item.isDirectory()) return scripts(root, path)
+      return /\.m?js$/.test(item.name) ? [path] : []
+    },
+  )
+}
 
 /**
  * @typedef {{ ok: boolean, label: string, fix: string }} Check
@@ -88,6 +133,17 @@ export function noticesChecks(
     .filter(([, value]) => typeof value !== 'string' || STAND_IN.test(value))
     .map(([key]) => key)
 
+  const probes = Object.entries(texts)
+    .map(([id, text]) => [id, typeof text === 'string' ? squash(text) : ''])
+    .filter(([, probe]) => probe.length >= MIN_PROBE)
+  const held = scripts(root).flatMap((path) => {
+    const code = squash(readFileSync(join(root, path), 'utf8'))
+    const ids = probes.filter(([, probe]) => code.includes(probe))
+    return ids.length === 0
+      ? []
+      : [`${path} (${ids.map(([id]) => id).join(', ')})`]
+  })
+
   return [
     { ok: true, label: `${FILE} is in the bundle`, fix: '' },
     {
@@ -109,6 +165,11 @@ export function noticesChecks(
       ok: standIns.length === 0,
       label: "the app's own notice holds only answers",
       fix: `The app notice's ${standIns.join(', ')} ${standIns.length === 1 ? 'is' : 'are'} empty or a stand-in. A part the owner has not given stays out of APP_NOTICE in third-party/entries.mjs.`,
+    },
+    {
+      ok: held.length === 0,
+      label: 'no JS file holds a notices text',
+      fix: `${held.join('; ')} ${held.length === 1 ? 'holds' : 'hold'} the whole of a text from ${FILE}. Licenses and credits reads that file when it opens (src/shell/settings/licenses-list.ts); a chunk must not import the file or a text in it.`,
     },
   ]
 }
