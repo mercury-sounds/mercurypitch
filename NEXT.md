@@ -7233,3 +7233,20 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - push-notes now also backs up the L6 and L7 film sources (text only, the same filter as L5's:
   2,419 and 616 files) and films/film-branch.sh.
 - The owner wants a ping to watch all three films once L7 is done, with the branch links.
+
+## 11 Dec 07:10 UTC: L7 voices verified; L5's film branch is up; L7's sound step launched
+- Voice agent (builder) handed back and is RETIRED (never resume): 79 of 79 takes in
+  `l7film/voice-takes/takes/`, ledger 79 unique in order, 0 errors, 2,806 credits (usage 17,225 to
+  20,031 of 67,785), 445.8 s of audio, shortest b13a and b54 at 0.68 s. The import waits for the
+  kit pass (brief to write from l6-voices-import.md when it hands back).
+- feat/lesson-05-films is on origin at 87b4e24 (film-branch.sh, 07:09:46): the master and both web
+  copies VERIFIED held by GitHub's LFS (batch upload query, no actions).
+  https://github.com/mercurypitch/mercurypitch/tree/feat/lesson-05-films
+  Lesson 6's is encoding (b0iii7lph, log films/l6.log).
+- briefs/l7-sound.md written from l6-sound.md, keyed to FACTS 101 to 103 (the eight act
+  transitions and eleven pauses with the pad; breathe, turn, feel, rest, notice room tone only),
+  the 8 sound cues, Lesson 1's chimes for the stings, -16 LUFS like Lesson 6, a 600 MB cap (4.2 GB
+  free). Launched in the background with the kit pass: two film agents.
+- L7 sound agent: (builder) (general-purpose, (model), xhigh, background), brief
+  briefs/l7-sound.md, progress in l7film/review/sound-01/NOTES.md. Kit pass (builder) is
+  still on its film checks (root check, clips, probes, contrast running at 07:05).
