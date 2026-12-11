@@ -142,13 +142,18 @@ export const EAR_LAB_WITH_MERC: boolean =
  * sheet's Together group, the Leagues screen, the Legend room and the
  * league and Legend the group's rows name. In the store build since the
  * owner's go (3 Nov 2026: "as for leagues sure if we have things ready it
- * can go in"). Its row of the table in a native build, and true wherever
- * nothing defines it, the web and the suite, as it was before the table.
- * The screens are lazy chunks behind it (NativeShell.tsx), so a build that
- * never opens them never loads them.
+ * can go in"). Its row of the table in a native build (true where one does
+ * not define it), and true on the web and in the suite, as it was before
+ * the table. Like the switches around it, it reads its define only in a
+ * native build, so the web build folds it to a literal: a read of a define
+ * the web never makes would stay in every page that imports this module
+ * (native-build-fold.test.ts). The screens are lazy chunks behind it
+ * (NativeShell.tsx), so a build that never opens them never loads them.
  */
 export const NATIVE_LEAGUES: boolean =
-  typeof __NATIVE_LEAGUES__ === 'undefined' || __NATIVE_LEAGUES__
+  !IS_NATIVE_BUILD ||
+  typeof __NATIVE_LEAGUES__ === 'undefined' ||
+  __NATIVE_LEAGUES__
 
 /**
  * Whether this build carries Community on the phone

@@ -112,8 +112,8 @@ describe('the switches a native build compiles from the table', () => {
       NATIVE_ONBOARDING: false,
       EAR_LAB_WITH_MERC: false,
       NATIVE_PROGRESS: false,
-      // On wherever nothing says otherwise, as before the table: the web
-      // and the suite read it too.
+      // On where a native build does not define it, as before the table,
+      // and on in the web build and the suite, which never read it.
       NATIVE_LEAGUES: true,
       NATIVE_COMMUNITY: false,
     })

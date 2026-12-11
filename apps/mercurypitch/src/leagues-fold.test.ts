@@ -8,7 +8,8 @@
 // carries them, and this file asks the sources on every run:
 //
 //   - The switch is its own constant, compiled in from its row of the table
-//     and on where nothing compiles it in.
+//     in a native build, and on in the web build and wherever nothing
+//     compiles it in.
 //   - The screen is reached only through a lazy import behind it: a build
 //     that never opens it never loads it, and turning the row off folds it
 //     out of that build.
@@ -38,9 +39,9 @@ function sources(dir: string): string[] {
 }
 
 describe('Leagues, in the sources', () => {
-  it('have a switch of their own, compiled in from its row of the table and on where nothing says', () => {
+  it('have a switch of their own, compiled in from its row of the table and on in the web build', () => {
     expect(read('../../../src/lib/native-build.ts')).toMatch(
-      /export const NATIVE_LEAGUES: boolean =\s+typeof __NATIVE_LEAGUES__ === 'undefined' \|\| __NATIVE_LEAGUES__\n/u,
+      /export const NATIVE_LEAGUES: boolean =\s+!IS_NATIVE_BUILD \|\|\s+typeof __NATIVE_LEAGUES__ === 'undefined' \|\|\s+__NATIVE_LEAGUES__\n/u,
     )
   })
 
