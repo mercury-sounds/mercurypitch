@@ -213,6 +213,24 @@ function title(): string | null {
   return q('[data-testid="shell-pushed"]')?.getAttribute('aria-label') ?? null
 }
 
+/** The frames the screens asked for, run only when a test says. */
+const frames = new Map<number, FrameRequestCallback>()
+let lastFrame = 0
+
+/** Run the frames asked for, and the ones they ask for, up to `most`. */
+function runFrames(most = 1000): number {
+  let ran = 0
+  while (frames.size > 0 && ran < most) {
+    for (const [id, step] of [...frames]) {
+      if (ran >= most) break
+      frames.delete(id)
+      step(0)
+      ran += 1
+    }
+  }
+  return ran
+}
+
 async function openList(): Promise<void> {
   pushSettingsScreen()
   pushScreen('licenses')
@@ -224,6 +242,15 @@ beforeEach(() => {
   read.mockReset()
   read.mockImplementation(async () => answer(NOTICES))
   vi.stubGlobal('fetch', read)
+  frames.clear()
+  vi.stubGlobal('requestAnimationFrame', (step: FrameRequestCallback) => {
+    lastFrame += 1
+    frames.set(lastFrame, step)
+    return lastFrame
+  })
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => {
+    frames.delete(id)
+  })
   setActiveTab(TAB_SINGING)
   resetRunShell()
   resetNoticesForTests()
@@ -369,11 +396,39 @@ describe('Licenses and credits', () => {
     expect(pushed()).toBe('license-text')
     expect(title()).toBe('example-runtime')
     expect(q('[data-testid="license-text-screen"]')).not.toBeNull()
+    // A short text whole, a long one its first screenful: the rest comes a
+    // stretch a frame, so the screen is up before it is all built.
+    const first = texts[1]?.textContent ?? ''
+    expect(texts[0]?.textContent).toBe(NOTICES.texts['t-mit'])
+    expect(first.length).toBeGreaterThan(1000)
+    expect(first.length).toBeLessThan(LARGE.length / 10)
+    expect(LARGE.startsWith(first)).toBe(true)
+    expect(runFrames()).toBeGreaterThan(10)
     expect(texts.map((text) => text.textContent)).toEqual([
       NOTICES.texts['t-mit'],
       LARGE,
     ])
     expect(document.body.textContent).not.toContain('Apache License')
+  })
+
+  it('stops drawing a long text when Back closes it', async () => {
+    await openList()
+    row('npm:example-runtime@1.0.0')?.click()
+    await settle()
+    const large = (): string =>
+      document.querySelectorAll('[data-testid="license-text"]')[1]
+        ?.textContent ?? ''
+    const first = large().length
+
+    expect(frames.size).toBe(1)
+    runFrames(1)
+    expect(large().length).toBeGreaterThan(first)
+    expect(frames.size).toBe(1)
+
+    back()
+    await settle()
+    expect(q('[data-testid="license-text-screen"]')).toBeNull()
+    expect(frames.size).toBe(0)
   })
 
   it('draws a text flowed for a phone: wrapped lines joined, a rule kept on a line of its own', async () => {

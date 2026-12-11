@@ -10,14 +10,14 @@
 // sentence: two padded targets on adjacent lines take each other's taps.
 // Then each of the entry's texts, its wrapped lines joined for a phone
 // (license-text.ts) and its words as stored. A text is built
-// only here, for the entry opened: the largest (ORT's notices) is about
-// 325 KB. The list stays read while this is up, so Back to it reads nothing
-// again.
+// only here, for the entry opened, and a long one a stretch a frame: the
+// largest (ORT's notices) is about 325 KB. The list stays read while this
+// is up, so Back to it reads nothing again.
 
 import type { JSX } from 'solid-js'
-import { createMemo, For, onCleanup, Show } from 'solid-js'
+import { createMemo, createSignal, For, Index, onCleanup, Show, untrack, } from 'solid-js'
 import './licenses.css'
-import { flowText } from './license-text'
+import { drawLater, flowText, stretchesOf } from './license-text'
 import type { NoticeEntry } from './licenses-list'
 import { entryLinks, noticesRead, openedNotice, releaseNoticesIfClosed, } from './licenses-list'
 import { SettingsGroup, SettingsLinkRow } from './SettingsList'
@@ -38,6 +38,34 @@ function FlowedText(props: { text: string }): JSX.Element {
         )
       }
     </For>
+  )
+}
+
+/**
+ * One text, drawn a stretch at a time (license-text.ts): the first with the
+ * screen, the rest one a frame, so neither the screen nor Back waits for a
+ * long one. Closing the screen stops what is left.
+ */
+function LicenseText(props: { text: string }): JSX.Element {
+  const stretches = stretchesOf(untrack(() => props.text))
+  const [drawn, setDrawn] = createSignal<readonly string[]>(
+    stretches.slice(0, 1),
+  )
+  onCleanup(
+    drawLater(stretches.slice(1), (stretch) =>
+      setDrawn((before) => [...before, stretch]),
+    ),
+  )
+  return (
+    <pre class="mp-license__text" data-testid="license-text">
+      <Index each={drawn()}>
+        {(stretch) => (
+          <span class="mp-license__stretch">
+            <FlowedText text={stretch()} />
+          </span>
+        )}
+      </Index>
+    </pre>
   )
 }
 
@@ -89,13 +117,7 @@ export function LicenseTextScreen(): JSX.Element {
           </>
         )}
       </Show>
-      <For each={texts()}>
-        {(text) => (
-          <pre class="mp-license__text" data-testid="license-text">
-            <FlowedText text={text} />
-          </pre>
-        )}
-      </For>
+      <For each={texts()}>{(text) => <LicenseText text={text} />}</For>
     </div>
   )
 }

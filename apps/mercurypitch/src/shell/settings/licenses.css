@@ -38,3 +38,9 @@
   white-space: pre;
   vertical-align: top;
 }
+
+/* A stretch of a long text, drawn in a frame of its own: a block, so the
+   ones before it keep their layout when it arrives. */
+.mp-license__stretch {
+  display: block;
+}

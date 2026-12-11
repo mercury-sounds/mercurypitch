@@ -227,10 +227,108 @@ export function flowText(stored: string): readonly Piece[] {
   return orAsStored(stored, flowLines(stored))
 }
 
+// ---------- Drawing a long text a stretch at a time ----------
+//
+// The longest text, ORT's third-party notices, is 325,017 characters: built
+// and laid out in one go it took one 480 to 560 ms task at 6x CPU, and Back
+// waited behind it. The screen draws a text's first stretch with itself,
+// about a screenful, and the rest a stretch a frame, each flowed on its own;
+// closing the screen stops the rest.
+
+/** The first stretch: more than a phone's screenful of text. */
+export const FIRST_STRETCH = 4000
+
+/** Each later stretch, drawn in a frame of its own. */
+export const STRETCH = 12_000
+
 /**
- * The words the screen's flow would draw for a text, before the fallback
- * to the text as stored: what the checks hold to the stored text.
+ * A text cut into stretches to draw one at a time: the first `first`
+ * characters or a little more, the rest `size` or a little more. Each cut
+ * comes after a line's end, at a blank line when one comes within `size`
+ * of the mark (so a paragraph is flowed whole), and each stretch but the
+ * last ends with its line break. Joined, the stretches are the text.
+ */
+export function stretchesOf(
+  text: string,
+  first = FIRST_STRETCH,
+  size = STRETCH,
+): string[] {
+  const stretches: string[] = []
+  let start = 0
+  let length = first
+  while (text.length - start > length) {
+    const mark = start + length
+    const blank = text.indexOf('\n\n', mark - 1)
+    const cut =
+      blank !== -1 && blank < mark + size
+        ? blank + 1
+        : text.indexOf('\n', mark) + 1
+    if (cut <= start || cut >= text.length) break
+    stretches.push(text.slice(start, cut))
+    start = cut
+    length = size
+  }
+  stretches.push(text.slice(start))
+  return stretches
+}
+
+/** A source of frames: run a step at the next one; returns a cancel. */
+export interface Frames {
+  next(step: () => void): () => void
+}
+
+/** The browser's frames, or a timer where there are none. */
+export const FRAMES: Frames = {
+  next(step) {
+    if (typeof requestAnimationFrame === 'function') {
+      const id = requestAnimationFrame(() => {
+        step()
+      })
+      return () => {
+        cancelAnimationFrame(id)
+      }
+    }
+    const id = setTimeout(step, 16)
+    return () => {
+      clearTimeout(id)
+    }
+  },
+}
+
+/**
+ * Draw stretches one a frame, in order, so the screen answers a tap between
+ * any two. Returns a cancel that stops the ones not yet drawn.
+ */
+export function drawLater(
+  rest: readonly string[],
+  draw: (stretch: string) => void,
+  frames: Frames = FRAMES,
+): () => void {
+  let index = 0
+  let waiting: (() => void) | null = null
+  const step = (): void => {
+    waiting = null
+    const stretch = rest[index]
+    if (stretch === undefined) return
+    index += 1
+    draw(stretch)
+    if (index < rest.length) waiting = frames.next(step)
+  }
+  if (rest.length > 0) waiting = frames.next(step)
+  return () => {
+    index = rest.length
+    waiting?.()
+    waiting = null
+  }
+}
+
+/**
+ * The words the screen would draw for a text, stretch by stretch and before
+ * the fallback to the text as stored: what the checks hold to the stored
+ * text.
  */
 export function flowedText(stored: string): string {
-  return drawnText(flowLines(stored))
+  return stretchesOf(stored)
+    .map((stretch) => drawnText(flowLines(stretch)))
+    .join('')
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Piece } from './license-text'
-import { drawnText, flowText, orAsStored, sameWords } from './license-text'
+import type { Frames, Piece } from './license-text'
+import { drawLater, drawnText, flowText, orAsStored, sameWords, stretchesOf, } from './license-text'
 
 // Example prose in the shape of a license paragraph. None of it is a real
 // license: the flow only cares where its authors broke the lines.
@@ -205,5 +205,115 @@ describe('sameWords', () => {
     expect(sameWords('a\tb', 'a b')).toBe(true)
     expect(sameWords('a b', 'ab')).toBe(false)
     expect(sameWords('a b', ' a b')).toBe(false)
+  })
+})
+
+describe('stretchesOf', () => {
+  /** Paragraphs of about 600 characters, a blank line between each two. */
+  const paragraphs = Array.from(
+    { length: 60 },
+    (_, index) => `${index}: ${wrap(PROSE.repeat(2), 72)}\n`,
+  ).join('\n')
+
+  it('cuts a text into stretches that join back into it, each ending a line', () => {
+    const lines = `${'An example notice line.\n'.repeat(5000)}`
+    for (const text of [paragraphs, lines, `${lines}no newline at the end`]) {
+      const stretches = stretchesOf(text, 4000, 12_000)
+      expect(stretches.join('')).toBe(text)
+      expect(stretches.length).toBeGreaterThan(2)
+      for (const stretch of stretches.slice(0, -1)) {
+        expect(stretch.endsWith('\n')).toBe(true)
+      }
+    }
+  })
+
+  it('draws about a screenful first, then stretches about a frame long', () => {
+    const stretches = stretchesOf(paragraphs, 4000, 12_000)
+    expect(stretches[0]?.length).toBeGreaterThanOrEqual(4000)
+    expect(stretches[0]?.length).toBeLessThan(4000 + 1000)
+    for (const stretch of stretches.slice(1, -1)) {
+      expect(stretch.length).toBeGreaterThanOrEqual(12_000)
+      expect(stretch.length).toBeLessThan(12_000 + 1000)
+    }
+  })
+
+  it('cuts at a blank line, so a paragraph is flowed whole', () => {
+    const stretches = stretchesOf(paragraphs, 4000, 12_000)
+    expect(stretches.length).toBeGreaterThan(2)
+    for (const next of stretches.slice(1))
+      expect(next.startsWith('\n')).toBe(true)
+    expect(
+      stretches.map((stretch) => drawnText(flowText(stretch))).join(''),
+    ).toBe(drawnText(flowText(paragraphs)))
+  })
+
+  it('keeps a short text whole, and a text with no break after the mark', () => {
+    expect(stretchesOf('', 4000, 12_000)).toEqual([''])
+    expect(stretchesOf('A short text.\n', 4000, 12_000)).toEqual([
+      'A short text.\n',
+    ])
+    const unbroken = `${'x'.repeat(3000)}\n${'y'.repeat(30_000)}`
+    expect(stretchesOf(unbroken, 4000, 12_000)).toEqual([unbroken])
+  })
+})
+
+describe('drawLater', () => {
+  /** Frames that run only when the test says. */
+  function testFrames(): Frames & { run(): void; readonly waiting: number } {
+    const queue = new Map<number, () => void>()
+    let next = 0
+    return {
+      next(step) {
+        next += 1
+        const id = next
+        queue.set(id, step)
+        return () => queue.delete(id)
+      },
+      run() {
+        const steps = [...queue.values()]
+        queue.clear()
+        for (const step of steps) step()
+      },
+      get waiting() {
+        return queue.size
+      },
+    }
+  }
+
+  it('draws one stretch a frame, in order, and asks for no frame after the last', () => {
+    const frames = testFrames()
+    const drawn: string[] = []
+    drawLater(['b', 'c', 'd'], (stretch) => drawn.push(stretch), frames)
+
+    expect(drawn).toEqual([])
+    frames.run()
+    expect(drawn).toEqual(['b'])
+    frames.run()
+    frames.run()
+    expect(drawn).toEqual(['b', 'c', 'd'])
+    expect(frames.waiting).toBe(0)
+  })
+
+  it('draws nothing more once cancelled, and leaves no frame waiting', () => {
+    const frames = testFrames()
+    const drawn: string[] = []
+    const cancel = drawLater(
+      ['b', 'c', 'd'],
+      (stretch) => drawn.push(stretch),
+      frames,
+    )
+
+    frames.run()
+    cancel()
+    expect(frames.waiting).toBe(0)
+    frames.run()
+    expect(drawn).toEqual(['b'])
+    cancel()
+  })
+
+  it('asks for no frame when there is nothing left to draw', () => {
+    const frames = testFrames()
+    drawLater([], () => undefined, frames)
+    expect(frames.waiting).toBe(0)
   })
 })
