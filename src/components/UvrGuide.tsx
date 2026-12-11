@@ -263,24 +263,28 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
       content: (
         <div class={styles.guideSection}>
           {/* What this view can find: the fingerprints a separation makes
-              from the vocal, while the indexing setting is on, on both
-              builds. On the phone, the room's Find by singing also
-              fingerprints every song with notes once it listens
-              (mercury-sing-engine.ts), and the studio is reached from the
-              room, so the phone's words name the gear and both ways in. */}
+              from the vocal, while the indexing setting is on (the default),
+              on both builds. On the phone, the room's Mercury Sing sheet also
+              fingerprints each song with notes as it starts listening, and
+              keeps what it finished if it closes (mercury-sing-engine.ts), and
+              the studio is reached from the room, so the phone's words name
+              the gear and both ways in. Each opening names the feature
+              first and ties it to the tab's short label, Sing. */}
           {IS_NATIVE_BUILD ? (
             <p class={styles.guideText}>
-              <strong>Sing</strong> finds one of your songs from your voice.
-              Open it from the studio's gear, under View. It knows each song you
-              separate here while getting songs ready is on, and each song with
-              notes once the room's Find by singing has listened.
+              <strong>Mercury Sing</strong> finds one of your songs when you
+              sing or hum it. In the studio it&rsquo;s called{' '}
+              <strong>Sing</strong>, under View in the gear. It knows each song
+              you separate in the studio, unless you turn that off in Settings.
+              It also learns each song with notes while Mercury Sing is open in
+              the Karaoke room.
             </p>
           ) : (
             <p class={styles.guideText}>
-              The <strong>Sing</strong> tab finds a song in{' '}
-              <em>your own library</em> from your voice. With indexing on, each
-              song you separate is fingerprinted from its vocal stem, so humming
-              the chorus is enough to pull it back up.
+              The <strong>Sing</strong> tab is <strong>Mercury Sing</strong>: it
+              finds a song in <em>your own library</em> from your voice. With
+              indexing on, each song you separate is fingerprinted from its
+              vocal stem, so humming the chorus is enough to pull it back up.
             </p>
           )}
           <div class={styles.quickSteps}>
