@@ -575,6 +575,13 @@ def write_md(out, data):
         L += ['', '## 9. Sounds whose picture differs (mixed with `--let`; the sound follows `SOUNDS`)', '']
         for k, bad in REPORT['differences'].items():
             L += [f'- `{k}`: ' + '; '.join(bad)]
+    else:
+        kit = REPORT.get('kit', {})
+        src = kit.get('sources', kit) if isinstance(kit, dict) else {}
+        L += ['', '## 9. Sound against picture, from the same numbers', '',
+              f"None differs: mix.py ran without `--let`, and every sound's notes and paths as the scenes and the kit draw them "
+              f"(`assets/audio/kit-sound.json`, read in node) equal `SOUNDS`. Files read, with their sha256 in `mix-report.json`: {len(src)}"
+              + (f"; `assets/lib/gauge.js` {src['assets/lib/gauge.js'][:12]}." if 'assets/lib/gauge.js' in src else '.')]
     open(os.path.join(out, 'SOUND.md'), 'w').write('\n'.join(L) + '\n')
 
 

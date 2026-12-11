@@ -70,7 +70,7 @@
             stills: [{ t: 2.9 }, { t: 5.4, board: '8c 210.0' }, { t: 8.4 }, { t: 12.0 }, { t: 16.0, board: '8g 231.0' }, { t: 17.4, board: '8h 240.0' }, { t: 18.7 }, { t: 19.6, board: '8j 257.5' }],
             seek: [[12.0, 5.4, 8.4], [17.4, 8.4, 16.0], [19.6, 12.0, 18.7]],
             clip: { from: 6.0, len: 4.0 }, contrast: [5.4, 12.0, 16.0, 17.4, 19.6],
-            times: [5.4, 6.1, 7.6, 8.4, 8.85, 10.1, 11.6, 12.6, 12.9],
+            times: [5.4, 6.1, 7.6, 8.4, 8.7, 10.1, 11.6, 12.6, 12.9],
             check(t) {
               if (t === 5.4) {
                 // a stroke's box is its geometry's (Chromium leaves the stroke out): the top and foot edges' centre lines are 1 px inside, the right edge spans the box
@@ -82,7 +82,7 @@
               const xf = R(pg.el.fillRect).right, xt = cx(pg.el.tick), xh = cx(pg.el.hair), xd = cx(pg.el.dots[k])
               const rows = [{ name: `the climb at ${(t - C0).toFixed(2)} s, n ${k}: the fill's end, its tick, the hairline and the newest dot on one x (the largest gap, px on screen)`, got: Math.max(xf, xt, xh, xd) - Math.min(xf, xt, xh, xd), want: 0, tol: 0.5 },
                 { name: 'the hairline ends at the field\'s top line (the line n 24)', got: R(pg.el.hair).y, want: R(ch.el.fieldLines[24]).y + R(ch.el.fieldLines[24]).height / 2, tol: 0.6 }]
-              if (t === 8.4 || t === 8.85) rows.push({ name: `the fill least while the note is on n 8 (${(t - C0).toFixed(2)} s in: 84 px)`, got: Number(pg.el.fillRect.getAttribute('width')), want: 84, tol: 0.5 })
+              if (t === 8.4 || t === 8.7) rows.push({ name: `the fill least while the note is on n 8 (${(t - C0).toFixed(2)} s in: 84 px)`, got: Number(pg.el.fillRect.getAttribute('width')), want: 84, tol: 0.5 })
               if (t === 12.9) rows.push({ name: 'the note on n 24 by 6.5 s; the fill full (700 px)', got: Number(pg.el.fillRect.getAttribute('width')), want: 700, tol: 0.5 })
               return rows
             },

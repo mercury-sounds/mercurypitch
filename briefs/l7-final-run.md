@@ -57,7 +57,9 @@ On top of Lesson 5's DECISIONS 245 profile and what this film's scratch passes a
 8. **A breath in before each host's own sung or sounded cue**, as Lesson 6's final profile has it:
    this film's sung breath (0.3 s, `merc/NOTES.md`), on this film's sung cues.
 9. **The holds are measured again on the final passes.** Report any scene over about 1 s per 30 s.
-   The director decides whether it gets a motion tied to its words.
+   The director decides whether it gets a motion tied to its words. Report S4's still run inside
+   "note, what are your" in particular (0.7 s with the hosts masked before the re-time; LEAD-ANSWERS
+   177): if it is still 0.4 s or more, the director keys a motion to "what".
 
 Times above are on the scratch clock. On the final clock, find each item by its words and cues,
 never by a typed second.
@@ -87,7 +89,9 @@ never by a typed second.
    - clearance (0 failures) and contrast;
    - the probes. A probe that holds an old film time is re-keyed to the new clock or to its words;
      it is a lab file, so you may change it. A probe that fails on the new clock's word timing is
-     a finding for the director, not a probe fault;
+     a finding for the director, not a probe fault. Two rows from LEAD-ANSWERS 179: S8's "not
+     least" row starts at n 8's arrival (the climb's start + 2.02 s), and the kit probe runs the
+     gauge lab page's row the lead moved to 8.7 s. Both must pass;
    - seek order on any new move.
 5. **Hand back Part A**, then wait.
 
@@ -101,6 +105,14 @@ never by a typed second.
      included.
    - Keep the pieces in `L7/renders/pieces/`, with each piece's frame span and the sha256 of every
      scene file it shows, so a later fix re-renders only the pieces it changes.
+   - Two scenes have known seek residuals, where a frame reached directly differs from the same
+     frame reached after the frames before it. No piece may start inside either. If one would, move
+     that piece boundary and say so, or prove that join against a continuous render.
+     - S7: 18 px on the range beads' rims at 12.7 and 13.1 s into the scene (LEAD-ANSWERS 177): no
+       piece starts between 12.5 and 13.3 s into S7.
+     - S8: the zoomed type's edges (up to 110 levels) from the moment the climb's zoom lands
+       (33.075 s into S8 on the scratch clock; LEAD-ANSWERS 179). Measure how long it lasts first
+       (until the type is next laid out or the camera next moves), and keep piece starts out of it.
 2. **The film.** Join the pieces, prove every join (`joincheck.py`), and mux
    `assets/audio/full.wav` onto the video with the video stream copied:
    `L7/renders/film-draft-01.mp4`. Mux `assets/audio/music-only.wav` the same way:

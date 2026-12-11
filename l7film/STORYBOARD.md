@@ -915,7 +915,8 @@ pauses each have their own moving thing (§ The world).
   at 400 shows the chrome head between the pair's two lines; no hill there is dashed.
 - **The climb** (8f): at each of its 25 notes the gauge's fill end, its 6 px tick, the hairline
   and the newest dot share one x to the pixel; the hairline ends at the field's top line; the
-  fill is least from 220.105 to 220.855; no number and no note name is on screen.
+  fill is least from 220.125 (n 8's arrival, after the facts' 0.02 s slide) to 220.855; no number
+  and no note name is on screen.
 - **The anatomy at size** (6g, 6j): stills at 133.5 and 156.0 show the panel grown, the chart
   dimmed under it with its words hidden, the drawings twice their small size and all type at
   36 px or more.

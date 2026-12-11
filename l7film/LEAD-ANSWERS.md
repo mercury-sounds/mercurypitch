@@ -1855,3 +1855,25 @@ critic 02 is the stage's last (the owner's rule).
      - The sound step keeps `mix.py --let climb` until the fix lands, and names it in its
        hand-back. After the fix, `mix.py` must pass its kit check without `--let`.
      - S8's five failing probe rows (call 177) are probably this; the fix step finds out.
+179. **The climb's fix is accepted** (call 178; `$S/l7-fix-gauge/`, `lab/s08-middle/BUILD-NOTES.md`
+     § The gauge fix).
+     - The lead checked the diff: one line, `STEP * (k - 8)` to `STEP * (k - 9)` in `gauge.js:47`.
+       The kit's climb now equals `climb_path()` at all 50 points (0.000 ms). S8's stills change only
+       in the trace, the climbing note and the fill, and only from 2.75 s into the climb. The lead
+       looked at the crop at n 16. Board tools, clock-lint and merc-tags are clean. S9's card trace
+       (k 24) does not move.
+     - **S8's probe:** the "top dot (24)" rows now check only from the trace's fade-in to "least".
+       Accepted: the five failures were the probe's.
+     - **The "not least" row** (one frame, 220.1217 on the scratch clock): the note slides onto n 8
+       over the facts' 0.02 s, and the sound reaches F3 with it. The board's check now starts at
+       n 8's arrival, 220.125 (STORYBOARD § Build checks, edited by the lead; backup
+       `$S/l7-STORYBOARD-pre179.md`). The final run's probe step re-keys the row to the arrival.
+     - **The kit's gauge lab page:** its row at 8.85 s (2.85 s in) checked the late hold. The lead
+       moved it to 8.7 s (2.70 s in, on the hold) in `lab/kit-src/gauge.html`, both places (backup
+       `$S/l7-fix-gauge/gauge-lab.pre-lead.html`). The final run's probe step runs the kit probe.
+     - **S8's seek residual at the climb's end** (from 33.075 s into S8 on the scratch clock: type
+       edges up to 110 levels when the frame is reached directly; the old kit is the same): no render
+       piece may start inside it. The final run measures how long it lasts, or proves that join.
+     - **The sound step** reruns `sound-kit.mjs` and `mix.py` without `--let climb` (its kit check
+       must pass), and reads S8's sync on stills rendered on the fixed kit, not on S8's old clips.
+     - The fix agent is retired.

@@ -5,6 +5,31 @@ L.room, L.frameRig, L.typeLayer (two: 1 and 1.08), L.rangeChart, L.rangeBracket,
 L.mixupCard, L.nineOf24, L.chapterCard, L.chip, L.label, L.beliefRow, L.floatStage, L.pill, L.ringTimer,
 L.termChip, L.mercGate. Hosts at Small, 240 (PASSES s08), static tags written by `merc-tags.py s08-middle`.
 
+## The gauge fix (LEAD-ANSWERS 178), 11 December
+
+The scene did not change; the kit did. `assets/lib/gauge.js`'s `L.GAUGE.climb` held n 8 for 1.0 s, so from n 9 on
+every move came 0.25 s late (n 9 at 3.00 s, A4 at 6.75 s). It now follows FACTS 102: n 8 held to 2.75 s, n 9 leaves at
+2.75 s, n 24 at 6.5 s. In S8 the newest dot, the climbing note and the gauge's fill move from 2.75 s into the climb
+(220.855) on; nothing before it, and nothing at its end (225.105), changed. Work and crops: `$S/l7-fix-gauge/`.
+Every render and clip in this folder older than this entry (`draft-30fps*.mp4`, `climb-60fps.mp4`, the stills)
+shows the climb late from 220.855 on, and so do the measures in § Proofs taken from them (the climb's single-frame
+events, 27.37 to 32.87).
+
+The probe (`checks.js`), at 0.0, 4.133, 12.417, 20.7, 26.08, 28.983, 33.5, 37.267, 45.55, 53.817, 62.1, 66.233:
+
+- 28.983 (2.903 s into the climb) now reads n 9: the fill's end, the tick, the top dot (9) and the hair at 806.41
+  (n 8's 804.00 before). Every other row reads as before the fix, line for line.
+- **The five "top dot (24) cx" rows** (call 177) failed alike before and after the fix: the probe was wrong, not the
+  picture. It asked for the newest dot on the fill's end at any time the fill was shown. At 20.7 the trace is not in
+  yet (its group hidden, its dots never placed: NaN); at 45.55 the fill is back at its least on "least" (8h, 236.59)
+  while the trace stays whole; at 53.817, 62.1 and 66.233 the gauge has left (8j, 244.80) and the trace is shrinking
+  into the card (1405.54, then 1380). The row is now asked only while the fill follows the climb, from the trace's
+  fade-in to "least" in b21. Rows now: 29 ok, 1 FAIL.
+- **The one FAIL left**, "frames 220.105-220.855 not least" (one frame, 220.1217 at 806.41), is § Could not be built
+  as written, 2: unchanged by the fix. The fill follows the line the note has reached, and the note slides onto n 8
+  from 220.105 to 220.125 (FACTS 102's 0.02 s slide; the sound reaches F3 at 220.125 too). The row keeps the board's
+  220.105 (STORYBOARD § Build checks, the climb); left for the director.
+
 ## Fix pass 02, the last (LEAD-ANSWERS 166), 4 December
 
 Nothing in S8 changed. Its draft is rendered again after its last edit (05:30): `draft-30fps.mp4` (06:14), its parts

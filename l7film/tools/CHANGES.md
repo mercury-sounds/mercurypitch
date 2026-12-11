@@ -30,6 +30,24 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the climb's picture onto its sound: LEAD-ANSWERS 178; brief `briefs/l7-fix-gauge.md`)
+
+Working files, proofs and crops: `$S/l7-fix-gauge/` (the kit file as it was: `gauge.pre.js`).
+
+- `assets/lib/gauge.js:47`, `L.GAUGE.climb`'s `at(k)` for k over 8: `G.STEP * 8 + G.HOLD + G.STEP * (k - 9)` (was
+  `(k - 8)`, which held n 8 for 1.0 s and made every move from n 9 on 0.25 s late). n 9 now leaves at 2.75 s and n 24
+  at 6.5 s, as FACTS 102 and `facts-check.py`'s `climb_path` give them: the climb as `sound-kit.mjs` reads it equals
+  SOUNDS' `climb` at all 50 points, 0.000 ms apart. The header already said so; unchanged.
+- Only S8 calls `L.GAUGE.climb` (the kit lab page `lab/kit-src/gauge.html` and `tools/sound-kit.mjs` call it too;
+  S9 draws the whole trace, k 24, with no climb). In S8 the newest dot, the climbing note and the gauge's fill move
+  from 2.75 s into the climb (220.855) to its top; the stills before and at its end are unchanged to the pixel.
+- `lab/s08-middle/checks.js`: the "top dot" row (and the hairline's) asked only while the fill follows the climb,
+  from the trace's fade-in to "least" in b21; its five failures (LEAD-ANSWERS 177) were the probe's, not the
+  picture's (`lab/s08-middle/BUILD-NOTES.md`, the gauge fix).
+- Regenerate: `assets/audio/kit-sound.json` (its gauge.js sha256 is the old file's) and every S8 render, clip or
+  still made before this entry that shows the climb past 220.855. `mix.py` should now pass its kit check without
+  `--let climb`.
+
 ## 2026-12-11 (Lesson 7, the final voices, part 1: the aligner's calibration checked; brief `briefs/l7-voices-import.md`)
 
 Working notes and logs: `$S/l7-voices/` (`NOTES.md`). Nothing in the film was written but this entry.

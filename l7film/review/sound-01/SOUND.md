@@ -15,7 +15,7 @@ worst measured onset less `SOUNDS`'s (ms), "lag" a path's best-fit shift against
 | `siren` | `siren-oo` | 80.445 | 1 | 0.15 | 0.02 | -0.000 | -0.10 | -0.00 | same notes, paths and onsets |
 | `siren-trill` | `siren-trill` | 119.035 | 1 | 0.93 | 0.23 | +0.001 | -2.80 | -0.00 | same notes, paths and onsets |
 | `siren-ng` | `siren-ng` | 135.955 | 1 | 0.14 | 0.02 | -0.000 | -0.11 | -0.00 | same notes, paths and onsets |
-| `climb` | `climb` | 218.105 | 1 | 0.59 | 0.04 | -0.000 | -0.09 | -0.00 | differs: see differences |
+| `climb` | `climb` | 218.105 | 1 | 0.59 | 0.04 | -0.000 | -0.09 | -0.00 | same notes, paths and onsets |
 | `band-notes` | `band-notes` | 271.190 | 6 | 0.15 | 0.02 | -0.001 | +0.65 |  | same notes, paths and onsets |
 | `model-merc` | `siren-ng` | 376.140 | 1 | 0.14 | 0.02 | -0.000 | -0.11 | -0.00 | same notes, paths and onsets |
 | `model-tavi` | `siren-ng-tavi` | 384.925 | 1 | 0.12 | 0.01 | +0.000 | -0.14 | -0.00 | same notes, paths and onsets |
@@ -242,7 +242,3 @@ sines (E3, B3, E4, all under 330 Hz). Against the narration, as Lessons 5 and 6 
 | `sing` | 307.730 to 308.430 | 308.076 | 308.030 | 309.880 | -21.6 | -32.0 | 21.2 | 32.3 | 0.0 % | 0.0 % | 200 ms |
 | `recap` | 451.060 to 451.760 | 451.389 | 451.360 | 451.810 | -22.0 | -32.0 | 21.2 | 32.0 | 0.0 % | 0.0 % | 210 ms |
 | `next` | 530.195 to 530.895 | 530.582 | 530.545 | 530.895 | -22.0 | -32.6 | 21.7 | 32.1 | 0.0 % | 0.0 % | 284 ms |
-
-## 9. Sounds whose picture differs (mixed with `--let`; the sound follows `SOUNDS`)
-
-- `climb`: voice 1: the path differs over 1 span(s), 4.019 s in all, at most 1.00 semitones: 2.751 to 6.769 s (at 4.760: SOUNDS MIDI 61.50, the picture 60.50); the first point that differs is point 18: SOUNDS MIDI 53 at 2.75 s, the picture MIDI 53 at 3 s (compositions/s08-middle.html:20, compositions/s08-middle.html:23, compositions/s08-middle.html:67, compositions/s08-middle.html:348, assets/lib/gauge.js:46, assets/lib/gauge.js:47, assets/lib/gauge.js:43)

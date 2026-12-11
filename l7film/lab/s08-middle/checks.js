@@ -7,8 +7,12 @@ window.__checks = (t, p) => {
     const fx = g(fr, 'x') + g(fr, 'width')
     rows.push({ name: 'fill end x', got: fx })
     if (vis(p.pg.el.tick)) rows.push({ name: 'tick x', got: g(p.pg.el.tick, 'x1'), want: fx, tol: 0.5 })
+    // the newest dot and the hairline sit on the fill's end only while the fill follows the climb: from the trace's
+    // fade-in (before it the dots are hidden by their group and never placed) to "least" in b21 (8h: the fill goes back
+    // to its least while the trace stays whole; 8j: the gauge leaves and the trace shrinks into the card)
+    const follows = p.pg.el.dots[0].parentNode.getAttribute('visibility') !== 'hidden' && t < L.word('s08-middle', 'b21', 'least')
     const dots = p.pg.el.dots.filter(vis)
-    if (dots.length) {
+    if (dots.length && follows) {
       const d = dots[dots.length - 1]
       rows.push({ name: `top dot (${dots.length - 1}) cx`, got: g(d, 'cx'), want: fx, tol: 0.5 })
       if (vis(p.pg.el.hair)) { rows.push({ name: 'hair x', got: g(p.pg.el.hair, 'x1'), want: fx, tol: 0.5 }); rows.push({ name: 'hair top y', got: g(p.pg.el.hair, 'y1') }) }

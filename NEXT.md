@@ -7302,4 +7302,11 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   --let climb once the fix is accepted.
 - Agents now: sound (builder), gauge fix (builder); import (builder) idle
   (waits for part 2).
-- TO ADD to briefs/l7-final-run.md before launch: the S7 piece-boundary rule and the S4 hold (177).
+- DONE: briefs/l7-final-run.md has the S7 piece-boundary rule and the S4 hold (177).
+- 179: gauge fix ACCEPTED (agent (builder) RETIRED): gauge.js:47 (k - 9); kit climb = SOUNDS at
+  50 points; S8 probe rows corrected; the lead moved the kit lab gauge.html row 8.85 -> 8.7 (backup
+  $S/l7-fix-gauge/gauge-lab.pre-lead.html) and STORYBOARD § Build checks "least from 220.125"
+  (backup $S/l7-STORYBOARD-pre179.md). S8 has a seek residual after the climb's zoom lands (pre-existing):
+  final-run brief now keeps piece starts out of S7 12.5-13.3 and the S8 residual, and re-keys the two
+  probe rows. Sound agent told (SendMessage): rerun sound-kit.mjs + mix.py WITHOUT --let; S8's sync on
+  fresh stills on the fixed kit.

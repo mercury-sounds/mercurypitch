@@ -44,7 +44,7 @@
     CHIP: { x0: 150, y0: 62, x1: 690, y1: 178, lines: [{ parts: ['comfortable middle', ' = tessitura'], x: 172, y: 108, size: 36 }, { text: 'where singing feels easiest', x: 172, y: 152, size: 30 }], tie: { x0: 690, x1: 720, y: 132 } },
   })
   G.climb = (ts) => {
-    const at = (k) => (k <= 8 ? G.STEP * k : G.STEP * 8 + G.HOLD + G.STEP * (k - 8))      // when the note leaves for the line k
+    const at = (k) => (k <= 8 ? G.STEP * k : G.STEP * 8 + G.HOLD + G.STEP * (k - 9))      // when the note leaves for the line k
     if (ts < 0) return { n: 0, k: 0 }
     let k = 0
     while (k < 24 && ts >= at(k + 1)) k++
