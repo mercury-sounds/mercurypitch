@@ -151,6 +151,31 @@ describe('Voice Constellation on the phone', () => {
     ).toEqual(['https://about.mercurypitch.com/voice-legends/'])
   })
 
+  // The read is the web's own (useVoiceConstellation.ts): Try again goes as
+  // the singer's press, even while the API is out of reach, and the read
+  // the screen makes on opening stays its own.
+  it('reads again as the singer on Try again, and first as the screen', async () => {
+    mocks.listVoiceprints.mockReset()
+    mocks.listVoiceprints.mockRejectedValueOnce(new Error('offline'))
+    mocks.listVoiceprints.mockResolvedValue([])
+    const root = await open()
+
+    const tryAgain = [
+      ...root.querySelectorAll<HTMLButtonElement>('[role="alert"] button'),
+    ].find((button) => button.textContent?.trim() === 'Try again')
+    expect(tryAgain).toBeDefined()
+    tryAgain?.click()
+    await settle()
+
+    expect(
+      mocks.listVoiceprints.mock.calls.map(
+        ([options]) =>
+          (options as { userAction?: boolean } | undefined)?.userAction ===
+          true,
+      ),
+    ).toEqual([false, true])
+  })
+
   it('carries the dock clearance in its own night ground', async () => {
     const root = await open()
     const page = root.querySelector('[data-voice-constellation-page]')
