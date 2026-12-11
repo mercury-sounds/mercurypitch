@@ -272,7 +272,7 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
             <div class={styles.step}>
               <div class={styles.stepNumber}>1</div>
               <div class={styles.stepContent}>
-                <strong>Press Listen</strong>
+                <strong>Tap the microphone</strong>
                 <p>Sing or hum a few seconds of the melody.</p>
               </div>
             </div>
@@ -285,14 +285,24 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
             </div>
             <div class={styles.step}>
               <div class={styles.stepNumber}>3</div>
-              <div class={styles.stepContent}>
-                <strong>Straight to the mixer</strong>
-                <p>The match opens its prepared session, ready to sing.</p>
-              </div>
+              {/* The phone's studio hands a match back to the Karaoke room;
+                  the web opens it in the mixer. */}
+              {IS_NATIVE_BUILD ? (
+                <div class={styles.stepContent}>
+                  <strong>Back to the room</strong>
+                  <p>The Karaoke room plays the match, ready to sing.</p>
+                </div>
+              ) : (
+                <div class={styles.stepContent}>
+                  <strong>Straight to the mixer</strong>
+                  <p>The match opens its prepared session, ready to sing.</p>
+                </div>
+              )}
             </div>
           </div>
-          {/* Each build names its own Settings. No voice phrase opens this
-              view, so neither names one. */}
+          {/* Each build names its own Settings. The web's voice phrase opens
+              Mercury Sing's full-screen listener, not this view; the phone
+              has no voice control here, so it names none. */}
           {IS_NATIVE_BUILD ? (
             <p class={styles.guideTip}>
               <strong>Getting songs ready is a setting.</strong> More &rarr;
@@ -300,11 +310,18 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
               songs are made ready to find.
             </p>
           ) : (
-            <p class={styles.guideTip}>
-              <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
-              &rarr; Mercury Sing controls whether new songs are fingerprinted,
-              and whether their stems are denoised first.
-            </p>
+            <>
+              <p class={styles.guideTip}>
+                <strong>Say &ldquo;Mercury sing&rdquo;</strong> with voice
+                control on, and a full-screen listener opens from any tab of the
+                app or from the Karaoke Night stage.
+              </p>
+              <p class={styles.guideTip}>
+                <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
+                &rarr; Mercury Sing controls whether new songs are
+                fingerprinted, and whether their stems are denoised first.
+              </p>
+            </>
           )}
         </div>
       ),

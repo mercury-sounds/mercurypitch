@@ -69,6 +69,10 @@ test.describe('Mercury Sing on the web', () => {
     const shown = await everythingShown(guide)
     expect(shown).not.toMatch(/shazam/i)
     expect(shown).toContain('Settings → Karaoke → Mercury Sing')
+    expect(shown).toContain('Tap the microphone')
+    expect(shown).toContain(
+      'Say “Mercury sing” with voice control on, and a full-screen listener opens from any tab of the app or from the Karaoke Night stage.',
+    )
   })
 
   test('the Karaoke settings section is Mercury Sing', async ({ page }) => {

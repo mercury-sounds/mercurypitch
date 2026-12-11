@@ -3,12 +3,14 @@
 // ============================================================
 //
 // The section is named Mercury Sing on every build and never says Shazam.
-// No voice phrase opens the studio's Sing view (the voice phrases open the
-// full-screen Mercury Sing stage instead), so the section names none, on
-// the web or on the phone. Its settings tip names the path the singer can
-// actually follow: Settings, Karaoke, Mercury Sing on the web, and More,
-// Settings, Karaoke, Find by singing on the phone, which has no denoise
-// switch to mention.
+// Its steps name what the singer sees: a microphone to tap, not a Listen
+// button. On the web a match opens the mixer; on the phone it goes back to
+// the Karaoke room. On the web a voice tip names "Mercury sing", which
+// opens the full-screen listener from any tab of the app or from the
+// Karaoke Night stage; the phone has no voice control here and names none.
+// The settings tip names the path the singer can actually follow:
+// Settings, Karaoke, Mercury Sing on the web, and More, Settings, Karaoke,
+// Find by singing on the phone, which has no denoise switch to mention.
 //
 // `IS_NATIVE_BUILD` is a build constant, so each case imports the guide
 // afresh under a mocked `@/lib/native-build`.
@@ -75,13 +77,17 @@ describe('the guide names Mercury Sing', () => {
 
 describe('the Mercury Sing section', () => {
   it(
-    'on the web names no voice phrase and the web Settings path',
+    'on the web names Mercury sing, its steps and the web Settings path',
     async () => {
       await renderGuide(false)
       const text = openLastSection()
 
-      expect(text).not.toMatch(/\bsay\b/i)
-      expect(text).not.toMatch(/voice control/i)
+      expect(text).toContain(
+        'Say “Mercury sing” with voice control on, and a full-screen listener opens from any tab of the app or from the Karaoke Night stage.',
+      )
+      expect(text).toContain('Tap the microphone')
+      expect(text).not.toContain('Press Listen')
+      expect(text).toContain('Straight to the mixer')
       expect(text).toContain('Settings → Karaoke → Mercury Sing')
       expect(text).toContain('denoised')
       expect(text).not.toContain('More →')
@@ -90,13 +96,19 @@ describe('the Mercury Sing section', () => {
   )
 
   it(
-    "on the phone names no voice phrase and the phone's own Settings path",
+    "on the phone names no voice phrase, the room, and the phone's own Settings path",
     async () => {
       await renderGuide(true)
       const text = openLastSection()
 
       expect(text).not.toMatch(/\bsay\b/i)
       expect(text).not.toMatch(/voice control/i)
+      expect(text).not.toMatch(/listener/i)
+      expect(text).toContain('Tap the microphone')
+      expect(text).not.toContain('Press Listen')
+      expect(text).not.toMatch(/mixer/i)
+      expect(text).toContain('Back to the room')
+      expect(text).toContain('The Karaoke room plays the match, ready to sing.')
       expect(text).toContain('More → Settings → Karaoke → Find by singing')
       expect(text).not.toContain('denoise')
     },
