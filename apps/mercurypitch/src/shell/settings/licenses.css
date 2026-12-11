@@ -10,6 +10,21 @@
   overflow-wrap: anywhere;
 }
 
+/* The app's own notice, over the list: its name, then its lines in the
+   captions' size, a paragraph's gap between them. */
+.mp-license-app {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-license-app__name {
+  margin: 0;
+  padding: 0 4px;
+  font: 600 17px/22px var(--font-body, sans-serif);
+  color: var(--text-primary);
+}
+
 /* A song's credit over its text, in words only: its pages are link rows
    under it. A long word in it breaks rather than widen the page. */
 .mp-license__line {

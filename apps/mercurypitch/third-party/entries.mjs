@@ -16,10 +16,8 @@
 //   NATIVE_PACKAGES  npm packages whose native code ships even where their
 //                    JavaScript is not in the bundle (the Capacitor plugins).
 //   EXCLUDED         what a manifest names but the build leaves out, and why.
-//   APP_NOTICE, OWN_CREDITS
-//                    the app's own notice and credits. Both wait for the
-//                    owner; until a part arrives it is absent, never a
-//                    stand-in.
+//   APP_NOTICE       the app's own notice, which Licenses and credits
+//                    opens on, and the license text it opens.
 //
 // Every text was read from the project's own repository or registry at the
 // version pinned here, on the date in `from`. Nothing was downloaded as an
@@ -748,22 +746,24 @@ export const EXCLUDED = [
 ]
 
 /**
- * The app's own notice, for the screen's first line. Each part waits for the
- * owner (asked 11 Dec 2026): the holder, the years, whether the AGPL is
- * "only" or "or later", and how the app points to its source. A part that is
- * absent is left out of the list entirely.
- *
- * @type {{ holder?: string, years?: string, agpl?: 'only' | 'or-later', source?: string }}
+ * The app's own notice, at the top of Licenses and credits: the app's name,
+ * who holds its copyright and from which year, its license, and its
+ * source's address. The address is written with no scheme, as words the
+ * screen shows and never links. `text` is the license's full text, a path
+ * relative to apps/mercurypitch as the entries' texts are; the build stores
+ * it with the others and names it by its id. The commit the source line
+ * ends with is the build's own (__COMMIT_SHA__, src/lib/defaults.ts), so it
+ * is not here. assert-bundle holds the built notice to every part, and to
+ * version 3 or later, which is what the screen's GNU short notice says.
  */
-export const APP_NOTICE = {}
-
-/**
- * Credits for the app's own sounds and film, waiting for the owner the same
- * way.
- *
- * @type {{ name: string, by?: string, license?: string, url?: string }[]}
- */
-export const OWN_CREDITS = []
+export const APP_NOTICE = {
+  name: 'MercuryPitch',
+  holder: 'Irchiinnuss',
+  years: '2026',
+  license: 'AGPL-3.0-or-later',
+  source: 'github.com/mercurypitch/mercurypitch',
+  text: '../../LICENSE',
+}
 
 /**
  * A Swift package URL as `host/owner/repo`, lower case, so that the

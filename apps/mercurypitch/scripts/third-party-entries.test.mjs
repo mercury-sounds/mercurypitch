@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { APP_NOTICE, ENTRIES, EXCLUDED, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, OWN_CREDITS, matchesMaven, matchesSpm, } from '../third-party/entries.mjs'
+import { APP_NOTICE, ENTRIES, EXCLUDED, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, matchesMaven, matchesSpm, } from '../third-party/entries.mjs'
 
 const APP = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = resolve(APP, '../..')
@@ -226,14 +226,36 @@ describe('every hand-kept entry', () => {
     }
   })
 
-  it("leaves the owner's parts empty rather than standing in for them", () => {
+  it("states the app's own notice in answers, never a stand-in", () => {
     for (const value of Object.values(APP_NOTICE)) {
       expect(typeof value).toBe('string')
       expect(value).not.toMatch(PLACEHOLDER)
       expect(String(value).trim()).not.toBe('')
     }
-    for (const credit of OWN_CREDITS) {
-      expect(credit.name.trim()).not.toBe('')
-    }
+  })
+})
+
+describe("the app's own notice", () => {
+  it('names the app, its holder, its first year and its license, version 3 or later', () => {
+    expect(APP_NOTICE).toMatchObject({
+      name: 'MercuryPitch',
+      holder: 'Irchiinnuss',
+      years: '2026',
+      license: 'AGPL-3.0-or-later',
+    })
+    expect(APP_NOTICE.license).toBe(
+      JSON.parse(readFileSync(join(APP, 'package.json'), 'utf8')).license,
+    )
+  })
+
+  it('points to the source by its address alone, with no scheme to make it a link', () => {
+    expect(APP_NOTICE.source).toBe('github.com/mercurypitch/mercurypitch')
+  })
+
+  it("opens the repository's own LICENSE as its full text", () => {
+    expect(resolve(APP, APP_NOTICE.text)).toBe(join(REPO, 'LICENSE'))
+    expect(text(APP_NOTICE.text)).toMatch(
+      /^\s*GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/,
+    )
   })
 })

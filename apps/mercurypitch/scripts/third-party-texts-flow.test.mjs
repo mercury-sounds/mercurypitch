@@ -9,7 +9,8 @@
 // it first. It reads more than any one build ships: every licence and notice
 // file of every package pnpm installed (the bundle's packages are among
 // them), read and stored the way scripts/third-party-notices.mjs reads and
-// stores them, and every hand-kept text third-party/entries.mjs names.
+// stores them, and every hand-kept text third-party/entries.mjs names,
+// the app's own license among them.
 // assert-bundle holds the generated file itself to the same rule.
 
 import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
@@ -17,7 +18,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { flowedText, sameWords } from '../src/shell/settings/license-text.ts'
-import { ENTRIES, NPM_TEXTS, SONG_LICENSES } from '../third-party/entries.mjs'
+import { APP_NOTICE, ENTRIES, NPM_TEXTS, SONG_LICENSES, } from '../third-party/entries.mjs'
 import { ownTexts, storedText } from './third-party-notices.mjs'
 
 const APP_DIR = fileURLToPath(new URL('..', import.meta.url))
@@ -46,6 +47,7 @@ function handKeptPaths() {
     ...ENTRIES.flatMap((entry) => entry.texts ?? []),
     ...Object.values(NPM_TEXTS).flatMap((kept) => kept.texts),
     ...Object.values(SONG_LICENSES).map((license) => license.text),
+    APP_NOTICE.text,
   ].filter((path) => !path.startsWith('https://'))
 }
 

@@ -3,8 +3,9 @@
 // ============================================================
 //
 // W10 P3. The native build writes third-party-notices.json at the root of
-// the bundle (scripts/third-party-notices.mjs): every entry the phone ships,
-// grouped, and the license texts they open, each stored once. It is about
+// the bundle (scripts/third-party-notices.mjs): the app's own notice, every
+// entry the phone ships, grouped, and the license texts they open, each
+// stored once. It is about
 // half a megabyte, so no chunk imports it (assert-bundle checks that no JS
 // file holds a text of it). The list's screen reads it when it opens, the
 // text's screen shows what that read brought, and the read is let go once
@@ -43,7 +44,8 @@ export const NOTICE_GROUPS: readonly NoticeGroup[] = [
 /** One entry, as scripts/third-party-notices.mjs writes it. */
 export interface NoticeEntry {
   readonly id: string
-  readonly group: NoticeGroupId
+  /** `app` for the app's own license (appLicenseEntry), which no group lists. */
+  readonly group: NoticeGroupId | 'app'
   readonly name: string
   /** The npm package, where the name is not it: a font's family names it. */
   readonly package?: string
@@ -65,9 +67,72 @@ export interface NoticeEntry {
   readonly texts?: readonly string[]
 }
 
+/**
+ * The app's own notice, as the build writes it from APP_NOTICE in
+ * third-party/entries.mjs: every part a string, and `text` an id into the
+ * list's `texts` (the repository's LICENSE).
+ */
+export interface AppNotice {
+  readonly name: string
+  readonly holder: string
+  readonly years: string
+  /** An SPDX id: AGPL-3.0-or-later, which AGPL_NOTICE's words state. */
+  readonly license: string
+  /** The source's address, with no scheme: words, never a link. */
+  readonly source: string
+  readonly text: string
+}
+
 export interface Notices {
   readonly entries: readonly NoticeEntry[]
   readonly texts: Readonly<Record<string, string>>
+  /** Absent from a list whose notice lacks a part: nothing is drawn for it. */
+  readonly app?: AppNotice
+}
+
+/**
+ * The GNU short notice for the AGPL, in the words the license's own "How to
+ * Apply These Terms" section gives for version 3 or any later version. It
+ * is legal text: its words stay as they are, the warranty sentence too.
+ * LicensesScreen.notice.test.tsx compares it with the repository's LICENSE.
+ */
+export const AGPL_NOTICE: readonly string[] = [
+  'This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.',
+  'This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.',
+  'You should have received a copy of the GNU Affero General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.',
+]
+
+/** The row under the notice that opens the whole license, and its screen's id. */
+export const APP_LICENSE_ID = 'app:license'
+
+/** The name the license's row and its screen carry. */
+export const APP_LICENSE_NAME = 'GNU Affero General Public License'
+
+/** "Copyright © 2026 Irchiinnuss". */
+export function copyrightLine(app: AppNotice): string {
+  return `Copyright © ${app.years} ${app.holder}`
+}
+
+/**
+ * Where the source is, and the commit this build was made from: a short
+ * hash, as the build's constant holds it (__COMMIT_SHA__). A build made
+ * without git has none, and its line names the address alone.
+ */
+export function sourceLine(address: string, commit: string): string {
+  return /^[0-9a-f]{7,40}$/i.test(commit)
+    ? `Source code: ${address}, commit ${commit.slice(0, 7)}`
+    : `Source code: ${address}`
+}
+
+/** The app's license as an entry, so its text opens as every other one does. */
+export function appLicenseEntry(app: AppNotice): NoticeEntry {
+  return {
+    id: APP_LICENSE_ID,
+    group: 'app',
+    name: APP_LICENSE_NAME,
+    license: app.license,
+    texts: [app.text],
+  }
 }
 
 export type NoticesRead =
@@ -111,6 +176,24 @@ function isEntry(value: unknown): value is NoticeEntry {
   )
 }
 
+const APP_PARTS = [
+  'name',
+  'holder',
+  'years',
+  'license',
+  'source',
+  'text',
+] as const
+
+/** The app's notice, when the build wrote every part of it. */
+function appOf(value: unknown): AppNotice | undefined {
+  if (typeof value !== 'object' || value === null) return undefined
+  const app = value as Record<string, unknown>
+  return APP_PARTS.every((part) => filled(app[part]))
+    ? (app as unknown as AppNotice)
+    : undefined
+}
+
 /** The list as the build wrote it, or null for anything else. */
 export function noticesOf(value: unknown): Notices | null {
   if (typeof value !== 'object' || value === null) return null
@@ -119,7 +202,12 @@ export function noticesOf(value: unknown): Notices | null {
   if (typeof file.texts !== 'object' || file.texts === null) return null
   const entries: unknown[] = file.entries
   if (!entries.every(isEntry)) return null
-  return { entries, texts: file.texts as Record<string, string> }
+  const app = appOf(file.app)
+  return {
+    entries,
+    texts: file.texts as Record<string, string>,
+    ...(app === undefined ? {} : { app }),
+  }
 }
 
 /**
@@ -249,11 +337,16 @@ export function openNotice(place: ListPlace): void {
   setOpened(place)
 }
 
-/** The entry whose text is open, while the list is read. */
+/** The entry whose text is open, while the list is read: the app's license too. */
 export function openedNotice(): NoticeEntry | null {
   const id = opened()?.id
   const now = read()
   if (id === undefined || now.state !== 'ready') return null
+  if (id === APP_LICENSE_ID) {
+    return now.notices.app === undefined
+      ? null
+      : appLicenseEntry(now.notices.app)
+  }
   return now.notices.entries.find((entry) => entry.id === id) ?? null
 }
 

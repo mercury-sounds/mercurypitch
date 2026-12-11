@@ -2,24 +2,25 @@
 // LicensesScreen: Licenses and credits, pushed from About
 // ============================================================
 //
-// W10 P3. What the phone ships from other people, grouped as the build
-// wrote the list (licenses-list.ts), with this phone's frameworks only.
-// Each entry opens its text on a screen of its own; software that is not
-// open source opens its terms on the web instead, as About's policies do.
-// The app's own notice and credits (APP_NOTICE and OWN_CREDITS in
-// third-party/entries.mjs) wait for the owner and are not in the list, so
-// nothing is drawn for them. Back from a text puts the list where it was,
-// with the focus on the row that opened it, as Community does.
+// W10 P3. The app's own notice first: its name, whose it is, the GNU short
+// notice for the AGPL and where its source is, in words with no link, then
+// a row that opens the whole license. Under it, what the phone ships from
+// other people, grouped as the build wrote the list (licenses-list.ts),
+// with this phone's frameworks only. Each entry opens its text on a screen
+// of its own; software that is not open source opens its terms on the web
+// instead, as About's policies do. Back from a text puts the list where it
+// was, with the focus on the row that opened it, as Community does.
 
 import { Capacitor } from '@capacitor/core'
 import type { JSX } from 'solid-js'
 import { createMemo, For, Match, onCleanup, onMount, Show, Switch, } from 'solid-js'
 import './licenses.css'
+import { COMMIT_SHA } from '@/lib/defaults'
 import { revealRow, scrollerOf } from '../community/list-place'
 import { WarnIcon } from '../icons'
 import { pushScreen } from '../run-shell-store'
-import type { ListPlace, NoticeEntry } from './licenses-list'
-import { factParts, groupsFor, nameParts, noticesRead, openNotice, readNotices, releaseNoticesIfClosed, takeListPlace, } from './licenses-list'
+import type { AppNotice, ListPlace, NoticeEntry } from './licenses-list'
+import { AGPL_NOTICE, APP_LICENSE_ID, APP_LICENSE_NAME, appLicenseEntry, copyrightLine, factParts, groupsFor, nameParts, noticesRead, openNotice, readNotices, releaseNoticesIfClosed, sourceLine, takeListPlace, } from './licenses-list'
 import { SettingsGroup, SettingsLinkRow, SettingsRow } from './SettingsList'
 
 /**
@@ -60,6 +61,51 @@ function EntryFacts(props: { entry: NoticeEntry }): JSX.Element {
   )
 }
 
+/**
+ * The app's own notice, over what it ships from others. The source line is
+ * words that cannot be tapped: the address and this build's commit
+ * (__COMMIT_SHA__). The whole license opens from the row under it, on the
+ * same screen as every other text.
+ */
+function AppNoticeBlock(props: {
+  app: AppNotice
+  onOpen: () => void
+}): JSX.Element {
+  return (
+    <>
+      <section
+        class="mp-license-app"
+        aria-label={props.app.name}
+        data-testid="licenses-app"
+      >
+        <h2 class="mp-license-app__name">{props.app.name}</h2>
+        <p class="mp-set__caption mp-license__line">
+          {copyrightLine(props.app)}
+        </p>
+        <For each={AGPL_NOTICE}>
+          {(paragraph) => (
+            <p class="mp-set__caption mp-license__line">{paragraph}</p>
+          )}
+        </For>
+        <p
+          class="mp-set__caption mp-license__line"
+          data-testid="licenses-app-source"
+        >
+          {sourceLine(props.app.source, COMMIT_SHA)}
+        </p>
+      </section>
+      <SettingsGroup id="app-license">
+        <SettingsRow
+          id={APP_LICENSE_ID}
+          label={APP_LICENSE_NAME}
+          sub={props.app.license}
+          onPress={() => props.onOpen()}
+        />
+      </SettingsGroup>
+    </>
+  )
+}
+
 export interface LicensesScreenProps {
   /** Test seam. The phone's own platform otherwise. */
   readonly platform?: string
@@ -72,6 +118,10 @@ export function LicensesScreen(props: LicensesScreenProps): JSX.Element {
   const groups = createMemo(() => {
     const now = noticesRead()
     return now.state === 'ready' ? groupsFor(now.notices, platform()) : []
+  })
+  const app = createMemo(() => {
+    const now = noticesRead()
+    return now.state === 'ready' ? (now.notices.app ?? null) : null
   })
 
   const open = (entry: NoticeEntry): void => {
@@ -117,7 +167,15 @@ export function LicensesScreen(props: LicensesScreenProps): JSX.Element {
             <p>Couldn't load the list. Close this screen and open it again.</p>
           </div>
         </Match>
-        <Match when={groups().length > 0}>
+        <Match when={app() !== null || groups().length > 0}>
+          <Show when={app()}>
+            {(notice) => (
+              <AppNoticeBlock
+                app={notice()}
+                onOpen={() => open(appLicenseEntry(notice()))}
+              />
+            )}
+          </Show>
           <For each={groups()}>
             {(group) => (
               <SettingsGroup id={group.id} title={group.title}>
