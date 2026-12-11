@@ -1,5 +1,15 @@
 /* ---------- Licenses and credits (W10), over settings.css ---------- */
 
+/* A package's name breaks after a "/" before it breaks inside a part, and
+   inside a part only when that part alone is wider than the row: each part
+   is an inline block as wide as its words, so it moves to a line of its
+   own whole, and wraps only where even a line of its own is too narrow. */
+.mp-license__part {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 /* A song's credit over its text, in words only: its pages are link rows
    under it. A long word in it breaks rather than widen the page. */
 .mp-license__line {

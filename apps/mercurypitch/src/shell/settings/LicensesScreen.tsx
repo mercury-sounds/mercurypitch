@@ -13,14 +13,46 @@
 
 import { Capacitor } from '@capacitor/core'
 import type { JSX } from 'solid-js'
-import { createMemo, For, Match, onCleanup, onMount, Switch } from 'solid-js'
+import { createMemo, For, Match, onCleanup, onMount, Show, Switch, } from 'solid-js'
 import './licenses.css'
 import { revealRow, scrollerOf } from '../community/list-place'
 import { WarnIcon } from '../icons'
 import { pushScreen } from '../run-shell-store'
 import type { ListPlace, NoticeEntry } from './licenses-list'
-import { entryFacts, groupsFor, noticesRead, openNotice, readNotices, releaseNoticesIfClosed, takeListPlace, } from './licenses-list'
+import { factParts, groupsFor, nameParts, noticesRead, openNotice, readNotices, releaseNoticesIfClosed, takeListPlace, } from './licenses-list'
 import { SettingsGroup, SettingsLinkRow, SettingsRow } from './SettingsList'
+
+/**
+ * A name that breaks after its "/" before it breaks inside a part: at 320
+ * px "@capacitor-community/keep-awake" otherwise broke at its hyphen, and a
+ * package name broken there reads like a hyphenated word (licenses.css).
+ */
+function PackageName(props: { name: string }): JSX.Element {
+  const parts = (): readonly string[] => nameParts(props.name)
+  return (
+    <Show when={parts().length > 1} fallback={props.name}>
+      <span class="mp-license__name">
+        <For each={parts()}>
+          {(part) => <span class="mp-license__part">{part}</span>}
+        </For>
+      </span>
+    </Show>
+  )
+}
+
+/** The line under an entry's name, its package broken as a name is. */
+function EntryFacts(props: { entry: NoticeEntry }): JSX.Element {
+  return (
+    <For each={factParts(props.entry)}>
+      {(part, index) => (
+        <>
+          {index() === 0 ? '' : ' · '}
+          {part === props.entry.package ? <PackageName name={part} /> : part}
+        </>
+      )}
+    </For>
+  )
+}
 
 export interface LicensesScreenProps {
   /** Test seam. The phone's own platform otherwise. */
@@ -88,15 +120,15 @@ export function LicensesScreen(props: LicensesScreenProps): JSX.Element {
                     entry.openSource === false && entry.terms !== undefined ? (
                       <SettingsLinkRow
                         id={entry.id}
-                        label={entry.name}
-                        sub={entryFacts(entry)}
+                        label={<PackageName name={entry.name} />}
+                        sub={<EntryFacts entry={entry} />}
                         href={entry.terms}
                       />
                     ) : (
                       <SettingsRow
                         id={entry.id}
-                        label={entry.name}
-                        sub={entryFacts(entry)}
+                        label={<PackageName name={entry.name} />}
+                        sub={<EntryFacts entry={entry} />}
                         onPress={() => open(entry)}
                       />
                     )

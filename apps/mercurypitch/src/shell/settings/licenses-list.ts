@@ -173,18 +173,33 @@ export function groupsFor(
 }
 
 /**
- * The line under an entry's name: who made it, the package it comes in when
+ * The facts under an entry's name: who made it, the package it comes in when
  * the name is not that (a font's family), which version, which license.
  */
-export function entryFacts(entry: NoticeEntry): string {
+export function factParts(entry: NoticeEntry): readonly string[] {
   return [
     entry.by,
     entry.package,
     entry.version,
     entry.licenseName ?? entry.license,
-  ]
-    .filter((part): part is string => part !== undefined && part !== '')
-    .join(' · ')
+  ].filter((part): part is string => part !== undefined && part !== '')
+}
+
+/** The line under an entry's name, as words. */
+export function entryFacts(entry: NoticeEntry): string {
+  return factParts(entry).join(' · ')
+}
+
+/**
+ * A name in the parts it may break between: after each "/", so a scoped
+ * package breaks after its scope before it breaks inside either part
+ * ("@capacitor-community/" and "keep-awake"). One part for any other name.
+ */
+export function nameParts(name: string): readonly string[] {
+  const pieces = name.split('/')
+  return pieces
+    .map((piece, index) => (index < pieces.length - 1 ? `${piece}/` : piece))
+    .filter((part) => part !== '')
 }
 
 /** A page outside the app that a text's screen links, in a row of its own. */

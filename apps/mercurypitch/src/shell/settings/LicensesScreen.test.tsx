@@ -53,6 +53,14 @@ const NOTICES = {
       texts: ['t-mit'],
     },
     {
+      id: 'npm:@example-scope/keep-example-awake@8.0.1',
+      group: 'libraries',
+      name: '@example-scope/keep-example-awake',
+      version: '8.0.1',
+      license: 'MIT',
+      texts: ['t-mit'],
+    },
+    {
       id: 'npm:example-mpl@2.0.0',
       group: 'libraries',
       name: 'example-mpl',
@@ -302,6 +310,33 @@ describe('Licenses and credits', () => {
       font?.querySelector('.mp-set-row__label')?.firstChild?.textContent,
     ).toBe('Example Serif')
     expect(font?.querySelector('.mp-set-row__sub')?.textContent).toBe(
+      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
+    )
+  })
+
+  it('breaks a scoped package name after its "/" first: each part keeps together unless it alone is too wide', async () => {
+    await openList()
+    const label = row(
+      'npm:@example-scope/keep-example-awake@8.0.1',
+    )?.querySelector('.mp-set-row__label')
+    const parts = (element: Element | null | undefined): string[] =>
+      [...(element?.querySelectorAll('.mp-license__part') ?? [])].map(
+        (part) => part.textContent ?? '',
+      )
+
+    expect(parts(label)).toEqual(['@example-scope/', 'keep-example-awake'])
+    expect(label?.firstChild?.textContent).toBe(
+      '@example-scope/keep-example-awake',
+    )
+    // A name with no scope is words, as before.
+    expect(parts(row('npm:example-lib@1.2.3'))).toEqual([])
+    expect(parts(row('model:example'))).toEqual([])
+    // The package on a font's second line breaks the same way.
+    const sub = row(
+      'npm:@fontsource-variable/example-serif@5.3.0',
+    )?.querySelector('.mp-set-row__sub')
+    expect(parts(sub)).toEqual(['@fontsource-variable/', 'example-serif'])
+    expect(sub?.textContent).toBe(
       '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
     )
   })
