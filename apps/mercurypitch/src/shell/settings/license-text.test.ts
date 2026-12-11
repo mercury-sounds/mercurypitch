@@ -105,6 +105,25 @@ describe('flowText', () => {
     expect(drawn(clauses)).toBe(`5.1. ${ITEM}\n5.2. ${ITEM}\n`)
   })
 
+  it('joins a line that a section number starts in the middle of a sentence', () => {
+    // MPL-2.0 wraps "under Section" / "2.1 of this License": a bare number
+    // with a word in lower case after it goes on with the sentence.
+    const lines = (after: string): string =>
+      [
+        'The rights given to you by every author of the example work under Section',
+        `2.1 ${after}`,
+        '',
+      ].join('\n')
+    expect(
+      drawn(lines('of this notice end when you bring a claim against any of them.')),
+    ).toBe(
+      'The rights given to you by every author of the example work under Section 2.1 of this notice end when you bring a claim against any of them.\n',
+    )
+    // With a capital after it, a bare number starts an item, as before.
+    const item = lines('Example Grants. Each author gives you the rights below.')
+    expect(drawn(item)).toBe(item)
+  })
+
   it('keeps an indented block apart from the paragraphs around it', () => {
     const address =
       '    https://example.com/an/address/that/stays/on/a/line/of/its/own'

@@ -32,9 +32,14 @@ const BLANK = /^\s*$/
 /** Three or more of "=", "-", "*" and "_", alone on a line. */
 const RULE = /^[ \t]*(?:[=\-*_][ \t]*){3,}$/
 
-/** A list item's marker and the space after it: "-", "1.", "(a)", "iv)". */
+/**
+ * A list item's marker and the space after it: "-", "1.", "(a)", "iv)", or
+ * a bare "2.1" with a capital after it. A bare number before a word in lower
+ * case is a reference the sentence goes on with: MPL-2.0 wraps "under
+ * Section" / "2.1 of this License".
+ */
 const ITEM =
-  /^[ \t]*(?:[-*+\u2022]|\(?(?:\d+(?:\.\d+)*|[a-zA-Z]|[ivxlcdmIVXLCDM]{1,6})[.)]|\d+(?:\.\d+)+)[ \t]+(?=\S)/
+  /^[ \t]*(?:(?:[-*+\u2022]|\(?(?:\d+(?:\.\d+)*|[a-zA-Z]|[ivxlcdmIVXLCDM]{1,6})[.)])[ \t]+(?=\S)|\d+(?:\.\d+)+[ \t]+(?=[^\sa-z]))/
 
 /**
  * A line that starts a line of its own, though a long one may wrap onto the
