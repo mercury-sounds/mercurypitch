@@ -13,9 +13,9 @@
 // Mercury Sing on the phone, which has no denoise switch to mention.
 // The opening says how a song becomes one this view can find. On the web it
 // is fingerprinted from its vocal when it is separated, with indexing on. On
-// the phone the same happens under the phone's own setting name, and the
-// room's Find by singing adds each song with notes once it has listened; the
-// view is opened from the studio's gear, under View.
+// the phone the same happens unless the setting is turned off, and each song
+// with notes is added while Mercury Sing is open in the room; the view is
+// opened from the studio's gear, under View.
 //
 // `IS_NATIVE_BUILD` is a build constant, so each case imports the guide
 // afresh under a mocked `@/lib/native-build`.
@@ -113,9 +113,9 @@ describe('the Mercury Sing section', () => {
       expect(text).not.toMatch(/voice control/i)
       expect(text).not.toMatch(/listener/i)
       expect(text).toContain(
-        "Sing finds one of your songs from your voice. Open it from the studio's gear, under View. It knows each song you separate here while getting songs ready is on, and each song with notes once the room's Find by singing has listened.",
+        "Sing finds one of your songs when you sing or hum it. Open it from the studio's gear, under View. It knows each song you separate here, unless you turn that off in Settings. It also learns each song with notes while Mercury Sing is open in the room.",
       )
-      expect(text).not.toMatch(/vocal stem|Sing tab|indexing/i)
+      expect(text).not.toMatch(/vocal stem|Sing tab|indexing|find by singing/i)
       expect(text).toContain('Tap the microphone')
       expect(text).not.toContain('Press Listen')
       expect(text).not.toMatch(/mixer/i)

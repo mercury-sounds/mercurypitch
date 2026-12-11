@@ -263,17 +263,19 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
       content: (
         <div class={styles.guideSection}>
           {/* What this view can find: the fingerprints a separation makes
-              from the vocal, while the indexing setting is on, on both
-              builds. On the phone, the room's Find by singing also
-              fingerprints every song with notes once it listens
-              (mercury-sing-engine.ts), and the studio is reached from the
-              room, so the phone's words name the gear and both ways in. */}
+              from the vocal, while the indexing setting is on (the default),
+              on both builds. On the phone, the room's Mercury Sing sheet also
+              fingerprints each song with notes as it starts listening, and
+              keeps what it finished if it closes (mercury-sing-engine.ts), and
+              the studio is reached from the room, so the phone's words name
+              the gear and both ways in. */}
           {IS_NATIVE_BUILD ? (
             <p class={styles.guideText}>
-              <strong>Sing</strong> finds one of your songs from your voice.
-              Open it from the studio's gear, under View. It knows each song you
-              separate here while getting songs ready is on, and each song with
-              notes once the room's Find by singing has listened.
+              <strong>Sing</strong> finds one of your songs when you sing or hum
+              it. Open it from the studio's gear, under View. It knows each song
+              you separate here, unless you turn that off in Settings. It also
+              learns each song with notes while Mercury Sing is open in the
+              room.
             </p>
           ) : (
             <p class={styles.guideText}>
