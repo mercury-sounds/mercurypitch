@@ -333,6 +333,7 @@ describe('buildNotices', () => {
       'Attribution 4.0 International\n',
     )
     const song = {
+      slug: 'an-example-song',
       title: 'An Example Song',
       artist: 'An Example Artist',
       attribution: {
@@ -341,7 +342,10 @@ describe('buildNotices', () => {
         licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       },
     }
-    const notices = build({ songs: [song] })
+    const notices = build({
+      songs: [song],
+      songChanges: { 'an-example-song': 'Split into two tracks.' },
+    })
     const [credit] = notices.entries
     expect(credit).toMatchObject({
       group: 'songs',
@@ -352,6 +356,8 @@ describe('buildNotices', () => {
       // The screen's song line says the license as the manifest does.
       licenseName: 'CC BY 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      // What was changed, as CC BY 4.0 section 3(a)(1)(B) asks to be said.
+      changes: 'Split into two tracks.',
     })
     expect(notices.texts[credit.texts?.[0] ?? '']).toBe(
       'Attribution 4.0 International\n',

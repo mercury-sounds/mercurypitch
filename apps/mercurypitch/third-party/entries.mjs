@@ -16,6 +16,8 @@
 //   NATIVE_PACKAGES  npm packages whose native code ships even where their
 //                    JavaScript is not in the bundle (the Capacitor plugins).
 //   EXCLUDED         what a manifest names but the build leaves out, and why.
+//   SONG_LICENSES,   the example songs' licences, and what was changed in
+//   SONG_CHANGES     each song.
 //   APP_NOTICE       the app's own notice, which Licenses and credits
 //                    opens on, and the license text it opens.
 //
@@ -729,6 +731,24 @@ export const SONG_LICENSES = {
 }
 
 /**
+ * What was changed in each example song, by its slug in the Karaoke
+ * examples manifest. CC BY 4.0 section 3(a)(1)(B) asks that a change be
+ * indicated; the song's screen says it under the credit. Each was split
+ * into its two stems in the app and encoded as AAC; the Josephine stems
+ * were also mixed down to mono (they are 48 kHz mono, the others 44.1 kHz
+ * stereo). assert-bundle fails a CC BY song without a note.
+ *
+ * @type {Record<string, string>}
+ */
+export const SONG_CHANGES = {
+  'karaoke-night': 'Split into a vocal and a backing track and encoded as AAC.',
+  josephine:
+    'Split into a vocal and a backing track, mixed down to mono and encoded as AAC.',
+  'nothing-in-the-dark':
+    'Split into a vocal and a backing track and encoded as AAC.',
+}
+
+/**
  * What a manifest names but the build leaves out.
  *
  * @type {{ id: string, match: { spm?: string[], maven?: string[] }, reason: string }[]}
@@ -757,7 +777,7 @@ export const EXCLUDED = [
  * version 3 or later, which is what the screen's GNU short notice says.
  */
 export const APP_NOTICE = {
-  name: 'MercuryPitch',
+  name: 'Mercury Pitch',
   holder: 'Irchiinnuss',
   years: '2026',
   license: 'AGPL-3.0-or-later',

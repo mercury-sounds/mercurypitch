@@ -1,12 +1,13 @@
 // ============================================================
-// Licenses and credits: the app's own notice, over what it ships
+// Licenses and credits: the app's own notice, and what it changed
 // ============================================================
 //
 // The list opens on the app itself: its name, whose it is, the GNU short
 // notice for the AGPL in the license's own words, and where its source is,
 // as words with no link in them. The row under the notice opens the whole
-// license, which the build stores with the other texts. The shell's stack
-// and screens are real; the read is a stand-in at fetch, the platform at
+// license, which the build stores with the other texts. A song the app
+// changed says what was changed, under its credit. The shell's stack and
+// screens are real; the read is a stand-in at fetch, the platform at
 // Capacitor and the build's commit at its constant.
 
 import type * as CapacitorCore from '@capacitor/core'
@@ -73,7 +74,7 @@ function shortNotice(): string[] {
 const NOTICES = {
   version: 1,
   app: {
-    name: 'MercuryPitch',
+    name: 'Mercury Pitch',
     holder: 'Irchiinnuss',
     years: '2026',
     license: 'AGPL-3.0-or-later',
@@ -87,6 +88,19 @@ const NOTICES = {
       name: 'example-lib',
       version: '1.2.3',
       license: 'MIT',
+      texts: ['t-mit'],
+    },
+    {
+      id: 'song:2',
+      group: 'songs',
+      name: 'An Example Song',
+      by: 'An Example Artist',
+      license: 'CC-BY-4.0',
+      licenseName: 'CC BY 4.0',
+      url: 'https://example.com/song',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      changes:
+        'Split into a vocal and a backing track, mixed down to mono and encoded as AAC.',
       texts: ['t-mit'],
     },
   ],
@@ -158,7 +172,7 @@ describe("Licenses and credits: the app's own notice", () => {
     // Assert
     const screen = q('[data-testid="licenses-screen"]')
     expect(screen?.firstElementChild).toBe(notice())
-    expect(notice()?.querySelector('h2')?.textContent).toBe('MercuryPitch')
+    expect(notice()?.querySelector('h2')?.textContent).toBe('Mercury Pitch')
     expect(notice()?.textContent).toContain('Copyright © 2026 Irchiinnuss')
   })
 
@@ -246,5 +260,26 @@ describe("Licenses and credits: the app's own notice", () => {
     // Assert
     expect(notice()).toBeNull()
     expect(q('[data-settings-row="npm:example-lib@1.2.3"]')).not.toBeNull()
+  })
+})
+
+describe('Licenses and credits: what was changed in a song', () => {
+  it('says what was changed under the credit, in words with no link', async () => {
+    // Arrange
+    await openList()
+
+    // Act
+    q('[data-settings-row="song:2"]')?.click()
+    await settle()
+
+    // Assert
+    const credit = q('[data-testid="license-song-line"]')
+    const changes = q('[data-testid="license-song-changes"]')
+    expect(credit?.textContent).toBe('An Example Song by An Example Artist, CC BY 4.0.')
+    expect(changes?.textContent).toBe(
+      'Split into a vocal and a backing track, mixed down to mono and encoded as AAC.',
+    )
+    expect(credit?.nextElementSibling).toBe(changes)
+    expect(changes?.querySelectorAll('a')).toHaveLength(0)
   })
 })

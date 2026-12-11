@@ -3,16 +3,16 @@
 // ============================================================
 //
 // W10 P3. Pushed over the list, under the entry's own name (ShellScreens
-// titles it from licenses-list.ts). A song first says whose it is and under
-// which license, in words; an entry with pages to offer (a song's page and
-// its license's, an MPL-2.0 library's source, as that license asks) has
-// them as rows under that, in About's own link rows. No link sits inside a
-// sentence: two padded targets on adjacent lines take each other's taps.
-// Then each of the entry's texts, its wrapped lines joined for a phone
-// (license-text.ts) and its words as stored. A text is built
-// only here, for the entry opened, and a long one a stretch a frame: the
-// largest (ORT's notices) is about 325 KB. The list stays read while this
-// is up, so Back to it reads nothing again.
+// titles it from licenses-list.ts). A song first says whose it is, under
+// which license and what was changed in it, in words; an entry with pages to
+// offer (a song's page and its license's, an MPL-2.0 library's source, as
+// that license asks) has them as rows under that, in About's own link rows.
+// No link sits inside a sentence: two padded targets on adjacent lines take
+// each other's taps. Then each of the entry's texts, its wrapped lines
+// joined for a phone (license-text.ts) and its words as stored. A text is
+// built only here, for the entry opened, and a long one a stretch a frame:
+// the largest (ORT's notices) is about 325 KB. The list stays read while
+// this is up, so Back to it reads nothing again.
 
 import type { JSX } from 'solid-js'
 import { createMemo, createSignal, For, Index, onCleanup, Show, untrack, } from 'solid-js'
@@ -72,14 +72,32 @@ function LicenseText(props: { text: string }): JSX.Element {
   )
 }
 
-/** "{title} by {artist}, CC BY 4.0.": words only, its pages are rows. */
+/**
+ * "{title} by {artist}, CC BY 4.0.", then what was changed in it, as CC BY
+ * asks: words only, its pages are rows.
+ */
 function SongCredit(props: { entry: NoticeEntry }): JSX.Element {
   return (
-    <p class="mp-set__caption mp-license__line" data-testid="license-song-line">
-      {props.entry.name}
-      {props.entry.by === undefined ? '' : ` by ${props.entry.by}`}
-      {`, ${props.entry.licenseName ?? props.entry.license}.`}
-    </p>
+    <>
+      <p
+        class="mp-set__caption mp-license__line"
+        data-testid="license-song-line"
+      >
+        {props.entry.name}
+        {props.entry.by === undefined ? '' : ` by ${props.entry.by}`}
+        {`, ${props.entry.licenseName ?? props.entry.license}.`}
+      </p>
+      <Show when={props.entry.changes}>
+        {(changes) => (
+          <p
+            class="mp-set__caption mp-license__line"
+            data-testid="license-song-changes"
+          >
+            {changes()}
+          </p>
+        )}
+      </Show>
+    </>
   )
 }
 
