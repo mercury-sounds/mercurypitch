@@ -7350,3 +7350,27 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Agent (builder) (general-purpose, (model), xhigh, background): briefs/l7-final-run.md Part A only
   (hosts' final passes at 60 fps on the final clock + checks), then hand back; Part B on the lead's word.
   If it stops part-way: resume from l7film/lab/final-run/NOTES.md (its state table); never two queues.
+
+## 11 Dec 15:17 UTC: final run Part A accepted (183); two scene fixes, then Part B (same agent)
+- Part A handed back (agent (builder)).
+  - Checked by the lead: check 0 errors, the runtime warnings 0 (mercGate gone), clock-lint silent,
+    merc-tags 56 tags with 0 problems, 28 of 28 jobs at 60 fps, joins 24 of 24, the non-final output
+    byte for byte.
+  - Contrast 0 findings and probes 0 failing rows in every scene (S8's "not least" re-keyed; the kit
+    gauge's 8.70 row 84.00 px). Seek order 0 px.
+  - Clearance 0 failures in 13 scenes. S8 has 2: "middle" and "the ends" cross the mix-up panel's
+    outline at scene 54.95.
+- Call 183:
+  - (1) S8: the column's words leave at min(OUT2, SHRINK - 0.3), which is OUT1 on this clock ("Right."
+    ends 54.55, "good" starts 54.85).
+  - (2) S4: the bead gives one counted pulse peaking on "what" (WHAT - 0.15), because the masked run
+    measures 0.6 s (call 177's rule).
+  - (3) Item 3's one-frame drop trace on S3's first frame stands.
+  - (4) A one-line erratum for the two stale wordings (no re-run).
+  - (5) The holds with the hosts masked stand; the critic measures them.
+- The same agent goes on, resumed with SendMessage: back up S4 and S8, make the two edits, re-check S4
+  and S8, then Part B (pieces at 60 fps, film-draft-01.mp4 and its music-only), then hand back.
+- Disk 3.4 GB free. Part B should take about 0.6-0.8 GB (Lesson 6: final 190 MB, music-only 190 MB,
+  pieces about 190 MB).
+- Next: Part B's hand-back. Fill FILL_LENGTH in briefs/l7-critic-F-01.md and start a fresh
+  motion-critic for F-01. At most 2 critic rounds.

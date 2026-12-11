@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s10-sing
+s10-sing: 2152 frames over 35.78 of 35.78 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 3 inside their own outline, least 17.2 px; lab/s10-sing/CLEARANCE.md

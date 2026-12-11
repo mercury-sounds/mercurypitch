@@ -1949,3 +1949,56 @@ critic 02 is the stage's last (the owner's rule).
        the voices. Find them again on the final clock by their moves (the range beads' rims in S7,
        the climb's zoom landing in S8) before choosing piece boundaries. And Part 3 changed S13 and
        S14 only; Part A starts from this state.
+
+## Calls on the final run's Part A (`lab/final-run/NOTES.md`, `tools/CHANGES.md` of 11 December), 11 December
+
+183. **Part A is accepted. Two scene fixes come before Part B.** Checked by the lead from the run's
+     own files:
+     - `check`: 0 errors, and the runtime section has 0 warnings, so `L.mercGate s12-recap` is gone.
+     - clock-lint is silent, and merc-tags reports 56 tags with 0 problems.
+     - All 28 jobs ran at 60 fps; 24 of 24 joins pass, and the non-final output is byte for byte
+       (`nonfinal-check/result.txt`).
+     - Contrast has 0 findings in every scene, and the probes have 0 failing rows. S8's "not least"
+       row is re-keyed to the climb + 2.02 to + 2.75 s, and the kit gauge's 8.70 row is 84.00 px.
+     - Seek order is 0 px in all 8 cases. Clearance has 0 failures in 13 scenes; S8 has 2.
+
+     Three departures stand:
+     - `SPLIT_QUIET_FINAL` at 0.35 s, and `check_pauses` allowing the one silent `sing` into `card`.
+     - The view root for verify, extents, PASSES.md and the sheet, as in Lesson 6. The 210 stale dumps
+       of 3 December stay as they are.
+     - verify's one problem (m-blue-s09 frame 12686) is coding noise at the test's limit, and the
+       S6 parts boundary's scattered edge pixels cannot be seen.
+     1. **S8: the column's two words leave before the mix-up card's panel.** On the final clock
+        "Right." ends at scene 54.55 and "good" starts at 54.85, so OUT2 and SHRINK are the same moment.
+        The words fade while the panel fades in, and both cross its left outline at full ink (54.90 to
+        55.0).
+        - Key the exit of the column's `words` (line 288) to `Math.min(OUT2, SHRINK - 0.3)` over the
+          same 0.3 s, linear. That is OUT1 on this clock: the words leave with the gauge at the end of
+          "Right." and are gone when the panel starts at 54.85.
+        - The faint lines (`field`) stay on OUT2.
+     2. **S4: a motion keyed to "what".** This is call 177's rule: the masked run in "note, what are
+        your" measures 0.6 s (scene 4.90 to 5.50).
+        - The note's bead gives one counted pulse (`L.PULSE.bead`, the kit's envelope) whose peak
+          lands on "what": add `WHAT - 0.15` to the bead's pulse times (line 121, `[SWELL, PULSE]`).
+          The question's "what" lights at the same moment, so the note and the word answer together.
+        - The run should fall to about 0.3 s. If it is still 0.4 s or more, report it and add nothing
+          else.
+     3. **Item 3's one frame stands.** The landing drops leave a trace on S3's first frame (52.317) and
+        are gone by 52.333. That is the floor carrying across the cut, as a trace for one frame. Ending
+        them sooner would move the leap 0.25 s, which moves a board time. Record it among DELIVERY.md's
+        measured notes.
+     4. **Two stale generated wordings:** the sheet's footer says "scratch clock", and PASSES.md says
+        "a little after" for a leap 0.005 s before its board time. Add a one-line erratum in
+        `tools/CHANGES.md`, and later in DELIVERY.md. No re-run.
+     5. **The holds with the hosts masked stand as measured.** Every scene except S2 is over 1 s per
+        30 s, where the hosts carry the shot. The F-01 critic measures for itself; nothing changes now.
+
+     **Next: Part B, by the same agent, after the two fixes.**
+     1. Copy `compositions/s04-recall.html` and `compositions/s08-middle.html` to
+        `lab/final-run/before-183/`.
+     2. Make the two edits, each with a comment naming LEAD-ANSWERS 183.
+     3. For S4 and S8 only, run `check` (0 errors), clock-lint, clearance, contrast, the probes, the
+        60 fps clip, measure.py and mholds (masked). S8 must show 0 clearance failures; report S4's
+        run.
+     4. Then do the brief's Part B unchanged, with piece boundaries placed by its seek rules on the
+        final clock, and hand back after Part B.

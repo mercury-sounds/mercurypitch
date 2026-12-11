@@ -1,0 +1,9 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s08-middle-60.mp4 196.015 cues.json corners
+clip lab/final-run/clips/s08-middle-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 8.4 s of 66.8 s (3.77 s per 30 s)
+    4.60-  5.00 (film  200.61- 201.01)  0.4 s SPEECH o10: Doesn't
+   13.60- 14.10 (film  209.61- 210.11)  0.5 s SPEECH b19: note at
+   18.40- 18.80 (film  214.41- 214.81)  0.4 s SPEECH b19: least push
+   36.00- 36.40 (film  232.01- 232.41)  0.4 s SPEECH b20: pitch.
+   39.10- 39.70 (film  235.11- 235.71)  0.6 s SPEECH b20: and greater
+   61.30- 61.70 (film  257.31- 257.71)  0.4 s SPEECH b22: "Twinkle"
+  runs of 0.4 s or more inside a line: 2.7 s

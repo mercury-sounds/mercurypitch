@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s13-next
+s13-next: 752 frames over 12.48 of 12.48 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 0 inside their own outline, least - px; lab/s13-next/CLEARANCE.md

@@ -1,0 +1,9 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s03-promise-60.mp4 52.31 cues.json corners
+clip lab/final-run/clips/s03-promise-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 3.7 s of 10.2 s (10.88 s per 30 s)
+    0.50-  1.40 (film   52.81-  53.71)  0.9 s SPEECH b5: end, you'll warm
+    1.60-  2.30 (film   53.91-  54.61)  0.7 s SPEECH b5: warm up with a
+    6.20-  6.70 (film   58.51-  59.01)  0.5 s SPEECH b5: and know what
+    7.90-  8.30 (film   60.21-  60.61)  0.4 s SPEECH b5: can
+    8.40-  8.80 (film   60.71-  61.11)  0.4 s SPEECH b5: and
+    9.50-  9.90 (film   61.81-  62.21)  0.4 s SPEECH b5: tell you.
+  runs of 0.4 s or more inside a line: 3.3 s

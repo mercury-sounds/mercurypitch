@@ -1,0 +1,5 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s14-end-60.mp4 554.695 cues.json right
+clip lab/final-run/clips/s14-end-60.mp4: 60 fps, a sample every 0.100 s, mask right: masked holds 1.2 s of 6.1 s (5.90 s per 30 s)
+    4.90-  5.30 (film  559.60- 560.00)  0.4 s pause : 
+    5.50-  6.10 (film  560.20- 560.80)  0.6 s pause : 
+  runs of 0.4 s or more inside a line: 0.0 s

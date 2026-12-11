@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s07-range
+s07-range: 1499 frames over 24.89 of 24.89 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 6 inside their own outline, least 12.8 px; lab/s07-range/CLEARANCE.md

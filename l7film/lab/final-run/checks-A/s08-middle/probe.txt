@@ -1,0 +1,76 @@
+[heavy] slot 1: node lab/s08-middle/probe.mjs s08-middle 0,4.18,12.54,20.89,26.3,29.25,33.72,37.61,45.96,54.32,62.68,66.8333
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)
+0.000 cam scale: 1.00
+0.000 type host: 1
+4.180 cam scale: 1.00
+4.180 type host: 1.08
+12.540 cam scale: 1.00
+12.540 type host: 1.08
+20.890 cam scale: 1.00
+20.890 type host: 1.08
+20.890 fill end x: 958.00
+20.890 ok tick x: 958.00 (want 958)
+26.300 cam scale: 1.00
+26.300 type host: 1.08
+26.300 fill end x: 958.00
+26.300 ok tick x: 958.00 (want 958)
+26.300 ok top dot (0) cx: 958.00 (want 958)
+26.300 ok hair x: 958.00 (want 958)
+26.300 hair top y: 230.00
+26.300 climb slowest corner px/s (all frames): 0.00
+26.300   at: 33.30
+26.300   slowest corner, past the 0.3 s ramps: 10.41
+26.300   seconds under 8 px/s: 0.42
+26.300   fastest corner: 15.07
+26.300 climb frames 420, notes seen: 25.00
+26.300 ok   largest x apart (fill end, tick, dot, hair): 0.00 (want 0)
+26.300 ok   hair top off the top line: 0.00 (want 0)
+26.300 ok   frames 28.320-29.050 (n 8 to n 9) not least: 0.00 (want 0)
+29.250 cam scale: 1.03
+29.250 type host: 1.08
+29.250 fill end x: 806.41
+29.250 ok tick x: 806.41 (want 806.41)
+29.250 ok top dot (9) cx: 806.41 (want 806.41)
+29.250 ok hair x: 806.41 (want 806.41)
+29.250 hair top y: 230.00
+33.720 cam scale: 1.08
+33.720 type host: 1.08
+33.720 fill end x: 1420.00
+33.720 ok tick x: 1420.00 (want 1420)
+33.720 ok top dot (24) cx: 1420.00 (want 1420)
+33.720 ok F column x0: 389.60 (want 390)
+33.720 ok F column x1: 692.00 (want 692)
+33.720 ok F column top: 208.88 (want 209)
+33.720 ok F column foot: 779.12 (want 779)
+33.720 ok F bar x0: 713.60 (want 714)
+33.720 ok F bar x1 (fill full): 1469.60 (want 1470)
+33.720 ok F bar top: 90.08 (want 90)
+33.720 ok F bar foot: 116.00 (want 116)
+33.720 ok F nearest dot x: 804.32 (want 804)
+33.720 ok F nearest dot y: 589.04 (want 589)
+33.720 ok F top dot x: 1469.60 (want 1470)
+33.720 ok F top dot y: 208.88 (want 209)
+33.720 F "the ends" right edge gap to column: 17.28
+33.720 F "the ends" left: 174.17
+37.610 cam scale: 1.00
+37.610 type host: 1.08
+37.610 fill end x: 1420.00
+37.610 ok tick x: 1420.00 (want 1420)
+37.610 ok top dot (24) cx: 1420.00 (want 1420)
+45.960 cam scale: 1.00
+45.960 type host: 1.08
+45.960 fill end x: 1420.00
+45.960 ok tick x: 1420.00 (want 1420)
+45.960 ok top dot (24) cx: 1420.00 (want 1420)
+54.320 cam scale: 1.00
+54.320 type host: 1.08
+54.320 fill end x: 804.00
+54.320 ok tick x: 804.00 (want 804)
+62.680 cam scale: 1.00
+62.680 type host: 1.08
+62.680 fill end x: 804.00
+62.680 ok tick x: 804.00 (want 804)
+66.833 cam scale: 1.00
+66.833 type host: 1.08
+66.833 fill end x: 804.00
+66.833 ok tick x: 804.00 (want 804)

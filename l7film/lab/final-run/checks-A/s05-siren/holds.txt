@@ -1,0 +1,6 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s05-siren-60.mp4 76.24 cues.json corners
+clip lab/final-run/clips/s05-siren-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 5.0 s of 33.8 s (4.44 s per 30 s)
+   15.10- 16.30 (film   91.34-  92.54)  1.2 s SPEECH o4: hill, with
+   20.90- 21.40 (film   97.14-  97.64)  0.5 s SPEECH o4: on
+   32.10- 32.60 (film  108.34- 108.84)  0.5 s SPEECH b11: high
+  runs of 0.4 s or more inside a line: 2.2 s

@@ -10,33 +10,33 @@ other (under 1: each frame is where it should be).
 
 | File (`assets/merc/`) | Scene | Pass frames | Frames | Decoded | Alpha, corners | Body px, least | Same in a row | Dumps | MB | ms a frame | Verdict |
 | --------------------- | ----- | ----------- | ------ | ------- | -------------- | -------------- | ------------- | ----- | -- | ---------- | ------- |
-| m01-blue-merc.webm | s01-cold-open | 0 to 1379 | 1380 | 1380 | alpha_mode 1, 0 | 9321 | 1 | 0 | 3.21 | 195 | whole |
-| m01-orange-merc.webm | s01-cold-open | 0 to 1379 | 1380 | 1380 | alpha_mode 1, 0 | 9428 | 2 | 0 | 1.96 | 216 | whole |
-| m-blue-s02-merc.webm | s02-title | 0 to 27 | 28 | 28 | alpha_mode 1, 0 | 9022 | 1 | 6, 1.76, 0.19 | 0.13 | 310 | whole |
-| m-blue-s03-merc.webm | s03-promise | 25 to 316 | 292 | 292 | alpha_mode 1, 0 | 9369 | 1 | 6, 1.74, 0.48 | 0.75 | 215 | whole |
-| m-blue-s04-merc.webm | s04-recall | 314 to 719 | 406 | 406 | alpha_mode 1, 0 | 9350 | 1 | 6, 1.61, 0.47 | 0.87 | 236 | whole |
-| m-blue-s05-merc.webm | s05-siren | 717 to 1699 | 983 | 983 | alpha_mode 1, 0 | 9313 | 1 | 6, 1.60, 0.55 | 2.04 | 192 | whole |
-| m-blue-s06-merc.webm | s06-sounds | 1697 to 3539 | 1843 | 1843 | alpha_mode 1, 0 | 9350 | 1 | 6, 1.61, 0.46 | 3.89 | 200 | whole |
-| m-blue-s07-merc.webm | s07-range | 3537 to 4284 | 748 | 748 | alpha_mode 1, 0 | 9339 | 1 | 6, 1.62, 0.48 | 1.67 | 234 | whole |
-| m-blue-s08-merc.webm | s08-middle | 4282 to 6272 | 1991 | 1991 | alpha_mode 1, 0 | 9338 | 1 | 6, 1.62, 0.65 | 4.13 | 217 | whole |
-| m-blue-s09-merc.webm | s09-types | 6270 to 7764 | 1495 | 1495 | alpha_mode 1, 0 | 9344 | 1 | 6, 1.61, 0.70 | 3.29 | 227 | whole |
-| m-blue-s10-merc.webm | s10-sing | 7762 to 8750 | 989 | 989 | alpha_mode 1, 0 | 9322 | 1 | 6, 1.69, 0.66 | 2.31 | 221 | whole |
-| m-blue-s11-merc.webm | s11-your-turn | 8748 to 12064 | 3317 | 3317 | alpha_mode 1, 0 | 9327 | 1 | 6, 1.62, 0.69 | 7.14 | 185 | whole |
-| m-blue-s12-merc.webm | s12-recap | 12062 to 14440 | 2379 | 2379 | alpha_mode 1, 0 | 8977 | 1 | 6, 1.56, 0.72 | 5.61 | 173 | whole |
-| m-blue-s13-merc.webm | s13-next | 14438 to 14821 | 384 | 384 | alpha_mode 1, 0 | 9361 | 1 | 6, 1.59, 0.62 | 0.72 | 224 | whole |
-| m-blue-s14-merc.webm | s14-end | 14819 to 15007 | 189 | 189 | alpha_mode 1, 0 | 16575 | 1 | 6, 1.37, 0.46 | 0.33 | 371 | whole |
-| m-orange-s02-merc.webm | s02-title | 0 to 27 | 28 | 28 | alpha_mode 1, 0 | 9141 | 1 | 6, 1.73, 0.26 | 0.12 | 338 | whole |
-| m-orange-s03-merc.webm | s03-promise | 25 to 316 | 292 | 292 | alpha_mode 1, 0 | 9519 | 2 | 6, 1.70, 0.27 | 0.39 | 179 | whole |
-| m-orange-s04-merc.webm | s04-recall | 314 to 719 | 406 | 406 | alpha_mode 1, 0 | 9522 | 2 | 6, 1.73, 0.27 | 0.55 | 178 | whole |
-| m-orange-s05-merc.webm | s05-siren | 717 to 1699 | 983 | 983 | alpha_mode 1, 0 | 9491 | 2 | 6, 1.73, 0.49 | 1.49 | 179 | whole |
-| m-orange-s06-merc.webm | s06-sounds | 1697 to 3539 | 1843 | 1843 | alpha_mode 1, 0 | 9452 | 1 | 6, 1.61, 0.51 | 2.67 | 191 | whole |
-| m-orange-s07-merc.webm | s07-range | 3537 to 4284 | 748 | 748 | alpha_mode 1, 0 | 9495 | 1 | 6, 1.62, 0.66 | 1.00 | 174 | whole |
-| m-orange-s08-merc.webm | s08-middle | 4282 to 6272 | 1991 | 1991 | alpha_mode 1, 0 | 9475 | 1 | 6, 1.62, 0.64 | 2.72 | 200 | whole |
-| m-orange-s09-merc.webm | s09-types | 6270 to 7764 | 1495 | 1495 | alpha_mode 1, 0 | 9485 | 2 | 6, 1.62, 0.63 | 2.09 | 180 | whole |
-| m-orange-s10-merc.webm | s10-sing | 7762 to 8750 | 989 | 989 | alpha_mode 1, 0 | 9493 | 1 | 6, 1.65, 0.54 | 1.29 | 176 | whole |
-| m-orange-s11-merc.webm | s11-your-turn | 8748 to 12064 | 3317 | 3317 | alpha_mode 1, 0 | 9497 | 2 | 6, 1.61, 0.53 | 4.60 | 183 | whole |
-| m-orange-s12-merc.webm | s12-recap | 12062 to 14440 | 2379 | 2379 | alpha_mode 1, 0 | 9517 | 2 | 6, 1.62, 0.58 | 3.04 | 195 | whole |
-| m-orange-s13-merc.webm | s13-next | 14438 to 14821 | 384 | 384 | alpha_mode 1, 0 | 9460 | 1 | 6, 1.69, 0.59 | 0.71 | 179 | whole |
-| m-orange-s14-merc.webm | s14-end | 14819 to 15007 | 189 | 189 | alpha_mode 1, 0 | 16148 | 1 | 6, 1.42, 0.54 | 0.47 | 305 | whole |
+| m01-blue-merc.webm | s01-cold-open | 0 to 2891 | 2892 | 2892 | alpha_mode 1, 0 | 9343 | 1 | 0 | 5.14 | 208 | whole |
+| m01-orange-merc.webm | s01-cold-open | 0 to 2891 | 2892 | 2892 | alpha_mode 1, 0 | 9434 | 2 | 0 | 3.23 | 213 | whole |
+| m-blue-s02-merc.webm | s02-title | 0 to 53 | 54 | 54 | alpha_mode 1, 0 | 9020 | 1 | 6, 1.77, 0.36 | 0.22 | 324 | whole |
+| m-blue-s03-merc.webm | s03-promise | 51 to 667 | 617 | 617 | alpha_mode 1, 0 | 9368 | 1 | 6, 1.72, 0.47 | 1.25 | 201 | whole |
+| m-blue-s04-merc.webm | s04-recall | 665 to 1489 | 825 | 825 | alpha_mode 1, 0 | 9373 | 1 | 6, 1.59, 0.51 | 1.36 | 204 | whole |
+| m-blue-s05-merc.webm | s05-siren | 1487 to 3520 | 2034 | 2034 | alpha_mode 1, 0 | 9349 | 3 | 6, 1.59, 0.62 | 3.25 | 198 | whole |
+| m-blue-s06-merc.webm | s06-sounds | 3518 to 7182 | 3665 | 3665 | alpha_mode 1, 0 | 9340 | 1 | 6, 1.62, 0.52 | 6.00 | 230 | whole |
+| m-blue-s07-merc.webm | s07-range | 7180 to 8675 | 1496 | 1496 | alpha_mode 1, 0 | 9349 | 1 | 6, 1.64, 0.52 | 2.65 | 193 | whole |
+| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 4015 | 4015 | alpha_mode 1, 0 | 9348 | 2 | 6, 1.62, 0.97 | 6.69 | 211 | whole |
+| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 3125 | 3125 | alpha_mode 1, 0 | 9363 | 1 | 6, 1.61, 1.12 | 5.35 | 231 | decoded frame 12686 looks like rendered frame 12685 |
+| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9344 | 1 | 6, 1.70, 0.54 | 4.12 | 227 | whole |
+| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9351 | 2 | 6, 1.60, 0.70 | 11.37 | 255 | whole |
+| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 8949 | 1 | 6, 1.57, 0.79 | 9.16 | 215 | whole |
+| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16526 | 2 | 6, 1.37, 0.61 | 1.62 | 394 | whole |
+| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16569 | 1 | 6, 1.35, 0.56 | 0.46 | 378 | whole |
+| m-orange-s02-merc.webm | s02-title | 0 to 53 | 54 | 54 | alpha_mode 1, 0 | 9136 | 1 | 6, 1.73, 0.37 | 0.21 | 283 | whole |
+| m-orange-s03-merc.webm | s03-promise | 51 to 667 | 617 | 617 | alpha_mode 1, 0 | 9517 | 2 | 6, 1.67, 0.56 | 0.61 | 201 | whole |
+| m-orange-s04-merc.webm | s04-recall | 665 to 1489 | 825 | 825 | alpha_mode 1, 0 | 9522 | 2 | 6, 1.76, 0.62 | 0.82 | 207 | whole |
+| m-orange-s05-merc.webm | s05-siren | 1487 to 3520 | 2034 | 2034 | alpha_mode 1, 0 | 9494 | 2 | 6, 1.72, 0.48 | 2.37 | 208 | whole |
+| m-orange-s06-merc.webm | s06-sounds | 3518 to 7182 | 3665 | 3665 | alpha_mode 1, 0 | 9475 | 2 | 6, 1.63, 0.47 | 4.02 | 199 | whole |
+| m-orange-s07-merc.webm | s07-range | 7180 to 8675 | 1496 | 1496 | alpha_mode 1, 0 | 9490 | 2 | 6, 1.65, 0.56 | 1.50 | 203 | whole |
+| m-orange-s08-merc.webm | s08-middle | 8673 to 12687 | 4015 | 4015 | alpha_mode 1, 0 | 9490 | 2 | 6, 1.62, 0.57 | 4.16 | 214 | whole |
+| m-orange-s09-merc.webm | s09-types | 12685 to 15809 | 3125 | 3125 | alpha_mode 1, 0 | 9484 | 3 | 6, 1.61, 0.85 | 3.33 | 228 | whole |
+| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9429 | 3 | 6, 1.66, 0.91 | 2.11 | 213 | whole |
+| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9483 | 2 | 6, 1.62, 0.79 | 6.95 | 224 | whole |
+| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 9517 | 3 | 6, 1.61, 0.65 | 4.64 | 229 | whole |
+| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16747 | 3 | 6, 1.45, 0.60 | 1.62 | 409 | whole |
+| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16122 | 1 | 6, 1.41, 0.58 | 0.72 | 391 | whole |
 
-28 files, 32848 frames: every one rendered, whole and decodable.
+28 files, 66994 frames: 1 problem.

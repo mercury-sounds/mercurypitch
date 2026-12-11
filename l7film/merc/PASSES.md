@@ -13,16 +13,16 @@ listening rule, the hops). Every file below was checked whole (`tools/merc-verif
 Three performances (STORYBOARD § The hosts' performances): the pair in the cold open, then one
 score a host from the leap to past the film's end. Every pass is a straight-alpha VP9 WebM at the
 pass's fps, its drawn square three quarters of its `size` (`medium`): 225 px for 300, 300 px for 400.
-Pass frame i is film frame round(filmStart x fps) + i exactly. These are 30 fps passes on the
-scratch clock (`cues.json`, 549.435 s, the board's own clock); the final 60 fps passes, with
-Lesson 5's final profile (its DECISIONS 244 and 245), come after the final voices re-time the film.
+Pass frame i is film frame round(filmStart x fps) + i exactly. These are the final passes, at
+60 fps (`tools/merc-shots.py --final`); what each host does in every pause, and what was
+moved at the cuts, is in `merc/final-report.md`.
 
 | Pass | Host | Film span | Frames | Rendered at | Mirror in the scene | Files |
 | ---- | ---- | --------- | ------ | ----------- | ------------------- | ----- |
-| m01-blue | Merc | 0.000 to 46.000 (0:00.00 to 0:46.00) | 1380 at 30 fps | 300 | no | `assets/merc/m01-blue-merc.webm` |
-| m01-orange | Tavi | 0.000 to 46.000 (0:00.00 to 0:46.00) | 1380 at 30 fps | 300 | yes, scaleX(-1) | `assets/merc/m01-orange-merc.webm` |
-| m-blue | Merc | 49.267 to 549.533 (0:49.27 to 9:09.53) | 15008 at 30 fps | 300 and 400 | no | 13 chunks, below |
-| m-orange | Tavi | 49.267 to 549.533 (0:49.27 to 9:09.53) | 15008 at 30 fps | 300 and 400 | yes, scaleX(-1) | 13 chunks, below |
+| m01-blue | Merc | 0.000 to 48.200 (0:00.00 to 0:48.20) | 2892 at 60 fps | 300 | no | `assets/merc/m01-blue-merc.webm` |
+| m01-orange | Tavi | 0.000 to 48.200 (0:00.00 to 0:48.20) | 2892 at 60 fps | 300 | yes, scaleX(-1) | `assets/merc/m01-orange-merc.webm` |
+| m-blue | Merc | 51.450 to 561.000 (0:51.45 to 9:21.00) | 30573 at 60 fps | 300 and 400 | no | 13 chunks, below |
+| m-orange | Tavi | 51.450 to 561.000 (0:51.45 to 9:21.00) | 30573 at 60 fps | 300 and 400 | yes, scaleX(-1) | 13 chunks, below |
 
 ## Chunks and renders
 
@@ -35,45 +35,45 @@ render at a time through the heavy helper, on a machine other heavy jobs share.
 
 | File (`assets/merc/`) | Scene | Pass frames | Film time | Size (drawn) | Cues | Frames | Time a frame | Render |
 | --------------------- | ----- | ----------- | --------- | ------------ | ---- | ------ | ------------ | ------ |
-| m01-blue-merc.webm | s01-cold-open | 0 to 1379 | 0.000 to 46.000 | 300 (225) | open to hook | 1380 | 195 ms | 4.5 min |
-| m01-orange-merc.webm | s01-cold-open | 0 to 1379 | 0.000 to 46.000 | 300 (225) | open to hook | 1380 | 216 ms | 5.0 min |
-| m-blue-s02-merc.webm | s02-title | 0 to 27 | 49.267 to 50.200 | 300 (225) | title to b5 | 28 | 310 ms | 0.1 min |
-| m-blue-s03-merc.webm | s03-promise | 25 to 316 | 50.100 to 59.833 | 300 (225) | b5 to b5 | 292 | 215 ms | 1.1 min |
-| m-blue-s04-merc.webm | s04-recall | 314 to 719 | 59.733 to 73.267 | 300 (225) | act1 to o3 | 406 | 236 ms | 1.6 min |
-| m-blue-s05-merc.webm | s05-siren | 717 to 1699 | 73.167 to 105.933 | 300 (225) | o3 to b11 | 983 | 192 ms | 3.1 min |
-| m-blue-s06-merc.webm | s06-sounds | 1697 to 3539 | 105.833 to 167.267 | 300 (225) | act2 to b15 | 1843 | 200 ms | 6.2 min |
-| m-blue-s07-merc.webm | s07-range | 3537 to 4284 | 167.167 to 192.100 | 300 (225) | act3 to b17 | 748 | 234 ms | 2.9 min |
-| m-blue-s08-merc.webm | s08-middle | 4282 to 6272 | 192.000 to 258.367 | 300 (225) | act4 to b22 | 1991 | 217 ms | 7.2 min |
-| m-blue-s09-merc.webm | s09-types | 6270 to 7764 | 258.267 to 308.100 | 300 (225) | act5 to b28 | 1495 | 227 ms | 5.7 min |
-| m-blue-s10-merc.webm | s10-sing | 7762 to 8750 | 308.000 to 340.967 | 300 (225) | sing to b34 | 989 | 221 ms | 3.7 min |
-| m-blue-s11-merc.webm | s11-your-turn | 8748 to 12064 | 340.867 to 451.433 | 300 (225) | b34 to b40b | 3317 | 185 ms | 10.2 min |
-| m-blue-s12-merc.webm | s12-recap | 12062 to 14440 | 451.333 to 530.633 | 300 (225) | recap to card | 2379 | 173 ms | 6.9 min |
-| m-blue-s13-merc.webm | s13-next | 14438 to 14821 | 530.533 to 543.333 | 300 (225) | next to end | 384 | 224 ms | 1.5 min |
-| m-blue-s14-merc.webm | s14-end | 14819 to 15007 | 543.233 to 549.533 | 400 (300) | end to end | 189 | 371 ms | 1.2 min |
-| m-orange-s02-merc.webm | s02-title | 0 to 27 | 49.267 to 50.200 | 300 (225) | title to b5 | 28 | 338 ms | 0.2 min |
-| m-orange-s03-merc.webm | s03-promise | 25 to 316 | 50.100 to 59.833 | 300 (225) | b5 to b5 | 292 | 179 ms | 0.9 min |
-| m-orange-s04-merc.webm | s04-recall | 314 to 719 | 59.733 to 73.267 | 300 (225) | act1 to o3 | 406 | 178 ms | 1.2 min |
-| m-orange-s05-merc.webm | s05-siren | 717 to 1699 | 73.167 to 105.933 | 300 (225) | o3 to b11 | 983 | 179 ms | 2.9 min |
-| m-orange-s06-merc.webm | s06-sounds | 1697 to 3539 | 105.833 to 167.267 | 300 (225) | act2 to b15 | 1843 | 191 ms | 5.9 min |
-| m-orange-s07-merc.webm | s07-range | 3537 to 4284 | 167.167 to 192.100 | 300 (225) | act3 to b17 | 748 | 174 ms | 2.2 min |
-| m-orange-s08-merc.webm | s08-middle | 4282 to 6272 | 192.000 to 258.367 | 300 (225) | act4 to b22 | 1991 | 200 ms | 6.7 min |
-| m-orange-s09-merc.webm | s09-types | 6270 to 7764 | 258.267 to 308.100 | 300 (225) | act5 to b28 | 1495 | 180 ms | 4.5 min |
-| m-orange-s10-merc.webm | s10-sing | 7762 to 8750 | 308.000 to 340.967 | 300 (225) | sing to b34 | 989 | 176 ms | 2.9 min |
-| m-orange-s11-merc.webm | s11-your-turn | 8748 to 12064 | 340.867 to 451.433 | 300 (225) | b34 to b40b | 3317 | 183 ms | 10.1 min |
-| m-orange-s12-merc.webm | s12-recap | 12062 to 14440 | 451.333 to 530.633 | 300 (225) | recap to card | 2379 | 195 ms | 7.7 min |
-| m-orange-s13-merc.webm | s13-next | 14438 to 14821 | 530.533 to 543.333 | 300 (225) | next to end | 384 | 179 ms | 1.2 min |
-| m-orange-s14-merc.webm | s14-end | 14819 to 15007 | 543.233 to 549.533 | 400 (300) | end to end | 189 | 305 ms | 1.0 min |
+| m01-blue-merc.webm | s01-cold-open | 0 to 2891 | 0.000 to 48.200 | 300 (225) | open to hook | 2892 | 208 ms | 10.1 min |
+| m01-orange-merc.webm | s01-cold-open | 0 to 2891 | 0.000 to 48.200 | 300 (225) | open to hook | 2892 | 213 ms | 10.3 min |
+| m-blue-s02-merc.webm | s02-title | 0 to 53 | 51.450 to 52.350 | 300 (225) | title to b5 | 54 | 324 ms | 0.3 min |
+| m-blue-s03-merc.webm | s03-promise | 51 to 667 | 52.300 to 62.583 | 300 (225) | b5 to b5 | 617 | 201 ms | 2.1 min |
+| m-blue-s04-merc.webm | s04-recall | 665 to 1489 | 62.533 to 76.283 | 300 (225) | act1 to o3 | 825 | 204 ms | 2.8 min |
+| m-blue-s05-merc.webm | s05-siren | 1487 to 3520 | 76.233 to 110.133 | 300 (225) | o3 to b11 | 2034 | 198 ms | 6.7 min |
+| m-blue-s06-merc.webm | s06-sounds | 3518 to 7182 | 110.083 to 171.167 | 300 (225) | act2 to b15 | 3665 | 230 ms | 14.1 min |
+| m-blue-s07-merc.webm | s07-range | 7180 to 8675 | 171.117 to 196.050 | 300 (225) | act3 to b17 | 1496 | 193 ms | 4.8 min |
+| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 196.000 to 262.917 | 300 (225) | act4 to b22 | 4015 | 211 ms | 14.2 min |
+| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 262.867 to 314.950 | 300 (225) | act5 to b28 | 3125 | 231 ms | 12.1 min |
+| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 227 ms | 8.1 min |
+| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 255 ms | 28.4 min |
+| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 215 ms | 17.3 min |
+| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 394 ms | 5.0 min |
+| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 378 ms | 2.4 min |
+| m-orange-s02-merc.webm | s02-title | 0 to 53 | 51.450 to 52.350 | 300 (225) | title to b5 | 54 | 283 ms | 0.3 min |
+| m-orange-s03-merc.webm | s03-promise | 51 to 667 | 52.300 to 62.583 | 300 (225) | b5 to b5 | 617 | 201 ms | 2.1 min |
+| m-orange-s04-merc.webm | s04-recall | 665 to 1489 | 62.533 to 76.283 | 300 (225) | act1 to o3 | 825 | 207 ms | 2.9 min |
+| m-orange-s05-merc.webm | s05-siren | 1487 to 3520 | 76.233 to 110.133 | 300 (225) | o3 to b11 | 2034 | 208 ms | 7.1 min |
+| m-orange-s06-merc.webm | s06-sounds | 3518 to 7182 | 110.083 to 171.167 | 300 (225) | act2 to b15 | 3665 | 199 ms | 12.2 min |
+| m-orange-s07-merc.webm | s07-range | 7180 to 8675 | 171.117 to 196.050 | 300 (225) | act3 to b17 | 1496 | 203 ms | 5.1 min |
+| m-orange-s08-merc.webm | s08-middle | 8673 to 12687 | 196.000 to 262.917 | 300 (225) | act4 to b22 | 4015 | 214 ms | 14.3 min |
+| m-orange-s09-merc.webm | s09-types | 12685 to 15809 | 262.867 to 314.950 | 300 (225) | act5 to b28 | 3125 | 228 ms | 11.9 min |
+| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 213 ms | 7.7 min |
+| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 224 ms | 24.9 min |
+| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 229 ms | 18.4 min |
+| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 409 ms | 5.2 min |
+| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 391 ms | 2.5 min |
 
-Rendered: 32848 frames (the shared frames counted in both chunks) in 1.80 hours of rendering.
+Rendered: 66994 frames (the shared frames counted in both chunks) in 4.21 hours of rendering.
 
 The mouth while a host rides a siren is one for a render (the renderer's `glideMouth`): the closed
 smile of a hum everywhere (the "ng" sirens), but `open` in m-blue-s05 (the siren on "oo").
-m-blue-s06 is rendered in parts, one mount a mouth, and encoded as one WebM: `closed` from pass frame 1697 (105.833), `buzz` from pass frame 2083 (118.700), `closed` from pass frame 2423 (130.033) (the lip trill buzzes;
+m-blue-s06 is rendered in parts, one mount a mouth, and encoded as one WebM: `closed` from pass frame 3518 (110.083), `buzz` from pass frame 4341 (123.800), `closed` from pass frame 5033 (135.333) (the lip trill buzzes;
 LEAD-ANSWERS 105, 110). The parts meet on the last frames of two silences of his; `merc/review/joins.md` proves
 each boundary (tools/merc-pass.mjs renders its three frames in both parts).
 m-blue-s12 is lit with `dots` at [0, 0, 0] over the pass's own light: its hops draw
 no dotted arc (LEAD-ANSWERS 111).
-The frames a scene lifts are drawn without the floor light (fix round 02, LEAD-ANSWERS 128): m-blue-s02 pass frames 5 to 17 (49.433 to 49.867); m-blue-s12 pass frames 13203 to 13215 (489.367 to 489.800), 13223 to 13234 (490.033 to 490.433); m-orange-s02 pass frames 5 to 17 (49.433 to 49.867).
+The frames a scene lifts are drawn without the floor light (fix round 02, LEAD-ANSWERS 128): m-blue-s02 pass frames 10 to 34 (51.617 to 52.033); m-blue-s12 pass frames 26971 to 26995 (500.967 to 501.383), 27010 to 27034 (501.617 to 502.033); m-orange-s02 pass frames 10 to 34 (51.617 to 52.033).
 The kit draws it there, on the floor (below, **The floor light under a lifted host**).
 
 ## Moments a scene carries
@@ -83,21 +83,21 @@ and moves). Film times on the voiced clock; "air" is when the host is off the fl
 
 | Pass | Moment | State | Film start | Air | Pass frame | Chunk | The scene |
 | ---- | ------ | ----- | ---------- | --- | ---------- | ----- | --------- |
-| m-blue | leap in (S2, as the title leaves) | `celebrate` | 49.267 | 49.417 to 49.847 | 0 | m-blue-s02 | carries him in from 300 px beyond the left edge to (110, 840) while he is in the air |
-| m-blue | hop 1 (before `b53`) | `hop` | 489.250 | 489.370 to 489.780 | 13199 | m-blue-s12 | carries him (110, 840) to (700, 840) through the air at a constant speed that ends at touchdown, with no slide along the floor (LEAD-ANSWERS 129), on an arc whose apex is 120 px with the renderer's own 26 px (`L.HOSTS.hops`, `L.HOSTS.hopLift`), cancelling the renderer's root (below); the floor light stays on the floor (below) |
-| m-blue | hop 2 (before `b53`) | `hop` | 489.900 | 490.020 to 490.430 | 13219 | m-blue-s12 | carries him (700, 840) to (1290, 840) the same way |
-| m-orange | leap in (S2, as the title leaves) | `celebrate` | 49.267 | 49.417 to 49.847 | 0 | m-orange-s02 | carries her in from 300 px beyond the right edge to (1800, 840) while she is in the air |
-| m-orange | hop left (end card) | `celebrate` | 543.285 | 543.435 to 543.865 | 14821 | m-orange-s14 | carries her 190 px left to (1610, 840) in the air, growing 300 to 400 about the feet from `end` + 0.05 over 0.70 s |
+| m-blue | leap in (S2, as the title leaves) | `celebrate` | 51.450 | 51.600 to 52.030 | 0 | m-blue-s02 | carries him in from 300 px beyond the left edge to (110, 840) while he is in the air |
+| m-blue | hop 1 (before `b53`) | `hop` | 500.840 | 500.960 to 501.370 | 26963 | m-blue-s12 | carries him (110, 840) to (700, 840) through the air at a constant speed that ends at touchdown, with no slide along the floor (LEAD-ANSWERS 129), on an arc whose apex is 120 px with the renderer's own 26 px (`L.HOSTS.hops`, `L.HOSTS.hopLift`), cancelling the renderer's root (below); the floor light stays on the floor (below) |
+| m-blue | hop 2 (before `b53`) | `hop` | 501.490 | 501.610 to 502.020 | 27002 | m-blue-s12 | carries him (700, 840) to (1290, 840) the same way |
+| m-orange | leap in (S2, as the title leaves) | `celebrate` | 51.450 | 51.600 to 52.030 | 0 | m-orange-s02 | carries her in from 300 px beyond the right edge to (1800, 840) while she is in the air |
+| m-orange | hop left (end card) | `celebrate` | 554.745 | 554.895 to 555.325 | 30198 | m-orange-s14 | carries her 190 px left to (1610, 840) in the air, growing 300 to 400 about the feet from `end` + 0.05 over 0.70 s |
 
 Other moves are the scene's alone, with nothing in the pass to match: the cold open's slide to the
-right (from `o2`'s end + 0.10, 45.305, power2.in: Tavi 360 px over 0.45 s, Merc 800 px over 0.60 s; the
-m01 passes run to 46.00 and idle through it), the shrink to 240 on `o5`, the growth back to
+right (from `o2`'s end + 0.10, 47.510, power2.in: Tavi 360 px over 0.45 s, Merc 800 px over 0.60 s; the
+m01 passes run to 48.20 and idle through it), the shrink to 240 on `o5`, the growth back to
 300 from `sing` + 0.02, and Merc's growth to 400 on the end card (HANDOFFS § Entrances and moves).
 
-Merc's hops are in the silence between b49 and b53 (489.065 to 490.665, with `break` in it):
-hop 1 starts at b49's end + 0.185 (489.250; the board's 489.25, on the pass's frame grid) and hop 2
-0.65 s later (489.900), over the empty floor; he has landed at 490.430 and the state ends at
-490.560, 0.11 s before b53 ("Felt effortful ..."). So he is at (1290, 840) before b53 starts and stands there
+Merc's hops are in the silence between b49 and b53 (500.655 to 502.255, with `break` in it):
+hop 1 starts at b49's end + 0.185 (500.840; the board's 489.25, on the pass's frame grid) and hop 2
+0.65 s later (501.490), over the empty floor; he has landed at 502.020 and the state ends at
+502.150, 0.10 s before b53 ("Felt effortful ..."). So he is at (1290, 840) before b53 starts and stands there
 through S12's cards, S13 and S14. The hops draw their echo trail but no dotted arc (S12's chunk
 lights its `dots` at 0, LEAD-ANSWERS 111) and no floor stop marks (Lesson 5 DECISIONS 162); their floor light
 is the kit's while he is in the air (fix round 02).
@@ -164,6 +164,13 @@ board's, and a scene keys them to the cue or word named).
   0.5 s on it, 0.2 s back), on the rings' fills; each is turned to the guide while the other
   rides (`model-merc`, `model-tavi`); both are turned to the viewer through b38 and `breathe`,
   and to the guide from b38a through `turn`.
+- Talk in a cycle: the mouth opens and shuts with each syllable (5.5 times a second from each
+  word's start), never as wide as a sung note; the arcs pulse with it.
+- Breathe in before a phrase: the mouth opens 0.15 s before the first word after every pause of
+  0.25 s or more. Blink in the pauses: the talker as the voice stops, the listener after, wherever
+  the renderer's blinks reach (the list is `merc/final-report.md`).
+- Keep their eyes at rest across every cut: nothing moves an eye from 0.2 s before a scene
+  boundary to 0.2 s after it; a `listen` that would start on a cut starts 0.2 s after it.
 
 ## Where the feet sit in a pass's frame
 
@@ -173,8 +180,8 @@ of its width (the middle of the opaque body):
 
 | Drawn square | Frames | Sole, lowest row (min to max) | Body top (alpha 128) | Body centre, x |
 | ------------ | ------ | ----------------------------- | -------------------- | -------------- |
-| 225 px | 144 | 0.836 (0.836 to 0.840) | 0.240 | 0.500 |
-| 300 px | 12 | 0.835 (0.833 to 0.837) | 0.250 | 0.498 |
+| 225 px | 120 | 0.836 (0.836 to 0.836) | 0.244 | 0.500 |
+| 300 px | 24 | 0.835 (0.833 to 0.837) | 0.250 | 0.502 |
 
 Both hosts render with the same camera (`front`), facing screen right (where a pass is turned
 to screen left, it is the same body about its own centre line), so both have the same
@@ -195,20 +202,20 @@ The film time of each widest frame is in `extents.json`. HANDOFFS' body box is 0
 
 | Host | Doing | Frames | Seen: left | Seen: right | Seen: up | Seen: below the feet | Body: left | Body: right | Body: up |
 | ---- | ----- | ------ | ---------- | ----------- | -------- | -------------------- | ---------- | ----------- | -------- |
-| Merc | idle | 2610 | 0.283 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
-| Merc | listen | 1464 | 0.287 | 0.407 | 0.636 | 0.048 | 0.233 | 0.251 | 0.600 |
-| Merc | talk, arcs at half | 11157 | 0.362 | 0.402 | 0.663 | 0.053 | 0.344 | 0.344 | 0.623 |
-| Merc | sing, arcs on | 119 | 0.367 | 0.367 | 0.632 | 0.053 | 0.353 | 0.353 | 0.596 |
-| Merc | ride a siren, arcs on | 754 | 0.291 | 0.380 | 0.632 | 0.048 | 0.247 | 0.367 | 0.596 |
-| Merc | sing, no arcs (a breath in, or between sounds) | 221 | 0.287 | 0.291 | 0.636 | 0.053 | 0.233 | 0.251 | 0.605 |
-| Merc | leap or end-card hop (`celebrate`) | 24 | 0.327 | 0.327 | 0.783 | 0.053 | 0.309 | 0.309 | 0.747 |
-| Merc | hop | 39 | 0.297 | 0.290 | 0.765 | 0.048 | 0.262 | 0.254 | 0.729 |
-| Tavi | idle | 9591 | 0.327 | 0.317 | 0.656 | 0.054 | 0.310 | 0.307 | 0.623 |
-| Tavi | listen | 4668 | 0.327 | 0.327 | 0.658 | 0.053 | 0.309 | 0.309 | 0.623 |
-| Tavi | talk, arcs at half | 1819 | 0.402 | 0.362 | 0.636 | 0.053 | 0.340 | 0.340 | 0.600 |
-| Tavi | ride a siren, arcs on | 185 | 0.380 | 0.287 | 0.632 | 0.048 | 0.367 | 0.242 | 0.596 |
-| Tavi | sing, no arcs (a breath in, or between sounds) | 77 | 0.287 | 0.282 | 0.632 | 0.053 | 0.233 | 0.238 | 0.600 |
-| Tavi | leap or end-card hop (`celebrate`) | 48 | 0.327 | 0.327 | 0.783 | 0.061 | 0.309 | 0.310 | 0.747 |
+| Merc | idle | 5609 | 0.287 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
+| Merc | listen | 2479 | 0.287 | 0.291 | 0.632 | 0.048 | 0.233 | 0.251 | 0.600 |
+| Merc | talk, arcs at half | 21384 | 0.362 | 0.362 | 0.663 | 0.053 | 0.344 | 0.344 | 0.627 |
+| Merc | sing, arcs on | 238 | 0.367 | 0.367 | 0.632 | 0.053 | 0.353 | 0.353 | 0.596 |
+| Merc | ride a siren, arcs on | 1503 | 0.287 | 0.380 | 0.632 | 0.048 | 0.247 | 0.367 | 0.596 |
+| Merc | sing, no arcs (a breath in, or between sounds) | 2134 | 0.327 | 0.322 | 0.658 | 0.053 | 0.309 | 0.309 | 0.623 |
+| Merc | leap or end-card hop (`celebrate`) | 36 | 0.300 | 0.300 | 0.783 | 0.053 | 0.264 | 0.260 | 0.747 |
+| Merc | hop | 78 | 0.298 | 0.289 | 0.769 | 0.048 | 0.263 | 0.255 | 0.734 |
+| Tavi | idle | 19618 | 0.327 | 0.327 | 0.663 | 0.054 | 0.310 | 0.313 | 0.627 |
+| Tavi | listen | 9153 | 0.296 | 0.287 | 0.636 | 0.053 | 0.256 | 0.238 | 0.600 |
+| Tavi | talk, arcs at half | 3727 | 0.362 | 0.362 | 0.636 | 0.053 | 0.340 | 0.340 | 0.605 |
+| Tavi | ride a siren, arcs on | 369 | 0.380 | 0.287 | 0.632 | 0.048 | 0.367 | 0.242 | 0.596 |
+| Tavi | sing, no arcs (a breath in, or between sounds) | 510 | 0.291 | 0.283 | 0.636 | 0.053 | 0.251 | 0.238 | 0.600 |
+| Tavi | leap or end-card hop (`celebrate`) | 84 | 0.327 | 0.330 | 0.783 | 0.061 | 0.310 | 0.310 | 0.749 |
 
 ### In screen pixels, at HANDOFFS' places
 
@@ -219,13 +226,13 @@ air" is a leap or a hop where the host stands (the scene's carry moves the box, 
 
 | Host | Place | Feet x, size | Standing: x | Standing: top y | Singing: x | Singing: top y | In the air: x | In the air: top y |
 | ---- | ----- | ------------ | ----------- | --------------- | ---------- | -------------- | ------------- | ----------------- |
-| Merc | Corners | 110, 300 | 1 to 232 | 641 | 0 to 224 | 651 | 12 to 208 | 605 |
-| Merc | Small | 100, 240 | 13 to 198 | 681 | 12 to 191 | 688 | 22 to 178 | 652 |
-| Merc | Merc right | 1290, 300 | 1181 to 1412 | 641 | 1180 to 1404 | 651 | 1192 to 1388 | 605 |
-| Merc | End | 1290, 400 | 1145 to 1453 | 575 | 1143 to 1442 | 587 | 1159 to 1421 | 527 |
-| Tavi | Corners | 1800, 300 | 1679 to 1909 | 643 | 1686 to 1886 | 651 | 1702 to 1898 | 605 |
-| Tavi | Small | 1820, 240 | 1723 to 1907 | 682 | 1729 to 1889 | 688 | 1742 to 1898 | 652 |
-| Tavi | End | 1610, 400 | 1449 to 1755 | 577 | 1458 to 1725 | 587 | 1479 to 1741 | 527 |
+| Merc | Corners | 110, 300 | 1 to 219 | 641 | 0 to 224 | 651 | 20 to 200 | 605 |
+| Merc | Small | 100, 240 | 13 to 187 | 681 | 12 to 191 | 688 | 28 to 172 | 652 |
+| Merc | Merc right | 1290, 300 | 1181 to 1399 | 641 | 1180 to 1404 | 651 | 1200 to 1380 | 605 |
+| Merc | End | 1290, 400 | 1145 to 1435 | 575 | 1143 to 1442 | 587 | 1170 to 1410 | 527 |
+| Tavi | Corners | 1800, 300 | 1691 to 1909 | 641 | 1686 to 1886 | 651 | 1702 to 1899 | 605 |
+| Tavi | Small | 1820, 240 | 1733 to 1907 | 681 | 1729 to 1889 | 688 | 1742 to 1899 | 652 |
+| Tavi | End | 1610, 400 | 1465 to 1755 | 575 | 1458 to 1725 | 587 | 1479 to 1742 | 527 |
 
 
 ## Placing a pass in a scene
@@ -293,18 +300,15 @@ air" is a leap or a hop where the host stands (the scene's carry moves the box, 
 - **Leaps.** Each long pass starts on its leap (`celebrate`, frame 0), in S2, as the title leaves.
   Until the scene carries the box in, it is off frame: Tavi from beyond the right edge, Merc from
   beyond the left. A pass's first frame is on its fps grid, so the leaps open a little after the
-  board's time: both at 49.267 (the board's 49.25, `title` + 2.745, + 0.017 s). Each is in the air
-  from 49.417 to 49.847 and settled at 50.067, 0.038 s before `b5`, Merc's first word and
+  board's time: both at 51.450 (the board's 51.45, `title` + 2.745, + -0.005 s). Each is in the air
+  from 51.600 to 52.030 and settled at 52.250, 0.060 s before `b5`, Merc's first word and
   the cut to S3 on it: the leaps are S2's, in chunks m-blue-s02 and m-orange-s02, and S3 opens on
   both standing (HANDOFFS: from 300 px beyond the edge, the carry in the air).
 - **Size changes and moves** are the scene's, in screen space (the passes never change size).
-- **The cut on `end`.** S13 shows the hosts at 300 from 225 px renders, and S14 opens on them at
-  300 from its 300 px renders (rendered for 400), so both sharpen a little on the cut. The final
-  passes render S13's chunks at 400 as well (Lesson 5 DECISIONS 225; `tools/merc-shots.py
-  --final`); on these scratch passes it stays.
-- **Timing.** A 30 fps pass in the 60 fps master shows each pass frame on two film frames; the
-  tags are on the pass's frame grid: 60 fps film frame n shows pass frame floor(n / 2) - P, P the
-  pass's first frame on the 30 fps grid (round(filmStart x 30)).
+- **Timing.** A 60 fps pass in the 60 fps master: film frame n shows pass frame n - P, P the
+  pass's first frame (round(filmStart x 60)). The tags sit half a pass frame from every rounding
+  edge, so no film frame falls on a pass-frame boundary: `python3 tools/merc-tags.py --margins`
+  gives the nearest boundary for every tag (6.8 ms or more; `--check` fails under 4 ms).
 - **The sidecar** (`assets/merc/<file>-merc.json`): `from`, `to`, `frames`, `fps`, `filmStart`,
   `size`, `drawn`, the render's `msPerFrame`, `renderSeconds` and `prerollSeconds`, `crescentFixed`
   (frames the crescent guard re-rendered, trap 10), the `pin` (Chromium, Playwright, the bundle's

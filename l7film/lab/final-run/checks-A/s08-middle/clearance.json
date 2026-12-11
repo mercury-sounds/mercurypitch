@@ -1,0 +1,264 @@
+{
+ "D": 66.855,
+ "windows": [
+  [
+   0,
+   1.8500000000000227
+  ],
+  [
+   1.8500000000000227,
+   7.8300000000000125
+  ],
+  [
+   7.8300000000000125,
+   23
+  ],
+  [
+   23,
+   25.200000000000017
+  ],
+  [
+   25.200000000000017,
+   26.30000000000001
+  ],
+  [
+   26.30000000000001,
+   33.60000000000002
+  ],
+  [
+   33.60000000000002,
+   34.715
+  ],
+  [
+   34.715,
+   35.915000000000006
+  ],
+  [
+   35.915000000000006,
+   41.360000000000014
+  ],
+  [
+   41.360000000000014,
+   50.31
+  ],
+  [
+   50.31,
+   54.045000000000016
+  ],
+  [
+   54.045000000000016,
+   54.85000000000002
+  ],
+  [
+   54.85000000000002,
+   55.65000000000002
+  ],
+  [
+   55.65000000000002,
+   66.855
+  ]
+ ],
+ "frames": 4025,
+ "rows": [
+  {
+   "a": "\"push\" #14",
+   "b": "path in push-gauge #15",
+   "min": 12.684,
+   "at": 26.36665753424659,
+   "first": 12.687,
+   "last": 14.182,
+   "w": [
+    26.30000000000001,
+    33.60000000000002
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"middle\" #5",
+   "b": "rect in slice #32",
+   "min": 12.972,
+   "at": 46.79272625698325,
+   "first": null,
+   "last": 12.972,
+   "w": [
+    41.360000000000014,
+    50.31
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"middle\" #5",
+   "b": "rect in mixup-panel #35",
+   "min": -1,
+   "at": 54.94987500000002,
+   "first": null,
+   "last": null,
+   "w": [
+    54.85000000000002,
+    55.65000000000002
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  },
+  {
+   "a": "\"the ends\" #7",
+   "b": "rect in mixup-panel #35",
+   "min": -1,
+   "at": 54.94987500000002,
+   "first": null,
+   "last": null,
+   "w": [
+    54.85000000000002,
+    55.65000000000002
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  }
+ ],
+ "own": [
+  {
+   "a": "\"range\" #1",
+   "b": "its own outline (rect in chip #2)",
+   "min": 12.85,
+   "at": 0,
+   "w": [
+    0,
+    1.8500000000000227
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"illustration\" #3",
+   "b": "its own outline (rect in chip #4)",
+   "min": 12.9,
+   "at": 0,
+   "w": [
+    0,
+    1.8500000000000227
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"At the very bottom\" #18",
+   "b": "its own outline (rect in pill #19)",
+   "min": 12.391,
+   "at": 36.447746177370036,
+   "w": [
+    35.915000000000006,
+    41.360000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Higher up\" #20",
+   "b": "its own outline (rect in pill #21)",
+   "min": 12.391,
+   "at": 36.53098776758411,
+   "w": [
+    35.915000000000006,
+    41.360000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"comfortable middle = tessitura\" #25",
+   "b": "its own outline (rect in term-chip #27)",
+   "min": 19.563,
+   "at": 42.24323463687152,
+   "w": [
+    41.360000000000014,
+    50.31
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"where singing feels easiest\" #26",
+   "b": "its own outline (rect in term-chip #27)",
+   "min": 19.5,
+   "at": 42.24323463687152,
+   "w": [
+    41.360000000000014,
+    50.31
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [
+  {
+   "a": "\"middle\" #5",
+   "b": "rect in mixup-panel #35",
+   "min": -1,
+   "at": 54.94987500000002,
+   "first": null,
+   "last": null,
+   "w": [
+    54.85000000000002,
+    55.65000000000002
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  },
+  {
+   "a": "\"the ends\" #7",
+   "b": "rect in mixup-panel #35",
+   "min": -1,
+   "at": 54.94987500000002,
+   "first": null,
+   "last": null,
+   "w": [
+    54.85000000000002,
+    55.65000000000002
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  }
+ ],
+ "still": [],
+ "close": [
+  {
+   "a": "\"push\" #14",
+   "b": "path in push-gauge #15",
+   "min": 12.684,
+   "at": 26.36665753424659,
+   "first": 12.687,
+   "last": 14.182,
+   "w": [
+    26.30000000000001,
+    33.60000000000002
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"middle\" #5",
+   "b": "rect in slice #32",
+   "min": 12.972,
+   "at": 46.79272625698325,
+   "first": null,
+   "last": 12.972,
+   "w": [
+    41.360000000000014,
+    50.31
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,1 @@
+lab project written: lab/s08-middle/proj (give times for stills, or --clip)

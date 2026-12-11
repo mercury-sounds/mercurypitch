@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s03-promise
+s03-promise: 617 frames over 10.23 of 10.23 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; 0 inside their own outline, least - px; lab/s03-promise/CLEARANCE.md

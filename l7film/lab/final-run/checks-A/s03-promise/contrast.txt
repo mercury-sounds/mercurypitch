@@ -1,0 +1,2 @@
+s03-promise at 1.71,3.41,5.12,6.82,8.53: lint 0 errors; layout 0 errors; contrast 15 of 15 pass; 0 findings
+s03-promise at 2.56,4.26,5.97,7.68,9.38: lint 0 errors; layout 0 errors; contrast 15 of 15 pass; 0 findings

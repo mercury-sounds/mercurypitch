@@ -1,0 +1,105 @@
+{
+ "D": 24.89,
+ "windows": [
+  [
+   0,
+   1.8499999999999943
+  ],
+  [
+   1.8499999999999943,
+   3.249999999999983
+  ],
+  [
+   3.249999999999983,
+   12.64500000000001
+  ],
+  [
+   12.64500000000001,
+   13.745000000000005
+  ],
+  [
+   13.745000000000005,
+   24.89
+  ]
+ ],
+ "frames": 1499,
+ "rows": [],
+ "own": [
+  {
+   "a": "\"?\" #1",
+   "b": "its own outline (rect in workbench #2)",
+   "min": 159.391,
+   "at": 0,
+   "w": [
+    0,
+    1.8499999999999943
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"do they help singers?\" #3",
+   "b": "its own outline (rect in workbench #2)",
+   "min": 89.505,
+   "at": 0,
+   "w": [
+    0,
+    1.8499999999999943
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"studies that test singers: still few\" #4",
+   "b": "its own outline (rect in workbench #2)",
+   "min": 162.125,
+   "at": 0,
+   "w": [
+    0,
+    1.8499999999999943
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "circle in workbench #5",
+   "b": "its own outline (rect in workbench #2)",
+   "min": 88.5,
+   "at": 0,
+   "w": [
+    0,
+    1.8499999999999943
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"range\" #16",
+   "b": "its own outline (rect in chip #17)",
+   "min": 12.85,
+   "at": 13.710696969696976,
+   "w": [
+    12.64500000000001,
+    13.745000000000005
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"illustration\" #18",
+   "b": "its own outline (rect in chip #19)",
+   "min": 12.9,
+   "at": 13.794977578475342,
+   "w": [
+    13.745000000000005,
+    24.89
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [],
+ "errors": []
+}

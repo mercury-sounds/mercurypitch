@@ -1,0 +1,137 @@
+{
+ "D": 33.86,
+ "windows": [
+  [
+   0,
+   0.625
+  ],
+  [
+   0.625,
+   1.9450000000000074
+  ],
+  [
+   1.9450000000000074,
+   4.445000000000007
+  ],
+  [
+   4.445000000000007,
+   7.540000000000006
+  ],
+  [
+   7.540000000000006,
+   15.059999999999999
+  ],
+  [
+   15.059999999999999,
+   22.3
+  ],
+  [
+   22.3,
+   25.715000000000003
+  ],
+  [
+   25.715000000000003,
+   33.86
+  ]
+ ],
+ "frames": 2040,
+ "rows": [
+  {
+   "a": "\"turns round here\" #9",
+   "b": "line in range-chart #11",
+   "min": 12.563,
+   "at": 19.063133640552994,
+   "first": null,
+   "last": 12.563,
+   "w": [
+    15.059999999999999,
+    22.3
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"siren: one smooth glide, up and back down\" #6",
+   "b": "its own outline (rect in chip #7)",
+   "min": 13.742,
+   "at": 3.877560000000007,
+   "w": [
+    1.9450000000000074,
+    4.445000000000007
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Sore, hoarse or unwell today? Just listen along.\" #12",
+   "b": "its own outline (rect #13)",
+   "min": 22.5,
+   "at": 22.516497560975612,
+   "w": [
+    22.3,
+    25.715000000000003
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #14",
+   "b": "its own outline (rect #13)",
+   "min": 25.787,
+   "at": 22.533151219512195,
+   "w": [
+    22.3,
+    25.715000000000003
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #15",
+   "b": "its own outline (rect #13)",
+   "min": 32.65,
+   "at": 22.533151219512195,
+   "w": [
+    22.3,
+    25.715000000000003
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse.\" #16",
+   "b": "its own outline (rect #13)",
+   "min": 22,
+   "at": 23.482409756097564,
+   "w": [
+    22.3,
+    25.715000000000003
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"turns round here\" #9",
+   "b": "line in range-chart #11",
+   "min": 12.563,
+   "at": 19.063133640552994,
+   "first": null,
+   "last": 12.563,
+   "w": [
+    15.059999999999999,
+    22.3
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

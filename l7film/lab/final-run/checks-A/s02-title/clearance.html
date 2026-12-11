@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s02-title.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s02-title-scene" data-composition-id="s02-title" data-start="0" data-duration="3.600" data-width="1920" data-height="1080">
+      <video id="s02-title-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+      <video id="s02-title-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+      <video id="s02-title-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+      <video id="s02-title-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s02-merc.webm" data-start="2.732" data-duration="0.883" data-media-start="0.008"></video>
+      <script>
+        ;(function () {
+          // S2, the title (STORYBOARD 2; HANDOFFS § The title, § The cuts S1 to S2 and S2 to S3; PASSES § Leaps).
+          // The series' title composition under the hook S1 carried in on its own pixels: the staff, its five notes
+          // landing on the sting's chimes, the title and the series line, the note arriving in flight from the cold open and
+          // flying back out to the column, all the kit's L.TITLE, drawn from film time. The scene draws the room,
+          // the carried hook (it leaves with the type, L.TITLE.typeOut), the column's plain lines coming up after the
+          // type has gone (L.TITLE.columnA) and both hosts leaping in from opposite edges on their own passes.
+          // Fix pass 01 (LEAD-ANSWERS 150): the five notes hop in after the cut and land on their chimes (1; 152, 3:
+          // the sting is made to fit the picture), each ripple from its landing; the column's lines come up foot to top as the type leaves, to ink 40 % (4).
+          const SID = 's02-title'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const TT = L.TITLE, P = L.prog, H = L.HOSTS
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: false })      // the floor comes with the hosts (it left with them in S1)
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })     // the 4 % zoom is the title's own (L.TITLE.zoom on its staff)
+          // the column at C0 as plain lines (no band, hatch, words or bracket): it comes up after the type has gone
+          const co = L.column(world)
+          // the column's lines come up foot to top as the type leaves (LEAD-ANSWERS 150, item 4), 0.02 s a line, each
+          // over 0.3 s, to ink 40 % (the plain column standing alone, S3 and S4 until the folds): the lines under the
+          // title's ink and 12 px round it (n 18 up) start only once it has gone (49.29), so no stroke of the column
+          // stands under the type (LEAD-ANSWERS 58); the outline after it, as before (L.TITLE.columnA)
+          const RUN0 = L.cue('title', 'start', TT.EXIT), STEP = 0.02, PLAIN = 0.4
+          const lineUp = (T, n) => P(T, RUN0 + STEP * n, 0.3, 'none')
+          // the title: staff, notes, the two lines of type and the note (in room.top), from film time
+          const title = TT.build(room)
+          // The notes (LEAD-ANSWERS 150, item 1): the kit hops each in over the 0.3 s before its TT.CHIME, so three
+          // are already up at the cut. Here each stands at alpha 0 until TT.CHIME(k) (46.555 + 0.09 k), hops in over
+          // the 0.3 s after it and lands on the sting's chime (46.855 + 0.09 k: LEAD-ANSWERS 152, 3), and its ripple
+          // runs from its landing: the kit's noteAt and the staff's displacement,
+          // drawn locally (the title's maker reads both through `title`), the same formulas a hop later.
+          const LAND = (k) => TT.CHIME(k) + TT.HOP
+          const disp = (x, T) => {
+            const u = x / 1920, pin = Math.sin(Math.PI * L.clamp(u))
+            let y = pin * 2.2 * Math.sin(2 * Math.PI * 1.3 * u + 0.9 * T) * (0.65 + 0.35 * Math.sin(0.6 * T))
+            TT.NOTE_X.forEach((nx, k) => {
+              const tau = T - LAND(k)
+              if (tau <= 0) return
+              const dist = Math.abs(x - nx), front = 1100 * tau
+              y += 5.5 * Math.exp(-2.4 * tau) * Math.exp(-Math.pow((dist - front) / 150, 2)) * Math.sin((2 * Math.PI * (dist - front)) / 170)
+              y += 6 * Math.exp(-Math.pow(dist / 70, 2)) * Math.exp(-7 * tau) * Math.cos(18 * tau)
+            })
+            return y
+          }
+          title.noteAt = (T, k) => {
+            const u = (T - TT.CHIME(k)) / TT.HOP
+            let dx = 0, dy = 0, a = 0
+            if (u >= 0 && u < 1) {
+              const P0 = [-60, 120], P1 = [-22, -110]
+              dx = (1 - u) * (1 - u) * P0[0] + 2 * u * (1 - u) * P1[0]
+              dy = (1 - u) * (1 - u) * P0[1] + 2 * u * (1 - u) * P1[1]
+              a = L.clamp(u / 0.3)
+            } else if (u >= 1) {
+              const tau = T - LAND(k)
+              a = 1
+              dy = TT.BOB * Math.sin((2 * Math.PI * tau) / TT.BOB_T) * L.smooth(0, 0.25, tau)
+            }
+            return { dx, dy: dy + disp(TT.NOTE_X[k], T), a: a * (1 - P(T, L.cue('title', 'start', TT.EXIT), TT.OUT, 'none')) }
+          }
+          let curT = T0
+          const staffDraw = title.staff.draw.bind(title.staff)
+          title.staff.draw = (f, a) => staffDraw((x) => disp(x, curT), a)
+          // the bead at rest rides the staff: from the kit's displacement at its landing (46.90, where L.TITLE.arrive
+          // ends) to this one over 0.3 s, so it never leaves its line by more than the ripples' difference
+          const ARR = L.cue('hook', 'start', TT.ARRIVE.off + TT.ARRIVE.dur)
+          const restAt = (T) => {
+            const w = P(T, ARR, 0.3, 'sine.inOut'), x = TT.REST[0]
+            return TT.zmap(x, TT.REST[1] + L.lerp(TT.disp(x, T), disp(x, T), w), T)
+          }
+          // the hook, carried from S1 on the same pixels, made as S1 makes it: one layer, its two lines one paragraph
+          const hookF = L.floatStage(hud)
+          const hookG = L.svg('g', { 'data-own': 'para' }, hookF.g)
+          const hook = TT.HOOK.lines.map((tx, i) => L.label(hookG, tx, { x: TT.HOOK.x, y: TT.HOOK.y[i], size: TT.HOOK.size, family: 'serif', fill: L.C.ink, anchor: 'middle' }))
+          // the hosts: both leaps in from the passes' own first frame (the celebrate's start), Merc from the left
+          // to (110, 840) and Tavi from the right to (1800, 840), at 300 (PASSES § Leaps; HANDOFFS § Entrances)
+          const R = window.MERC_ROOTS || {}
+          const first = (pass) => (R[pass + '-s02'] ? R[pass + '-s02'].t0 : TT.title() + TT.LIFT) - T0
+          const LEAP = Math.min(first('m-blue'), first('m-orange'))
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...H.corners.merc, leap: { at: first('m-blue'), from: 'left' } })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...H.corners.tavi, leap: { at: first('m-orange'), from: 'right' } })
+          const box = { merc: null, tavi: null, note: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            room.setFloor(P(t, LEAP, L.LEAP.crouch, 'none'))   // full by take-off: the hosts stand on it
+            const colOn = T >= RUN0 ? 1 : 0
+            co.draw({ place: 'C0', a: colOn, look: 1, band: 0, hatch: 0, words: 0, outlineA: TT.columnA(T), lineA: (n) => lineUp(T, n) })
+            if (colOn) co.el.lines.forEach((el, n) => el.setAttribute('fill-opacity', (PLAIN * lineUp(T, n)).toFixed(4)))
+            curT = T
+            box.note = title.draw(T)
+            const ar = TT.arrive(T), fl = TT.flight(T)
+            if (!fl && ar && ar.landed) {
+              const r = restAt(T)
+              title.bead.draw({ x: r[0], y: r[1], r: TT.R_REST * TT.zoom(T), a: 1 })
+              box.note = { x: r[0], y: r[1], r: TT.R_REST * TT.zoom(T) }
+            }
+            const o = TT.typeOut(T)
+            hookF.place({ a: o.a, dy: o.dy }); L.showDiv(hookF.div, o.a)
+            hook.forEach((h) => h.draw({ a: 1 }))
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // the type in and standing; the type leaving; the column up, the note's flight and the leaps
+          window.__clearance[SID] = { windows: [[0, TT.EXIT + TT.title() - T0], [TT.EXIT + TT.title() - T0, LEAP], [LEAP, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, title, co, LEAP }
+        })()
+      </script>
+    </div>
+  </div></body></html>

@@ -1,0 +1,83 @@
+[heavy] slot 1: node tools/seek-order.mjs s12-recap 39.2,0,30 39.9,39.2,10 40.5,39.0,20 38.95,39.7 --dom
+s12-recap 39.20 direct, and after 0, 30: 0 px differ (0 by 16 or more, largest 0)
+  #804 svg > g > g.singers > g [opacity]: undefined | 1.000
+  #805 g > g.singers > g > rect [opacity]: undefined | 1.000
+  #805 g > g.singers > g > rect [x]: undefined | 700.00
+  #805 g > g.singers > g > rect [width]: undefined | 260
+  #805 g > g.singers > g > rect [y]: undefined | 620.00
+  #805 g > g.singers > g > rect [height]: undefined | 14.00
+  #806 g > g.singers > g > rect [opacity]: undefined | 1.000
+  #806 g > g.singers > g > rect [x]: undefined | 700.00
+  #806 g > g.singers > g > rect [width]: undefined | 260
+  #806 g > g.singers > g > rect [y]: undefined | 602.00
+  #806 g > g.singers > g > rect [height]: undefined | 14.00
+  #807 g > g.singers > g > rect [opacity]: undefined | 1.000
+  #807 g > g.singers > g > rect [x]: undefined | 700.00
+  #807 g > g.singers > g > rect [width]: undefined | 260
+  #807 g > g.singers > g > rect [y]: undefined | 584.00
+  #807 g > g.singers > g > rect [height]: undefined | 14.00
+  #808 g > g.singers > g > rect [opacity]: undefined | 1.000
+  #808 g > g.singers > g > rect [x]: undefined | 700.00
+  #808 g > g.singers > g > rect [width]: undefined | 260
+  #808 g > g.singers > g > rect [y]: undefined | 566.00
+  #808 g > g.singers > g > rect [height]: undefined | 14.00
+  #809 g > g.singers > g > rect [opacity]: undefined | 1.000
+  #809 g > g.singers > g > rect [x]: undefined | 700.00
+  #809 g > g.singers > g > rect [width]: undefined | 260
+  DOM: 1805 elements, 304 attributes differ
+s12-recap 39.90 direct, and after 39.2, 10: 0 px differ (0 by 16 or more, largest 0)
+  element count differs: 1805 direct, 1825 after
+  #429 svg > g.range-chart > defs > radialGradient [cx]: undefined | 1720.50
+  #429 svg > g.range-chart > defs > radialGradient [cy]: undefined | 648.00
+  #429 svg > g.range-chart > defs > radialGradient [r]: undefined | 80.00
+  #431 g.range-chart > defs > radialGradient > stop [offset]: 0.25 | 0.2500
+  #433 DIV.layer > svg > g.range-chart > g [gradientUnits]: undefined | userSpaceOnUse
+  #433 DIV.layer > svg > g.range-chart > g [y1]: undefined | 0
+  #433 DIV.layer > svg > g.range-chart > g [y2]: undefined | 0
+  #433 DIV.layer > svg > g.range-chart > g [x1]: undefined | 580.00
+  #433 DIV.layer > svg > g.range-chart > g [x2]: undefined | 1660.00
+  #434 svg > g.range-chart > g > rect [fill]: #e6edf3 | undefined
+  #434 svg > g.range-chart > g > rect [fill-opacity]: 0.07 | undefined
+  #434 svg > g.range-chart > g > rect [offset]: undefined | 0.00000
+  #434 svg > g.range-chart > g > rect [stop-color]: undefined | #e6edf3
+  #434 svg > g.range-chart > g > rect [stop-opacity]: undefined | 1.000
+  #435 svg > g.range-chart > g > path [fill]: none | undefined
+  #435 svg > g.range-chart > g > path [stroke]: #c3ccd6 | undefined
+  #435 svg > g.range-chart > g > path [stroke-opacity]: 0.2 | undefined
+  #435 svg > g.range-chart > g > path [data-clear-zone]:  | undefined
+  #435 svg > g.range-chart > g > path [offset]: undefined | 0.98194
+  #435 svg > g.range-chart > g > path [stop-color]: undefined | #e6edf3
+  #435 svg > g.range-chart > g > path [stop-opacity]: undefined | 1.000
+  #436 svg > g.range-chart > g > path [fill]: none | undefined
+  #436 svg > g.range-chart > g > path [stroke]: #c3ccd6 | undefined
+  #436 svg > g.range-chart > g > path [stroke-opacity]: 0.2 | undefined
+  DOM: 1805 elements, 6164 attributes differ
+s12-recap 40.50 direct, and after 39, 20: 0 px differ (0 by 16 or more, largest 0)
+  element count differs: 1805 direct, 1825 after
+  #429 svg > g.range-chart > defs > radialGradient [cx]: undefined | 1720.50
+  #429 svg > g.range-chart > defs > radialGradient [cy]: undefined | 648.00
+  #429 svg > g.range-chart > defs > radialGradient [r]: undefined | 80.00
+  #431 g.range-chart > defs > radialGradient > stop [offset]: 0.25 | 0.2500
+  #433 DIV.layer > svg > g.range-chart > g [gradientUnits]: undefined | userSpaceOnUse
+  #433 DIV.layer > svg > g.range-chart > g [y1]: undefined | 0
+  #433 DIV.layer > svg > g.range-chart > g [y2]: undefined | 0
+  #433 DIV.layer > svg > g.range-chart > g [x1]: undefined | 580.00
+  #433 DIV.layer > svg > g.range-chart > g [x2]: undefined | 1660.00
+  #434 svg > g.range-chart > g > rect [fill]: #e6edf3 | undefined
+  #434 svg > g.range-chart > g > rect [fill-opacity]: 0.07 | undefined
+  #434 svg > g.range-chart > g > rect [offset]: undefined | 0.00000
+  #434 svg > g.range-chart > g > rect [stop-color]: undefined | #e6edf3
+  #434 svg > g.range-chart > g > rect [stop-opacity]: undefined | 1.000
+  #435 svg > g.range-chart > g > path [fill]: none | undefined
+  #435 svg > g.range-chart > g > path [stroke]: #c3ccd6 | undefined
+  #435 svg > g.range-chart > g > path [stroke-opacity]: 0.2 | undefined
+  #435 svg > g.range-chart > g > path [data-clear-zone]:  | undefined
+  #435 svg > g.range-chart > g > path [offset]: undefined | 0.98194
+  #435 svg > g.range-chart > g > path [stop-color]: undefined | #e6edf3
+  #435 svg > g.range-chart > g > path [stop-opacity]: undefined | 1.000
+  #436 svg > g.range-chart > g > path [fill]: none | undefined
+  #436 svg > g.range-chart > g > path [stroke]: #c3ccd6 | undefined
+  #436 svg > g.range-chart > g > path [stroke-opacity]: 0.2 | undefined
+  DOM: 1805 elements, 6566 attributes differ
+s12-recap 38.95 direct, and after 39.7: 0 px differ (0 by 16 or more, largest 0)
+  DOM: 1805 elements, 0 attributes differ

@@ -1,0 +1,2 @@
+s13-next at 2.08,4.16,6.24,8.32,10.40: lint 0 errors; layout 0 errors; contrast 96 of 96 pass; 0 findings
+s13-next at 3.12,5.20,7.28,9.36,11.44: lint 0 errors; layout 0 errors; contrast 102 of 102 pass; 0 findings

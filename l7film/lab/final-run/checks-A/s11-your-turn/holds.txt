@@ -1,0 +1,16 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s11-your-turn-60.mp4 350.695 cues.json corners
+clip lab/final-run/clips/s11-your-turn-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 19.4 s of 111.2 s (5.23 s per 30 s)
+    1.50-  2.20 (film  352.19- 352.89)  0.7 s SPEECH b34: "ng"
+    3.20-  3.60 (film  353.89- 354.30)  0.4 s SPEECH b34: in
+    5.60-  6.10 (film  356.30- 356.80)  0.5 s SPEECH b34: easy
+   14.10- 14.50 (film  364.80- 365.19)  0.4 s SPEECH o13a: your
+   16.70- 17.50 (film  367.39- 368.19)  0.8 s SPEECH b33: way my voice slides,
+   22.60- 23.20 (film  373.30- 373.89)  0.6 s SPEECH b35: that's a
+   25.20- 25.60 (film  375.89- 376.30)  0.4 s SPEECH b35: between your
+   51.30- 52.50 (film  402.00- 403.19)  1.2 s SPEECH b38: feels easiest.
+   63.00- 64.10 (film  413.69- 414.80)  1.1 s pause : 
+   68.40- 69.00 (film  419.10- 419.69)  0.6 s SPEECH b39: effortful, or
+   92.30- 93.30 (film  443.00- 444.00)  1.0 s SPEECH b42a: 
+   95.20- 95.70 (film  445.89- 446.39)  0.5 s SPEECH o13d: effortful?
+  103.20-103.70 (film  453.89- 454.39)  0.5 s SPEECH b40: siren,
+  runs of 0.4 s or more inside a line: 7.6 s

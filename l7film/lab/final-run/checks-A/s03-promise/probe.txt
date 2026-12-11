@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s08-middle/probe.mjs s03-promise 0,0.64,1.92,3.2,4.48,5.76,7.04,8.32,9.6,10.2167
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

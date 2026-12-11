@@ -1,0 +1,2 @@
+s01-cold-open at 8.12,16.24,24.36,32.47,40.59: lint 0 errors; layout 0 errors; contrast 21 of 21 pass; 0 findings
+s01-cold-open at 12.18,20.30,28.41,36.53,44.65: lint 0 errors; layout 0 errors; contrast 27 of 27 pass; 0 findings

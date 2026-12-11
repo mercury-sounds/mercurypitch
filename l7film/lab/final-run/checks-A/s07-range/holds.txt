@@ -1,0 +1,4 @@
+[heavy] slot 1: python3 -I lab/final-run/mholds.py lab/final-run/clips/s07-range-60.mp4 171.125 cues.json corners
+clip lab/final-run/clips/s07-range-60.mp4: 60 fps, a sample every 0.100 s, mask corners: masked holds 1.6 s of 24.8 s (1.94 s per 30 s)
+   23.00- 23.70 (film  194.12- 194.82)  0.7 s SPEECH b17: by several
+  runs of 0.4 s or more inside a line: 0.7 s

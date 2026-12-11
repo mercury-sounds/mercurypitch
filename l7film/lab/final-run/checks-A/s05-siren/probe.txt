@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s08-middle/probe.mjs s05-siren 0,2.12,6.35,10.58,14.81,19.05,23.28,27.51,31.74,33.8333
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

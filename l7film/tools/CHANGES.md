@@ -100,6 +100,45 @@ The run's notes and state: `lab/final-run/NOTES.md`. Copies of everything it rew
   draft clip of the whole scene, `measure.py`, masked holds (`lab/final-run/mholds.py`: the critic B-02 method at
   any frame rate, the hosts' places masked: corners, right of the column in S1, S13 and S14, both in S12) and
   contrast at ten even times. The lab projects it builds are put back as they were at the end.
+- **The jobs, done:** 28 of 28 at 60 fps, 09:27:05 to 13:40:42 UTC (4 h 14 min; `merc/render.log`). Roots 28
+  chunks (`assets/merc/roots.js`); joins 24 of 24 boundaries rendered identical (S12 to S13 at 300 to 400 px: sizes
+  differ by design), and inside m-blue-s06's parts 1 of 2 byte for byte: the `buzz` to `closed` boundary in the
+  0.40 s silence (frames 5032 to 5034, film 135.32 to 135.35; `SPLIT_QUIET_FINAL`) differs on 111 to 221 scattered
+  edge pixels, up to 115 levels as seen over obsidian, nothing a viewer can tell (`lab/final-run/look/s06-part-5033.png`).
+  Tags check 56 tags, 0 stale, 0 problems; margins as written.
+- **Verify, extents, PASSES.md and the sheet on a view root:** `merc/lab/dump/` also holds 210 files from the
+  3 December passes (30 fps frame numbers), not this run's and not removed by it. verify compared them with this
+  run's frames (11 false problems, "9 dumped frames, the queue dumps 6") and merc-passes' feet() read a root index
+  outside the new chunks, which stopped extents, PASSES.md and the sheet. As Lesson 6's final run did, they were run
+  on `lab/final-run/view-root/` (`run-view-A.sh`: the project linked, `merc/` real with only this run's 336 dump
+  files linked), and their outputs installed in `merc/review/` (verify.md, extents.md and .json, contact-sheet.png)
+  and `merc/PASSES.md`. verify: 28 files, 66,994 frames, 1 problem: m-blue-s09 "decoded frame 12686 looks like
+  rendered frame 12685" on the 140 pixels that tell the two apart (5.59 levels to its own dump, 4.98 to 12685's; the
+  frames change by 0.07 levels on average); decoded 12686 is nearer its own against 12687 (3.64 to 8.89) and decoded
+  12687 is its own (5.39 to 8.09), so no frame was doubled or dropped: coding noise at the test's floor.
+- **Item 6, read on the shots:** in S10 the bias rows add a glance compensation (lookX +0.70 at 332.13 and 340.13
+  with the yaw unchanged) before the second and fourth looks: that is `glance_bias` cancelling the renderer's own
+  listening-idle away glance, so the eyes stay on the guide; on the frames the eyes do not move until the head turns.
+- **The checks, done** (`lab/final-run/run-checks-A.sh`, 13:43 to 15:12 UTC; `run-checks-A.state`, outputs in
+  `lab/final-run/checks-A/`, clips in `lab/final-run/clips/`): the root's `check` 0 errors, lint's 23 warnings as
+  before, runtime 0 warnings (the old-clock `L.mercGate s12-recap` warning is gone); the kit's gauge page 191 of 191
+  rows (8.70: "the fill least while the note is on n 8", 84.00 px, want 84), its rows in `lab/kit-probe/RESULTS.md`
+  and `results.json` and its stills in `lab/kit-gauge/` now this run's (the old ones in
+  `lab/final-run/before/lab-files/`); seek order 0 px in all 8 cases (S2's leap 4, S12's hops 4; S12's `--dom`
+  lists elements built on first reach, the singers' bars and the range chart's gradient, with no pixel apart);
+  probes 0 FAIL rows on every scene (S8: climb 420 frames, 25 notes, 0 frames not least from 28.320 to 29.050, every
+  F-climb row ok, every "top dot (24)" row ok), each page's one console line the 404 every scene had in the kit pass;
+  contrast every label at ten times on every scene passes, 0 findings; no extract-cache entry added.
+- **Clearance: S8 fails twice (a finding for the director, the scene not changed):** at scene 54.95 (film 250.97,
+  b22 after "Right.") the mix-up card's panel fades in while "middle" and "the ends" still stand at full ink across
+  its left outline (`lab/final-run/checks-A/s08-middle/shots/montage.png`, 54.85 to 55.10); they fade from about
+  55.0. On the scratch clock (3 December) S8 had 0 failures: the voice re-time brought the card's arrival forward of
+  the labels' leaving. Every other scene: 0 failures.
+- **Holds** (`lab/final-run/holds-table.py`): measure.py on the 60 fps clips (hosts in) is under 1 s per 30 s on every
+  scene (most 0.7, S4 and S13; S11 0.5 s per 30 s with its longest 0.5 s at scene 92.6, the viewer's turn). With the
+  hosts masked (the critic's method) every scene but S2 is over 1 s per 30 s, as the scene drafts' masked numbers
+  were. S4's still run inside "note, what are your": 0.6 s with the hosts masked (scene 4.90 to 5.50, film 67.45 to
+  68.05, on "note, what"), so 0.4 s or more: the director keys a motion to "what" (LEAD-ANSWERS 177).
 - **Item 3, the landing's drops (a finding, not changed):** the leap is the board's (title + 2.745, 51.45 film, in
   sync with the bead's lift), so Merc lands at 52.03 and his landing splash runs about 0.27 to 0.29 s, to about
   52.32: some 0.01 s past the S2 to S3 cut at 52.31 (strip of the S2 chunk, `lab/final-run/look/s02-blue-drops.png`).

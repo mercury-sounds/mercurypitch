@@ -1,0 +1,9 @@
+[heavy] slot 1: node tools/seek-order.mjs s02-title 3.1,0,2.0 3.4,3.1,0 2.95,3.5 3.25,2.8 --dom
+s02-title 3.10 direct, and after 0, 2: 0 px differ (0 by 16 or more, largest 0)
+  DOM: 596 elements, 0 attributes differ
+s02-title 3.40 direct, and after 3.1, 0: 0 px differ (0 by 16 or more, largest 0)
+  DOM: 596 elements, 0 attributes differ
+s02-title 2.95 direct, and after 3.5: 0 px differ (0 by 16 or more, largest 0)
+  DOM: 596 elements, 0 attributes differ
+s02-title 3.25 direct, and after 2.8: 0 px differ (0 by 16 or more, largest 0)
+  DOM: 596 elements, 0 attributes differ

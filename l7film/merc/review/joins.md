@@ -7,30 +7,30 @@ obsidian; "root" compares the renderer's root on each frame (the sidecars).
 
 | Pass | Boundary | Shared frames | Rendered | Root | Decoded, as seen over #0d1117 (pixels off by more than 2 levels, largest difference) |
 | ---- | -------- | ------------- | -------- | ---- | ------------------------------------------------------------------------------------ |
-| m-blue | s02-title to s03-promise (chunk k from frame 0: no pre-roll) | 25 to 27 | identical | same | 4595 px, 18, 5278 px, 20, 5859 px, 21 |
-| m-blue | s03-promise to s04-recall | 314 to 316 | identical | same | 4235 px, 22, 4228 px, 39, 4406 px, 37 |
-| m-blue | s04-recall to s05-siren | 717 to 719 | identical | same | 4104 px, 15, 3977 px, 18, 4558 px, 28 |
-| m-blue | s05-siren to s06-sounds | 1697 to 1699 | identical | same | 3349 px, 13, 3781 px, 28, 3951 px, 15 |
-| m-blue | s06-sounds to s07-range | 3537 to 3539 | identical | same | 3650 px, 10, 4084 px, 31, 4143 px, 39 |
-| m-blue | s07-range to s08-middle | 4282 to 4284 | identical | same | 3961 px, 17, 4121 px, 20, 4449 px, 30 |
-| m-blue | s08-middle to s09-types | 6270 to 6272 | identical | same | 4258 px, 13, 4339 px, 18, 3672 px, 18 |
-| m-blue | s09-types to s10-sing | 7762 to 7764 | identical | same | 3889 px, 15, 3977 px, 19, 4053 px, 22 |
-| m-blue | s10-sing to s11-your-turn | 8748 to 8750 | identical | same | 3915 px, 11, 4000 px, 21, 4307 px, 19 |
-| m-blue | s11-your-turn to s12-recap | 12062 to 12064 | identical | same | 2722 px, 26, 2660 px, 44, 2654 px, 21 |
-| m-blue | s12-recap to s13-next | 14438 to 14440 | identical | same | 3865 px, 13, 3898 px, 34, 3962 px, 19 |
-| m-blue | s13-next to s14-end | 14819 to 14821 | sizes differ | same | - |
-| m-orange | s02-title to s03-promise (chunk k from frame 0: no pre-roll) | 25 to 27 | identical | same | 4296 px, 21, 5095 px, 28, 5226 px, 22 |
-| m-orange | s03-promise to s04-recall | 314 to 316 | identical | same | 3691 px, 18, 3738 px, 24, 3718 px, 20 |
-| m-orange | s04-recall to s05-siren | 717 to 719 | identical | same | 3855 px, 33, 3930 px, 24, 4419 px, 18 |
-| m-orange | s05-siren to s06-sounds | 1697 to 1699 | identical | same | 3406 px, 21, 3863 px, 21, 3867 px, 21 |
-| m-orange | s06-sounds to s07-range | 3537 to 3539 | identical | same | 3268 px, 12, 3345 px, 29, 3369 px, 20 |
-| m-orange | s07-range to s08-middle | 4282 to 4284 | identical | same | 3550 px, 21, 3581 px, 32, 3641 px, 35 |
-| m-orange | s08-middle to s09-types | 6270 to 6272 | identical | same | 3530 px, 14, 3689 px, 32, 3440 px, 32 |
-| m-orange | s09-types to s10-sing | 7762 to 7764 | identical | same | 3335 px, 26, 3364 px, 26, 3500 px, 23 |
-| m-orange | s10-sing to s11-your-turn | 8748 to 8750 | identical | same | 3617 px, 13, 3801 px, 16, 4235 px, 18 |
-| m-orange | s11-your-turn to s12-recap | 12062 to 12064 | identical | same | 2352 px, 18, 2526 px, 44, 2497 px, 23 |
-| m-orange | s12-recap to s13-next | 14438 to 14440 | identical | same | 3200 px, 12, 3328 px, 20, 3362 px, 18 |
-| m-orange | s13-next to s14-end | 14819 to 14821 | sizes differ | same | - |
+| m-blue | s02-title to s03-promise (chunk k from frame 0: no pre-roll) | 51 to 53 | identical | same | 4655 px, 30, 4699 px, 18, 4936 px, 19 |
+| m-blue | s03-promise to s04-recall | 665 to 667 | identical | same | 3883 px, 17, 4126 px, 25, 3790 px, 38 |
+| m-blue | s04-recall to s05-siren | 1487 to 1489 | identical | same | 4104 px, 17, 4039 px, 50, 3788 px, 21 |
+| m-blue | s05-siren to s06-sounds | 3518 to 3520 | identical | same | 3798 px, 20, 3525 px, 32, 3638 px, 27 |
+| m-blue | s06-sounds to s07-range | 7180 to 7182 | identical | same | 4275 px, 27, 4369 px, 33, 3954 px, 19 |
+| m-blue | s07-range to s08-middle | 8673 to 8675 | identical | same | 4352 px, 17, 4372 px, 18, 4368 px, 19 |
+| m-blue | s08-middle to s09-types | 12685 to 12687 | identical | same | 4048 px, 14, 4049 px, 14, 4166 px, 17 |
+| m-blue | s09-types to s10-sing | 15807 to 15809 | identical | same | 3464 px, 14, 3623 px, 19, 3773 px, 28 |
+| m-blue | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 4058 px, 20, 3627 px, 11, 3690 px, 11 |
+| m-blue | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3486 px, 17, 3497 px, 23, 3372 px, 18 |
+| m-blue | s12-recap to s13-next | 29445 to 29447 | sizes differ | same | - |
+| m-blue | s13-next to s14-end | 30194 to 30196 | identical | same | 6218 px, 36, 5775 px, 35, 5805 px, 34 |
+| m-orange | s02-title to s03-promise (chunk k from frame 0: no pre-roll) | 51 to 53 | identical | same | 4139 px, 17, 4496 px, 22, 4762 px, 30 |
+| m-orange | s03-promise to s04-recall | 665 to 667 | identical | same | 3398 px, 27, 3434 px, 29, 3420 px, 30 |
+| m-orange | s04-recall to s05-siren | 1487 to 1489 | identical | same | 3947 px, 17, 3946 px, 24, 3796 px, 18 |
+| m-orange | s05-siren to s06-sounds | 3518 to 3520 | identical | same | 3434 px, 36, 3174 px, 19, 3314 px, 24 |
+| m-orange | s06-sounds to s07-range | 7180 to 7182 | identical | same | 3780 px, 19, 3777 px, 15, 3464 px, 29 |
+| m-orange | s07-range to s08-middle | 8673 to 8675 | identical | same | 3520 px, 18, 3456 px, 18, 3461 px, 18 |
+| m-orange | s08-middle to s09-types | 12685 to 12687 | identical | same | 3554 px, 14, 3797 px, 43, 3737 px, 26 |
+| m-orange | s09-types to s10-sing | 15807 to 15809 | identical | same | 3159 px, 12, 3287 px, 15, 3363 px, 39 |
+| m-orange | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 4253 px, 22, 3836 px, 26, 3825 px, 24 |
+| m-orange | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3541 px, 16, 3563 px, 26, 3488 px, 16 |
+| m-orange | s12-recap to s13-next | 29445 to 29447 | sizes differ | same | - |
+| m-orange | s13-next to s14-end | 30194 to 30196 | identical | same | 6240 px, 29, 5955 px, 31, 6000 px, 31 |
 
 ## Inside a chunk rendered in parts
 
@@ -39,7 +39,7 @@ RGBA), and as seen over #0d1117 (pixels off by more than 2 levels, largest diffe
 
 | Pass | Boundary | Shared frames | Rendered | Root | As seen over #0d1117 |
 | ---- | -------- | ------------- | -------- | ---- | -------------------- |
-| m-blue | m-blue-s06: closed to buzz | 2082 to 2084 | identical | same | 0 px, 0, 0 px, 0, 0 px, 0 |
-| m-blue | m-blue-s06: buzz to closed | 2422 to 2424 | 3 px off by up to 1, 1 px off by up to 1, 1 px off by up to 1 | same | 0 px, 1, 0 px, 1, 0 px, 1 |
+| m-blue | m-blue-s06: closed to buzz | 4340 to 4342 | identical | same | 0 px, 0, 0 px, 0, 0 px, 0 |
+| m-blue | m-blue-s06: buzz to closed | 5032 to 5034 | 2850 px off by up to 255, 2877 px off by up to 255, 3009 px off by up to 255 | same | 97 px, 88, 163 px, 101, 200 px, 115 |
 
 24 of 24 boundaries checked join. Inside chunks rendered in parts: 1 of 2 boundaries byte for byte; 1 not (above).
