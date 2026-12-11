@@ -2040,3 +2040,101 @@ critic 02 is the stage's last (the owner's rule).
 
      **Next:** a fresh motion-critic for round F-01 on the draft (`briefs/l7-critic-F-01.md`). Then the
      fix calls (185 on), at most one more critic round, then Part C.
+
+## Calls on critic F-01 (`review/critic-F-01/REPORT.md`, ONE MORE PASS), 11 December
+
+185. The critic's report is saved verbatim (it could not write files). Its own measurements agree with
+     Part B's: holds 0.3 s per 30 s, -16.0 LUFS, the beads and the siren head in sync with their
+     pitch, contrast 9.2 to 17.9:1, frame 0 finished. The owner allows two review rounds, so this is the
+     last fix round before the verification critic (F-02). Fix these, in this order of weight. Each
+     edit gets a comment naming LEAD-ANSWERS 185 and its item.
+
+     1. **No listening wink on the care lines or on Tavi's two range beliefs.** The listener pose is a
+        held one-eyed smile, measured at 2 to 3 s on about 70 lines. On a stop or doctor line it reads
+        as "not serious".
+        - From the start of b30 (322.89) to the end of b42a, and on b41, the listener (Tavi) holds no
+          wink and no one-eyed smile. While Tavi says o10 or o11, the same holds for Merc.
+        - In its place: both eyes open, looking at the speaker, with a small nod (a head dip of 4 px or
+          less) or at most one blink of 0.25 s or less.
+        - Everywhere else the trait stays as it is. It is a series trait (Lessons 5 and 6 have it), and
+          how often it comes is on the owner's look list.
+        - Check: an eye-asymmetry measure over those spans (faces.py, or the method of
+          `review/critic-F-01/winks.txt`) shows no held asymmetric eye. merc-tags reads 0 problems, and
+          each changed span keeps its speaker talking.
+     2. **Siren strokes (127 to 171): none hides another** (BRIEF, chapter 2). The trill's dashes sit on
+        the oo line and hide it.
+        - Keep all three strokes along the first's path, but none on top of another: the trill's dashes
+          and the ng's pair of thin lines each run 6 to 8 px beside the oo line. Another option: the
+          earlier stroke stays as a thinner ghost, with the next drawn beside it.
+        - The head's turns must stay on the pitch's corners: the sync check's siren rows move by no more
+          than one frame.
+        - Check: crops at 128, 141, 150 and 165 show each stroke as itself, and clearance is 0 failures.
+     3. **The voice types' shaded overlaps** (BRIEF, chapter 5: "the shaded overlaps, 'the spans
+        overlap', then 'a label, not a box'"). Today only one D4 line marks the overlap (310 to 313).
+        - Shade the shared pitch stretch between each pair of neighbouring bands, with a tint and the
+          fine hatch, not brightness alone. It lands on "spans overlap" (b28: "spans" 310.25,
+          "overlap." 310.83) and stays until the bands leave.
+        - Check clearance with the band names and the D4 line.
+     4. **Each landing on its word.**
+        - S3's three promise labels land on "warm" (53.66), "start" (56.03) and "know" (58.65), not two
+          together at 52.6.
+        - S1's "comfortable middle" chip lands on "comfortable" (43.37), not at 41.4.
+        - S11's "How did that feel?" lands on "How" (415.44), and the care card is fully gone by 415.40,
+          so its "uncomfortable." does not dissolve into the question's frame.
+     5. **S9's band-note beads land one by one, each on its note's onset:** 278.005, 278.505,
+        279.005, 279.505, 280.005 and 280.505 (BRIEF: "a bead at the middle of each band as its note
+        sounds"). They no longer fade in together at 277.7. Each lights as it lands.
+     6. **Lit and dimmed carry a word and a pattern from 2 s** (BRIEF: "always a word and a pattern as
+        well as brightness").
+        - Frame 0 stays Lesson 6's picture (HANDOFFS, frame 0; LEAD-ANSWERS 156).
+        - The fine hatch on the dimmed rows, with the words "middle" and "the ends", fades in from 1.6 to
+          2.0 s and stays while the column is lit and dimmed. Where they now arrive (about 14 and 16 s),
+          they stay, without landing a second time.
+        - Check clearance with the kicker (out 4.10 to 4.30), the bracket and "2 octaves".
+     7. **Small ones:**
+        - 281.4: Singer A's bar starts only once the Tenor and Alto boxes have gone, so nothing draws
+          through them. Keep the bar's landing on its word.
+        - 512.4 to 513.0: the practise card's content arrives with its outline, so the outline never
+          shows empty.
+        - 421 to 422.8: in the feel pause, no motion singles out one pill. All four may pulse once
+          together (`L.pulse` 'pill'), or hold while the hosts move. The holds rule still applies.
+        - The end card's small clap grid: it is the tease's carried grid (STORYBOARD, S13 to S14).
+          Look at Lesson 6's end card. If Lesson 6 labels its carried object, label this one the same
+          way, from FACTS. If not, leave it, and it goes on the owner's look list.
+     8. **The whooshes' 2 to 8 kHz lift is 5.4 to 6.6 dB; the guide is about 4 dB.**
+        - Put a high shelf on the whoosh stem in the sound step's mix so the lift measures 4 dB or less
+          (`SKILL_DIR/scripts/measure.py audio`), then re-mix `full.wav`. The music-only is unchanged:
+          it holds no effects.
+        - Check: -16.0 LUFS +/- 0.2, true peak -1 dBTP or lower, the whooshes still above the music in
+          their band.
+     9. **The one-frame audio delay of 184 is made final.** Mux the sound 800 samples (one 60 fps
+        frame) later in the film and in its music-only: 800 samples of silence at the head, 800 off the
+        tail. The length stays 560.900 s. The sync check reads the sound as muxed.
+
+     **Not changed this round:**
+     - **Frame fill and repeated layouts** (the critic's item 2: the promise 52 to 62, the cold open's
+       tail 41 to 48, the range 171 to 196, chapter 4's start 197 to 205, sing-it 317 to 406, and
+       64.3 to 65.3 after card 01). Every scene passed its own component rounds at this scale. A
+       re-layout now would be a new film's worth of rounds, so it goes on the owner's look list
+       ("frame fill") with these beats and the critic's suggestion (charts at 60 to 70 % of the width;
+       sing-it in three compositions).
+     - **The music-only** (the critic's item 8) stays as Lesson 6's was: the bed, the room tone and the
+       stings, with no voice, sung examples or effects (Lesson 6's DELIVERY.md, the same wording).
+       DELIVERY.md says so plainly, and so does the F-02 brief.
+     - **What needs a person** goes on the owner's listen list:
+       - the whooshes and the pad on phone speakers;
+       - the voice's gate to digital silence between lines, on headphones;
+       - the wink trait;
+       - a coach on the care, stop and doctor lines.
+
+     **Next, by the same agent:**
+     1. Copy every file you will touch to `lab/final-run/before-185/`.
+     2. Make items 1 to 8. For each changed scene, run its checks as in 183: check 0 errors, clock-lint,
+        clearance, contrast, the probes, the 60 fps clip, measure.py and mholds. For item 1, also run
+        the merc checks and the eye measure.
+     3. Re-render only the pieces whose records (`renders/pieces/piece-NNN.json`) no longer match their
+        inputs, under the same seek rules.
+     4. Join and mux with item 9 into `renders/film-draft-02.mp4` and its music-only.
+     5. Run Part B's checks on draft-02: joins, frames 0 and 1, measure.py, cuts, sync with the muxed
+        sound, and the sheets.
+     6. Hand back. Part C waits for the F-02 critic.

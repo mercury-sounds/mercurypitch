@@ -7404,3 +7404,45 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
      sync note, and LEDGER.md.
   5. film-branch.sh 7.
   6. One ping to the owner with all three links.
+
+## 11 Dec 18:49 UTC: critic F-01 returned ONE MORE PASS; call 185; the builder resumed for the fix round
+- The F-01 critic ((builder), finished, retired) could not write files. Its report is saved
+  verbatim to `l7film/review/critic-F-01/REPORT.md` (51 MB of crops and measures are beside it).
+- Its own numbers agree with Part B's: holds 0.3 s per 30 s, -16.0 LUFS, TP -2.7, the beads and the
+  siren head in sync, contrast 9.2-17.9:1.
+- What it found:
+  1. The listening wink is held on about 70 lines, safety lines included.
+  2. Frame fill is low at several beats.
+  3. The siren strokes hide each other.
+  4. The voice types show no shaded overlaps.
+  5. Four landings are off their words.
+  6. The band beads are placed before their notes.
+  7. Lit and dimmed are shown by brightness alone for 0-14 s.
+  8. The music-only lacks the sung examples and whooshes.
+  Small: Singer A's bar, the practise card's outline, the pills' sweep, the end card's grid, and the
+  whooshes' 2-8 kHz lift (5.4-6.6 dB against a 4 dB guide).
+- Call 185 (in LEAD-ANSWERS):
+  - Fix 1, 3, 4, 5, 6 and 7, and the small ones; shelf the whooshes; make 184's audio delay final
+    (800 samples later in both muxes).
+  - Not this round: frame fill goes on the owner's look list with the critic's beats. The music-only
+    stays as Lesson 6's: bed, room tone and stings (L6 DELIVERY.md wording).
+  - The listener wink stays elsewhere as a series trait. It is the owner's call on the look list.
+- Builder (builder) resumed with SendMessage at about 18:49. Its steps:
+  1. Back up to `lab/final-run/before-185/`.
+  2. Make the fixes, with per-scene checks.
+  3. Re-render the stale pieces only.
+  4. Make `film-draft-02.mp4` with the delayed audio.
+  5. Run Part B's checks, then hand back.
+- Next:
+  1. Verify the hand-back.
+  2. Write `briefs/l7-critic-F-02.md` from `l6-critic-F-02.md`. It is a verification round: give it
+     REPORT.md's path. It must say the music-only holds bed, room tone and stings.
+  3. Start a fresh motion-critic for F-02, the last round.
+  4. Then Part C on draft-02's picture, film-branch.sh 7, and one ping with the three links.
+- For the owner's look and listen list, add:
+  - frame-fill beats: 52-62, 41-48, 171-196, 197-205, 317-406, 64.3-65.3;
+  - the wink trait's frequency (about 70 times);
+  - the end card's grid, if Lesson 6 has no label;
+  - the whooshes and pad on phone speakers;
+  - the voice's gate to silence on headphones;
+  - a coach on the care, stop and doctor lines.
