@@ -7180,3 +7180,21 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Next, when the kit pass hands back: check its regression comparison and its checks. Then the
   final voices, but only on the owner's yes (asked at 09:51). Then the final run with the passes,
   then the assembly.
+
+## 11 Dec 06:34 UTC: the kit pass is resumed after the weekly limit and a reboot
+- On 4 Dec at about 12:40 the kit pass ((builder)) stopped on the weekly limit, which
+  reset on 10 Dec at 01:00. The check-ins at 12:50 and 13:50 on 4 Dec only arrived on 11 Dec.
+  The machine rebooted, but the scratchpad survived whole (16 GB; 4.4 GB free).
+- Rate limit at 06:31: "allowed" (five_hour window).
+- State per P/KIT-PASS.md:
+  - group 1 is done except 1k (seek order on every scene, still open);
+  - 1g (`L.plate`) did not reproduce, so it has no change;
+  - the after stills and seek-after runs started at 12:40 and were killed by the reboot;
+  - the agent's last words were "Now the group 2 doc edits".
+- Kit and scene files the pass changed on 4 Dec: chart.js, tease.js, frames.js, lesson.js and
+  marks.js; s04, s05, s06, s07 and s11. Backups are in $S/l7-pre-kit.
+- 06:3x: resumed the same agent with SendMessage. It restarts its own jobs once, checks its group 2
+  edits, then carries on from KIT-PASS.md. It is the same agent, so there is no second one.
+- In flight: the kit pass (a36b...). Next: its hand-back. The final voices still wait on the
+  owner's yes. The owner wrote "Continue" on 11 Dec, which I do not take as a yes to spend about
+  5,600 credits, so I asked again.
