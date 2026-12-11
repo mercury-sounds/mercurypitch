@@ -40,7 +40,15 @@
 }
 
 /* A stretch of a long text, drawn in a frame of its own: a block, so the
-   ones before it keep their layout when it arrives. */
+   ones before it keep their layout when it arrives. One below the screen is
+   laid out only as it comes near: at 6x CPU, laying out each stretch as it
+   arrived held a tap on Back for up to 167 ms, and taking a laid-out text
+   down cost Back about 50 ms more. Until then it holds a height for its
+   length (LicenseTextScreen.tsx): 0.45 px a character, as 12,000 drew
+   5,364 px tall at 390 px wide. */
 .mp-license__stretch {
   display: block;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto
+    calc(var(--mp-license-chars, 12000) * 0.45px);
 }

@@ -18,6 +18,7 @@ import { renderShell } from '../render-for-test'
 import { pushed, pushScreen, pushSettingsScreen, resetRunShell, } from '../run-shell-store'
 import { ShellScreens } from '../ShellScreens'
 import type * as DeviceFactsModule from './device-facts'
+import { stretchesOf } from './license-text'
 import { NOTICES_URL, resetNoticesForTests } from './licenses-list'
 
 vi.mock('./device-facts', async (importOriginal) => ({
@@ -440,6 +441,14 @@ describe('Licenses and credits', () => {
       NOTICES.texts['t-mit'],
       LARGE,
     ])
+    // Each stretch holds a height for its own length until it is laid out
+    // (licenses.css): a short last stretch holds a short one.
+    expect(
+      [
+        ...(texts[1]?.querySelectorAll<HTMLElement>('.mp-license__stretch') ??
+          []),
+      ].map((stretch) => stretch.style.getPropertyValue('--mp-license-chars')),
+    ).toEqual(stretchesOf(LARGE).map((stretch) => String(stretch.length)))
     expect(document.body.textContent).not.toContain('Apache License')
   })
 

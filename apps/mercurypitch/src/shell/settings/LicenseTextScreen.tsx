@@ -60,7 +60,10 @@ function LicenseText(props: { text: string }): JSX.Element {
     <pre class="mp-license__text" data-testid="license-text">
       <Index each={drawn()}>
         {(stretch) => (
-          <span class="mp-license__stretch">
+          <span
+            class="mp-license__stretch"
+            style={{ '--mp-license-chars': String(stretch().length) }}
+          >
             <FlowedText text={stretch()} />
           </span>
         )}
