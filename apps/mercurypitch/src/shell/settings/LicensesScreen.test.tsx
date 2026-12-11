@@ -366,8 +366,12 @@ describe('Licenses and credits', () => {
       font?.querySelector('.mp-set-row__label')?.firstChild?.textContent,
     ).toBe('Example Serif')
     const sub = font?.querySelector('.mp-set-row__sub')
-    expect(shown(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
-    expect(spoken(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
+    expect(shown(sub)).toBe(
+      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
+    )
+    expect(spoken(sub)).toBe(
+      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
+    )
   })
 
   it('breaks a scoped package name after its "/" first: each part keeps together unless it alone is too wide', async () => {
@@ -390,9 +394,9 @@ describe('Licenses and credits', () => {
       '@example-scope/keep-example-awake',
     )
     expect(
-      name?.querySelector('.mp-license__part')?.parentElement?.getAttribute(
-        'aria-hidden',
-      ),
+      name
+        ?.querySelector('.mp-license__part')
+        ?.parentElement?.getAttribute('aria-hidden'),
     ).toBe('true')
     // A name with no scope is words, as before.
     expect(parts(row('npm:example-lib@1.2.3'))).toEqual([])
@@ -402,7 +406,9 @@ describe('Licenses and credits', () => {
       'npm:@fontsource-variable/example-serif@5.3.0',
     )?.querySelector('.mp-set-row__sub')
     expect(parts(sub)).toEqual(['@fontsource-variable/', 'example-serif'])
-    expect(spoken(sub)).toBe('@fontsource-variable/example-serif · 5.3.0 · OFL-1.1')
+    expect(spoken(sub)).toBe(
+      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
+    )
   })
 
   it('opens an entry on a screen of its own, under its name, and builds no text before', async () => {

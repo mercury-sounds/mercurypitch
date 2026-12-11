@@ -115,12 +115,16 @@ describe('flowText', () => {
         '',
       ].join('\n')
     expect(
-      drawn(lines('of this notice end when you bring a claim against any of them.')),
+      drawn(
+        lines('of this notice end when you bring a claim against any of them.'),
+      ),
     ).toBe(
       'The rights given to you by every author of the example work under Section 2.1 of this notice end when you bring a claim against any of them.\n',
     )
     // With a capital after it, a bare number starts an item, as before.
-    const item = lines('Example Grants. Each author gives you the rights below.')
+    const item = lines(
+      'Example Grants. Each author gives you the rights below.',
+    )
     expect(drawn(item)).toBe(item)
   })
 
