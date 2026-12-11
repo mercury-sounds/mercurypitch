@@ -8,13 +8,16 @@
 // "the store build carries Community". The pieces are filed under headings,
 // so a line added at the end of the list (the native Progress page's, today)
 // is carried with the switch above it. The line that names the build is
-// printed, and written to the job's summary when the workflow asks.
+// printed, and written to the job's summary when the workflow asks. And node
+// runs the checks by any path to the script, through a symlinked folder or
+// one with a space in its name, where a run that skipped them would exit 0
+// and pass any bundle.
 
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
 import { SWITCHES } from '../store-contents.mjs'
 import { KARAOKE_STAGE_2, markersBySwitch, switchChecks, } from './assert-bundle.mjs'
@@ -256,5 +259,69 @@ describe('the line that names the build', () => {
     expect(result.stdout).toContain('FAIL  the requested contents resolve')
     expect(result.stderr).toContain('store-contents.mjs')
     expect(result.status).toBe(1)
+  })
+})
+
+describe('the script, by whatever path node is given', () => {
+  // With no bundle named, the script says how to call it and fails: proof
+  // that its checks ran. Where they do not run, it exits 0 having printed
+  // and checked nothing.
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'assert-bundle-')))
+  afterAll(() => rmSync(root, { recursive: true, force: true }))
+
+  const USAGE = 'usage: node scripts/assert-bundle.mjs <distDir>'
+
+  /** Node, on the script at `path`, with nothing asked of it. */
+  const runAt = (path) =>
+    spawnSync(process.execPath, [path], { encoding: 'utf8', timeout: 60000 })
+
+  it('runs the checks through a symlinked folder', () => {
+    const linked = join(root, 'linked')
+    symlinkSync(dirname(SCRIPT), linked, 'dir')
+
+    const result = runAt(join(linked, 'assert-bundle.mjs'))
+
+    expect(result.stderr).toContain(USAGE)
+    expect(result.status).toBe(1)
+  })
+
+  it('runs the checks from a folder whose name has a space', () => {
+    // A real folder, as a link would resolve to the checkout's own path,
+    // which has none. The script is copied in, and the modules beside it and
+    // one folder up are linked, so they load from the checkout with their
+    // own imports.
+    const app = join(root, 'mercury pitch')
+    const scripts = join(app, 'scripts')
+    mkdirSync(scripts, { recursive: true })
+    copyFileSync(SCRIPT, join(scripts, 'assert-bundle.mjs'))
+    for (const [from, to] of [
+      [join(dirname(SCRIPT), '..'), app],
+      [dirname(SCRIPT), scripts],
+    ]) {
+      for (const name of readdirSync(from)) {
+        if (name.endsWith('.mjs') && name !== 'assert-bundle.mjs')
+          symlinkSync(join(from, name), join(to, name))
+      }
+    }
+
+    const result = runAt(join(scripts, 'assert-bundle.mjs'))
+
+    expect(result.stderr).toContain(USAGE)
+    expect(result.status).toBe(1)
+  })
+
+  it('does not run the checks when imported, with no script given to node', () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '--eval',
+        `await import(${JSON.stringify(pathToFileURL(SCRIPT).href)})`,
+      ],
+      { encoding: 'utf8', timeout: 60000 },
+    )
+
+    expect(result.stdout).toBe('')
+    expect(result.status).toBe(0)
   })
 })

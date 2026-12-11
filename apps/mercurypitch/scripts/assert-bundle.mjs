@@ -131,7 +131,7 @@
 // installed the workspace first.
 
 import { createHash } from 'node:crypto'
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync, } from 'node:fs'
+import { appendFileSync, existsSync, readdirSync, readFileSync, realpathSync, statSync, } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { API_BASES, readEnvFiles, resolveApiBase } from '../api-base.mjs'
@@ -1157,7 +1157,21 @@ export function main(argv) {
   return 0
 }
 
-// Run as a script, not when the suite imports it (assert-bundle.test.mjs).
-if (import.meta.url === `file://${process.argv[1]}`) {
-  process.exit(main(process.argv))
+/**
+ * Whether node was given this file to run, and not a module that imports it
+ * (assert-bundle.test.mjs). Both sides are compared as real paths, so a
+ * symlinked folder or a space in a folder's name still runs the checks: a
+ * comparison that missed would exit 0 having checked nothing, and pass any
+ * bundle. With no script given to node, this is not it.
+ */
+const isEntryPoint = () => {
+  const entry = process.argv[1]
+  if (entry === undefined) return false
+  try {
+    return realpathSync(entry) === realpathSync(fileURLToPath(import.meta.url))
+  } catch {
+    return false
+  }
 }
+
+if (isEntryPoint()) process.exit(main(process.argv))
