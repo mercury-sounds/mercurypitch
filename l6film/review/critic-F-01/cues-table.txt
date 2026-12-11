@@ -1,0 +1,121 @@
+   0.60    0.60 mark  open            
+   0.60    4.60 sound line-c          line-c
+   4.90    8.07 line  b1             b Now I'll move the whole tune up six semitones.
+   8.28   11.82 line  o1             o If every note changes, isn't it a different tune?
+  12.12   20.36 line  b2             b Let's change every one and listen. What will still match the version from C: some of the n
+  20.71   22.71 pause predict         
+  22.71   24.11 pause lift            
+  24.21   28.21 sound line-fs         line-fs
+  28.57   30.20 line  b3             b Not one note matches.
+  30.50   36.44 line  o2             o So why can you start "Twinkle, Twinkle" on any note and it is still the same tune?
+  36.79   39.10 line  b3a            b The gaps: every gap is the same.
+  39.50   40.30 pause hook            
+  40.70   43.90 sting title           
+  44.30   53.17 line  b4             b By the end, you'll tell a step from a leap, name a few intervals by tunes you know, and si
+  53.77   57.53 line  b4a            b From Lesson 4: in D major, which note is mee?
+  57.88   59.68 pause q0              
+  60.03   65.58 line  b5             b F sharp. Doh is D, ray is E, mee is F sharp. The names move with home.
+  66.08   70.43 line  b5a            b Four words you'll meet: interval, step, leap and transpose.
+  71.13   71.13 mark  act1            
+  73.33   74.94 line  o4             o What shape is a tune?
+  75.25   83.08 line  b6             b Here's that first line on a chart like MercuryPitch's: each note at its height, one row pe
+  83.39   86.52 line  b7             b Listen again, and watch which way it goes.
+  86.86   90.86 sound shape           line-c
+  91.22   98.86 line  b8             b Same, up, same, up, same, down. Which way a tune goes from each note to the next is its co
+  99.16  105.44 line  o5             o So the contour is the ups, the downs and the repeats: a shape I could draw with a finger?
+ 105.74  109.58 line  b9             b Yes. Contour says which way. It doesn't say how far.
+ 110.28  110.28 mark  act2            
+ 112.48  114.81 line  o6             o Then how far apart are the notes?
+ 115.11  122.18 line  b10            b The distance between two notes is an interval. We'll count it in semitones: one row each.
+ 122.53  127.20 line  b11            b Here are the tune's first two lines. How many big jumps do you hear?
+ 127.56  135.56 sound lines-c         lines-c
+ 135.75  137.25 pause q-jumps         
+ 137.60  144.19 line  b12            b One. From the first "twinkle" to the second, the tune leaps up seven semitones, C to G.
+ 144.49  146.04 sound fifth           fifth
+ 146.39  149.45 line  b13            b On "little star" it steps down two, a tone.
+ 149.75  151.30 sound tone            tone
+ 151.65  154.32 line  b14            b On "I wonder", just one, a semitone.
+ 154.62  156.17 sound semitone        semitone
+ 156.52  163.94 line  b15            b A step goes to the next letter: in this tune, a semitone or a tone. Anything bigger is a l
+ 164.65  164.65 mark  act3            
+ 166.84  172.19 line  o7             o You moved the tune six up. Does that work anywhere: up four, or down?
+ 172.49  178.00 line  b16            b Let's try both. Which changes under the notes: the numbers or the letters?
+ 178.35  179.85 pause q-slide         
+ 180.21  185.81 line  b16a           b I lift the line off the chart, and slide it up four semitones, to start on E.
+ 186.16  190.16 sound line-e          line-e
+ 190.51  200.66 line  b17            b The letters. Every note moved by the same four semitones, so every interval stayed the sam
+ 201.00  205.00 sound line-a          line-a
+ 205.35  210.81 line  b18            b That's transposing: moving a whole tune, every note by the same interval.
+ 211.10  216.47 line  o8             o The letters changed every time. Do the doh ray mee names change too?
+ 216.82  223.66 line  b19            b No. From any start, the first line is doh doh soh soh lah lah soh. Only the letters change
+ 224.36  224.36 mark  act4            
+ 226.56  230.56 line  o9             o So is it the ups and downs I remember: the contour?
+ 230.86  239.72 line  b20            b Let's test that. This version keeps every up and down, and five of the seven notes. But it
+ 240.02  243.81 line  b21            b Here's the tune, then the swap. Is it still "Twinkle"?
+ 244.16  246.16 pause predict2        
+ 246.50  255.10 sound compare         compare
+ 255.46  261.04 line  b22            b It changes: the first rise is now two semitones, and the second is seven.
+ 261.24  264.27 line  b23            b Two intervals changed, and so did the tune.
+ 264.62  268.62 sound swapped         swapped
+ 268.93  276.99 line  o10            o So changing every note kept the tune, and keeping most of them lost it. A tune isn't a lis
+ 277.29  286.06 line  b25            b Right. Thinking of it as a list is a common mix-up: on a piano, a tune is a row of particu
+ 286.40  292.27 line  b26            b The better idea: a tune is a pattern of intervals, so it can start on any note.
+ 292.98  292.98 mark  act5            
+ 295.18  297.17 line  o11            o Do the distances have names?
+ 297.46  308.33 line  b27            b Musicians name an interval by counting letters, both ends included. C up to G: C, D, E, F,
+ 308.68  311.40 line  b28            b Seven semitones make it a perfect fifth.
+ 311.70  315.25 line  o12            o How would I remember what a perfect fifth sounds like?
+ 315.55  320.01 line  b29            b By a tune you know. A perfect fifth opens "Twinkle, Twinkle".
+ 320.31  321.86 sound fifth-2         fifth
+ 322.21  327.79 line  b30            b This tune opens with a different leap. Is it wider than a fifth, or narrower?
+ 328.14  332.14 sound auld            auld
+ 332.34  333.84 pause q-auld          
+ 334.04  334.88 line  o12a           o Narrower?
+ 335.08  342.30 line  b31            b Yes. "Auld Lang Syne" opens C up to F: four letters, five semitones, a perfect fourth.
+ 342.60  346.30 sound fourth-fifth    fourth-fifth
+ 346.60  351.04 line  b32            b And twelve semitones is an octave: Lesson 1's two A's.
+ 351.33  353.08 sound octave          octave
+ 353.79  353.79 mark  sing            
+ 355.99  360.65 line  b33            b Your turn: one line of "Twinkle, Twinkle", from two different notes.
+ 360.95  364.82 line  b34            b Sore, hoarse or unwell today? Just listen along.
+ 365.17  372.29 line  b35            b Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on
+ 372.49  374.72 line  b36            b Sing at about speaking volume.
+ 374.92  378.44 line  b37            b Stop immediately if anything feels uncomfortable.
+ 378.79  383.62 line  b38            b We sing it first. Then one note to start you, and the line is yours.
+ 384.23  389.02 sound sing-d          sing-d
+ 389.32  390.32 sound count-d         count-d
+ 390.32  395.12 pause turn-d          
+ 395.73  408.49 line  b39            b How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? T
+ 408.79  412.79 pause rest            
+ 413.09  419.24 line  b40            b Easy or workable? That's one starting note. Now the other version, from a new note.
+ 419.83  424.63 sound sing-f          sing-f
+ 424.94  425.94 sound count-f         count-f
+ 425.94  430.74 pause turn-f          
+ 431.33  435.81 line  b40a           b How did that feel? Effortful or uncomfortable? Rest your voice.
+ 436.11  437.61 pause feel            
+ 437.95  441.61 line  b41            b One tune, two starting notes: that's transposing.
+ 442.81  442.81 mark  recap           
+ 443.11  444.01 line  b42            b Quick check.
+ 444.36  449.20 line  b43            b I sang the line from C, then from F sharp. What stayed the same?
+ 449.56  451.36 pause q1              
+ 451.65  455.21 line  b44            b The intervals between the notes: every one stayed put.
+ 455.56  459.80 line  b45            b Listen. From the first note to the second: a step or a leap?
+ 460.10  461.64 sound fourth-q        fourth
+ 461.85  463.64 pause q2              
+ 463.85  464.68 line  o13a           o A leap?
+ 464.88  469.29 line  b46            b Yes: five semitones up, a perfect fourth, like "Should auld".
+ 469.63  471.50 line  b46a           b Listen. Is this "Twinkle"?
+ 471.80  475.80 sound swapped-q       swapped
+ 476.00  477.80 pause q3              
+ 478.39  485.10 line  b47            b No: two intervals changed. The ups and downs aren't the whole tune; the sizes count too.
+ 485.10  487.00 pause break           
+ 487.30  493.93 line  b48            b Practise it. Interval Trainer plays two notes, the second always higher, then you sing the
+ 494.23  497.64 line  b49            b Free: mercurypitch dot com slash pitch training.
+ 498.44  508.29 line  b50            b Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer wil
+ 508.63  512.59 line  b51            b For your ear, try Ear Lab's Leap. It needs no singing.
+ 512.59  514.59 pause card            
+ 515.28  515.28 mark  next            
+ 515.49  516.52 line  b52            b Next time.
+ 516.88  519.77 line  b53            b Books often give a voice type two octaves.
+ 520.08  524.04 line  o14            o Why is your comfortable middle worth more than your highest note?
+ 525.34  531.34 sting end             

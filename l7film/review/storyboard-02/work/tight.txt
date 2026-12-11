@@ -1,0 +1,231 @@
+ok   1a 3.6, frame 0 with her belief (F0)  (3 type, 6 strokes)
+ok   1c 10.5, the lines, the band and its two words (F-col)  (5 type, 10 strokes)
+ok   1d 19.8, the predict (F-col)  (6 type, 12 strokes)
+       tight 12.6 px: Less than half inside its own capsule Less than half
+       tight 12.6 px: Most of it inside its own capsule Most of it
+ok   1e 21.5, her guess on the first pill (F-col)  (7 type, 11 strokes)
+       tight 12.6 px: Less than half inside its own capsule Less than half
+       tight 12.6 px: Most of it inside its own capsule Most of it
+ok   1f 26.4, the tune drawn (F-col)  (7 type, 18 strokes)
+       tight 12.6 px: Less than half inside its own capsule Less than half
+       tight 12.6 px: Most of it inside its own capsule Most of it
+ok   1g 31.0, the slice and its count (F-col)  (7 type, 20 strokes)
+       tight 12.6 px: Less than half inside its own capsule Less than half
+       tight 12.6 px: Most of it inside its own capsule Most of it
+ok   1i 41.9, the chip by Merc (F0)  (3 type, 14 strokes)
+ok   1j 45.0, the hook (F0)  (4 type, 14 strokes)
+ok   2 47.8, the title under the hook  (4 type, 5 strokes)
+ok   3c 58.6, the promise complete  (4 type, 8 strokes)
+ok   4c 68.0, the question and its ring  (3 type, 4 strokes)
+       tight 14.5 px: the recall's question to ring timer
+ok   4d 72.0, the answer; the folds stretched  (3 type, 3 strokes)
+ok   5b 77.5, the chart, the folds gone, the chip  (3 type, 7 strokes)
+       tight 14.1 px: siren: one smooth glide, up and back down inside its own capsule siren: one smooth glide, up and back down
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   5d 92.0, "no steps" and "turns round here"  (4 type, 13 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   5e 97.5, "never the whole range"; the care card  (7 type, 14 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   5f 105.0, the stanza and the care card  (8 type, 13 strokes)
+       tight 15.8 px: about speaking volume to only as high as is easy
+       tight 15.8 px: gentle to about speaking volume
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   6c 114.5, the key and the lips  (6 type, 17 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   6d 117.7, the predict  (8 type, 20 strokes)
+       tight 13.0 px: The line changes inside its own capsule The line changes
+       tight 13.0 px: The same line inside its own capsule The same line
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   6g 133.5, the side view, large (F-listen; the chart dimmed, its words hidden)  (6 type, 5 strokes)
+ok   6i 147.0, the key and "one line · three sounds"  (6 type, 17 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   6j 156.0, both drawings and "partly closed" (the chart dimmed)  (5 type, 6 strokes)
+ok   6k 166.0, the open question (the chart dimmed)  (6 type, 5 strokes)
+ok   7c 179.5, the range and its two labels  (4 type, 8 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   7d 190.9, the drift with every ghost tick  (6 type, 18 strokes)
+       tight 12.9 px: illustration inside its own capsule illustration
+       tight 12.9 px: range inside its own capsule range
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8b 198.5, her belief  (3 type, 6 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8c 210.0, the gauge and the study's label  (7 type, 6 strokes)
+       tight 12.7 px: push to the gauge's bar
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8d 215.5, the predict  (8 type, 9 strokes)
+       tight 12.7 px: push to the gauge's bar
+       tight 13.0 px: At the very bottom inside its own capsule At the very bottom
+       tight 13.0 px: Higher up inside its own capsule Higher up
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8e 217.5, her guess on the first pill  (9 type, 8 strokes)
+       tight 12.7 px: push to the gauge's bar
+       tight 13.0 px: At the very bottom inside its own capsule At the very bottom
+       tight 13.0 px: Higher up inside its own capsule Higher up
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8g 231.0, the kind line  (7 type, 55 strokes)
+       tight 12.7 px: push to the gauge's bar
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8h 240.0, the chip, "least" and the slice back  (9 type, 65 strokes)
+       tight 12.5 px: middle to gold frame
+       tight 12.7 px: push to the gauge's bar
+       tight 14.6 px: least to dot 7
+       tight 14.7 px: least to dot 9
+       tight 15.0 px: least to dot 8
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   8j 257.5, the mix-up card complete  (6 type, 40 strokes)
+       tight 12.5 px: 9 of 24 to gold frame
+ok   9b 262.3, six outlines and her two tags  (2 type, 6 strokes)
+ok   9c 270.9, six named bands and the chip  (7 type, 12 strokes)
+       tight 14.3 px: Mezzo-soprano to band Mezzo-soprano
+       tight 14.3 px: Soprano to band Soprano
+ok   9f 279.5, the predict  (4 type, 4 strokes)
+       tight 13.0 px: Not always inside its own capsule Not always
+       tight 13.0 px: Yes, the same type inside its own capsule Yes, the same type
+       tight 14.3 px: Singer A to the range bar
+       tight 14.3 px: Singer B to the range bar
+       tight 16.0 px: Singer A to Singer B
+ok   9g 287.5, the two labels  (4 type, 1 strokes)
+       tight 14.3 px: Singer A to the range bar
+       tight 14.3 px: Singer B to the range bar
+       tight 16.0 px: Singer A to Singer B
+ok   9i 299.0, the two singers and her summary  (5 type, 4 strokes)
+       tight 14.3 px: Singer A to bar A
+       tight 14.3 px: Singer B to bar B
+ok   9j 307.5, six bands, shaded, and three texts on one baseline  (9 type, 6 strokes)
+       tight 14.3 px: Mezzo-soprano to band Mezzo-soprano
+       tight 14.3 px: Soprano to band Soprano
+ok   10e 339.5, the care card, the guide and its title (F0)  (5 type, 11 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11a 353.5, three labels on the hill (F-turn)  (7 type, 11 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11a 344.5, "as in “sing”" beside the tag (F-turn)  (5 type, 11 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11b 360.0, her first question and its answer (F-turn)  (6 type, 12 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11c 370.0, her second question, the small hill and the register line (F-turn)  (6 type, 13 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11f 390.9, two paths and their labels (F-turn)  (7 type, 16 strokes)
+       tight 15.8 px: Nothing listens to the listener's line
+       tight 15.9 px: Nothing listens to care card
+ok   11j 411.5, the four answers  (5 type, 4 strokes)
+ok   11k 433.5, "Uncomfortable", its line and the doctor lines  (7 type, 6 strokes)
+ok   11l 439.2, "Effortful" and its line  (6 type, 4 strokes)
+ok   11m 444.0, "Easy" and "Workable" and their line  (6 type, 4 strokes)
+ok   11n 450.5, the noticing line and its answer beside the guide (F-turn)  (2 type, 3 strokes)
+ok   12a 456.7, question 1 over the empty chart  (4 type, 10 strokes)
+       tight 14.5 px: question 1 to ring timer
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   12a 452.3, the noticing lines carried over the gliding lines (the column not yet up)  (3 type, 0 strokes)
+ok   12b 461.0, the hill and its two phrases  (6 type, 12 strokes)
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   12c 468.5, question 2  (4 type, 11 strokes)
+       tight 14.5 px: question 2 to ring timer
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   12d 474.5, the slice and its label  (5 type, 19 strokes)
+       tight 12.5 px: middle to gold frame
+       tight 16.0 px: middle to column outline
+       tight 16.0 px: the ends to column outline
+ok   12e 481.5, question 3 over one bar  (2 type, 2 strokes)
+       tight 14.5 px: question 3 to ring timer
+ok   12f 488.5, two bars, two brackets, her guess checked  (3 type, 6 strokes)
+       tight 15.9 px: not always? to her check
+ok   12h 500.0, the rest card  (3 type, 2 strokes)
+ok   12k 528.5, the two cards  (11 type, 5 strokes)
+ok   13a 535.6, the grid and the tease line  (11 type, 9 strokes)
+ok   13b 542.5, Lesson 8's hook  (10 type, 9 strokes)
+ok   14 the end card  (2 type, 2 strokes)
+ok   1a the top bead on "more" (1.64)  (46 frames, least clearance 19.0 px)
+ok   1b the push F0 to F-col (4.31 to 5.61)  (79 frames, least clearance 19.0 px)
+ok   1b the three beads slide to the bracket (6.29 to 7.05)  (47 frames, least clearance 19.5 px)
+ok   pulse 1c the pill "Most of it" (16.43)  (46 frames, least clearance 16.9 px)
+ok   pulse 1c the pill "Less than half" (17.50)  (46 frames, least clearance 16.9 px)
+ok   1g the gold frame closes (28.10 to 28.90)  (49 frames, least clearance 16.0 px)
+ok   1h the slice lifts, slides up six lines and comes back (35.59 to 37.60)  (122 frames, least clearance 16.2 px)
+ok   1i the pull F-col to F0 (37.60 to 38.80)  (73 frames, least clearance 54.3 px)
+ok   1j the top tick on "highest" (44.20)  (46 frames, least clearance 21.5 px)
+ok   1k to 2 the note flies to the staff (46.00 to 46.90)  (55 frames, least clearance 39.1 px)
+ok   2 to 3a the note flies back to the column (49.25 to 50.25)  (61 frames, least clearance 139.9 px)
+ok   3a the note glides up nine lines and back (52.38 to 53.78)  (85 frames, least clearance 100.0 px)
+ok   4b the note hops up seven lines (64.02 to 64.42)  (25 frames, least clearance 139.7 px)
+ok   4d the folds stretch (69.31 to 70.61)  (79 frames, least clearance 21.6 px)
+ok   5a the chart opens (73.59 to 74.79)  (73 frames, least clearance 16.0 px)
+ok   5b the folds stretch and ease back; the note glides with them (74.99 to 76.59)  (97 frames, least clearance 16.0 px)
+ok   5b the note slides out to the field's edge (78.47 to 79.07)  (37 frames, least clearance 16.0 px)
+ok   5c the siren under its push, F0 to F-siren (80.445 to 86.445)  (361 frames, least clearance 16.0 px)
+ok   5d the pull F-siren to F0 (86.75 to 87.95)  (73 frames, least clearance 16.0 px)
+ok   pulse 5d the bracket and "turns round here" on "purpose?" (92.63)  (46 frames, least clearance 16.0 px)
+ok   pulse 6d the pill "The line changes" (115.03)  (46 frames, least clearance 16.0 px)
+ok   pulse 6d the pill "The same line" (115.73)  (46 frames, least clearance 16.0 px)
+ok   6e the lip trill under its push, F0 to F-listen (119.035 to 125.035)  (361 frames, least clearance 16.0 px)
+ok   6g the workbench grows over the dimmed chart (126.70 to 127.50)  (49 frames, least clearance 16.0 px)
+ok   6g the workbench eases back (134.60 to 135.30)  (49 frames, least clearance 16.0 px)
+ok   6h "ng" drawn at F-listen (135.955 to 141.955)  (361 frames, least clearance 16.0 px)
+ok   6i the pull F-listen to F0 (142.26 to 143.46)  (73 frames, least clearance 16.0 px)
+ok   pulse 6i the key's second and third entries on "those" (147.97)  (46 frames, least clearance 16.0 px)
+ok   6j the workbench grows again (149.00 to 149.80)  (49 frames, least clearance 16.0 px)
+ok   pulse 6k the "?" on "open." (161.09)  (46 frames, least clearance 16.0 px)
+ok   7b the column grows to P3 (169.25 to 170.45)  (73 frames, least clearance 16.0 px)
+ok   7d the bracket's ends drift (181.19 to 190.79)  (577 frames, least clearance 16.0 px)
+ok   8b the column moves to P4 (193.90 to 195.10)  (73 frames, least clearance 16.0 px)
+ok   pulse 8c the pill "At the very bottom" (211.68)  (46 frames, least clearance 12.7 px)
+ok   pulse 8c the pill "Higher up" (213.35)  (46 frames, least clearance 12.7 px)
+ok   8f the climb under its push, F0 to F-climb (218.105 to 225.105)  (421 frames, least clearance 12.7 px)
+ok   8g the pull F-climb to F0 (226.54 to 227.74)  (73 frames, least clearance 12.7 px)
+ok   8j the chart shrinks into the card (245.48 to 246.28)  (49 frames, least clearance 16.3 px)
+ok   9b six outlines step out of the column (260.20 to 261.40)  (103 frames, least clearance 23.6 px)
+ok   9d the middle beads' echo rings (271.19 to 274.19)  (181 frames, least clearance 14.3 px)
+ok   pulse 9e the pill "Yes, the same type" (276.90)  (46 frames, least clearance 14.3 px)
+ok   pulse 9e the pill "Not always" (277.75)  (46 frames, least clearance 14.3 px)
+ok   9h the bar splits (288.30 to 289.10)  (49 frames, least clearance 14.3 px)
+ok   pulse 10d mark 1 fills (320.93)  (46 frames, least clearance 15.9 px)
+ok   10d mark 1's echo ring (320.93)  (31 frames, least clearance 15.9 px)
+ok   pulse 10d mark 2 fills (323.61)  (46 frames, least clearance 15.9 px)
+ok   10d mark 2's echo ring (323.61)  (31 frames, least clearance 15.9 px)
+ok   pulse 10d mark 3 fills (327.77)  (46 frames, least clearance 15.9 px)
+ok   10d mark 3's echo ring (327.77)  (31 frames, least clearance 15.9 px)
+ok   pulse 10d mark 4 fills (331.01)  (46 frames, least clearance 15.9 px)
+ok   10d mark 4's echo ring (331.01)  (31 frames, least clearance 15.9 px)
+ok   pulse 10d mark 5 fills (332.86)  (46 frames, least clearance 15.9 px)
+ok   10d mark 5's echo ring (332.86)  (31 frames, least clearance 15.9 px)
+ok   pulse 10d mark 6 fills (336.57)  (46 frames, least clearance 15.9 px)
+ok   10d mark 6's echo ring (336.57)  (31 frames, least clearance 15.9 px)
+ok   11a the push F0 to F-turn (340.91 to 342.31)  (85 frames, least clearance 15.8 px)
+ok   pulse 11a the "ng" tag on "sound," (342.58)  (46 frames, least clearance 15.8 px)
+ok   11a the head shows the glide, silent (347.62 to 352.20)  (276 frames, least clearance 15.8 px)
+ok   11e Merc's model, the head between the pair (376.14 to 382.14)  (361 frames, least clearance 15.8 px)
+ok   11f Tavi's model (384.925 to 390.925)  (361 frames, least clearance 15.8 px)
+ok   11g the push F-turn to F-sing (391.85 to 393.05)  (73 frames, least clearance 15.8 px)
+ok   11h to 11i the breath and the viewer's window, F-sing (394.93 to 405.025)  (607 frames, least clearance 14.7 px)
+ok   11j the pull F-sing to F-turn, the guide going (405.025 to 406.225)  (73 frames, least clearance 13.2 px)
+ok   12f the bar splits (485.10 to 485.90)  (49 frames, least clearance 15.9 px)
+ok   pulse 13b the row's "?" (542.20)  (46 frames, least clearance 20.8 px)
+ok   13a the claps on "claps" (534.82)  (68 frames, least clearance 20.8 px)
+ok   13b to 14 the grid shrinks to the end card (542.925 to 544.125)  (54 frames, least clearance 92.0 px)
+
+  (S1 to S2: at the cut, 46.505, the note is at (926, 566))
+  (S2 to S3: at the cut, 50.105, the note is at (490, 613))
+60 stills (least clearance 12.5 px: 8h 240.0, the chip, "least" and the slice back);
+67 moves and pulses, 7016 frames at 60 fps (least clearance 12.7 px: pulse 8c the pill "At the very bottom" (211.68)); 0 failures

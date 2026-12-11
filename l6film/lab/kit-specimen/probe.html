@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- The probe's harness for lab/kit-src/specimen.html (lab/kit-src/probe.mjs): the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the specimen (specimen.js L.specimen, L.SPECIMEN.grow, .travel, L.bandLink; gap.js L.ladder; HANDOFFS
+         § Chapter 2; STORYBOARD 6b to 6i). The two bands, the specimen's rows and everything the film shows beside
+         each grow and each travel, in the film's order at lab times, F0 (LEAD-ANSWERS 70 and 77: the pairs on routes
+         that clear every label, the numbers seen all the way, "a tone" and "a semitone" beside their pairs, the 13th
+         gap's link):
+           0.0 to 1.4  6c: the kicker; band 1's line, band 2's rows; the leap grows out of band 1 (0.2 to 0.8, up and
+                       across above y 130 and down), its measure (0.9), the chip "interval" and its definition (1.0 to 1.22)
+           1.4 to 3.4  6d to 6f: the syllables, band 2's line and the 13th gap's link; the question and its ring timer
+                       (1.4 to 1.7); the leap grows again (1.8 to 2.4), its measure (2.45), "+7" and its seven rows
+                       counted (2.5), "C up to G: 7 semitones" (2.6)
+           3.4 to 4.9  6g: "+7" travels to strip 1 gap 2 (3.4 to 4.0) as the leap's pair fades; the tone grows out
+                       of band 1 (3.91 to 4.51); its measure, "−2" and "a tone" beside it (4.55 to 4.7)
+           4.9 to 6.4  6h: "−2" travels to strip 1 gap 6 (4.9 to 5.5) as the tone fades; the semitone grows out of
+                       band 2 (5.31 to 5.91: along its own level past x 1120, then up); "−1", "a semitone" (6.0, 6.1)
+           6.4 to 7.6  strip 1's other four land (6.4); "−1" travels to strip 2 gap 2 (6.6 to 7.2); strip 2's other
+                       six and the 13th gap's "−2" land (7.25)
+           7.6 to 9.6  6i: chip "step" (7.6); "a semitone" leaves (7.7); the ladder F, E (7.8); "same" (8.0); the tally
+                       (8.1); the F to E pair fades (8.2 to 8.4) and the leap grows again (8.4 to 9.0); the ladder
+                       C (D E F) G (9.05); chip "leap" (9.25)
+         tools/clearance.mjs runs every 1/60 s of the five grows and the three travels (lab/kit-specimen/CLEARANCE.md). -->
+    <div id="kit-specimen" data-composition-id="kit-specimen" data-start="0" data-duration="9.6" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-specimen-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-specimen', D = 9.6
+          const C = L.C, T = L.TUNE, SP = L.SPECIMEN
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const b1 = L.tuneChart(world, { place: T.P.BAND1, rows: [0, 9], lines: { C: { rows: 'C' } } })
+          const b2 = L.tuneChart(world, { place: T.P.BAND2, rows: [0, 9], lines: { l2: { rows: 'l2' } } })
+          const link = L.bandLink(world)
+          const S = T.STRIPS.BANDS
+          const syl1 = b1.strip('syl', { base: S.syl1, size: 30, weight: 500, fill: C.ink2, texts: T.SYL1 })
+          const syl2 = b2.strip('syl', { base: S.syl2, size: 30, weight: 500, fill: C.ink2, texts: T.SYL2 })
+          const N1 = [...T.GAPS(T.LINES.C).map(T.gapText), T.gapText(T.LINES.l2[0] - T.LINES.C[6])], N2 = T.GAPS(T.LINES.l2).map(T.gapText)
+          const g1 = b1.strip('gaps', { at: 'gaps', base: S.gaps1, texts: N1 }), g2 = b2.strip('gaps', { at: 'gaps', base: S.gaps2, texts: N2 })
+          const sp = L.specimen(world)
+          const kick = L.kicker(hud, '02 · HOW FAR: INTERVALS')
+          const chip = L.chip(world, SP.CHIP.text, { x: SP.CHIP.x, y: SP.CHIP.y, size: SP.CHIP.size })
+          const def = L.label(world, SP.CHIP.def.text, { x: SP.CHIP.def.x, y: L.capBase(SP.CHIP.y, 30), size: 30 })
+          const q = L.label(hud, SP.QUESTION.text, { x: SP.QUESTION.x, y: SP.QUESTION.y, size: SP.QUESTION.size })
+          const ring = L.ringTimer(hud, { after: q })
+          const W = SP.WORDS
+          const step = L.chip(world, W.step.text, { x: W.step.x, y: W.step.y }), leap = L.chip(world, W.leap.text, { x: W.leap.x, y: W.leap.y })
+          const same = L.label(world, W.same.text, { x: W.same.x, y: W.same.y, size: 30, anchor: 'middle' })
+          const tally = L.label(world, SP.TALLY.text, { x: SP.TALLY.x, y: SP.TALLY.y, size: SP.TALLY.size })
+          const TR = { leap: 3.4, tone: 4.9, semitone: 6.6 }
+          const GROW = [['leap', 0.2], ['leap', 1.8], ['tone', 3.91], ['semitone', 5.31], ['leap', 8.4]]
+          const on = (t, a, b = 1e9) => (t >= a && t < b ? 1 : 0)
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const seg = t < 1.4 ? 0 : t < 3.4 ? 1 : t < 4.9 ? 2 : t < 6.4 ? 3 : t < 7.6 ? 4 : 5
+            note.textContent = 'kit-specimen: ' + ['6c: the leap grows out of band 1 (above y 130)', '6d to 6f: the leap grows again; "+7"', '6g: "+7" travels; the tone grows', '6h: "−2" travels; the semitone grows (past x 1120)', '6h: "−1" travels; the numbers land', '6i: the letters, the words, the leap again'][seg]
+            kick.draw(t, -1, 1.4)
+            b1.draw({ lines: { C: {} } }); b2.draw({ lines: { l2: { a: on(t, 1.4) } } })
+            link.draw({ a: on(t, 1.4) })
+            syl1.draw({ a: on(t, 1.4) }); syl2.draw({ a: on(t, 1.4) })
+            // each gap number shows once it has arrived or landed (the film's order)
+            const arrived = (p) => t >= TR[p] + SP.TRAVEL.dur
+            g1.draw({ item: (i) => ({ a: i === 1 ? (arrived('leap') ? 1 : 0) : i === 5 ? (arrived('tone') ? 1 : 0) : i === 6 ? L.prog(t, 7.25, 0.05, 'none') : L.prog(t, 6.4, 0.2, 'none') }) })
+            g2.draw({ item: (i) => ({ a: i === 1 ? (arrived('semitone') ? 1 : 0) : L.prog(t, 7.25, 0.05, 'none') }) })
+            // which pair stands in the specimen (the last grow started), and what of it shows
+            const cur = GROW.filter((g) => t >= g[1]).pop()
+            const pair = cur ? cur[0] : null, g0 = cur ? cur[1] : null
+            const grow = cur ? L.prog(t, g0, 0.6, 'power2.inOut') : 1
+            const pairA = !cur ? 0 : g0 === 0.2 ? on(t, 0, 1.4) : g0 === 1.8 ? 1 - L.prog(t, 3.4, 0.2, 'none') : pair === 'tone' ? 1 - L.prog(t, 4.9, 0.2, 'none') : pair === 'semitone' ? 1 - L.prog(t, 8.2, 0.2, 'none') : 1
+            const tr = Object.entries(TR).find(([, t0]) => t >= t0 && t <= t0 + SP.TRAVEL.dur)
+            const travel = tr ? { t, t0: tr[1], pair: tr[0] } : null
+            const land = { leap: 2.5, tone: 4.6, semitone: 6.0 }[pair]
+            const mDraw = g0 === 0.2 ? L.prog(t, 0.9, 0.2, 'none') : g0 === 1.8 ? L.prog(t, 2.45, 0.2, 'none') : g0 === 8.4 ? L.prog(t, 8.4, 0.6, 'none') : pair === 'tone' ? L.prog(t, 4.55, 0.2, 'none') : L.prog(t, 5.95, 0.2, 'none')
+            const labelA = g0 === 1.8 ? on(t, 2.6, 3.4) : pair === 'tone' ? on(t, 4.7) * pairA : pair === 'semitone' ? on(t, 6.1, 7.7) : 0
+            sp.draw({ rowsA: pair && pairA > 0 ? 1 : SP.DIM, pair, grow, beads: () => ({ a: pairA }),
+              measure: { a: pairA, draw: mDraw, rows: g0 === 1.8 ? L.gapMeasure.count(t, land, 7) : () => 0 },
+              number: { a: pair && pair !== 'leap' || g0 === 1.8 ? (t >= land && t < TR[pair] ? pairA : 0) : 0 },
+              label: { a: labelA },
+              ladder: { a: pair === 'semitone' ? on(t, 7.8) * pairA : g0 === 8.4 ? on(t, 9.05) : 0, item: (i) => ({ lit: pair === 'leap' && i >= 1 && i <= 3 ? 0 : 1 }) },
+              travel })
+            // gone before the question's ring timer fades in (1.22 to 1.42), as the film's are (122.50) long before it
+            chip.draw({ alpha: on(t, 1.0, 1.22), lit: 1 }); def.draw({ a: on(t, 1.0, 1.22) })
+            q.draw({ a: on(t, 1.4, 1.7) }); ring.draw(t, 1.42, 0.25)
+            step.draw({ alpha: on(t, 7.6), lit: 1 }); leap.draw({ alpha: on(t, 9.25), lit: 1 }); same.draw({ a: on(t, 8.0) })
+            tally.draw({ a: on(t, 8.1) })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1.4], [1.4, 3.4], [3.4, 4.9], [4.9, 6.4], [6.4, 7.6], [7.6, 9.6]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f, cx: r.x + r.width / 2 } }
+          const R = (el) => el.getBoundingClientRect()
+          const cen = (el) => { const r = R(el); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2] }
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const pairCheck = (name, P, b0, b1x, mlo, mhi, base, label) => {
+            const o = sp.per[name], c0 = cen(sp.beads[0].b.core), c1 = cen(sp.beads[1].b.core), m = R(o.meas.line), nb = tb(o.number.el), lb = tb(o.label.el)
+            const [lx, ly] = P.labelAt || [1180, 678]
+            return [{ name: `${name}: first bead (${b0})`, got: `${c0[0].toFixed(1)}, ${c0[1].toFixed(1)} r ${c0[2].toFixed(1)}`, want: `${b0[0]}, ${b0[1]} r 24`, pass: near(c0[0], b0[0]) && near(c0[1], b0[1]) && near(c0[2], 24, 0.5) },
+              { name: `${name}: second bead (${b1x})`, got: `${c1[0].toFixed(1)}, ${c1[1].toFixed(1)}`, want: `${b1x[0]}, ${b1x[1]}`, pass: near(c1[0], b1x[0]) && near(c1[1], b1x[1]) },
+              { name: `${name}: measure x 1352, y ${mlo} to ${mhi}`, got: `${(m.x + m.width / 2).toFixed(1)}, ${m.bottom.toFixed(1)} to ${m.y.toFixed(1)}`, want: `1352, ${mlo} to ${mhi}`, pass: near(m.x + m.width / 2, 1352) && near(m.bottom, mlo) && near(m.y, mhi) },
+              { name: `${name}: number "${P.number}" right-aligned x 1330, baseline ${base}`, got: `${nb.x1.toFixed(1)}, ${nb.base.toFixed(1)}`, want: `1330, ${base}`, pass: near(nb.x1, 1330) && near(nb.base, base, 1) },
+              { name: `${name}: its baseline 22 px under the measure's middle`, got: base - (mlo + mhi) / 2, want: 22, tol: 0.01 },
+              { name: `${name}: label "${label}" x ${lx}, baseline ${ly}${P.labelAt ? ' (beside its pair, LEAD-ANSWERS 77)' : ''}`, got: `${lb.x0.toFixed(1)}, ${lb.base.toFixed(1)}`, want: `${lx}, ${ly}`, pass: near(lb.x0, lx) && near(lb.base, ly, 1) }]
+          }
+          // a route's highest point and its x there; where it first passes x 1120 and its y then
+          const routeInfo = (rt) => { let top = [0, 1e9], out = null; for (let u = 0; u <= 1.0001; u += 0.002) { const [x, y] = rt.at(u); if (y < top[1]) top = [x, y]; if (!out && x >= 1120) out = [x, y] } return { top, out } }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 1.2, 1.5, 3.3, 3.7, 4.85, 6.35, 7.0, 7.5, 7.95, 9.5],
+            check(t) {
+              const PR = SP.PAIRS
+              if (t === 0.5) {
+                const g = SP.grow(L.ease('power2.inOut')(0.5), 'leap'), c0 = cen(sp.beads[0].b.core)
+                const r1 = SP.routes('leap').map(routeInfo), r2 = SP.routes('tone').map(routeInfo), r3 = SP.routes('semitone').map(routeInfo)
+                const f = (v) => v.map((x) => x.toFixed(0)).join(', ')
+                return [{ name: 'growing out of band 1: bead copy 1 on its route (half its time, power2.inOut)', got: `${c0[0].toFixed(1)}, ${c0[1].toFixed(1)} r ${c0[2].toFixed(1)}`, want: `${g[0].x.toFixed(1)}, ${g[0].y.toFixed(1)} r ${g[0].r.toFixed(1)}`, pass: near(c0[0], g[0].x, 0.5) && near(c0[1], g[0].y, 0.5) && near(c0[2], g[0].r, 0.5) },
+                  { name: 'band 1\'s routes (the leap\'s, the tone\'s) cross above y 130: their highest points', got: [...r1, ...r2].map((r) => '(' + f(r.top) + ')').join(' '), want: 'y under 130', pass: [...r1, ...r2].every((r) => r.top[1] < 130) },
+                  { name: 'band 2\'s routes (the semitone\'s) go out past x 1120 first: y where they pass x 1120', got: r3.map((r) => f(r.out)).join(' / '), want: 'still on band 2\'s level (y > 560)', pass: r3.every((r) => r.out[1] > 560) }]
+              }
+              if (t === 1.2) {
+                const c = chip, d = tb(def.el)
+                return [{ name: 'chip "interval" x 1180 to 1312, centred y 112', got: `${c.x0.toFixed(1)} to ${c.x1.toFixed(1)}`, want: '1180 to 1312', pass: near(c.x0, 1180) && near(c.x1, 1312) },
+                  { name: '"the distance between two notes" x 1328 to 1755, on the chip\'s baseline (120)', got: `${d.x0.toFixed(1)} to ${d.x1.toFixed(1)}, ${d.base.toFixed(1)}`, want: '1328 to 1755, 120', pass: near(d.x0, 1328) && near(d.x1, 1755) && near(d.base, 120, 1) }]
+              }
+              if (t === 1.5) {
+                const qb = tb(q.el), rc = R(ring.g), a = link.a, b = link.b
+                return [{ name: 'the question x 1180 to 1610, baseline 122', got: `${qb.x0.toFixed(1)} to ${qb.x1.toFixed(1)}, ${qb.base.toFixed(1)}`, want: '1180 to 1610, 122', pass: near(qb.x0, 1180) && near(qb.x1, 1610) && near(qb.base, 122, 1) },
+                  { name: 'its ring timer centred (1644, 106)', got: `${(rc.x + rc.width / 2).toFixed(1)}, ${(rc.y + rc.height / 2).toFixed(1)}`, want: '1644, 106', pass: near(rc.x + rc.width / 2, 1644) && near(rc.y + rc.height / 2, 106) },
+                  { name: 'the 13th gap\'s link: from "star" (1010, 196.25) to How\'s pitch a column on (1130, 241.25), under its "−2" (x 1070)', got: `${a.map((v) => v.toFixed(2)).join(', ')} to ${b.map((v) => v.toFixed(2)).join(', ')}`, want: '1010.00, 196.25 to 1130.00, 241.25' },
+                  { name: '... at the line\'s weight (3 px at 0.75) and 40 %, ending at its dashed ring\'s outer edge (r 14.25, 2.25 px): line end; ring r, width, dash; line width; alphas; ring shown', got: `${link.e.map((v) => v.toFixed(2)).join(', ')}; ${link.ring.getAttribute('r')} ${link.ring.getAttribute('stroke-width')} ${link.ring.getAttribute('stroke-dasharray')}; ${link.path.getAttribute('stroke-width')}; ${link.path.getAttribute('stroke-opacity')}/${link.ring.getAttribute('stroke-opacity')}; ${link.ring.getAttribute('opacity')}`, want: '1115.60, 235.85; 14.25 2.25 5.25 4.50; 3.00; 0.4/0.4; 1.000' }]
+              }
+              if (t === 3.3) {
+                const rows = sp.per.leap.meas.rows.map((r) => +r.getAttribute('opacity'))
+                return [...pairCheck('leap', PR.leap, [1440, 606], [1570, 270], 606, 270, 460, PR.leap.label), { name: 'its seven rows counted (C sharp to G)', got: rows.map((v) => v.toFixed(1)).join(' '), want: '1.0 x 7', pass: rows.length === 7 && rows.every((v) => v > 0.999) },
+                  { name: 'the ticks at its six row lines between', got: sp.per.leap.meas.ticks.length, want: 6 }]
+              }
+              if (t === 3.7) {
+                const tr = SP.travel(t, 3.4, 'leap'), mb = tb(sp.mover), rt = SP.travelRoute('leap'), [ex, eb] = rt.at(1)
+                return [{ name: '"+7" travelling, half way: seen (alpha 1), on its route, shrinking to 48', got: `${(+sp.mover.getAttribute('opacity')).toFixed(2)}, x ${mb.x0.toFixed(1)}, baseline ${mb.base.toFixed(1)}, size ${tr.size.toFixed(1)}`, want: `1.00, x ${tr.x.toFixed(1)}, baseline ${tr.base.toFixed(1)}`, pass: +sp.mover.getAttribute('opacity') === 1 && near(mb.x0, tr.x, 1.5) && near(mb.base, tr.base, 0.5) },
+                  { name: 'its route ends centred on gap 2 of strip 1 (x 470), baseline 466', got: `${(ex + L.measure('+7', { size: 48 }).adv / 2).toFixed(2)}, ${eb.toFixed(2)}`, want: '470.00, 466.00' }]
+              }
+              if (t === 4.85) return pairCheck('tone', PR.tone, [1440, 174], [1570, 270], 270, 174, 244, PR.tone.label)
+              if (t === 6.35) {
+                const ld = sp.per.semitone.ladder
+                return pairCheck('semitone', PR.semitone, [1440, 366], [1570, 414], 414, 366, 412, PR.semitone.label)
+              }
+              if (t === 7.0) {
+                const tr = SP.travel(t, 6.6, 'semitone'), mb = tb(sp.mover)
+                return [{ name: '"−1" travelling (0.4 of 0.6 s): seen, on its route down the specimen\'s left and along strip 2', got: `${(+sp.mover.getAttribute('opacity')).toFixed(2)}, x ${mb.x0.toFixed(1)}, baseline ${mb.base.toFixed(1)}`, want: `1.00, x ${tr.x.toFixed(1)}, baseline ${tr.base.toFixed(1)}`, pass: +sp.mover.getAttribute('opacity') === 1 && near(mb.x0, tr.x, 1.5) && near(mb.base, tr.base, 0.5) }]
+              }
+              if (t === 7.5) {
+                const n2 = tb(g2.items[1].A), n13 = tb(g1.items[6].A)
+                return [{ name: '"−1" arrived in strip 2 gap 2: centred x 470, baseline 820', got: `${n2.cx.toFixed(1)}, ${n2.base.toFixed(1)}`, want: '470, 820', pass: near(n2.cx, 470) && near(n2.base, 820, 1) },
+                  { name: 'the 13th gap\'s "−2" at x 1070, baseline 466, under its link', got: `${n13.cx.toFixed(1)}, ${n13.base.toFixed(1)}`, want: '1070, 466', pass: near(n13.cx, 1070) && near(n13.base, 466, 1) }]
+              }
+              if (t === 7.95) {
+                const ld = sp.per.semitone.ladder, f = tb(ld.items[0].letter), e = tb(ld.items[1].letter), st = step
+                return [{ name: 'the ladder: "F" centred x 1222 on its row (366: baseline half a capital under)', got: `${f.cx.toFixed(1)}, ${f.base.toFixed(1)}`, want: `1222, ${(366 + L.METRICS.outfit600.cap * 24).toFixed(1)}`, pass: near(f.cx, 1222) && near(f.base, 366 + L.METRICS.outfit600.cap * 24, 0.5) },
+                  { name: '"E" on its row (414)', got: e.base, want: 414 + L.METRICS.outfit600.cap * 24, tol: 0.5 },
+                  { name: 'chip "step" x 426 to 513', got: `${st.x0.toFixed(1)} to ${st.x1.toFixed(1)}`, want: '426 to 513', pass: near(st.x0, 426) && near(st.x1, 513) }]
+              }
+              const lp = leap, sm = tb(same.el), ty = tb(tally.el)
+              const ld = sp.per.leap.ladder.items.map((it) => it.letter.getAttribute('fill'))
+              return [{ name: 'chip "leap" x 500 to 587', got: `${lp.x0.toFixed(1)} to ${lp.x1.toFixed(1)}`, want: '500 to 587', pass: near(lp.x0, 500) && near(lp.x1, 587) },
+                { name: '"same" centred x 350, baseline 326', got: `${sm.cx.toFixed(1)}, ${sm.base.toFixed(1)}`, want: '350, 326', pass: near(sm.cx, 350) && near(sm.base, 326, 1) },
+                { name: 'the leap\'s ladder C D E F G, the three between at ink-2', got: ld.join(' '), want: 'ends one colour, the three between another', pass: ld[0] === ld[4] && ld[1] === ld[2] && ld[2] === ld[3] && ld[0] !== ld[1] },
+                { name: 'the tally x 1180 to 1587, baseline 678', got: `${ty.x0.toFixed(1)} to ${ty.x1.toFixed(1)}, ${ty.base.toFixed(1)}`, want: '1180 to 1587, 678', pass: near(ty.x0, 1180) && near(ty.x1, 1587) && near(ty.base, 678, 1) }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

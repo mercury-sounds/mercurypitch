@@ -1,0 +1,2 @@
+s12-recap: contrast 69 of 69 pass at 13.23,28.78,44.25,59.17,74.10; 0 findings
+s12-recap: contrast 61 of 61 pass at 6.06,46.89,49.66,69.39; 0 findings

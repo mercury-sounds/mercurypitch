@@ -1,0 +1,2 @@
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s10-sing/clip.mp4: 329 samples, masked holds total 3.1 s of 32.8 s
+  runs >=0.4 s inside a line: 0.0 s

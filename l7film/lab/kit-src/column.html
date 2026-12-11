@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the column (column.js L.column, L.COLUMN; frames.js F-col, the per-layer rig, L.typeLayer; HANDOFFS
+         § The column, § The cold open; STORYBOARD 1a to 1c, 1i, 7b, 8b; KIT-HYGIENE 6, 10, 13). Lab seconds, typed
+         here only; the board's times in brackets:
+           0.0 to 1.0    frame 0's look at F0 (1a): Lesson 6's last tease frame's column, its three beads, its bracket
+                         and "2 octaves"; the top bead scales 1.2 with one echo ring at 0.1 (1.64)
+           1.0 to 2.3    the push F0 to F-col (4.31 to 5.61, power2.inOut): the layers part at the turn's rates
+           2.5 to 3.26   the three beads slide to the bracket and become its ticks (6.29 to 7.05)
+           3.5 to 4.1    the row bands close into the band and the 25 lines come up (7.36 to 7.96)
+           4.3, 4.9      "middle"; the hatch draws (0.4 s) and "the ends" lands (8.55, 9.40)        still 5.5 = 1c
+           5.8 to 7.4    the ticks light foot to top, the two halves light (11.05 to 12.76)
+           6.8           the label's switch to "2 octaves · 24 semitones" and the light up the 25 lines (12.97)
+           9.0 to 10.2   the two words hide (0.3 s) and the pull F-col to F0 (37.60 to 38.80); 10.3 to 10.6 the zones dim
+           11.0 (a lab cut)  the column at P3, zones full, its two words at 48 px                still 11.5 = 7c
+           11.8 to 13.0  the move to P4 (193.90 to 195.10), the words following at 48 px         still 13.5 = 8b -->
+    <div id="kit-column" data-composition-id="kit-column" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-column-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-column', D = 14
+          const C = L.C, CO = L.COLUMN, P = L.prog
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(1.0, 1.3, 'F-col').to(9.0, 1.2, 'F0')
+          const types = L.typeLayer(room, { max: 1.3 })
+          const co = L.column(world, { typeLayer: types })
+          const note = L.labNote(hud)
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)')
+          L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(co.el.halves, '2-octave bracket'); co.el.ticks.forEach((el, i) => L.B(el, 'bracket tick ' + (i + 1)))
+          co.el.beads.forEach((b, i) => L.B(b.core, 'octave bead ' + (i + 1), 'c'))
+          L.B(co.el.labels[0], '2 octaves', 'type')
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t)
+            note.textContent = `kit-column  ${t.toFixed(2)} s  scale ${cam.scale(t).toFixed(3)}`
+            if (t < 11) {
+              const [o, n] = L.swap(t, 6.8, 0)
+              const zdim = P(t, 10.3, 0.3, 'none')
+              co.draw({
+                place: 'C0', px, look: P(t, 3.5, 0.6, 'power2.inOut'), wordSize: 48 / 1.3,
+                band: 1 - 0.75 * zdim, hatch: P(t, 4.9, 0.2, 'none') * (1 - 0.75 * zdim), hatchDraw: P(t, 4.9, 0.4, 'none'),
+                words: [P(t, 4.3, 0.2, 'none') * (1 - P(t, 9.0, 0.3, 'none')), P(t, 4.9, 0.2, 'none') * (1 - P(t, 9.0, 0.3, 'none'))],
+                lit: CO.runLit(t, 6.8),
+                beads: { a: 1, slide: CO.slideAt(t, 2.5), scale: (i) => (i === 2 ? L.pulse(t, [0.1], 'bead') : 1) },
+                bracket: { a: 1, ticks: 0, tickLit: (i) => L.lit(t, 5.8 + 0.18 * i), halfLit: (i) => L.lit(t, 6.4 + 0.4 * i, { long: true }) },
+                labels: (i) => (i === 0 ? { a: o.a, dy: o.dy } : i === 1 ? { a: n.a, dy: n.dy } : { a: 0 }),
+                t, rings: [{ t: 0.1, at: 'bead', i: 2 }],
+              })
+            } else {
+              const u = P(t, 11.8, 1.2, 'power2.inOut')
+              co.draw({ place: CO.mix('P3', 'P4', u), px, look: 1, band: 1, hatch: 1, words: 1 })
+            }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 11], [11, 14]] }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.9, board: '1a 3.6' }, { t: 2.9 }, { t: 3.8 }, { t: 5.5, board: '1c 10.5' }, { t: 7.6 }, { t: 10.8 }, { t: 11.5, board: '7c 179.5' }, { t: 12.4 }, { t: 13.5, board: '8b 198.5' }],
+            seek: [[5.5, 1.6, 3.0], [10.8, 2.0, 6.9], [13.5, 5.5, 12.4]],
+            clip: { from: 1.0, len: 4.0 }, contrast: [0.9, 5.5, 8.0, 11.5, 13.5],
+            times: [0.9, 5.5],
+            check(t) {
+              const num = (el, k) => Number(el.getAttribute(k))
+              if (t === 0.9) {
+                const b = co.el.bands[0], vis = co.el.lines.filter((el) => num(el, 'fill-opacity') > 0.001).length
+                return [{ name: "frame 0: a row band 18 px high (22 less the 4 px gap), chrome 18 %", got: num(b, 'height'), want: 18, tol: 0.01 },
+                  { name: 'frame 0: the lines that show (n 0 to 6 and 18 to 24: those between the row bands are out)', got: vis, want: 14, tol: 0 },
+                  { name: 'frame 0: a line at ink 24 % (the foot line), 1 px', got: num(co.el.lines[0], 'fill-opacity'), want: 0.24, tol: 0.001 },
+                  { name: 'frame 0: an end line at 60 % of that', got: num(co.el.lines[3], 'fill-opacity'), want: 0.144, tol: 0.001 }]
+              }
+              const r = co.el.lines[12].getBoundingClientRect()
+              return [{ name: 'F-col: a line 1 px high on screen', got: r.height, want: 1, tol: 0.05 },
+                { name: 'F-col: the lines 28.6 px apart on screen', got: co.el.lines[0].getBoundingClientRect().y - co.el.lines[1].getBoundingClientRect().y, want: 28.6, tol: 0.05 },
+                { name: 'the lines look: every line at ink 30 %', got: Math.min(...co.el.lines.map((el) => num(el, 'fill-opacity'))), want: 0.3, tol: 0.001 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

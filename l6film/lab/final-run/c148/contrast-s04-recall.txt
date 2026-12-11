@@ -1,0 +1,2 @@
+s04-recall: contrast 68 of 68 pass at 4.46,6.06,12.02,15.38,17.76; 0 findings
+s04-recall: contrast 17 of 17 pass at 22.72; 0 findings

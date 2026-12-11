@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the turn's frame-fixed blocks (turn.js L.careCard, L.TURN.rings, L.feelBlock, L.TURN.reading; marks.js
+         L.kicker, L.para, L.pill as a feel capsule; HANDOFFS § The guide and the turn; STORYBOARD 10b to 11n). All of
+         it is frame-fixed: F0 here. Lab seconds; the board's times in brackets (the care line and the doctor lines
+         run at about 0.4 and 0.5 of their length here):
+           0.2           the kicker "NOTHING LISTENS" (312.80); 0.6 the care card: the comfort line, six empty rings
+           1.5 to 8.25   THE SIX RINGS through the care line (319.70 to 336.57): each draws round over its own
+                         condition and fills as the next begins, scaling 1.2 with one echo ring     still 5.4: three filled, the fourth half drawn
+           8.6           the listener's two lines under the card (336.84)                           still 9.2 = 10e
+           10.0          the stop line (370.69)                                                      still 10.6 = 11f
+           11.0          "Your siren" (394.11); 12.0 to 12.4 the card leaves by lines, the lines under it and the title
+           12.6 to 15.2  the feel block: the question, then four capsules, each outline drawn in the 0.2 s before
+                         its word                                                                    still 15.6 = 11j
+           16.0          "Uncomfortable" fills; its line; 16.4 the doctor lines at ink-2
+           16.8 to 25.0  THE READING LINE: linear in time across each line from its first word to its last, fading
+                         until the next line's first word; the two underlined phrases stay behind it   stills 20.6, 25.4 = 11k
+           26.0 to 29.6  the lines leave; "Effortful" and its line (still 27.8 = 11l); "Easy" and "Workable" and theirs (still 29.2 = 11m)
+           30.2, 30.8    the noticing line and its answer (444.85, 448.96)                           still 31.6 = 11n -->
+    <div id="kit-turn" data-composition-id="kit-turn" data-start="0" data-duration="33" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-turn-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-turn', D = 33
+          const C = L.C, P = L.prog, T = L.TURN
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const kicker = L.kicker(hud, T.KICKER)
+          const cc = L.careCard(hud)
+          const listen = L.para(hud, T.LISTEN.lines, { x: T.LISTEN.x, y: T.LISTEN.y, pitch: T.LISTEN.pitch, size: T.LISTEN.size })
+          const yours = L.label(hud, T.YOURS.text, { x: T.YOURS.x, y: T.YOURS.y, size: T.YOURS.size, family: 'serif' })
+          const fb = L.feelBlock(hud)
+          const notice = T.NOTICE.lines.map((o) => L.label(hud, o.text, { x: T.NOTICE.x, y: o.y, size: T.NOTICE.size, family: 'serif', float: true }))
+          const note = L.labNote(hud)
+          L.B(kicker.el, 'kicker', 'type'); L.B(cc.el.panel, 'care card', 'outer'); L.B(cc.el.comfort, 'the comfort line', 'type'); L.B(cc.el.stop, 'the stop line', 'type')
+          cc.el.rings.forEach((el, i) => L.B(el, 'mark ' + (i + 1), 'c')); L.B(listen.els, "the listener's line", 'type')
+          L.B(fb.el.question, 'How did that feel?', 'type')
+          T.FEEL.capsules.forEach((nm, i) => { L.B(fb.el.caps[i], 'capsule ' + nm, 'outer'); L.B(fb.el.capTexts[i], nm, 'type') })
+          T.FEEL.lines.forEach((ln, k) => L.B(fb.el.lines[k], ln.text, 'type'))
+          L.B(fb.el.doc, 'the doctor lines', 'type'); L.B(fb.el.under[0], 'underline "see a doctor"'); L.B(fb.el.under[1], 'underline "get help straight away."')
+          notice.forEach((l, i) => L.B(l.el, T.NOTICE.lines[i].text, 'type'))
+          const RT = [1.5, 1.99, 3.06, 4.73, 6.02, 6.76, 8.25]
+          const RUNS = [[16.8, 18.8], [19.1, 21.6], [22.0, 24.0], [24.3, 25.0]]
+          const CAP = [13.2, 13.8, 14.4, 15.0]
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-turn  ${t.toFixed(2)} s`
+            kicker.draw(t, 0.2, null)
+            const rg = T.rings(t, RT), leave = (i) => 1 - P(t, 12.0 + 0.05 * i, 0.2, 'none')
+            cc.draw({ a: P(t, 0.6, 0.2, 'none') * (1 - P(t, 12.4, 0.01, 'none')), panel: leave(7),
+              comfort: (i) => ({ a: leave(i), lit: i < 2 ? 1 : P(t, 1.2, 0.3, 'none') }), rings: (i) => ({ a: leave(3), ...rg.ring(i) }), stop: (i) => P(t, 10.0, 0.2, 'none') * leave(4 + i), t, echo: rg.echo })
+            listen.draw({ a: P(t, 8.6, 0.2, 'none') * (1 - P(t, 11.9, 0.3, 'none')) })
+            yours.draw({ a: P(t, 11.0, 0.2, 'none') * (1 - P(t, 12.2, 0.3, 'none')) })
+            const fa = P(t, 12.6, 0.01, 'none') * (1 - P(t, 29.8, 0.3, 'none'))
+            const fill = [P(t, 28.4, 0.2, 'none'), P(t, 28.4, 0.2, 'none'), P(t, 27.0, 0.2, 'none') * (1 - P(t, 28.2, 0.2, 'none')), P(t, 16.0, 0.2, 'none') * (1 - P(t, 26.6, 0.2, 'none'))]
+            fb.draw({ a: fa, question: P(t, 12.6, 0.2, 'none'),
+              capsules: (i) => ({ outline: P(t, CAP[i] - 0.2, 0.2, 'none'), textA: P(t, CAP[i], 0.2, 'none'), fill: fill[i], lit: L.lit(t, CAP[i]) }),
+              line: (k) => [P(t, 16.0, 0.2, 'none') * (1 - P(t, 26.0, 0.3, 'none')), P(t, 27.0, 0.2, 'none') * (1 - P(t, 28.2, 0.2, 'none')), P(t, 28.4, 0.2, 'none')][k],
+              doc: { a: P(t, 16.4, 0.2, 'none') * (1 - P(t, 26.0, 0.3, 'none')), lit: (i) => P(t, RUNS[i][0], 0.3, 'none') }, reading: T.reading(t, RUNS) })
+            notice.forEach((l, i) => l.draw(L.fade(t, 30.2 + 0.6 * i, 32.2, { upFast: true })))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const RC = (el) => el.getBoundingClientRect()
+          const num = (el, k) => Number(el.getAttribute(k))
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 1.2 }, { t: 3.2 }, { t: 5.4 }, { t: 9.2, board: '10e 339.5' }, { t: 10.6, board: '11f 390.9' }, { t: 15.6, board: '11j 411.5' }, { t: 17.8 }, { t: 20.6 }, { t: 25.4, board: '11k 433.5' }, { t: 27.8, board: '11l 439.2' }, { t: 29.2, board: '11m 444.0' }, { t: 31.6, board: '11n 450.5' }],
+            seek: [[9.2, 3.2, 5.4], [20.6, 10.6, 15.6], [25.4, 9.2, 20.6], [31.6, 25.4, 29.2]],
+            clip: [{ from: 1.3, len: 3.6 }, { from: 16.4, len: 3.6 }], contrast: [9.2, 15.6, 25.4, 29.2, 31.6],
+            times: [1.2, 5.4, 6.1, 13.7, 17.8, 20.6, 21.8, 25.4],
+            check(t) {
+              const rings = [...root.querySelectorAll('.care-card > g:not(.echo)')].filter((g) => g.children.length === 3 && g.children[0].tagName === 'circle')
+              const filled = () => rings.filter((g) => num(g.children[1], 'opacity') > 0.99).length
+              if (t === 1.2) return [{ name: 'six rings, r 18, 48 px apart, on y 486, empty at 35 %', got: [rings.length, num(rings[0].children[0], 'r'), num(rings[1].children[0], 'cx') - num(rings[0].children[0], 'cx'), num(rings[0].children[0], 'cy'), num(rings[0].children[0], 'stroke-opacity')].join(' '), want: '6 18 48 486 0.35' }]
+              if (t === 5.4) return [{ name: 'part of the way through the fourth condition: rings filled', got: filled(), want: 3, tol: 0 }, { name: 'the fourth ring\'s outline about half drawn (its share)', got: parseFloat(rings[3].children[2].getAttribute('stroke-dasharray')), want: 0.52, tol: 0.03 },
+                { name: 'the fifth and sixth still empty (their outlines not begun)', got: rings.slice(4).map((g) => g.children[2].getAttribute('visibility')).join(' '), want: 'hidden hidden' }]
+              if (t === 6.1) return [{ name: 'a ring as it fills scales 1.2 about its centre (0.08 s in: about 1.11)', got: rings[3].getScreenCTM().a, want: 1 + 0.2 * L.env(6.1, 6.02, 0.15, 0, 0.6), tol: 0.01 },
+                { name: 'its echo ring stops short of the next ring\'s edge (at its largest, r 28, the next ring\'s edge is 30 px from this one\'s centre)', got: L.TURN.CARE.rings.echo, want: 28, tol: 0 }]
+              if (t === 13.7) { const b = fb.el.caps[1]; return [{ name: 'a capsule\'s outline drawing in the 0.2 s before its word ("Workable" at 13.8): its share', got: parseFloat(b.getAttribute('stroke-dasharray')), want: 0.5, tol: 0.02 }, { name: 'and its word not yet shown', got: num(fb.el.capTexts[1], 'opacity'), want: 0, tol: 0 },
+                { name: 'no capsule is dashed: the outline is one stroke drawn round (its dash array a share of its whole length, not a pattern)', got: b.getAttribute('pathLength'), want: '1' }] }
+              const r = fb.el.read.map(RC), rd = T.reading(t, RUNS)
+              if (t === 17.8) return [{ name: 'the reading line half-way through line 1 at half its time (linear in time): its length of the line\'s 1080 px', got: r[0].width, want: 540, tol: 1 }, { name: 'from the line\'s left end, x 420', got: r[0].x, want: 420, tol: 1 }, { name: '12 px under the baseline (y 612)', got: r[0].y, want: 612, tol: 0.05 }]
+              if (t === 20.6) return [{ name: 'line 2 being read: "see a doctor" already underlined behind the reading line, x 478 to 693', got: `${RC(fb.el.under[0]).x.toFixed(0)} ${RC(fb.el.under[0]).right.toFixed(0)}`, want: '478 693' },
+                { name: 'the lines in ink up to the one being said (line 1, line 2), the rest ink-2', got: fb.el.doc.map((el) => (el.getAttribute('fill') === 'rgb(230,237,243)' ? 'ink' : el.getAttribute('fill') === 'rgb(168,179,191)' ? 'ink-2' : '?')).join(' '), want: 'ink ink ink-2 ink-2' },
+                { name: 'line 1\'s reading line gone (it faded until line 2\'s first word)', got: num(fb.el.read[0], 'opacity'), want: 0, tol: 0 }]
+              if (t === 21.8) return [{ name: 'between two lines the finished line\'s reading line is fading (line 2 ended 21.6; line 3 starts 22.0)', got: rd.line(1).a, want: 0.5, tol: 0.01 }]
+              return [{ name: 'after the last word: both underlines stand, at full chrome', got: fb.el.under.map((el) => num(el, 'opacity')).join(' '), want: '1 1' }, { name: 'no second stroke in an underlined row: the last line\'s reading line gone', got: num(fb.el.read[3], 'opacity') < 0.01 || r[3].width === 0, want: true },
+                { name: 'the doctor lines at Inter 40', got: getComputedStyle(fb.el.doc[0]).fontSize + ' ' + getComputedStyle(fb.el.doc[0]).fontFamily.replace(/["']/g, ''), want: '40px Inter' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

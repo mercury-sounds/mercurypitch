@@ -1,0 +1,1024 @@
+{
+ "out": [
+  {
+   "name": "first frame (S6 to S7): band 1: the seven beads' centres",
+   "got": "290.0, 353.8, 410.0, 353.8, 530.0, 196.3, 650.0, 196.3, 770.0, 151.3, 890.0, 151.3, 1010.0, 196.3",
+   "want": "290.0, 353.8, 410.0, 353.8, 530.0, 196.3, 650.0, 196.3, 770.0, 151.3, 890.0, 151.3, 1010.0, 196.3",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): band 1: bead radius",
+   "got": "15.0",
+   "want": "15.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): band 2: the seven beads' centres",
+   "got": "290.0, 595.3, 410.0, 595.3, 530.0, 617.8, 650.0, 617.8, 770.0, 662.8, 890.0, 662.8, 1010.0, 707.8",
+   "want": "290.0, 595.3, 410.0, 595.3, 530.0, 617.8, 650.0, 617.8, 770.0, 662.8, 890.0, 662.8, 1010.0, 707.8",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): band 2: bead radius",
+   "got": "15.0",
+   "want": "15.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): band 2's rows x 230 to 1100, y 494 to 719, ten",
+   "got": "230.0, 1100.0, 494.0, 719.0, 10.0",
+   "want": "230.0, 1100.0, 494.0, 719.0, 10.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the first line's syllables: centred x",
+   "got": "290.0, 410.0, 530.0, 650.0, 770.0, 890.0, 1010.1",
+   "want": "290.0, 410.0, 530.0, 650.0, 770.0, 890.0, 1010.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the first line's syllables: baseline 414",
+   "got": "414.0, 414.0, 414.0, 414.0, 414.0, 414.0, 414.0",
+   "want": "414.0, 414.0, 414.0, 414.0, 414.0, 414.0, 414.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the second line's syllables: centred x",
+   "got": "290.2, 410.0, 530.0, 650.1, 770.0, 890.0, 1010.0",
+   "want": "290.0, 410.0, 530.0, 650.0, 770.0, 890.0, 1010.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the second line's syllables: baseline 768",
+   "got": "768.0, 768.0, 768.0, 768.0, 768.0, 768.0, 768.0",
+   "want": "768.0, 768.0, 768.0, 768.0, 768.0, 768.0, 768.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): strip 1's seven numbers (the 13th gap's at x 1070): centred x",
+   "got": "350.0, 470.0, 590.0, 710.0, 830.0, 950.0, 1070.0",
+   "want": "350.0, 470.0, 590.0, 710.0, 830.0, 950.0, 1070.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): strip 1's seven numbers (the 13th gap's at x 1070): baseline 466",
+   "got": "466.0, 466.0, 466.0, 466.0, 466.0, 466.0, 466.0",
+   "want": "466.0, 466.0, 466.0, 466.0, 466.0, 466.0, 466.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): strip 2's six numbers: centred x",
+   "got": "350.0, 470.0, 590.0, 710.0, 830.0, 950.0",
+   "want": "350.0, 470.0, 590.0, 710.0, 830.0, 950.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): strip 2's six numbers: baseline 820",
+   "got": "820.0, 820.0, 820.0, 820.0, 820.0, 820.0",
+   "want": "820.0, 820.0, 820.0, 820.0, 820.0, 820.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the thirteen numbers' texts",
+   "got": "0 +7 0 +2 0 −2 −2 0 −1 0 −2 0 −2",
+   "want": "0 +7 0 +2 0 −2 −2 0 −1 0 −2 0 −2",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): chip \"step\" x 426 to 513, centred y 542; chip \"leap\" x 500 to 587, centred y 300",
+   "got": "426.0, 512.5, 542.0, 500.0, 586.9, 300.0",
+   "want": "426.0, 513.0, 542.0, 500.0, 587.0, 300.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): \"same\" centred x 350, baseline 326",
+   "got": "350.0, 326.0",
+   "want": "350.0, 326.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the tally x 1180 to 1587, baseline 678",
+   "got": "1180.0, 1587.0, 678.0",
+   "want": "1180.0, 1587.0, 678.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the specimen's leap, C (1440, 606) and G (1570, 270), r 24",
+   "got": "1440.0, 606.0, 1570.0, 270.0, 24.0",
+   "want": "1440.0, 606.0, 1570.0, 270.0, 24.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): its measure x 1352, y 606 to 270",
+   "got": "1352.0, 606.0, 270.0",
+   "want": "1352.0, 606.0, 270.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the ladder C D E F G centred x 1222, each at its row",
+   "got": "1222.0, 622.9, 1222.0, 526.9, 1222.0, 430.9, 1222.0, 382.9, 1222.0, 286.9",
+   "want": "1222.0, 622.9, 1222.0, 526.9, 1222.0, 430.9, 1222.0, 382.9, 1222.0, 286.9",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the ladder's D, E, F at ink-2, C and G at ink",
+   "got": "rgb(230,237,243) rgb(168,179,191) rgb(168,179,191) rgb(168,179,191) rgb(230,237,243)",
+   "want": "ends one colour, the three between another",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the 13th gap's link from (1010, 196.25) toward (1130, 241.25)",
+   "got": "1010.0, 196.3, 1130.0, 241.3",
+   "want": "1010.0, 196.3, 1130.0, 241.3",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "first frame (S6 to S7): the specimen's rows x 1180 to 1680, y 150 to 630",
+   "got": "1180.0, 1680.0, 150.0, 630.5",
+   "want": "1180.0, 1680.0, 150.0, 630.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7a: every label hidden under the card; the strokes at 10 % (band 1's and band 2's lines, the link, the specimen's beads), the specimen's measure at 0 (LEAD-ANSWERS 121) and the rows at 25 % (band 1's, band 2's, the specimen's: LEAD-ANSWERS 114)",
+   "got": "0.10 0.10 0.10 0.10 0.00 / rows 0.25 0.25 0.25",
+   "want": "0.10 x 4, 0.00 / rows 0.25 x 3, labels 0",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7a: the measure and its ticks, the most while the card stands; the measure and a bead as the card has gone; the measure as the specimen has left",
+   "got": "0.0, 0.10, 0.10, 0.0",
+   "want": "0.0, 0.10, 0.10, 0.0",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "7b: the tall chart at P7, the line on C: the seven beads' centres",
+   "got": "360.0, 550.0, 520.0, 550.0, 680.0, 340.0, 840.0, 340.0, 1000.0, 280.0, 1160.0, 280.0, 1320.0, 340.0",
+   "want": "360.0, 550.0, 520.0, 550.0, 680.0, 340.0, 840.0, 340.0, 1000.0, 280.0, 1160.0, 280.0, 1320.0, 340.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7b: the tall chart at P7, the line on C: bead radius",
+   "got": "20.0",
+   "want": "20.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "7b: seventeen rows, x 280 to 1440, y 145 to 655",
+   "got": "280.0, 1440.0, 145.0, 655.0, 17.0",
+   "want": "280.0, 1440.0, 145.0, 655.0, 17.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7b: the six numbers back under the chart as it lands: centred x",
+   "got": "440.0, 600.0, 760.0, 920.0, 1080.0, 1240.0",
+   "want": "440.0, 600.0, 760.0, 920.0, 1080.0, 1240.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7b: the six numbers back under the chart as it lands: baseline 814",
+   "got": "814.0, 814.0, 814.0, 814.0, 814.0, 814.0",
+   "want": "814.0, 814.0, 814.0, 814.0, 814.0, 814.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7b: the six numbers at full as the chart lands; the 13th gap's and chapter 2 gone",
+   "got": "1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0",
+   "want": "1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "7b: the letters under their beads: centred x",
+   "got": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "want": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7b: the letters under their beads: baseline 713",
+   "got": "713.0, 713.0, 713.0, 713.0, 713.0, 713.0, 713.0",
+   "want": "713.0, 713.0, 713.0, 713.0, 713.0, 713.0, 713.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7b: her what-if, the arrows in bead 1's column, up y 526 to 440 and down y 574 to 620; \"?\" x 394, baseline 500",
+   "got": "360.0, 526.0, 440.0, 360.0, 574.0, 620.0, 394.0, 500.0",
+   "want": "360.0, 526.0, 440.0, 360.0, 574.0, 620.0, 394.0, 500.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7c: \"Which changes?\" x 1456 to 1720, baseline 646",
+   "got": "1456.0, 1719.6, 646.0",
+   "want": "1456.0, 1720.0, 646.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7c: pill \"The letters\" x 1456 to 1648, centred y 696; \"The numbers\" x 1456 to 1680, centred y 797; 54 high",
+   "got": "1456.0, 1647.5, 696.1, 1456.0, 1679.9, 797.1, 54.0",
+   "want": "1456.0, 1648.0, 696.0, 1456.0, 1680.0, 797.0, 54.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7d: the ring timer at (1760, 633), r 24 (the kit pass)",
+   "got": "1759.6, 633.3",
+   "want": "1760.0, 633.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7 camera, the pull with the slide up four: lands on its framing (s, ox, oy); the far glows', staves', mid's, bokeh's and floor's scale",
+   "got": "0.94, 51.6, 44.8, 0.99, 0.97, 0.94, 0.90, 0.91",
+   "want": "0.94, 51.6, 44.8, 0.99, 0.97, 0.94, 0.90, 0.91",
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "name": "7 camera, the pull with the slide up four: the frame's corners: the worst corner's mean speed over the move and the fastest frame (px/s; LEAD-ANSWERS 115: more than 8)",
+   "got": "57.6, 175.8",
+   "want": "> 8",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7 camera, the push with the slide down seven: lands on its framing (s, ox, oy); the far glows', staves', mid's, bokeh's and floor's scale",
+   "got": "1.06, -51.6, -44.8, 1.01, 1.03, 1.06, 1.10, 1.09",
+   "want": "1.06, -51.6, -44.8, 1.01, 1.03, 1.06, 1.10, 1.09",
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "name": "7 camera, the push with the slide down seven: the frame's corners: the worst corner's mean speed over the move and the fastest frame (px/s; LEAD-ANSWERS 115: more than 8)",
+   "got": "114.1, 318.8",
+   "want": "> 8",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7 camera, the slow return over line-a: lands on its framing (s, ox, oy); the far glows', staves', mid's, bokeh's and floor's scale",
+   "got": "1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0",
+   "want": "1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0",
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "name": "7 camera, the slow return over line-a: the frame's corners: the worst corner's mean speed over the move and the fastest frame (px/s; LEAD-ANSWERS 115: more than 8)",
+   "got": "18.3, 21.0",
+   "want": "> 8",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "up four (7e): the seven centres keep their offsets over 215 frames (worst, px); no bead lit; none scaled",
+   "got": "0.00, 0.0, 0.0",
+   "want": "0.0, 0.0, 0.0",
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "up four (7e): landed, bead 1 at (360, 430); the rows back to 100 %; the light gone",
+   "got": "360.0, 430.0, 1.0, 0.0",
+   "want": "360.0, 430.0, 1.0, 0.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "down seven (7h): the seven centres keep their offsets over 109 frames (worst, px); no bead lit; none scaled",
+   "got": "0.00, 0.0, 0.0",
+   "want": "0.0, 0.0, 0.0",
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "down seven (7h): landed, bead 1 at (360, 640); the rows back to 100 %; the light gone",
+   "got": "360.0, 640.0, 1.0, 0.0",
+   "want": "360.0, 640.0, 1.0, 0.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "visit, A to E (7l): the seven centres keep their offsets over 37 frames (worst, px); no bead lit; none scaled",
+   "got": "0.00, 0.0, 0.0",
+   "want": "0.0, 0.0, 0.0",
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "visit, A to E (7l): landed, bead 1 at (360, 430); the rows back to 100 %; the light gone",
+   "got": "360.0, 430.0, 1.0, 0.0",
+   "want": "360.0, 430.0, 1.0, 0.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "visit, E to C (7l): the seven centres keep their offsets over 37 frames (worst, px); no bead lit; none scaled",
+   "got": "0.00, 0.0, 0.0",
+   "want": "0.0, 0.0, 0.0",
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "visit, E to C (7l): landed, bead 1 at (360, 550); the rows back to 100 %; the light gone",
+   "got": "360.0, 550.0, 1.0, 0.0",
+   "want": "360.0, 550.0, 1.0, 0.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "7e: the off ends with the line 10 units up (bead 1 at y 540) and the rows at 40 %",
+   "got": "540.0, 0.40",
+   "want": "540.0, 0.40",
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "name": "7e: the rows back to 70 % 0.25 s later, for the hover and the slide",
+   "got": "0.70",
+   "want": "0.70",
+   "tol": 0.005,
+   "pass": true
+  },
+  {
+   "name": "7e: mid-slide the rows still at 70 %",
+   "got": "0.70",
+   "want": "0.70",
+   "tol": 0.005,
+   "pass": true
+  },
+  {
+   "name": "7e: the hover never holds: the least bead 1 moves over any 0.1 s, from its ease-in to the travel's hand-over (px)",
+   "got": "0.78",
+   "want": ">= 0.7",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "a slide is silent: each tune starts after its line has landed (s after)",
+   "got": "2.19, 0.92",
+   "want": "> 0",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7e: the letters turn over in 0.2 s each, 0.05 s apart: both faces never drawn at once; then",
+   "got": "0.0, E E B B C♯ C♯ B",
+   "want": "0.0, E E B B C♯ C♯ B",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7h: the letters turn over in 0.2 s each, 0.05 s apart: both faces never drawn at once; then",
+   "got": "0.0, A A E E F♯ F♯ E",
+   "want": "0.0, A A E E F♯ F♯ E",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7l, on E: the letters turn over in 0.2 s, all seven together: both faces never drawn at once; then",
+   "got": "0.0, E E B B C♯ C♯ B",
+   "want": "0.0, E E B B C♯ C♯ B",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7l, home: the letters turn over in 0.2 s, all seven together: both faces never drawn at once; then",
+   "got": "0.0, C C G G A A G",
+   "want": "0.0, C C G G A A G",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7l: at rest on E (the board's still at 218.20): bead 1 at (360, 430), the letters E E B B C♯ C♯ B, the ghost on C",
+   "got": "430.0, E E B B C♯ C♯ B, 1.0",
+   "want": "430.0, E E B B C♯ C♯ B, 1.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "7l: the line rests 0.5 s on E between the visits (s)",
+   "got": "0.50",
+   "want": "0.50",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "7e: the six at full gold from the settle through the wave and 0.8 s more (s from the landing; full-gold length)",
+   "got": "-0.15 to 1.30, 1.45 s",
+   "want": ">= 1.3 s",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7h: the six at full gold from the settle through the wave and 0.8 s more (s from the landing; full-gold length)",
+   "got": "-0.15 to 1.30, 1.45 s",
+   "want": ">= 1.3 s",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7g: \"every interval\": all six at full gold together until \"the same.\" ends (s; the end of \"same.\")",
+   "got": "31.87 to 33.16",
+   "want": "33.16",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7h: the \"A\" pulse starts after the seventh letter has opened (s)",
+   "got": "35.79 (the seventh open at 35.74)",
+   "want": ">= the seventh open",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "145: 7e and 7h, the letters' wave starts with the gold, as the line reaches its row and settles (film s)",
+   "got": "183.63 and 199.73; the wave open by 184.13 and 200.23",
+   "want": "183.62 and 199.73",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7e: as it lands the six numbers are gold, and the same six",
+   "got": "#ffd84d #ffd84d #ffd84d #ffd84d #ffd84d #ffd84d, 0 +7 0 +2 0 −2",
+   "want": "#ffd84d #ffd84d #ffd84d #ffd84d #ffd84d #ffd84d, 0 +7 0 +2 0 −2",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7h: gold again, the same six",
+   "got": "#ffd84d #ffd84d #ffd84d #ffd84d #ffd84d #ffd84d, 0 +7 0 +2 0 −2",
+   "want": "#ffd84d #ffd84d #ffd84d #ffd84d #ffd84d #ffd84d, 0 +7 0 +2 0 −2",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "gold only on the six numbers, at the two landings and on \"every interval\" (frames with a gold number, letter or name elsewhere)",
+   "got": "0.0",
+   "want": "0.0",
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "name": "7e: on \"E.\" the first letter scales 1.2 about its left baseline; its bead does not",
+   "got": "scale(1.2000)",
+   "want": "scale(1.2000), the bead unscaled",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7g: \"+4\" lands on \"semitones,\" with the counted rows (alpha 0 before, 1 at 0.2 s), 0.4 s or more after the seventh arrow (s)",
+   "got": "29.79, 0.50 after the seventh arrow (29.29)",
+   "want": "on \"semitones\", 0.40 or more",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7g: \"+4\" x 1356, baseline 297, 48 px (world units: the camera stands at F-up, LEAD-ANSWERS 141)",
+   "got": "1356.0, 297.0, 48.0",
+   "want": "1356.0, 297.0, 48.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7g: the arrows' run: from \"Every\" to the end of \"same\", one every ARROW_GAP s (s)",
+   "got": "27.35 to 29.29, 0.273 s apart",
+   "want": "the last landed as \"same\" ends",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7g: the four counted rows, lit, in the last arrow's column (x 1240 to 1400), rows centred 310, 280, 250, 220 (world units: the camera at F-up)",
+   "got": "1.0, 1.0, 1.0, 1.0, 1240.0, 1400.0, 310.0, 1240.0, 1400.0, 280.0, 1240.0, 1400.0, 250.0, 1240.0, 1400.0, 220.0",
+   "want": "1.0, 1.0, 1.0, 1.0, 1240.0, 1400.0, 310.0, 1240.0, 1400.0, 280.0, 1240.0, 1400.0, 250.0, 1240.0, 1400.0, 220.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "7g: the seven arrows in their beads' columns, from the ghost's tops up to the line's feet (world units: the camera at F-up)",
+   "got": "360.0, 526.0, 456.0, 520.0, 526.0, 456.0, 680.0, 316.0, 246.0, 840.0, 316.0, 246.0, 1000.0, 256.0, 186.0, 1160.0, 256.0, 186.0, 1320.0, 316.0, 246.0",
+   "want": "360.0, 526.0, 456.0, 520.0, 526.0, 456.0, 680.0, 316.0, 246.0, 840.0, 316.0, 246.0, 1000.0, 256.0, 186.0, 1160.0, 256.0, 186.0, 1320.0, 316.0, 246.0",
+   "tol": 2.5,
+   "pass": true
+  },
+  {
+   "name": "7g: the predict, the arrows and \"+4\" gone 0.38 s or more before the line lifts again",
+   "got": "0.39",
+   "want": "gone; s before \"Now\"",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "7k: the names switch x 1456 to 1614, y 669 to 777 (the box: its 1.5 px outline is stroked outside it), the shared edge at y 723",
+   "got": "1456.0, 1614.1, 669.1, 777.1, 723.1",
+   "want": "1456.0, 1614.0, 669.1, 777.1, 723.1",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "7k: \"Letters\" and \"Do-re-mi\" from x 1470, baselines 704 and 758",
+   "got": "1470.0, 703.7, 1470.0, 758.0",
+   "want": "1470.0, 703.7, 1470.0, 758.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "7k: \"Letters\" lit, \"Do-re-mi\" not; nothing in the names' row yet",
+   "got": "1.0, 0.0, 0.0",
+   "want": "1.0, 0.0, 0.0",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "7l: flipped: \"Do-re-mi\" lit; the names in, at ink-2 until said",
+   "got": "0.0, 1.0, 1.0, #a8b3bf",
+   "want": "0.0, 1.0, 1.0, #a8b3bf",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "7l: the names do do so so la la so: centred x",
+   "got": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "want": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "7l: the names do do so so la la so: baseline 767",
+   "got": "767.0, 767.0, 767.0, 767.0, 767.0, 767.0, 767.0",
+   "want": "767.0, 767.0, 767.0, 767.0, 767.0, 767.0, 767.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame (S7 to S8): the line home on C at P7: the seven beads' centres",
+   "got": "360.0, 550.0, 520.0, 550.0, 680.0, 340.0, 840.0, 340.0, 1000.0, 280.0, 1160.0, 280.0, 1320.0, 340.0",
+   "want": "360.0, 550.0, 520.0, 550.0, 680.0, 340.0, 840.0, 340.0, 1000.0, 280.0, 1160.0, 280.0, 1320.0, 340.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S7 to S8): the line home on C at P7: bead radius",
+   "got": "20.0",
+   "want": "20.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "last frame: seventeen rows, x 280 to 1440, y 145 to 655",
+   "got": "280.0, 1440.0, 145.0, 655.0, 17.0",
+   "want": "280.0, 1440.0, 145.0, 655.0, 17.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame: letters C C G G A A G: centred x",
+   "got": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "want": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: letters C C G G A A G: baseline 713",
+   "got": "713.0, 713.0, 713.0, 713.0, 713.0, 713.0, 713.0",
+   "want": "713.0, 713.0, 713.0, 713.0, 713.0, 713.0, 713.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame: names: centred x",
+   "got": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "want": "360.0, 520.0, 680.0, 840.0, 1000.0, 1160.0, 1320.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: names: baseline 767",
+   "got": "767.0, 767.0, 767.0, 767.0, 767.0, 767.0, 767.0",
+   "want": "767.0, 767.0, 767.0, 767.0, 767.0, 767.0, 767.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame: the six numbers: centred x",
+   "got": "440.0, 600.0, 760.0, 920.0, 1080.0, 1240.0",
+   "want": "440.0, 600.0, 760.0, 920.0, 1080.0, 1240.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: the six numbers: baseline 814",
+   "got": "814.0, 814.0, 814.0, 814.0, 814.0, 814.0",
+   "want": "814.0, 814.0, 814.0, 814.0, 814.0, 814.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame: chip \"transpose\" x 1456 to 1620, centred y 250; its definition x 1456 to 1729, baselines 318 and 358",
+   "got": "1456.0, 1619.8, 250.0, 1456.0, 1728.8, 318.0, 358.0",
+   "want": "1456.0, 1620.0, 250.0, 1456.0, 1729.0, 318.0, 358.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: \"the names move\" and \"with home (Lesson 4)\" x 1456, baselines 430 and 470",
+   "got": "1456.0, 430.0, 1456.0, 470.0",
+   "want": "1456.0, 430.0, 1456.0, 470.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: the ghost gone, every name at ink, \"Do-re-mi\" lit, the letters C C G G A A G",
+   "got": "0.0, 7.0, 1.0, C C G G A A G",
+   "want": "0.0, 7.0, 1.0, C C G G A A G",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "the hosts at Small (240; feet x 100 and 1820)",
+   "got": "240.0, 100.0, 240.0, 1820.0",
+   "want": "240.0, 100.0, 240.0, 1820.0",
+   "tol": 0.5,
+   "pass": true
+  }
+ ],
+ "carried": {
+  "first": {
+   "band1": [
+    [
+     290,
+     353.75,
+     15
+    ],
+    [
+     410,
+     353.75,
+     15
+    ],
+    [
+     530,
+     196.25,
+     15
+    ],
+    [
+     650,
+     196.25,
+     15
+    ],
+    [
+     770,
+     151.25,
+     15
+    ],
+    [
+     890,
+     151.25,
+     15
+    ],
+    [
+     1010,
+     196.25,
+     15
+    ]
+   ],
+   "band2": [
+    [
+     290,
+     595.25,
+     15
+    ],
+    [
+     410,
+     595.25,
+     15
+    ],
+    [
+     530,
+     617.75,
+     15
+    ],
+    [
+     650,
+     617.75,
+     15
+    ],
+    [
+     770,
+     662.75,
+     15
+    ],
+    [
+     890,
+     662.75,
+     15
+    ],
+    [
+     1010,
+     707.75,
+     15
+    ]
+   ],
+   "syl1": [
+    [
+     289.9999542236328,
+     413.99996604016764
+    ],
+    [
+     409.9999694824219,
+     413.99996604016764
+    ],
+    [
+     529.9999084472656,
+     413.99996604016764
+    ],
+    [
+     649.9998779296875,
+     413.99996604016764
+    ],
+    [
+     769.9999389648438,
+     413.99996604016764
+    ],
+    [
+     889.9998779296875,
+     413.99996604016764
+    ],
+    [
+     1010.1227416992188,
+     413.99996604016764
+    ]
+   ],
+   "nums1": [
+    [
+     350.0010070800781,
+     466
+    ],
+    [
+     470.00103759765625,
+     466
+    ],
+    [
+     590.0009765625,
+     466
+    ],
+    [
+     710.0009765625,
+     466
+    ],
+    [
+     830.0009765625,
+     466
+    ],
+    [
+     950.0009765625,
+     466
+    ],
+    [
+     1070.0009765625,
+     466
+    ]
+   ],
+   "nums2": [
+    [
+     350.0010070800781,
+     820
+    ],
+    [
+     470.00103759765625,
+     820
+    ],
+    [
+     590.0009765625,
+     820
+    ],
+    [
+     710.0009765625,
+     820
+    ],
+    [
+     830.0009765625,
+     820
+    ],
+    [
+     950.0009765625,
+     820
+    ]
+   ],
+   "step": [
+    426,
+    512.5
+   ],
+   "leap": [
+    500,
+    586.921875
+   ],
+   "same": [
+    350.0010070800781,
+    326
+   ],
+   "tally": [
+    1180.0009765625,
+    678
+   ],
+   "specimen": [
+    [
+     1440,
+     606,
+     24
+    ],
+    [
+     1570,
+     270,
+     24
+    ]
+   ],
+   "ladder": [
+    [
+     1222.0009765625,
+     622.9199829101562
+    ],
+    [
+     1222.0009765625,
+     526.9199829101562
+    ],
+    [
+     1222.0009765625,
+     430.9200134277344
+    ],
+    [
+     1222.0009765625,
+     382.9200134277344
+    ],
+    [
+     1222.0009765625,
+     286.9200134277344
+    ]
+   ]
+  },
+  "last": {
+   "beads": [
+    [
+     360,
+     550,
+     20
+    ],
+    [
+     520,
+     550,
+     20
+    ],
+    [
+     680,
+     340,
+     20
+    ],
+    [
+     840,
+     340,
+     20
+    ],
+    [
+     1000,
+     280,
+     20
+    ],
+    [
+     1160,
+     280,
+     20
+    ],
+    [
+     1320,
+     340,
+     20
+    ]
+   ],
+   "switch": [
+    1456,
+    1614.1300048828125,
+    669.0800170898438,
+    777.0800170898438
+   ]
+  }
+ },
+ "anchors": {
+  "ACT": 0.15000000000000568,
+  "CARD_IN": 0.37000000000000566,
+  "CARD_OUT": 1.8699999999999943,
+  "CARD_GO_D": 0.38,
+  "O7": 2.3499999999999943,
+  "RISE_D": 1,
+  "DOES": 4.6200000000000045,
+  "UP": 6.185000000000002,
+  "OR": 6.953000000000003,
+  "WHATIF_OUT": 8.009999999999991,
+  "WHICH": 9.639999999999986,
+  "NOTES": 10.799999999999983,
+  "PILL_N": 11.699999999999989,
+  "PILL_L": 12.674999999999983,
+  "QS": 13.859999999999985,
+  "QS_END": 15.359999999999985,
+  "LIFT": 15.905000000000001,
+  "SLIDE": 18.129999999999995,
+  "UP_D": 1,
+  "LAND1": 19.479999999999997,
+  "TURN1": 19.129999999999995,
+  "TURN2": 35.23999999999999,
+  "BREATH": [
+   45.76999999999998,
+   59.16499999999999
+  ],
+  "E_SAID": 20.924999999999983,
+  "LINE_E": 21.669999999999987,
+  "CHECK": 26.215000000000003,
+  "EVERY": 27.349999999999994,
+  "PLUS4": 29.789999999999992,
+  "EVERY_INT": 31.275000000000006,
+  "NOW": 33.78999999999999,
+  "OUT": 33,
+  "OUT_D": 0.4,
+  "DOWN": 34.139999999999986,
+  "DOWN_D": 1.1,
+  "LAND2": 35.58999999999999,
+  "A_SAID": 35.764999999999986,
+  "A_PULSE": 35.789999999999985,
+  "SAME1_END": 29.289999999999992,
+  "ARROW_GAP": 0.27333333333333293,
+  "ARROW_RISE": 0.3,
+  "SEMIS": 29.789999999999992,
+  "COUNT_GAP": 0.12,
+  "SAME2_END": 33.16,
+  "DEF_LIT": [
+   44.41499999999999,
+   45.14499999999998
+  ],
+  "WAVE": 0.5,
+  "GOLD_UP": 0.2,
+  "GOLD_HOLD": 0.8,
+  "GOLD_DOWN": 0.3,
+  "LINE_A": 36.50999999999999,
+  "TRANSPOSE": 41.19499999999999,
+  "MOVING": 42.754999999999995,
+  "LETTERS_K": 46.79499999999999,
+  "SWITCH": 49.745000000000005,
+  "VISIT1": 52.802,
+  "FLIP": 52.502,
+  "FLIP_D": 0.25,
+  "LAND3": 53.401999999999994,
+  "VISIT2": 53.901999999999994,
+  "LAND4": 54.50199999999999,
+  "SAID": [
+   54.852000000000004,
+   55.15199999999999,
+   55.55199999999999,
+   55.852000000000004,
+   56.102000000000004,
+   56.327,
+   56.62700000000001
+  ],
+  "ONLY": 57.53999999999999,
+  "LETTERS_L": 58.00200000000001,
+  "OFF": 0.25,
+  "SETTLE": 0.35,
+  "QUICK": 0.15,
+  "VISIT_D": 0.3,
+  "CAM_UP": 18.129999999999995,
+  "CAM_UP_D": 1.3500000000000014,
+  "CAM_DOWN": 34.139999999999986,
+  "CAM_DOWN_D": 1.4500000000000028,
+  "CAM_BACK": 36.50999999999999,
+  "CAM_BACK_D": 4,
+  "D": 59.715
+ }
+}

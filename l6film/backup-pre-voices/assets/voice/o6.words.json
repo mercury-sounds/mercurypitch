@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.026,
+ "words": [
+  {
+   "w": "Then",
+   "t": 0.02,
+   "e": 0.37
+  },
+  {
+   "w": "how",
+   "t": 0.445,
+   "e": 0.72
+  },
+  {
+   "w": "far",
+   "t": 0.82,
+   "e": 1.115
+  },
+  {
+   "w": "apart",
+   "t": 1.17,
+   "e": 1.545
+  },
+  {
+   "w": "are",
+   "t": 1.595,
+   "e": 1.67
+  },
+  {
+   "w": "the",
+   "t": 1.695,
+   "e": 1.745
+  },
+  {
+   "w": "notes?",
+   "t": 1.82,
+   "e": 2.08
+  }
+ ]
+}

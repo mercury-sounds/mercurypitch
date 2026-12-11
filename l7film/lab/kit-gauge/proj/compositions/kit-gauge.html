@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the push gauge, the climb and the trace (gauge.js L.pushGauge, L.GAUGE.climb, .demo; chart.js for the
+         column at P4 and its lines; lesson.js L.noteBead; marks.js L.termChip; HANDOFFS § Chapter 4, § Framings
+         F-climb; STORYBOARD 8b to 8j). Lab seconds; the board's times in brackets:
+           0.0 to 1.2    the column moves from P3 to P4 (193.90 to 195.10); 1.0 to 2.2 its lines run out to x 1420
+           2.4 to 3.2    the bar draws left to right (200.60 to 201.40), its print landing as it finishes; 3.6 its
+                         three words (204.03); 4.2 to 5.0 the fill shows what it does, 238 px to 700 and back    still 5.4 = 8c
+           5.9           the note lands on the line n 0
+           6.0 to 13.0   THE CLIMB under its slow zoom, F0 to F-climb, L.steady(7) (218.105 to 225.105): a line every
+                         0.25 s, 0.5 s more on n 8; the fill, its tick, the hairline and the newest dot on one x
+           14.4 to 15.6  the pull to F0 (226.54 to 227.74)                                 still 16.0 = 8g
+           16.2          "least" (236.59); 16.6 the term's chip and its tie (234.80)       still 17.4 = 8h
+           17.6 to 18.2  the gauge, its print, the chip and the tie leave; then the lines
+           18.3 to 19.1  the shrink to the mix-up card's figure (245.48 to 246.28): the column to `card`, the trace's
+                         origin 720 to 946, its length 700 to 434, "least" 20 px right of its nearest dot   still 19.6 = 8j -->
+    <div id="kit-gauge" data-composition-id="kit-gauge" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-gauge-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-gauge', D = 20
+          const C = L.C, CO = L.COLUMN, G = L.GAUGE, P = L.prog
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(6.0, 7, 'F-climb', L.steady(7)).to(14.4, 1.2, 'F0')
+          const types = L.typeLayer(room, { max: 1.08 })
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const pg = L.pushGauge(world, { typeLayer: types })
+          const bead = L.noteBead(world, { r: 10, color: C.chrome })
+          const chip = L.termChip(hud, G.CHIP)
+          const tie = L.svg('line', { x1: G.CHIP.tie.x0, y1: G.CHIP.tie.y, y2: G.CHIP.tie.y, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, hud)
+          const note = L.labNote(hud)
+          const co = ch.column
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)'); L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(pg.el.bar, "the gauge's bar", 'outer'); L.B(pg.el.words[0], 'less', 'type'); L.B(pg.el.words[1], 'push', 'type'); L.B(pg.el.words[2], 'more', 'type'); L.B(pg.el.print, "the gauge's print", 'type')
+          pg.el.dots.forEach((el, n) => L.B(el, 'dot ' + n, 'c'))
+          L.B(pg.el.least, 'least', 'type'); L.B(chip.box, "the term's chip", 'outer'); L.B(chip.els[0], 'chip line 1', 'type'); L.B(chip.els[1], 'chip line 2', 'type'); L.B(tie, 'the tie')
+          const C0 = 6.0
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t)
+            note.textContent = `kit-gauge  ${t.toFixed(2)} s  scale ${cam.scale(t).toFixed(3)}`
+            const sh = P(t, 18.3, 0.8, 'power2.inOut')
+            pg.el.segs.forEach((el, n) => L.B(el, (sh >= 1 ? 'small trace ' : 'trace ') + n))
+            const place = t < 18.3 ? CO.mix('P3', 'P4', P(t, 0, 1.2, 'power2.inOut')) : CO.mix('P4', 'card', sh)
+            const out = 1 - P(t, 17.6, 0.3, 'none')
+            ch.draw({ place, px, column: { look: 1, band: 1, hatch: 1, words: 1 - P(t, 18.3, 0.2, 'none') }, field: { x1: L.lerp(place.xL + place.w, 1420, P(t, 1.0, 1.2, 'power2.inOut')), a: 1 - P(t, 17.9, 0.3, 'none') } })
+            const cl = G.climb(t - C0), on = t >= C0 - 0.1
+            pg.draw({ a: 1, bar: P(t, 2.4, 0.8, 'none'), barA: out, fill: t < 4.0 ? null : t < C0 ? G.demo(t, 4.2) : G.len(cl.k), tick: P(t, 4.0, 0.2, 'none'),
+              words: P(t, 3.6, 0.2, 'none') * out, print: P(t, 3.2, 0.2, 'none') * out,
+              trace: { a: on ? 1 : 0, k: cl.k, n: cl.n, hair: t < 13.4 ? 1 : 1 - P(t, 13.4, 0.3, 'none'), least: P(t, 16.2, 0.2, 'none'),
+                x0: L.lerp(720, 946, sh), len: L.lerp(700, 434, sh), place, r: L.lerp(5, 3.5, sh) } })
+            bead.draw(on && t < 13.8 ? { x: place.xL + place.w / 2, y: place.yF - place.h * cl.n, r: 10, a: P(t, C0 - 0.1, 0.1, 'none') * (1 - P(t, 13.5, 0.3, 'none')), color: C.chrome } : null)
+            chip.draw({ a: P(t, 16.6, 0.2, 'none') * out, lit: (i, j) => (i === 0 ? (j === 0 ? 1 : P(t, 17.0, 0.3, 'none')) : P(t, 17.2, 0.3, 'none')) })
+            L.show(tie, t >= 16.6 ? out : 0); tie.setAttribute('x2', L.f2(L.lerp(G.CHIP.tie.x0, G.CHIP.tie.x1, P(t, 16.6, 0.5, 'power2.out'))))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const R = (el) => el.getBoundingClientRect()
+          const cx = (el) => { const r = R(el); return r.x + r.width / 2 }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 2.9 }, { t: 5.4, board: '8c 210.0' }, { t: 8.4 }, { t: 12.0 }, { t: 16.0, board: '8g 231.0' }, { t: 17.4, board: '8h 240.0' }, { t: 18.7 }, { t: 19.6, board: '8j 257.5' }],
+            seek: [[12.0, 5.4, 8.4], [17.4, 8.4, 16.0], [19.6, 12.0, 18.7]],
+            clip: { from: 6.0, len: 4.0 }, contrast: [5.4, 12.0, 16.0, 17.4, 19.6],
+            times: [5.4, 6.1, 7.6, 8.4, 8.85, 10.1, 11.6, 12.6, 12.9],
+            check(t) {
+              if (t === 5.4) {
+                // a stroke's box is its geometry's (Chromium leaves the stroke out): the top and foot edges' centre lines are 1 px inside, the right edge spans the box
+                const b = pg.el.bar.map(R), top = Math.min(b[0].y - 1, b[2].y), bot = Math.max(b[1].bottom + 1, b[2].bottom)
+                return [{ name: "the bar's outline stroked inside its box: no ink above y 120 (its top edge's centre line less half the 2 px stroke; its right edge's top)", got: top, want: 120, tol: 0.05 },
+                  { name: 'and none below y 144', got: bot, want: 144, tol: 0.05 }, { name: 'the fill at rest before the climb: 238 px (n 0)', got: Number(pg.el.fillRect.getAttribute('width')), want: 238, tol: 0.5 }]
+              }
+              const cl = G.climb(t - C0), k = cl.k
+              const xf = R(pg.el.fillRect).right, xt = cx(pg.el.tick), xh = cx(pg.el.hair), xd = cx(pg.el.dots[k])
+              const rows = [{ name: `the climb at ${(t - C0).toFixed(2)} s, n ${k}: the fill's end, its tick, the hairline and the newest dot on one x (the largest gap, px on screen)`, got: Math.max(xf, xt, xh, xd) - Math.min(xf, xt, xh, xd), want: 0, tol: 0.5 },
+                { name: 'the hairline ends at the field\'s top line (the line n 24)', got: R(pg.el.hair).y, want: R(ch.el.fieldLines[24]).y + R(ch.el.fieldLines[24]).height / 2, tol: 0.6 }]
+              if (t === 8.4 || t === 8.85) rows.push({ name: `the fill least while the note is on n 8 (${(t - C0).toFixed(2)} s in: 84 px)`, got: Number(pg.el.fillRect.getAttribute('width')), want: 84, tol: 0.5 })
+              if (t === 12.9) rows.push({ name: 'the note on n 24 by 6.5 s; the fill full (700 px)', got: Number(pg.el.fillRect.getAttribute('width')), want: 700, tol: 0.5 })
+              return rows
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

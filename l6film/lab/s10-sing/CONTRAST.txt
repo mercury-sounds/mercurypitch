@@ -1,0 +1,2 @@
+s10-sing: contrast 112 of 112 pass at 0.05,12.3,16.0,21.9,24.0; 0 findings; runtime 0 errors; layout 0
+s10-sing: contrast 79 of 79 pass at 26.5,28.7,30.5; 0 findings; runtime 0 errors; layout 0

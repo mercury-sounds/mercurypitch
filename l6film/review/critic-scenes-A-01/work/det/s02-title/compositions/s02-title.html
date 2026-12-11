@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s02-title" data-composition-id="s02-title" data-start="0" data-duration="3.600" data-width="1920" data-height="1080">
+      <div class="scene" id="s02-title-scene"></div>
+      <script>
+        ;(function () {
+          // S2, the title (STORYBOARD 2; HANDOFFS § Carried, Title; § The cuts S1 to S2 and S2 to S3). The full-frame
+          // chrome field S1 ended on shrinks back into the title bead on the staff's middle line; five quarter notes
+          // hop in on the sting's chimes; "Intervals" and its three lines; from title + 2.42 the type and the notes
+          // leave up while the chart's rows come up under them at F-start, full from title + 2.72; then the staff
+          // fades and the bead lifts off and flies to the tune's first place, across the cut. All of it is the kit's
+          // L.TITLE.build, drawn from film time; the scene keeps the room, the dust and the rows. No hosts.
+          const SID = 's02-title'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const TT = L.TITLE
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: false })
+          const world = L.stage(room.mid)
+          const dust = L.filmDust(room.near)
+          // the room stands at F-start under the title, so the rows that come up are S3's first frame
+          const cam = L.frameRig(room, { from: 'F-start' })
+          // the chart at P0, rows only (S3 draws the line from the bead)
+          const ch = L.tuneChart(world, { place: L.TUNE.P.P0, rows: L.TUNE.ROWSETS.sixteen, lines: {} })
+          // the staff, the notes, the type, the field and the bead, from film time
+          const title = TT.build(room)
+
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { cam, ch, title }
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            ch.draw({ rows: { a: TT.rowsA(T) } })
+            title.draw(T)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

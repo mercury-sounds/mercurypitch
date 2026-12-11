@@ -1,0 +1,285 @@
+{
+ "rows": [
+  {
+   "at": 0,
+   "name": "cut s03-promise to s04-recall (the rows and the line on C, Tavi at her corner): marks on screen in s03-promise's last state and s04-recall's first, the same on both sides",
+   "got": "55 of 55 and 55; only before 0, only after 0",
+   "want": "55 of 55 and 55; only before 0, only after 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the room's layers (far, under, mid, near transforms)",
+   "got": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "want": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0.4650000000000034,
+   "name": "the line's alpha and the first stair's height (px) one frame before the rise, 0.2 s in and 0.4 s in: the line goes as the stairs grow, the chart never empty",
+   "got": "1.00/0 0.50/67 0.00/76",
+   "want": "1.00/0 0.50/>0 0.00/76",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "the eight stairs: treads 535 - 30 h, 112 wide on x 500 + 120 n, foot 611: worst edge error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "their names centred on their stairs, baseline 598: worst error (px)",
+   "got": 0.0068359375,
+   "want": 0,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "\"?\" centred over stair 3 (740), baseline 399",
+   "got": "740.5, 399.0",
+   "want": "740.0, 399.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "\"D\" right-aligned x 448, baseline 521",
+   "got": "448.0, 521.0",
+   "want": "448.0, 521.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "the home mark x 472 to 528, y 469 to 521 (the centre line of its outline)",
+   "got": "472.0, 528.0, 469.0, 521.0",
+   "want": "472.0, 528.0, 469.0, 521.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "the question centred x 920, baseline 690, x 642 to 1198",
+   "got": "920.0, 690.0, 641.6, 1198.4",
+   "want": "920, 690, 642, 1198",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "its ring timer at (1238, 675), r 24 (the kit pass), half round",
+   "got": "1238.4, 674.5",
+   "want": "1238.0, 675.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.570000000000004,
+   "name": "the kicker \"FROM LESSON 4\" at (120, 110)",
+   "got": "FROM LESSON 4 120.0, 110.0",
+   "want": "FROM LESSON 4 120.0, 110.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "Merc at his corner (141: on screen through b4a and q0), film 55.60: body x 30 to 190, y 648 to 840",
+   "got": "30.5, 189.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 648.0, 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0.5,
+   "name": "Merc at his corner (141: on screen through b4a and q0), film 56.10: body x 30 to 190, y 648 to 840",
+   "got": "30.5, 189.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 648.0, 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2.16,
+   "name": "Merc at his corner (141: on screen through b4a and q0), film 57.77: body x 30 to 190, y 648 to 840",
+   "got": "30.5, 189.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 648.0, 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 4.32,
+   "name": "Merc at his corner (141: on screen through b4a and q0), film 59.92: body x 30 to 190, y 648 to 840",
+   "got": "30.5, 189.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 648.0, 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 6.470000000000006,
+   "name": "Merc at his corner (141: on screen through b4a and q0), film 62.08: body x 30 to 190, y 648 to 840",
+   "got": "30.5, 189.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 648.0, 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... his final pass from the cut, every 1/120 s over the first 6.1 s: times with no Merc, with two",
+   "got": "0 0",
+   "want": "0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 7.240000000000004,
+   "name": "\"mi = F♯\" lands 0.40 s or more after the \"?\" switches to \"F♯\"",
+   "got": 0.40000000000000036,
+   "want": ">= 0.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 6.900000000000003,
+   "name": "the switch, mid way out: the \"?\" half gone and rising, \"F♯\" not yet drawn (never both)",
+   "got": "0.5, 0.0",
+   "want": "0.5, 0.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 15.735000000000007,
+   "name": "\"mi = F♯\" centred x 920, baseline 690 (serif italic 64)",
+   "got": "920.0, 690.0, 64.0",
+   "want": "920.0, 690.0, 64.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 15.735000000000007,
+   "name": "\"the names move with home\" centred x 920, baseline 752 (serif italic 48)",
+   "got": "920.0, 752.0, 48.0",
+   "want": "920.0, 752.0, 48.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 15.735000000000007,
+   "name": "\"F♯\" over stair 3 (740, baseline 399), \"E\" over stair 2 (620, baseline 459)",
+   "got": "740.0, 399.0, 620.0, 459.0",
+   "want": "740, 399, 620, 459",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 15.735000000000007,
+   "name": "three stairs lit, the fourth not; the home mark lit",
+   "got": "1.000 1.000 1.000 0.000 1.000",
+   "want": "1.000 1.000 1.000 0.000 1.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 11.635000000000002,
+   "name": "on \"mee\" the third stair's rim and tread at ink (the peak of its light), its fill as lit",
+   "got": "1.000 1.000 1.000",
+   "want": "1.000 1.000 1.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 8.340000000000005,
+   "name": "on \"Doh\" the \"D\" at the peak of its pulse (1.2 about its left baseline)",
+   "got": "1.2000",
+   "want": "1.2000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 23.140000000000004,
+   "name": "\"FOUR WORDS YOU’LL MEET\" centred x 920, baseline 676",
+   "got": "920.0, 676.0",
+   "want": "920.0, 676.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 23.140000000000004,
+   "name": "chip \"interval\": x 566 to 747, y 693 to 759",
+   "got": "565.8, 746.8, 693.0, 759.0",
+   "want": "566.0, 747.0, 693.0, 759.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 23.140000000000004,
+   "name": "chip \"step\": x 771 to 885, y 693 to 759",
+   "got": "770.8, 884.6, 693.0, 759.0",
+   "want": "771.0, 885.0, 693.0, 759.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 23.140000000000004,
+   "name": "chip \"leap\": x 909 to 1023, y 693 to 759",
+   "got": "908.6, 1023.0, 693.0, 759.0",
+   "want": "909.0, 1023.0, 693.0, 759.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 23.140000000000004,
+   "name": "chip \"transpose\": x 1047 to 1274, y 693 to 759",
+   "got": "1047.0, 1274.2, 693.0, 759.0",
+   "want": "1047.0, 1274.0, 693.0, 759.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 19.489999999999995,
+   "name": "chip \"step\" at the peak of its pulse (1.06 about its own centre: see BUILD-NOTES), lit while it is named",
+   "got": "1.0600 rgb(230, 237, 243)",
+   "want": "1.0600 rgb(230, 237, 243)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": "-",
+   "name": "the fourteen landings: the closest two (\"?\" to \"F♯\" to \"mi = F♯\")",
+   "got": 0.40000000000000036,
+   "want": ">= 0.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 15.84000000000001,
+   "name": "the answer's lines are gone before the heading lands",
+   "got": 0.09999999999999076,
+   "want": ">= 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "cut s04-recall to s05-shape (the rows, the staircase with three stairs and the house lit, its names and letters, the heading, the four chips, the hosts at Corners): marks on screen in s04-recall's last state and s05-shape's first, the same on both sides",
+   "got": "87 of 87 and 87; only before 0, only after 0",
+   "want": "87 of 87 and 87; only before 0, only after 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the room's layers (far, under, mid, near transforms)",
+   "got": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "want": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "tol": 2,
+   "pass": true
+  }
+ ],
+ "errors": []
+}

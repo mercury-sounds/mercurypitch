@@ -1,0 +1,15 @@
+c     gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset +0; pitch classes shared with the C line [0, 7, 9]; letters C-C-G-G-A-A-G
+fs    gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset +6; pitch classes shared with the C line []; letters F#-F#-C#-C#-D#-D#-C#
+e     gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset +4; pitch classes shared with the C line []; letters E-E-B-B-C#-C#-B
+a     gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset -3; pitch classes shared with the C line [9]; letters A-A-E-E-F#-F#-E
+d3    gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset -10; pitch classes shared with the C line [9]; letters D-D-A-A-B-B-A
+d4    gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset +2; pitch classes shared with the C line [9]; letters D-D-A-A-B-B-A
+f3    gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset -7; pitch classes shared with the C line [0]; letters F-F-C-C-D-D-C
+f4    gaps [0, 7, 0, 2, 0, -2] same as C line: True; start offset +5; pitch classes shared with the C line [0]; letters F-F-C-C-D-D-C
+swap  gaps [0, 2, 0, 7, 0, -2] same as C line: False; start offset +0; pitch classes shared with the C line [0, 7, 9]; letters C-C-D-D-A-A-G
+both lines gaps [0, 7, 0, 2, 0, -2, -2, 0, -1, 0, -2, 0, -2]: leaps 1, steps 6, repeats 6, total 13
+swap keeps positions [1, 2, 5, 6, 7]; contour same True
+auld gaps [5, 0, 0, 4, -2, -2, 2]; first leap 5; letters C D E F = 4
+E4 down 7 = MIDI 57 = A3 57; D3 to F3 = 3; fifth minus fourth = 2 (a tone)
+pad C3 G3 C4 intervals: 7 (fifth), 5 (fourth), 12 (octave)
+durations {'line': 4.0, 'two lines': 8.0, 'compare': 8.6, 'pair': 1.55, 'fourth-fifth': 3.7, 'octave': 1.75, 'sing': 4.8, 'count': 1.0, 'auld': 4.0}

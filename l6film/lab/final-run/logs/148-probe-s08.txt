@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s08-swap/probe.mjs s08-swap
+s08-swap: 103/103 pass; 0 console messages; lab/s08-swap/PROBE.md

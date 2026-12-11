@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s13-next-scene" data-composition-id="s13-next" data-start="0" data-duration="12.690" data-width="1920" data-height="1080">
+      <video id="s13-next-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+      <video id="s13-next-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+      <video id="s13-next-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+      <video id="s13-next-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="12.738" data-media-start="0.050"></video>
+      <!-- python3 tools/merc-tags.py s13-next writes each tag's src, data-start, data-duration, data-media-start -->
+      <script>
+        ;(function () {
+          // S13, the tease (STORYBOARD 13a, 13b; HANDOFFS § The tease and the end card, § The cuts S12 to S13 and S13
+          // to S14; PASSES s13). F0, static. The four dots land from their flight (L.GRID.carry, from film time) on the
+          // grid's claps, with a squash, and the beats' numbers with them; the tease line; the claps in turn on
+          // "claps"; the dashed row on "move."; Lesson 8's hook in the tease line's place, its beats lit as Tavi says
+          // them; the hook leaves up fast and the grid starts its shrink across the cut (L.GRID.shrink, film time).
+          // Built here (BUILD-NOTES): the landing squash on the claps, the dashed rings' pulses, soft light bands run
+          // over the grid and up its beat columns on their words, every rising leave (as S12's).
+          const SID = 's13-next'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, GR = L.GRID
+          const clamp = L.clamp, lerp = L.lerp, f2 = L.f2
+
+          // ---- the clock (the board's time for each in brackets)
+          // 13a (film time where both scenes draw it: the carry, its landing, the shrink)
+          const CARRY0 = L.cue('card', 'start', GR.CARRY.off)     // film 530.00: the carry (L.GRID.carry's own t0)
+          const LANDF = CARRY0 + GR.CARRY.dur                      // film 531.35: the dots land on the claps
+          const LIN0 = L.cue('card', 'start', 1.255)              // film 529.95: the grid's lines come in (0.3 s) as S12's cards
+                                                                  // leave, as S12 draws them: the same pixels across the cut (call 172, item 3)
+          const SHRINK0 = L.cue('end', 'start', -0.31)             // film 542.925: the shrink (L.GRID.shrink's own t0)
+          const NUMS = L.cue('end', 'start', 0.30) - SHRINK0       // the numbers fade with the shrink (to 543.535), gone before it brings them within 12 px of the grid's lines
+                                                                   // (S14 the same); the "?" over 0.4 s
+          const NUMK = 0.08                                        // the numbers land in turn, 1 2 3 4 1 2 3 4, 0.08 s apart
+                                                                   // (531.35 to 532.11): a count across the grid as he says "time."
+          const KICK = word('b54', 'Next')                   // 530.915: NEXT TIME
+          const SAME = word('b55', 'Same')                   // 532.205: the tease line lands
+          const SONG = word('b55', 'song,')                  // 532.62: a light runs across the grid
+          const SPEED = word('b55', 'speed.')                // 533.42: ... and again, at the same speed
+          const LIT2 = word('b55', 'Only', 'start', -0.195)  // 534.15: "Only the claps move." lights from ink-2
+          const CLAPS = word('b55', 'claps')                 // 534.82: the four claps scale 1.2 in turn, 0.12 s apart
+          const MOVE = word('b55', 'move.')                  // 535.295: the dashed row lands under them, and its "?"
+          const LV = at('b55', 'end', 0.01)                  // 535.82: the tease line and the kicker leave up fast
+          // 13b
+          const HK = [at('o15', 'start', 0.14), word('o15', 'feel'), word('o15', 'on')]   // 536.15, 537.69, 539.09
+          // the hook's words land at ink-2 and each lights to ink as Tavi says it (0.15 s, linear; one said before its
+          // line lands lights with the line): its own word, never a neighbour's (159), and the motion inside her line
+          const HW = [['Why', ' does', ' the', ' same', ' song'], ['feel', ' different', ' when', ' you', ' clap'], ['on', ' 2', ' and', ' 4', ' instead', ' of', ' 1', ' and', ' 3?']]
+          const HWT = HW.map((ln, i) => ln.map((w, j) => Math.max(word('o15', HW.slice(0, i).reduce((n, l) => n + l.length, 0) + j), HK[i])))
+          const SAME3 = word('o15', 'same')                  // 536.79: the light runs across the grid again
+          const DIFF = word('o15', 'different')              // 538.06: the dashed rings scale once together
+          const CLAP = word('o15', 'clap')                   // 538.74: the claps scale once together
+          const TWO = word('o15', '2'), FOUR = word('o15', '4')   // 539.39, 539.77: the dashed rings on 2, on 4, and their columns
+          const INSTEAD = word('o15', 'instead')             // 540.645: a light runs up the grid, from the dashed row to the claps
+          const ONE = word('o15', '1'), THREE = word('o15', '3?') // 541.22, 541.54: the claps on 1, on 3, and their columns
+          const QS = at('o15', 'end', 0.265)                 // 542.20: the row's "?" scales 1.2 once
+          const HKOUT = at('end', 'start', -0.3)             // 542.935: the hook leaves up fast, gone at the cut
+          const WIPE = L.cue('end', 'start', -0.3)           // film 542.935: the end card's lockup wipes in (0.5 s) as the hook
+                                                             // leaves, across the cut (film time, as S14 draws it): no dip
+
+          // ---- the room, the camera and the makers, in drawing order
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const gr = L.grid(world)
+
+          // a soft light moving across a box (S12's): a gradient band `w` px wide over the grid, on its word
+          const band = (parent, { x0, y0, x1, y1, axis = 'x', dir = 1, w = 180, peak = 0.12, color = C.ink }) => {
+            const id = L.uid('band')
+            const g = L.svg('g', { opacity: 0, visibility: 'hidden', 'data-clear-skip': '' }, parent)
+            const gr0 = L.svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: 0 }, L.svg('defs', {}, g))
+            ;[[0, 0], [0.5, 1], [1, 0]].forEach(([o, k]) => L.svg('stop', { offset: o, 'stop-color': color, 'stop-opacity': (k * peak).toFixed(3) }, gr0))
+            L.svg('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: `url(#${id})` }, g)
+            return {
+              g,
+              draw(run) {
+                const a = run ? run.a : 0
+                L.show(g, a)
+                if (a <= 0.0005) return
+                const lo = axis === 'x' ? x0 : y0, hi = axis === 'x' ? x1 : y1
+                const c = dir > 0 ? lerp(lo - w / 2, hi + w / 2, run.u) : lerp(hi + w / 2, lo - w / 2, run.u)
+                if (axis === 'x') { gr0.setAttribute('x1', f2(c - w / 2)); gr0.setAttribute('x2', f2(c + w / 2)); gr0.setAttribute('y1', 0); gr0.setAttribute('y2', 0) }
+                else { gr0.setAttribute('y1', f2(c - w / 2)); gr0.setAttribute('y2', f2(c + w / 2)); gr0.setAttribute('x1', 0); gr0.setAttribute('x2', 0) }
+              },
+            }
+          }
+          const runOf = (t, list) => { for (const [t0, d] of list) { const r = L.run(t, t0, d); if (r && r.a > 0.0005) return r } return null }
+          // the light across the whole grid (the song, at its speed), and up each beat column (its beat said)
+          const sweep = band(world, { x0: GR.x0, y0: GR.y0, x1: GR.x1, y1: GR.y1, w: 200, peak: 0.1 })
+          const upGrid = band(world, { x0: GR.x0, y0: GR.y0, x1: GR.x1, y1: GR.y1, axis: 'y', dir: -1, w: 160, peak: 0.1 })
+          const colBands = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => band(world, { x0: GR.x0 + GR.w * k, y0: GR.y0, x1: GR.x0 + GR.w * (k + 1), y1: GR.y1, axis: 'y', dir: -1, w: 140, peak: 0.16 }))
+          const colRun = { 1: TWO, 5: TWO, 3: FOUR, 7: FOUR, 0: ONE, 4: ONE, 2: THREE, 6: THREE }
+
+          // frame-fixed type
+          const W = GR.WORDS
+          const kicker = L.kicker(hud, W.kicker)
+          // each in its own composited layer (L.floatStage), so its rise as it leaves is a CSS move
+          const teaseF = L.floatStage(hud, { origin: `${W.x}px ${W.line.y}px` })
+          const tease = L.para(teaseF.g, [W.line.lines[0], ['Only', ' the claps', ' move.']], { x: W.x, y: W.line.y, pitch: W.line.pitch, size: W.line.size })
+          const hookF = L.floatStage(hud, { origin: `${W.x}px ${W.hook.y}px` })
+          const hook = L.para(hookF.g, HW, { x: W.x, y: W.hook.y, pitch: W.hook.pitch, size: W.hook.size, family: 'serif' })
+          // the hook's figures in Outfit 600, as the grid's numbers are: in the serif italic "1" read as "l" (call 172, item 7)
+          hook.els.forEach((el) => el.querySelectorAll('tspan').forEach((sp) => {
+            if (/\d/.test(sp.textContent)) Object.assign(sp.style, { fontFamily: L.FONT.outfit, fontStyle: 'normal', fontWeight: '600' })
+          }))
+          const lock = L.lockup(hud, GR.END.lockup)
+
+          // the hosts: Merc right (1290, 840) since his hops in S12, Tavi in her corner, both at 300
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.mercRight.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.mercRight.tavi })
+
+          // every leave that rises 24 px (S12's): full alpha for its first 40 %, then linear; power2.in on the rise
+          const rise = (t, t0, dur = 0.3) => {
+            const u = clamp((t - t0) / dur)
+            return { a: u < 0.4 ? 1 : 1 - (u - 0.4) / 0.6, dy: -24 * L.ease('power2.in')(u) }
+          }
+          const ringAt = (el, k) => {
+            const cx = el.getAttribute('cx'), cy = el.getAttribute('cy')
+            if (Math.abs(k - 1) > 1e-4) el.setAttribute('transform', `translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-cx} ${-cy})`)
+            else el.removeAttribute('transform')
+          }
+          const box = { merc: null, tavi: null }
+          // seek order (BUILD-NOTES): a float layer at rest (no move, no scale) leaves compositing, so a frame at rest renders
+          // the same whatever came before it (a layer first rastered mid-move kept that raster: S13's kicker, 1083 px, up to
+          // 64 levels, at 531.445 after 530.945); while it moves it is composited, as the kit makes it
+          const settle = () => root.querySelectorAll('div.float-layer').forEach((div) => {
+            const st = div.style, m = /^translate3d\(([-\d.]+)px, ([-\d.]+)px, 0px?\)\s*$/.exec(st.transform)
+            const still = st.transform === 'none' || (m && Math.abs(+m[1]) < 5e-4 && Math.abs(+m[2]) < 5e-4)
+            if (still) { st.transform = 'none'; st.willChange = 'auto' } else st.willChange = 'transform, opacity'
+          })
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const px = 1 / cam.scale(t)
+
+            /* 13a: the dots land on the claps (squash), the numbers with them; the dashed row on "move."; from 542.925
+               the shrink, the numbers and the "?" fading (film time, as S14 draws it) */
+            const car = GR.carry(T), landed = !car || car[0].landed
+            const sh = GR.shrink(T), gone = 1 - P(T, SHRINK0, 0.4, 'none'), numsGone = 1 - P(T, SHRINK0, NUMS, 'none')
+            const clapK = (i) => Math.max(L.pulse(t, [CLAPS + 0.12 * i], 'bead'), L.pulse(t, [CLAP], 'bead'), L.pulse(t, [i % 2 ? THREE : ONE], 'bead'))
+            const ringK = (i) => Math.max(L.pulse(t, [DIFF], 'bead'), L.pulse(t, [i % 2 ? FOUR : TWO], 'bead'))
+            gr.draw({ a: 1, lines: P(T, LIN0, 0.3, 'power2.out'), place: sh > 0 ? GR.place(sh) : null, px,
+              numbers: P(T, LANDF, 0.2, 'none') * numsGone, claps: (i) => ({ a: landed ? 1 : 0, scale: clapK(i) }), carried: landed ? null : car,
+              row: { a: 1, draw: P(t, MOVE, 0.4, 'none') }, q: { a: P(t, MOVE + 0.4, 0.2, 'none') * gone, scale: L.pulse(t, [QS], 'label') } })
+            // the landing squash (L.bead4.squash, 0.6 s from touchdown) on each clap's body, about its foot
+            const [sx, sy] = L.bead4.squash(T, LANDF)
+            gr.el.claps.forEach((core) => { const b = core.parentNode; if (landed && (sx !== 1 || sy !== 1)) b.setAttribute('transform', `translate(0 ${GR.CLAP.r}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-GR.CLAP.r})`) })
+            gr.el.rings.forEach((el, i) => ringAt(el, ringK(i)))
+            gr.el.nums.forEach((el, k) => L.show(el, P(T, LANDF + NUMK * k, 0.2, 'none') * numsGone))
+            // the lights over the grid, on their words
+            sweep.draw(runOf(t, [[SONG, 0.8], [SPEED, 0.8], [SAME3, 0.9]]))
+            upGrid.draw(L.run(t, INSTEAD, 0.6))
+            colBands.forEach((b, k) => b.draw(L.run(t, colRun[k], 0.6)))
+
+            /* frame-fixed type: the kicker, the tease line (its second line lit as it is said), the hook */
+            kicker.draw(t, KICK, LV, { upFast: true })
+            const te = L.fade(t, SAME, LV, { dIn: 0.3, rise: 12, upFast: true })
+            teaseF.place({ a: te.a, dy: te.dy })
+            L.showDiv(teaseF.div, te.a)
+            tease.draw({ a: 1, parts: (i, j) => P(t, [LIT2, CLAPS, MOVE][j], 0.3, 'none') })
+            const ho = rise(t, HKOUT), hA = t < HK[0] ? 0 : ho.a
+            hookF.place({ a: hA, dy: ho.dy })
+            L.showDiv(hookF.div, hA)
+            hook.draw({ a: 1, lineA: (i) => P(t, HK[i], 0.3, 'none'), parts: (i, j) => P(t, HWT[i][j], 0.15, 'none') })
+            lock.draw({ wipe: P(T, WIPE, 0.5, 'power2.inOut'), a: T >= WIPE ? 1 : 0 })
+            settle()
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[SID] = { windows: [[0, LV + 0.3], [LV + 0.3, D]] }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, gr, kicker, tease, hook, lock, cam, T0, CARRY0, LANDF, SHRINK0 }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

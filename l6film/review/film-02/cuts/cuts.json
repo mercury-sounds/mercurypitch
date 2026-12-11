@@ -1,0 +1,1176 @@
+[
+ {
+  "from": "s01-cold-open",
+  "to": "s02-title",
+  "t": 40.7,
+  "first": 1221,
+  "n": 1,
+  "last_before": 1220,
+  "t_last": 40.6667,
+  "t_first": 40.7,
+  "hosts": [],
+  "outside": {
+   "mean": 0.095,
+   "share": 0.0,
+   "max": 4
+  },
+  "outside_baseline": {
+   "mean": 0.104,
+   "share": 0.0,
+   "max": 3
+  },
+  "outside_after": {
+   "mean": 7.008,
+   "share": 0.01619,
+   "max": 182
+  },
+  "outside_new_cells": 0,
+  "inside": {},
+  "inside_baseline": {},
+  "inside_after": {},
+  "regions": [],
+  "note": "Holds: the same full-frame field on both sides, no hosts, no type (as draft-01)."
+ },
+ {
+  "from": "s02-title",
+  "to": "s03-promise",
+  "t": 44.3,
+  "first": 1329,
+  "n": 2,
+  "last_before": 1328,
+  "t_last": 44.2667,
+  "t_first": 44.3,
+  "hosts": [],
+  "outside": {
+   "mean": 0.096,
+   "share": 0.00056,
+   "max": 205
+  },
+  "outside_baseline": {
+   "mean": 0.112,
+   "share": 0.00067,
+   "max": 198
+  },
+  "outside_after": {
+   "mean": 0.189,
+   "share": 0.00211,
+   "max": 199
+  },
+  "outside_new_cells": 1,
+  "inside": {},
+  "inside_baseline": {},
+  "inside_after": {},
+  "regions": [
+   {
+    "box": [
+     304,
+     656,
+     384,
+     720
+    ],
+    "cells": 17,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1280,
+     816,
+     1296,
+     832
+    ],
+    "cells": 1,
+    "new_at_cut": true
+   }
+  ],
+  "note": "Holds: the bead in flight through the cut (centroid -8.00/+7.29 px, as draft-01), rows at P0, title type gone, no hosts.",
+  "matched": [
+   {
+    "object": "the bead in flight, landing",
+    "box": [
+     250,
+     610,
+     430,
+     790
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     -8.0,
+     7.29
+    ],
+    "edge_residual": 3.58,
+    "edge_residual_at_0": 3.58,
+    "edge_next_best": 3.635,
+    "luma_mean_at_0": 5.843,
+    "luma_share_at_0": 0.03556,
+    "luma_max_at_0": 205
+   }
+  ]
+ },
+ {
+  "from": "s03-promise",
+  "to": "s04-recall",
+  "t": 53.77,
+  "first": 1614,
+  "n": 3,
+  "last_before": 1613,
+  "t_last": 53.7667,
+  "t_first": 53.8,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.178,
+   "share": 0.00012,
+   "max": 31
+  },
+  "outside_baseline": {
+   "mean": 0.007,
+   "share": 0.0,
+   "max": 19
+  },
+  "outside_after": {
+   "mean": 0.053,
+   "share": 0.00076,
+   "max": 58
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 1.263,
+    "share": 0.00456,
+    "max": 94
+   },
+   "Tavi": {
+    "mean": 0.531,
+    "share": 0.00153,
+    "max": 87
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.633,
+    "share": 0.00232,
+    "max": 85
+   },
+   "Tavi": {
+    "mean": 0.123,
+    "share": 3e-05,
+    "max": 26
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.839,
+    "share": 0.00415,
+    "max": 94
+   },
+   "Tavi": {
+    "mean": 0.777,
+    "share": 0.00451,
+    "max": 141
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     224,
+     80,
+     368,
+     112
+    ],
+    "cells": 14,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     128,
+     80,
+     192,
+     112
+    ],
+    "cells": 6,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     96,
+     80,
+     112,
+     96
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     384,
+     96,
+     400,
+     112
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   }
+  ],
+  "note": "Holds, changed as call 141 asks: F0, the chart at P0 with the line on C, the promise's labels gone; Tavi at (1800, 840) and now Merc at (110, 840), both landed (his stand-in moves in his box: 1.26 at the cut, 0.63 and 0.84 either side; hosts not judged). S4's kicker starts in faintly at the top left. Draft-01's step in the top beads' shading at the cut is gone (new cells 10 -> 0)."
+ },
+ {
+  "from": "s04-recall",
+  "to": "s05-shape",
+  "t": 70.98,
+  "first": 2130,
+  "n": 4,
+  "last_before": 2129,
+  "t_last": 70.9667,
+  "t_first": 71.0,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.148,
+   "share": 0.0,
+   "max": 30
+  },
+  "outside_baseline": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 20
+  },
+  "outside_after": {
+   "mean": 0.007,
+   "share": 0.0,
+   "max": 27
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.418,
+    "share": 9e-05,
+    "max": 43
+   },
+   "Tavi": {
+    "mean": 0.29,
+    "share": 0.0,
+    "max": 22
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.228,
+    "share": 0.00054,
+    "max": 77
+   },
+   "Tavi": {
+    "mean": 0.156,
+    "share": 6e-05,
+    "max": 35
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.2,
+    "share": 0.00016,
+    "max": 38
+   },
+   "Tavi": {
+    "mean": 0.134,
+    "share": 0.0,
+    "max": 24
+   }
+  },
+  "regions": [],
+  "note": "Holds: staircase on D, three stairs lit, the house, names and letters, heading and four chips; Corners (as draft-01)."
+ },
+ {
+  "from": "s05-shape",
+  "to": "s06-far",
+  "t": 110.13,
+  "first": 3304,
+  "n": 5,
+  "last_before": 3303,
+  "t_last": 110.1,
+  "t_first": 110.1333,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.005,
+   "share": 0.0,
+   "max": 20
+  },
+  "outside_baseline": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 20
+  },
+  "outside_after": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 22
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.202,
+    "share": 0.00021,
+    "max": 58
+   },
+   "Tavi": {
+    "mean": 0.26,
+    "share": 0.0002,
+    "max": 41
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.154,
+    "share": 3e-05,
+    "max": 28
+   },
+   "Tavi": {
+    "mean": 0.254,
+    "share": 0.0005,
+    "max": 55
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.181,
+    "share": 0.00011,
+    "max": 53
+   },
+   "Tavi": {
+    "mean": 0.202,
+    "share": 7e-05,
+    "max": 34
+   }
+  },
+  "regions": [],
+  "note": "Holds: the chart at P1 with the line on C, six contour marks and every label the row names; Corners."
+ },
+ {
+  "from": "s06-far",
+  "to": "s07-slide",
+  "t": 164.495,
+  "first": 4935,
+  "n": 6,
+  "last_before": 4934,
+  "t_last": 164.4667,
+  "t_first": 164.5,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.006,
+   "share": 0.0,
+   "max": 24
+  },
+  "outside_baseline": {
+   "mean": 0.005,
+   "share": 0.0,
+   "max": 24
+  },
+  "outside_after": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 23
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.305,
+    "share": 0.0004,
+    "max": 79
+   },
+   "Tavi": {
+    "mean": 0.174,
+    "share": 4e-05,
+    "max": 74
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.117,
+    "share": 3e-05,
+    "max": 27
+   },
+   "Tavi": {
+    "mean": 0.047,
+    "share": 3e-05,
+    "max": 29
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.225,
+    "share": 0.00035,
+    "max": 44
+   },
+   "Tavi": {
+    "mean": 0.117,
+    "share": 0.00012,
+    "max": 93
+   }
+  },
+  "regions": [],
+  "note": "Holds: two bands, chips, 'same', the specimen and its ladder, the tally (1 leap, 6 steps, 6 repeats); Small."
+ },
+ {
+  "from": "s07-slide",
+  "to": "s08-swap",
+  "t": 224.21,
+  "first": 6727,
+  "n": 7,
+  "last_before": 6726,
+  "t_last": 224.2,
+  "t_first": 224.2333,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.005,
+   "share": 0.0,
+   "max": 21
+  },
+  "outside_baseline": {
+   "mean": 0.006,
+   "share": 0.0,
+   "max": 25
+  },
+  "outside_after": {
+   "mean": 0.005,
+   "share": 0.0,
+   "max": 28
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.317,
+    "share": 0.00059,
+    "max": 54
+   },
+   "Tavi": {
+    "mean": 1.394,
+    "share": 0.01039,
+    "max": 245
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.033,
+    "share": 0.0,
+    "max": 13
+   },
+   "Tavi": {
+    "mean": 0.04,
+    "share": 0.0,
+    "max": 14
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.108,
+    "share": 6e-05,
+    "max": 30
+   },
+   "Tavi": {
+    "mean": 0.166,
+    "share": 0.00016,
+    "max": 34
+   }
+  },
+  "regions": [],
+  "note": "Holds outside the hosts: P7, the three strips, Do-re-mi lit, transpose and its definition, 'the names move with home (Lesson 4)'; Small. Tavi's pass changes its eyes at the cut (1.39), as in draft-01; draft passes, not judged."
+ },
+ {
+  "from": "s08-swap",
+  "to": "s09-names",
+  "t": 292.825,
+  "first": 8785,
+  "n": 8,
+  "last_before": 8784,
+  "t_last": 292.8,
+  "t_first": 292.8333,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.006,
+   "share": 2e-05,
+   "max": 55
+  },
+  "outside_baseline": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 20
+  },
+  "outside_after": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 18
+  },
+  "outside_new_cells": 4,
+  "inside": {
+   "Merc": {
+    "mean": 0.162,
+    "share": 9e-05,
+    "max": 56
+   },
+   "Tavi": {
+    "mean": 0.164,
+    "share": 0.0002,
+    "max": 54
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.121,
+    "share": 1e-05,
+    "max": 26
+   },
+   "Tavi": {
+    "mean": 0.117,
+    "share": 3e-05,
+    "max": 28
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.134,
+    "share": 0.0001,
+    "max": 47
+   },
+   "Tavi": {
+    "mean": 0.104,
+    "share": 3e-05,
+    "max": 27
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     544,
+     624,
+     576,
+     656
+    ],
+    "cells": 4,
+    "new_at_cut": true
+   }
+  ],
+  "note": "Holds: the mix-up card complete (five rows, two miniatures, the keys); Small."
+ },
+ {
+  "from": "s09-names",
+  "to": "s10-sing",
+  "t": 353.635,
+  "first": 10610,
+  "n": 9,
+  "last_before": 10609,
+  "t_last": 353.6333,
+  "t_first": 353.6667,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 23
+  },
+  "outside_baseline": {
+   "mean": 0.005,
+   "share": 0.0,
+   "max": 25
+  },
+  "outside_after": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 16
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.596,
+    "share": 0.00198,
+    "max": 83
+   },
+   "Tavi": {
+    "mean": 0.28,
+    "share": 0.0004,
+    "max": 61
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.054,
+    "share": 0.0,
+    "max": 14
+   },
+   "Tavi": {
+    "mean": 0.046,
+    "share": 0.0,
+    "max": 12
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.16,
+    "share": 0.00021,
+    "max": 39
+   },
+   "Tavi": {
+    "mean": 0.183,
+    "share": 0.0002,
+    "max": 60
+   }
+  },
+  "regions": [],
+  "note": "Holds: P5c, the octave's pair (A3 Merc, A4 Tavi) with its measure, the board's three rows; Corners. Merc's box steps at the cut (0.60): his pass's own motion, as draft-01."
+ },
+ {
+  "from": "s10-sing",
+  "to": "s11-your-turn",
+  "t": 384.225,
+  "first": 11527,
+  "n": 10,
+  "last_before": 11526,
+  "t_last": 384.2,
+  "t_first": 384.2333,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.298,
+   "share": 0.00313,
+   "max": 95
+  },
+  "outside_baseline": {
+   "mean": 0.295,
+   "share": 0.00352,
+   "max": 84
+  },
+  "outside_after": {
+   "mean": 0.135,
+   "share": 0.0002,
+   "max": 72
+  },
+  "outside_new_cells": 8,
+  "inside": {
+   "Merc": {
+    "mean": 0.125,
+    "share": 0.0,
+    "max": 23
+   },
+   "Tavi": {
+    "mean": 0.528,
+    "share": 0.00155,
+    "max": 66
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.066,
+    "share": 7e-05,
+    "max": 44
+   },
+   "Tavi": {
+    "mean": 0.851,
+    "share": 0.0049,
+    "max": 104
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.602,
+    "share": 0.00792,
+    "max": 125
+   },
+   "Tavi": {
+    "mean": 0.863,
+    "share": 0.01054,
+    "max": 156
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     256,
+     528,
+     640,
+     784
+    ],
+    "cells": 284,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     256,
+     384,
+     560,
+     512
+    ],
+    "cells": 115,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     160,
+     160,
+     176,
+     176
+    ],
+    "cells": 1,
+    "new_at_cut": true
+   }
+  ],
+  "note": "Holds: F-turn both sides; nothing changes but the scene (the stop and doctor lines shimmer as the step before does, as draft-01)."
+ },
+ {
+  "from": "s11-your-turn",
+  "to": "s12-recap",
+  "t": 442.655,
+  "first": 13280,
+  "n": 11,
+  "last_before": 13279,
+  "t_last": 442.6333,
+  "t_first": 442.6667,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.37,
+   "share": 0.0,
+   "max": 26
+  },
+  "outside_baseline": {
+   "mean": 0.445,
+   "share": 0.00455,
+   "max": 46
+  },
+  "outside_after": {
+   "mean": 0.038,
+   "share": 0.0,
+   "max": 24
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.361,
+    "share": 4e-05,
+    "max": 35
+   },
+   "Tavi": {
+    "mean": 0.421,
+    "share": 3e-05,
+    "max": 33
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.066,
+    "share": 2e-05,
+    "max": 35
+   },
+   "Tavi": {
+    "mean": 0.17,
+    "share": 0.00016,
+    "max": 39
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.192,
+    "share": 0.00029,
+    "max": 41
+   },
+   "Tavi": {
+    "mean": 0.189,
+    "share": 0.00019,
+    "max": 43
+   }
+  },
+  "regions": [],
+  "note": "Holds, matched: the guide's empty rows on the same pixels ((0, 0), centroid +0.02/-0.01 px, luma 0.02); the doctor lines' fade ends on the cut (faint in S11's last frame).",
+  "matched": [
+   {
+    "object": "the guide's empty rows",
+    "box": [
+     1024,
+     142,
+     1808,
+     532
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     0.02,
+     -0.01
+    ],
+    "edge_residual": 0.02,
+    "edge_residual_at_0": 0.02,
+    "edge_next_best": 0.117,
+    "luma_mean_at_0": 0.022,
+    "luma_share_at_0": 0.0,
+    "luma_max_at_0": 11
+   }
+  ]
+ },
+ {
+  "from": "s12-recap",
+  "to": "s13-next",
+  "t": 515.135,
+  "first": 15455,
+  "n": 12,
+  "last_before": 15454,
+  "t_last": 515.1333,
+  "t_first": 515.1667,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     1190,
+     628,
+     1389,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.3,
+   "share": 0.00168,
+   "max": 216
+  },
+  "outside_baseline": {
+   "mean": 0.28,
+   "share": 0.00175,
+   "max": 227
+  },
+  "outside_after": {
+   "mean": 0.242,
+   "share": 0.00159,
+   "max": 211
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.416,
+    "share": 0.00062,
+    "max": 53
+   },
+   "Tavi": {
+    "mean": 0.287,
+    "share": 0.00011,
+    "max": 70
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.037,
+    "share": 0.0,
+    "max": 14
+   },
+   "Tavi": {
+    "mean": 0.037,
+    "share": 0.0,
+    "max": 17
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.2,
+    "share": 0.00017,
+    "max": 41
+   },
+   "Tavi": {
+    "mean": 0.168,
+    "share": 0.00017,
+    "max": 48
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     608,
+     512,
+     688,
+     560
+    ],
+    "cells": 13,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     608,
+     704,
+     688,
+     768
+    ],
+    "cells": 13,
+    "new_at_cut": false
+   }
+  ],
+  "note": "Holds: the two glyph beads in flight over the column's incoming rows, no cards, Merc right, Tavi at (1800, 840)."
+ },
+ {
+  "from": "s13-next",
+  "to": "s14-end",
+  "t": 525.34,
+  "first": 15761,
+  "n": 13,
+  "last_before": 15760,
+  "t_last": 525.3333,
+  "t_first": 525.3667,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     1190,
+     628,
+     1389,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 1.124,
+   "share": 0.01385,
+   "max": 221
+  },
+  "outside_baseline": {
+   "mean": 1.552,
+   "share": 0.02094,
+   "max": 221
+  },
+  "outside_after": {
+   "mean": 1.007,
+   "share": 0.01234,
+   "max": 216
+  },
+  "outside_new_cells": 9,
+  "inside": {
+   "Merc": {
+    "mean": 1.45,
+    "share": 0.00689,
+    "max": 112
+   },
+   "Tavi": {
+    "mean": 1.559,
+    "share": 0.00921,
+    "max": 120
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.031,
+    "share": 0.0,
+    "max": 18
+   },
+   "Tavi": {
+    "mean": 0.073,
+    "share": 1e-05,
+    "max": 24
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.186,
+    "share": 0.00022,
+    "max": 40
+   },
+   "Tavi": {
+    "mean": 0.661,
+    "share": 0.0048,
+    "max": 168
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     368,
+     224,
+     960,
+     768
+    ],
+    "cells": 854,
+    "new_at_cut": true
+   }
+  ],
+  "note": "Holds: the column in flight; '2 octaves' fading; the hook faint in S13's last frame and gone in S14's first (as draft-01: it fades in place rather than leaving up); hosts at (1290, 840) and (1800, 840)."
+ }
+]

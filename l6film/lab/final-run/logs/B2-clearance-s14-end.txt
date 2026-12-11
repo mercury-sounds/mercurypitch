@@ -1,0 +1,2 @@
+[heavy] slot 2: node tools/clearance.mjs s14-end
+s14-end: 373 frames over 6.20 of 6.20 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; lab/s14-end/CLEARANCE.md

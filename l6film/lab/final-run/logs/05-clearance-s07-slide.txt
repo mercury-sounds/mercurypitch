@@ -1,0 +1,5 @@
+[heavy] slot 2: node tools/clearance.mjs s07-slide
+s07-slide: 3751 frames over 62.51 of 62.51 s; 0 failures; 0 still pairs under 12 px; 3 pairs 12 to 13 px; lab/s07-slide/CLEARANCE.md
+  12-13 "Do-re-mi" #68 | line in names-switch #69 12.2 px at 51.504
+  12-13 "C" #39 | circle in bead < line < lines #60 12.9 px at 37.070
+  12-13 "C" #39 | circle in bead < line < lines #61 12.9 px at 37.070

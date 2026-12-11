@@ -1,0 +1,41 @@
+b2 0:12.96 0:21.20
+    Let's@0:12.98 change@0:13.29 every@0:13.82 one@0:14.10 and@0:14.32 listen.@0:14.47 What@0:15.59 will@0:15.74 still@0:15.95 match@0:16.08 the@0:16.64 version@0:16.80 from@0:17.27 C:@0:17.55 some@0:18.50 of@0:18.67 the@0:18.76 notes,@0:18.92 or@0:19.59 the@0:19.80 gaps@0:19.97 between@0:20.48 them?@0:20.95
+b3 0:29.41 0:33.80
+    The@0:29.43 gaps.@0:29.57 Not@0:30.57 one@0:30.85 note@0:31.10 matches,@0:31.38 but@0:31.98 every@0:32.17 gap@0:32.55 is@0:32.91 the@0:33.08 same.@0:33.25
+o2 0:34.10 0:40.05
+    So@0:34.12 why@0:34.39 can@0:34.72 you@0:34.84 start@0:34.99 "Twinkle,@0:35.52 Twinkle"@0:36.44 on@0:36.99 any@0:37.12 note@0:37.39 and@0:38.27 it@0:38.37 is@0:38.47 still@0:38.62 the@0:38.92 same@0:39.09 tune?@0:39.52
+b25 4:48.20 4:54.44
+    That's@4:48.23 a@4:48.45 common@4:48.57 mix-up.@4:49.02 On@4:50.14 a@4:50.32 piano,@4:50.45 a@4:51.27 tune@4:51.43 is@4:51.88 a@4:52.02 row@4:52.18 of@4:52.45 particular@4:52.63 keys@4:53.26 to@4:53.73 press.@4:53.89
+b26 4:54.80 5:00.67
+    The@4:54.81 better@4:54.99 idea:@4:55.39 a@4:56.56 tune@4:56.70 is@4:57.17 a@4:57.31 pattern@4:57.45 of@4:57.89 intervals,@4:58.09 so@4:58.89 it@4:59.04 can@4:59.14 start@4:59.34 on@4:59.71 any@4:59.89 note.@5:00.19
+b39 6:48.24 6:57.67
+    How@6:48.25 did@6:48.46 that@6:48.61 feel?@6:48.91 Effortful?@6:49.72 Keep@6:50.61 it@6:50.83 gentle:@6:51.01 rest@6:51.63 before@6:51.96 you@6:52.31 sing@6:52.51 again.@6:52.76 Uncomfortable?@6:53.54 That's@6:54.79 enough@6:55.04 singing@6:55.38 for@6:55.76 today:@6:55.94 rest@6:56.56 your@6:56.88 voice.@6:57.08
+b40 6:58.02 7:05.84
+    Easy@6:58.04 or@6:58.63 workable?@6:58.90 That's@6:59.90 one@7:00.15 starting@7:00.38 note.@7:00.86 Now@7:01.70 the@7:02.11 same@7:02.28 line@7:02.63 from@7:03.08 a@7:03.23 new@7:03.33 note,@7:03.53 three@7:04.12 semitones@7:04.53 higher.@7:05.28
+b29 5:28.50 5:36.85
+    By@5:28.51 a@5:28.73 tune@5:28.88 you@5:29.23 know.@5:29.35 A@5:30.06 perfect@5:30.32 fifth@5:30.88 opens@5:31.25 "Twinkle,@5:31.80 Twinkle".@5:32.38 Hear@5:33.51 a@5:33.75 leap,@5:33.90 and@5:34.58 ask@5:34.77 which@5:35.12 tune@5:35.42 starts@5:35.80 that@5:36.23 way.@5:36.48
+b30 5:37.19 5:42.77
+    This@5:37.21 tune@5:37.49 opens@5:37.97 with@5:38.44 a@5:38.56 different@5:38.66 leap.@5:39.04 Is@5:40.00 it@5:40.14 wider@5:40.34 than@5:40.76 a@5:40.86 fifth,@5:41.11 or@5:41.70 narrower?@5:41.99
+b31 5:49.18 5:56.95
+    Narrower.@5:49.19 "Auld@5:50.48 Lang@5:50.74 Syne"@5:51.13 opens@5:51.58 C@5:52.01 up@5:52.19 to@5:52.38 F:@5:52.56 four@5:53.38 letters,@5:53.79 five@5:54.36 semitones,@5:54.81 a@5:55.69 perfect@5:55.82 fourth.@5:56.38
+b24 4:27.79 4:39.54
+    Same@4:27.81 ups@4:28.25 and@4:28.46 downs,@4:28.81 new@4:29.75 sizes:@4:30.00 in@4:31.40 one@4:31.58 study,@4:31.88 people@4:32.72 recognised@4:33.06 familiar@4:33.86 tunes@4:34.48 changed@4:35.19 that@4:35.70 way@4:35.95 less@4:36.28 often@4:36.66 than@4:37.15 ones@4:37.36 that@4:37.78 kept@4:38.01 the@4:38.30 sizes@4:38.45 too.@4:39.10
+b49 8:17.35 8:28.12
+    It@8:17.37 wants@8:17.49 each@8:17.89 note@8:18.21 in@8:18.59 the@8:18.71 octave@8:18.90 it@8:19.18 plays,@8:19.46 so@8:20.27 set@8:20.64 your@8:20.87 voice@8:21.09 range@8:21.56 in@8:22.04 Settings@8:22.24 first.@8:22.71 Free:@8:23.89 mercurypitch@8:24.95 dot@8:25.87 com@8:26.25 slash@8:26.71 pitch@8:27.30 training.@8:27.59
+b50 8:28.62 8:38.47
+    Felt@8:28.64 effortful@8:29.07 or@8:29.85 uncomfortable,@8:30.14 or@8:31.25 listened@8:31.57 along@8:32.02 today?@8:32.45 Rest@8:33.54 today.@8:33.95 Interval@8:35.03 Trainer@8:35.50 will@8:35.97 be@8:36.14 here@8:36.37 when@8:36.72 your@8:36.87 voice@8:37.07 feels@8:37.52 comfortable.@8:37.85
+b12 2:16.03 2:22.62
+    One.@2:16.05 From@2:16.72 the@2:16.81 first@2:16.99 "twinkle"@2:17.51 to@2:17.97 the@2:18.09 second,@2:18.26 the@2:18.84 tune@2:19.12 leaps@2:19.56 up@2:19.84 seven@2:20.09 semitones,@2:20.49 C@2:21.69 to@2:21.94 G.@2:22.09
+b15 2:34.94 2:42.37
+    A@2:34.97 step@2:35.08 goes@2:35.38 to@2:35.73 the@2:35.81 next@2:35.93 letter:@2:36.25 in@2:37.10 this@2:37.23 tune,@2:37.52 a@2:38.10 semitone@2:38.25 or@2:39.08 a@2:39.25 tone.@2:39.41 Anything@2:40.55 bigger@2:41.10 is@2:41.43 a@2:41.63 leap.@2:41.93
+
+Uncomfortable? word start -> sing-f start: 12.899999999999977
+Effortful? word start -> sing-f start: 16.71999999999997
+stop line end -> sing-d: 5.7900000000000205
+comfort line start -> first sung model: 23.27000000000004
+fifth bare end -> b30 question end: 198.30999999999997
+compare line-c part end (4 s in) -> auld start: 92.845
+turn-d end -> b39 start: 0.6000000000000227  turn-f end -> b41: 0.6000000000000227
+hook (o2) start/end: 34.1 40.045  promise end: 56.315  first chapter line: 71.755  first new term (contour) word: 96.628
+swap heard at: 250.88 to 254.88
+talk after compare until next sung sound: 88.245

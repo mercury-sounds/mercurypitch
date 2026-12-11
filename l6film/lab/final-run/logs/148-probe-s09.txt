@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s08-swap/probe.mjs s09-names
+s09-names: 78/78 pass; 0 console messages; lab/s09-names/PROBE.md

@@ -1,0 +1,15 @@
+[heavy] slot 1: node tools/seek-order.mjs s11-your-turn 4.95,0.00,20.00 12.66,13.50,5.00 20.40,30.00,0.00 43.50,44.50,10.00 51.60,52.40,0.00 55.10,60.00,50.00 63.50,64.00,40.00 64.91,65.50,60.00 65.90,66.50,0.00 70.50,71.00,60.00 80.00,81.00,70.00 103.56,104.20,90.00
+s11-your-turn 4.95 direct, and after 0, 20: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 12.66 direct, and after 13.5, 5: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 20.40 direct, and after 30, 0: 328 px differ (0 by 16 or more, largest 2) in x 952 to 1018, y 133 to 189
+s11-your-turn 43.50 direct, and after 44.5, 10: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 51.60 direct, and after 52.4, 0: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 55.10 direct, and after 60, 50: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 63.50 direct, and after 64, 40: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 64.91 direct, and after 65.5, 60: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 65.90 direct, and after 66.5, 0: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 70.50 direct, and after 71, 60: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 80.00 direct, and after 81, 70: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 103.56 direct, and after 104.2, 90: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 70.00 direct, and after 72.5, 68: 0 px differ (0 by 16 or more, largest 0)
+s11-your-turn 13.91 direct, and after 15, 10: 0 px differ (0 by 16 or more, largest 0)

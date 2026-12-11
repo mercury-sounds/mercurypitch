@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s03-promise" data-composition-id="s03-promise" data-start="0" data-duration="9.470" data-width="1920" data-height="1080">
+      <!-- the pass, static (trap 4), timed by python3 tools/merc-tags.py s03-promise -->
+      <video id="s03-promise-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="8.083" data-duration="1.434" data-media-start="0.017"></video>
+      <video id="s03-promise-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s03-merc.webm" data-start="8.083" data-duration="1.434" data-media-start="0.017"></video>
+      <div class="scene" id="s03-promise-scene"></div>
+      <script>
+        ;(function () {
+          // S3, the promise (STORYBOARD 3a to 3c; HANDOFFS § The promise, § Framings F-start, § Camera moves, § The cuts
+          // S2 to S3 and S3 to S4). The title's bead lands on the tune's first place at F-start (1.5x), sends one echo
+          // ring and is the first note; the other six beads and the joining line draw from it; the camera pulls out to
+          // F0 the whole way under three world labels, each rastered at 1.5x in its own layer; a second starting note
+          // appears three rows up; the labels leave up fast and Tavi leaps in from the right as the pull lands.
+          // Every time is a cue, a word or a duration.
+          const SID = 's03-promise'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, P = L.prog, TT = L.TITLE, TU = L.TUNE
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const dust = L.filmDust(room.near)
+
+          /* ---------------------------------------------------------------- anchors */
+          const LAND = L.cue('title', 'start', TT.LIFT + TT.FLY) - T0   // the bead lands on the first place (the kit's flight, film time)
+          const DRAW = 1.0                                              // beads 2 to 7 and the line draw from it (power2.out)
+          const LEAP = at('b4a', 'start', -1.38)                        // Tavi's leap: 1.38 s before the question (HANDOFFS § Entrances)
+          const PULL = word('b4', 1, 'start', 0.07)                     // L.MOVES: the pull starts as the line begins to draw
+          const PULL_END = LEAP                                         // and lands as she enters: F0 before the hosts are back
+          const STEP = word('b4', 'step')                               // "step or leap"; the small rise lights
+          const LEAP_WORD = word('b4', 'leap')                          // the big rise lights
+          const INTERVALS = word('b4', 'intervals')                     // "intervals by tunes you know"
+          const TUNES = word('b4', 'tunes')                             // the first four beads light in turn
+          const ONE = word('b4', 'one')                                 // "one phrase · two starting notes"
+          const TWO = word('b4', 'two')                                 // the second start, and both starts scale once
+          const OUT = at('b4', 'end', 0.03)                             // the labels and the second start leave, up fast
+
+          /* ---------------------------------------------------------------- the camera: the pull, F-start to F0 */
+          const cam = L.frameRig(room, { from: 'F-start' })
+          cam.to(PULL, PULL_END - PULL, 'F0', 'sine.inOut')
+
+          /* ---------------------------------------------------------------- Tavi, from the right (screen space) */
+          // her pass's first frame is her leap (merc/PASSES.md): the box is carried in from it
+          const passRoot = window.MERC_ROOTS && window.MERC_ROOTS['m-orange-s03']
+          const leapAt = passRoot ? passRoot.t0 - T0 : LEAP
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.corners.tavi, leap: { at: leapAt, from: 'right' } })
+
+          /* ---------------------------------------------------------------- the chart at P0 (world) */
+          // the line on C and the second start: a ghost bead three rows over the first (row 3, column 0)
+          const ch = L.tuneChart(world, { place: TU.P.P0, rows: TU.ROWSETS.sixteen, lines: { line: { rows: 'C' }, second: { rows: [3], cols: [0], style: 'ghost' } } })
+          // when the drawn line reaches each bead (the draw is power2.out along the line's length): a bead fades in
+          // over 0.2 s, linear, as the line reaches it (half before, half after; never before the landing)
+          const pts = TU.LINES.C.map((k, i) => [TU.X(i), TU.Y(k)])
+          const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]))
+          const total = lens.reduce((a, b) => a + b, 0)
+          const before = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0))      // the length before segment i + 1
+          const reach = [LAND].concat(lens.map((l, i) => Math.max(LAND, LAND + DRAW * (1 - Math.sqrt(1 - Math.min(1, (before[i] + l) / total))) - 0.1)))
+          // 3b, local (the kit's bead lights only in a singer's colour, and nothing sounds here): an ink light on the
+          // first four beads, a brighter disc and a soft edge to 10 units, in the chart's own units over its beads
+          const lights = [0, 1, 2, 3].map((i) => {
+            const g = L.svg('g', { opacity: 0, transform: `translate(${pts[i][0]} ${pts[i][1]})` }, ch.units)
+            L.svg('circle', { r: TU.R + 10, fill: C.ink, 'fill-opacity': 0.22 }, g)
+            L.svg('circle', { r: TU.R, fill: '#ffffff', 'fill-opacity': 0.85 }, g)
+            return g
+          })
+          // the second start's short arrow, from the first bead's top up to the ghost bead (world px at P0)
+          const [bx, by] = TU.at(TU.P.P0, 0, TU.LINES.C[0]), gy = TU.at(TU.P.P0, 0, 3)[1]
+          const arrow = L.arrow(world, { x1: bx, y1: by - 24, x2: bx, y2: gy + 24, color: C.chrome, width: 1.5, head: 8 })
+
+          /* ---------------------------------------------------------------- the three labels (world, each its own layer at 1.5x) */
+          const mkLabel = (text, x, y) => {
+            const ty = L.typeLayer(room, { max: 1.5 })
+            const lab = L.label(ty.g, text, { x, y, size: 40 })
+            lab.draw({ a: 1 })                                          // the layer carries its alpha and its rise
+            ty.div.style.opacity = '0'
+            return { ty, lab }
+          }
+          const label1 = mkLabel('step or leap', 760, 540)
+          const label2 = mkLabel('intervals by tunes you know', 700, 250)
+          const label3 = mkLabel('one phrase · two starting notes', 760, 600)
+          const placeLabel = (o, t, f) => {
+            const m = cam.matrix(t, 'mid'), k = m.a / o.ty.max
+            o.ty.div.style.transform = `matrix(${k.toFixed(6)}, 0, 0, ${k.toFixed(6)}, ${m.e.toFixed(3)}, ${(m.f + f.dy).toFixed(3)})`
+            o.ty.div.style.opacity = L.clamp(f.a).toFixed(3)
+          }
+
+          /* ---------------------------------------------------------------- the bead in flight (screen space, film time) */
+          const top = L.stage(room.top)
+          const bead = L.bead(top, { r: 22, color: C.chrome })
+          bead.halo.setAttribute('opacity', '0')
+
+          const probe = { cam, ch, bead, arrow, label1, label2, label3, A: { LAND, PULL, PULL_END, LEAP, leapAt, STEP, INTERVALS, ONE, TWO, OUT, D }, boxes: {} }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            probe.boxes = { tavi: tavi(t) }
+            room.setFloor(P(t, leapAt, 0.3))                            // the floor comes back with her
+
+            /* 3a: the bead lands and is the first note; the line and the other six draw from it */
+            const f = TT.flight(T), landed = !f || f.landed
+            L.bead4.place(bead, f && !f.landed ? { x: f.x, y: f.y, scale: f.r / 22, a: 1 } : null)
+            const gone = 1 - P(t, OUT, 0.3, 'none')
+            const drawn = total * P(t, LAND, DRAW, 'power2.out')         // the line's drawn length, chart units
+            ch.draw({
+              t, rings: [{ t: LAND, line: 'line', i: 0 }],
+              lines: {
+                line: {
+                  segDraw: (g) => L.clamp((drawn - before[g - 1]) / lens[g - 1]),
+                  beads: (i) => ({ a: i === 0 ? (landed ? 1 : 0) : P(t, reach[i], 0.2, 'none'), scale: i === 0 ? L.pulse(t, [TWO], 'bead') : 1 }),
+                  segs: (g) => ({ ink: g === 4 ? L.light(t, [STEP]) : g === 2 ? L.light(t, [LEAP_WORD]) : 0 }),
+                },
+                // 3c: the second start, three rows up
+                second: { a: P(t, TWO, 0.2, 'none') * gone, beads: () => ({ scale: L.pulse(t, [TWO], 'bead') }) },
+              },
+            })
+            arrow.draw(P(t, TWO, 0.3, 'power2.out'), gone)
+            /* 3b: "twin-kle, twin-kle": the first four beads light in turn, 0.12 s apart */
+            lights.forEach((g, i) => g.setAttribute('opacity', L.light(t, [TUNES + 0.12 * i], 0.15, 0.45).toFixed(3)))
+
+            /* the labels: each lands on its word and all three leave up fast after "two different notes." */
+            placeLabel(label1, t, L.fade(t, STEP, OUT, { upFast: true }))
+            placeLabel(label2, t, L.fade(t, INTERVALS, OUT, { upFast: true }))
+            placeLabel(label3, t, L.fade(t, ONE, OUT, { upFast: true }))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.196,
+ "words": [
+  {
+   "w": "Narrower?",
+   "t": 0.02,
+   "e": 0.825
+  }
+ ]
+}

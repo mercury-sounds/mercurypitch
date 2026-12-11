@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab (fix round 02, LEAD-ANSWERS 128): the two leaps in, as the title leaves (S2; hosts.js L.mercGate's `leap`
+         and its floor light; HANDOFFS § Entrances and moves; PASSES.md § Leaps), on the rendered S2 chunks
+         (assets/merc/m-blue-s02-merc.webm, m-orange-s02-merc.webm: frames 5 to 17 without the renderer's floor light),
+         their roots and floor tables from assets/merc/roots.js. F0, the room only. Lab seconds from film 49.1667 (both
+         passes' first frame, 49.2667, at lab 0.10): each `celebrate` crouches 0.15 s, is in the air 0.25 to 0.68 (49.417
+         to 49.847), carried in 300 px from beyond its edge at a constant speed (L.carry) on a 70 px arc over the
+         renderer's own 29 px; the floor light stays on y 840 and dims as they rise.
+           stills 0.2667 (take-off: the first 60 fps frame lifted), 0.4667 (the top), 0.6667 (the last lifted), 0.9
+         The page draws again once the fonts are in, so frame 0 is drawn. The clip is the whole page at 60 fps. -->
+    <div id="kit-leaps" data-composition-id="kit-leaps" data-start="0" data-duration="1.0" data-width="1920" data-height="1080">
+      <video id="kit-leaps-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="0.100" data-duration="0.900" data-media-start="0"></video>
+      <video id="kit-leaps-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s02-merc.webm" data-start="0.100" data-duration="0.900" data-media-start="0"></video>
+      <video id="kit-leaps-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="0.100" data-duration="0.900" data-media-start="0"></video>
+      <video id="kit-leaps-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s02-merc.webm" data-start="0.100" data-duration="0.900" data-media-start="0"></video>
+      <div class="scene" id="kit-leaps-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-leaps', D = 1.0, FILM0 = 2950 / 60, AT = 0.1
+          const H = L.HOSTS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const note = L.labNote(hud)
+          const R = window.MERC_ROOTS || {}
+          const merc = L.mercGate(room.top, { start: FILM0, pass: 'm-blue', tag: ID + '-m-blue', ...H.corners.merc, leap: { at: AT, from: 'left' }, root: R['m-blue-s02'] })
+          const tavi = L.mercGate(room.top, { start: FILM0, pass: 'm-orange', tag: ID + '-m-orange', ...H.corners.tavi, leap: { at: AT, from: 'right' }, root: R['m-orange-s02'] })
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-leaps  ${t.toFixed(3)} s  (film ${(FILM0 + t).toFixed(3)})`
+            box.merc = merc(t); box.tavi = tavi(t)
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const pool = (who) => {
+            const c = document.querySelector(who === 'merc' ? '#kit-leaps-m-blue-box > div > canvas' : '#kit-leaps-m-orange-box > div > canvas')
+            const r = c.getBoundingClientRect(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+            let amax = 0
+            for (let i = 3; i < d.length; i += 4) amax = Math.max(amax, d[i])
+            return { shown: c.style.visibility !== 'hidden', top: r.top, amax }
+          }
+          const a0 = AT + L.LEAP.crouch, air = L.LEAP.air
+          const T_OFF = Math.ceil(a0 * 60 + 1e-6) / 60, T_TOP = Math.round((a0 + air / 2) * 60) / 60, T_LAND = Math.floor((a0 + air) * 60 - 1e-6) / 60
+          const near = (a, b) => Math.abs(a - b) < 1e-6
+          const TOP = 840 - 0.836 * 300
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0 }, { t: 0.2 }, { t: T_OFF }, { t: T_TOP }, { t: T_LAND }, { t: 0.9 }],
+            seek: [[0.9, T_TOP, T_OFF], [T_TOP, 0.9, T_LAND]],
+            clip: { from: 0, len: 1.0 }, contrast: [],
+            times: [0, 0.2, T_OFF, T_TOP, T_LAND, T_LAND + 2 / 60, 0.9],
+            check(t) {
+              if (t === 0) return [{ name: 'frame 0 drawn: the lab note', got: note.textContent.startsWith('kit-leaps  0.000') ? 1 : 0, want: 1, tol: 0 },
+                { name: 'frame 0: no host yet (both passes start at 0.10)', got: (box.merc ? 1 : 0) + (box.tavi ? 1 : 0), want: 0, tol: 0 }]
+              if (t === 0.2) return ['merc', 'tavi'].map((w) => ({ name: `${w} crouched beyond the edge: the pass's own floor light (the kit's canvas hidden)`, got: pool(w).shown ? 1 : 0, want: 0, tol: 0 }))
+              if (near(t, T_OFF)) { window.__off = { merc: pool('merc'), tavi: pool('tavi') }; return ['merc', 'tavi'].map((w) => ({ name: `take-off, ${w}: the kit's floor light shown, held on the floor (canvas top px)`, got: window.__off[w].shown ? window.__off[w].top : NaN, want: TOP, tol: 0.05 })) }
+              if (near(t, T_TOP)) return ['merc', 'tavi'].flatMap((w) => {
+                const b = box[w], p = pool(w)
+                return [{ name: `the top, ${w}: the scene's arc (px)`, got: 840 - b.y1, want: 70, tol: 0.5 },
+                  { name: `the top, ${w}: the floor light still on the floor (canvas top px)`, got: p.shown ? p.top : NaN, want: TOP, tol: 0.05 },
+                  { name: `the top, ${w}: dimmer than at take-off (brightest alpha, top over take-off, under 1)`, got: p.amax / window.__off[w].amax, want: 0.75, tol: 0.15 }]
+              })
+              if (near(t, T_LAND)) return ['merc', 'tavi'].map((w) => ({ name: `the last lifted frame, ${w}: the kit's floor light on the floor (canvas top px)`, got: pool(w).shown ? pool(w).top : NaN, want: TOP, tol: 0.05 }))
+              if (near(t, T_LAND + 2 / 60)) return ['merc', 'tavi'].map((w) => ({ name: `landed, ${w}: the pass's own floor light back (the kit's canvas hidden)`, got: pool(w).shown ? 1 : 0, want: 0, tol: 0 }))
+              return [{ name: 'Merc settled at (110, 840): the box\'s feet x', got: (box.merc.x0 + box.merc.x1) / 2, want: 110, tol: 0.5 },
+                { name: 'Tavi settled at (1800, 840)', got: (box.tavi.x0 + box.tavi.x1) / 2, want: 1800, tol: 0.5 },
+                { name: 'both on the floor', got: Math.max(box.merc.y1, box.tavi.y1), want: 840, tol: 0.01 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

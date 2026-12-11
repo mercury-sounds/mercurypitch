@@ -1,0 +1,15 @@
+[heavy] slot 1: node tools/clearance.mjs s04-recall
+s04-recall: 1412 frames over 23.52 of 23.52 s; 0 failures; 0 still pairs under 12 px; 13 pairs 12 to 13 px; lab/s04-recall/CLEARANCE.md
+  12-13 "do" #1 | rect in stairs #2 12.0 px at 0.883
+  12-13 "re" #3 | rect in stairs #6 12.0 px at 0.883
+  12-13 "fa" #8 | rect in stairs #9 12.0 px at 0.917
+  12-13 "so" #10 | rect in stairs #11 12.0 px at 1.000
+  12-13 "la" #12 | rect in stairs #13 12.0 px at 1.067
+  12-13 "do" #16 | rect in stairs #17 12.0 px at 1.233
+  12-13 "D" #18 | rect in stairs #2 12.0 px at 8.583
+  12-13 "FOUR WORDS YOU’LL MEET" #30 | rect in chip #32 12.4 px at 18.599
+  12-13 "FOUR WORDS YOU’LL MEET" #30 | rect in chip #34 12.4 px at 19.499
+  12-13 "FOUR WORDS YOU’LL MEET" #30 | rect in chip #36 12.4 px at 20.515
+  12-13 "FOUR WORDS YOU’LL MEET" #30 | rect in chip #38 12.4 px at 22.098
+  12-13 "D" #18 | line in stairs #19 12.5 px at 8.583
+  12-13 "?" #21 | rect in stairs #7 13.0 px at 4.366

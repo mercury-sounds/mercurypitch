@@ -1,0 +1,81 @@
+{
+ "D": 17.5,
+ "windows": [
+  [
+   0,
+   13.5
+  ],
+  [
+   13.5,
+   16.5
+  ],
+  [
+   16.5,
+   17.5
+  ]
+ ],
+ "frames": 1053,
+ "rows": [
+  {
+   "a": "\"middle\" #2",
+   "b": "rect in slice #10",
+   "min": 12.972,
+   "at": 13.5,
+   "first": 12.972,
+   "last": 12.972,
+   "w": [
+    13.5,
+    16.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"comfortable middle:\" #7",
+   "b": "its own outline (rect in term-chip #8)",
+   "min": 19.563,
+   "at": 12.449077777777779,
+   "w": [
+    0,
+    13.5
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"where singing feels easiest\" #6",
+   "b": "its own outline (rect in term-chip #8)",
+   "min": 19.5,
+   "at": 12.449077777777779,
+   "w": [
+    0,
+    13.5
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"middle\" #2",
+   "b": "rect in slice #10",
+   "min": 12.972,
+   "at": 13.5,
+   "first": 12.972,
+   "last": 12.972,
+   "w": [
+    13.5,
+    16.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

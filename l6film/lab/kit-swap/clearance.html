@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/swap.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the label switch (motion.js L.swap; STORYBOARD § Type; every question switch goes through it: 4c, 6f,
+         11d, 11h, 12e). 11d's switch at its HANDOFFS place, F0, hud px: "Your turn." (serif italic 110, ink, x 260,
+         baseline 200) switches to "How did that feel?" (serif italic 64, ink, baseline 200, in its place) at lab 0.50
+         (film 395.75, "How"). In sequence, never both drawn (LEAD-ANSWERS 85): the old label rises 12 px and fades
+         out, linear, 0.50 to 0.62; then the new one comes in from 12 px below, linear, 0.62 to 0.75. The stills at
+         0.56 and 0.69 are mid-switch (the old one half out, the new one half in). The probe samples every 1/60 s of
+         0.40 to 1.00. -->
+    <div id="kit-swap" data-composition-id="kit-swap" data-start="0" data-duration="1.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-swap-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-swap', D = 1.5, AT = 0.5
+          const C = L.C, TT = L.TURN.CLOSED.title
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: false })
+          const hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const a = L.label(hud, TT.text, { x: TT.x, y: TT.y, size: TT.size, family: 'serif' })
+          const b = L.label(hud, 'How did that feel?', { x: TT.x, y: TT.y, size: 64, family: 'serif' })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            note.textContent = 'kit-swap: 11d, "Your turn." to "How did that feel?" at 0.50 (L.swap: old out 0.12 s, then new in 0.13 s)'
+            const [o, n] = L.swap(t, AT, 0, TT.text, 'How did that feel?')
+            a.draw({ a: o.a, dy: o.dy }); b.draw({ a: n.a, dy: n.dy })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1.5]] }
+
+          // a label's alpha on screen: the opacity attributes from its text up to its svg
+          const shown = (lb) => { let x = 1, e = lb.el; while (e && e.tagName !== 'svg') { const o = e.getAttribute('opacity'); if (o != null) x *= +o; e = e.parentNode } return x }
+          const base = (el) => { const p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return m.b * p.x + m.d * p.y + m.f }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.4, 0.56, 0.69, 1.0],
+            check(t) {
+              if (t === 0.4) {
+                // every 1/60 s from 0.40 to 1.00: never both drawn; each alpha linear in its own span
+                let both = 0, worst = 0, n = 0
+                for (let i = 0; 0.4 + i / 60 <= 1.0 + 1e-9; i++) {
+                  const s = 0.4 + i / 60
+                  tl.seek(s, false)
+                  const ao = shown(a), an = shown(b)
+                  if (ao > 0.004 && an > 0.004) both++
+                  const wo = 1 - L.clamp((s - AT) / L.SWAP.out), wn = L.clamp((s - AT - L.SWAP.out) / L.SWAP.in)
+                  worst = Math.max(worst, Math.abs(ao - wo), Math.abs(an - wn))
+                  n++
+                }
+                tl.seek(0.4, false)
+                return [{ name: `never both drawn: frames of ${n} (0.40 to 1.00, every 1/60 s) with both alphas over 0`, got: both, want: 0, tol: 0 },
+                  { name: '... the alphas linear: old 1 to 0 over 0.50 to 0.62, new 0 to 1 over 0.62 to 0.75 (worst difference)', got: +worst.toFixed(4), want: 0, tol: 0.002 },
+                  { name: '"Your turn." at rest: baseline 200', got: base(a.el), want: 200, tol: 0.5 }]
+              }
+              if (t === 0.56) {
+                return [{ name: 'mid-switch, the old half out: alpha 0.5', got: shown(a), want: 0.5, tol: 0.01 },
+                  { name: '... risen (power2.in, GSAP\'s cubic, over 0.12 s: 12 x 0.125 = 1.5 px): baseline 198.5', got: base(a.el), want: 198.5, tol: 0.3 },
+                  { name: '... the new not yet drawn', got: shown(b), want: 0, tol: 0 }]
+              }
+              if (t === 0.69) {
+                return [{ name: 'mid-switch, the old gone', got: shown(a), want: 0, tol: 0 },
+                  { name: '... the new half in: alpha 0.538 (0.07 of 0.13 s)', got: shown(b), want: 0.07 / 0.13, tol: 0.01 },
+                  { name: '... rising from 12 px below (power2.out, cubic): baseline 200 + 12 (1 - 0.538) cubed = 201.2', got: base(b.el), want: 200 + 12 * (1 - 0.07 / 0.13) ** 3, tol: 0.3 }]
+              }
+              return [{ name: '"How did that feel?" in place: baseline 200, x 260', got: `${base(b.el).toFixed(1)}, ${b.el.getBoundingClientRect().x.toFixed(0)}`, want: '200.0, 260 (its italic overhang aside)', pass: Math.abs(base(b.el) - 200) < 0.5 },
+                { name: '... at full alpha, the old gone', got: `${shown(b)} ${shown(a)}`, want: '1 0', pass: shown(b) === 1 && shown(a) === 0 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

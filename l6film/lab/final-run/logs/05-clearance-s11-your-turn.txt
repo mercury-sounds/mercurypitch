@@ -1,0 +1,7 @@
+[heavy] slot 2: node tools/clearance.mjs s11-your-turn
+s11-your-turn: 3680 frames over 61.32 of 61.32 s; 0 failures; 0 still pairs under 12 px; 5 pairs 12 to 13 px; lab/s11-your-turn/CLEARANCE.md
+  12-13 "Get ready" #13 | "Sing with the line" #14 12.0 px at 0.000
+  12-13 "enough singing for today" #40 | rect in pill #41 12.0 px at 19.734
+  12-13 "either way: just listen to the next one" #42 | rect in pill #41 12.0 px at 22.901
+  12-13 "Resting? Just listen" #44 | "Sing with the line" #14 12.0 px at 33.819
+  12-13 "rest before you sing again" #31 | rect in pill #32 12.0 px at 15.951

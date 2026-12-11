@@ -1,0 +1,80 @@
+FAIL 4b q0 (F0)
+       name 1 "do": 11.5 px inside its own stair 1
+       name 2 "re": 11.5 px inside its own stair 2
+       name 4 "fa": 11.5 px inside its own stair 4
+       name 5 "so": 11.5 px inside its own stair 5
+       name 6 "la": 11.5 px inside its own stair 6
+       name 8 "do": 11.5 px inside its own stair 8
+FAIL 4c 65.3, answered (F0)
+       name 1 "do": 11.5 px inside its own stair 1
+       name 2 "re": 11.5 px inside its own stair 2
+       name 4 "fa": 11.5 px inside its own stair 4
+       name 5 "so": 11.5 px inside its own stair 5
+       name 6 "la": 11.5 px inside its own stair 6
+       name 8 "do": 11.5 px inside its own stair 8
+FAIL 4d 70.0, four words (F0)
+       name 1 "do": 11.5 px inside its own stair 1
+       name 2 "re": 11.5 px inside its own stair 2
+       name 4 "fa": 11.5 px inside its own stair 4
+       name 5 "so": 11.5 px inside its own stair 5
+       name 6 "la": 11.5 px inside its own stair 6
+       name 8 "do": 11.5 px inside its own stair 8
+       chip leap: 11.1 px inside its own capsule chip leap
+FAIL 6e the listen (F0)
+       How many big jumps? to ring timer: 11.8 px
+FAIL 6e the listen, pushed (F-two)
+       How many big jumps? to ring timer: 11.8 px
+FAIL 6i 164.0, chapter 2 whole
+       chip leap: 11.8 px inside its own capsule chip leap
+FAIL 7d q-slide
+       Which changes? to ring timer: 2.4 px
+FAIL 7l 223.5, the names
+       chip Do-re-mi: 3.9 px inside its own capsule chip Do-re-mi
+FAIL 7l 218.3, the visit to E
+       chip Do-re-mi: 3.9 px inside its own capsule chip Do-re-mi
+FAIL 8g 263.9, the reveal
+       a fair guess: most notes did match to capsule Yes: most notes are the same: 10.8 px
+FAIL 8k 292.0, the mix-up card
+       THE BETTER IDEA to a tune is a pattern of intervals: 10.7 px
+FAIL 9c 305.0, the letters counted (P5a)
+       ladder D to count 2: 8.8 px
+       ladder F to count 4: 11.6 px
+       ladder G to count 5: 8.1 px
+FAIL 9d 311.0, the fifth named (P5a)
+       ladder D to count 2: 8.8 px
+       ladder F to count 4: 11.6 px
+       ladder G to count 5: 8.1 px
+FAIL 9g 321.0, the board opens (P5b)
+       ladder D to count 2: 8.8 px
+       ladder F to count 4: 11.6 px
+       ladder G to count 5: 8.1 px
+FAIL 9l 342.0, the fourth named (P5b)
+       ladder D to count 2: 8.8 px
+       ladder F to count 4: 11.6 px
+FAIL 10f 378.0, the care block whole (F0)
+       the conditions to on the words · on do-re-mi · on "ooh": 11.8 px
+       on the words · on do-re-mi · on "ooh" to at about speaking volume: 11.9 px
+       at about speaking volume to the stop line: 10.9 px
+       the stop line to the doctor lines, small: 11.7 px
+       name mi to name fa: 6.9 px
+       readout Merc to readout Tavi: 11.7 px
+FAIL 10g 383.9, the block closed up (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 11c turn-d, mid-sweep (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 11c turn-d, the sweep at its start and end (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 11e rest, the doctor lines at full size (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 11d 400.0, the answers with the stop line (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 11g turn-f, mid-sweep (F-turn)
+       Sing with the line to Resting? Just listen: 11.6 px
+       name mi to name fa: 8.3 px
+FAIL 11j 441.0, one tune, two starting notes (F-turn)
+       name mi to name fa: 8.3 px
+FAIL 12k 512.5, the three cards
+       Leap address to glyph bead 1: 11.4 px
+       For your ear · no singing to Ear Lab's Leap: 9.2 px
+       two notes: name the interval to Leap address: 10.1 px
+55 failures with real font metrics over 58 stills

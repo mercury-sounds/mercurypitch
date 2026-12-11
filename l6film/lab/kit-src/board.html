@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: chapter 5's ruler and the anchor board (board.js L.board; gap.js L.gapMeasure.onChart, L.ladder in two
+         columns with counts; recap.js L.panel; HANDOFFS § Chapter 5; STORYBOARD 9c to 9n). F0, screen px:
+           0.0 to 1.0  P5a {1.15, -133, -299}: the line on C; the ruler at x 308 (C row to G row, a tick at each row
+                       line, hairlines to beads 2 and 3), its ladder C E G at x 271 and D F at x 182 with counts
+                       46 px left, "P5 · 7" right-aligned x 282; "5 letters: a fifth", "7 semitones: perfect"
+           1.0 to 2.0  P5b (80 px higher): the board open, its heading, row 1 lit, row 2 waiting with its "?", the
+                       stem from the ruler's foot to the board's top edge
+           2.0 to 3.0  row 2: Tavi's "narrower?" with its underline, then its check (from 2.5)
+           3.0 to 4.0  P5c {1, 40, -350}, thirteen rows: the octave A3 to A4 and its twelve-row measure, "A3 · Merc"
+                       and "A4 · Tavi"; the board's three rows
+           4.0 to 7.5  the opening at its film times (lab = 4.0 + film - 315.40): the chart and its ruler rise 80 px,
+                       P5a to P5b (4.16 to 4.96, power2.inOut); the board opens downward from its top edge (4.65 to
+                       5.00, power2.out) with its stem; the heading and row 1 land as it is open (5.00); row 2's "?"
+                       waits (5.60). Clipped at 60 fps from 4.0 (lab/kit-board/clip-4.00.mp4) -->
+    <div id="kit-board" data-composition-id="kit-board" data-start="0" data-duration="7.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-board-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-board', D = 7.5
+          const C = L.C, T = L.TUNE, B = L.BOARD
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const P5a = T.P.P5a, P5b = T.P.P5b
+          const ch = L.tuneChart(world, { place: P5a, rows: [0, 9], x0: 220, lines: { C: { rows: 'C' } } })
+          const rx = (308 - P5a.dx) / P5a.s
+          const gm = L.gapMeasure(ch.units, { ...L.gapMeasure.onChart(ch, { x: rx, kLo: 0, kHi: 7, fromBead: false, notes: [[1, 0], [2, 7]] }), scale: P5a.s })
+          const yRow = (k, pl) => pl.s * T.Y(k) + pl.dy
+          const ld = L.ladder(world, { letters: [['C', yRow(0, P5a)], ['D', yRow(2, P5a)], ['E', yRow(4, P5a)], ['F', yRow(5, P5a)], ['G', yRow(7, P5a)]], cols: [271, 182], counts: true })       // C E G 3 px left of v2.1's: "G" 12 px or more from the ruler's top tick (LEAD-ANSWERS 90)
+          const p57 = L.label(world, 'P5 · 7', { x: 282, y: yRow(7, P5a) - 33, size: 48, anchor: 'end' })
+          const l1 = L.label(world, '5 letters: a fifth', { x: 980, y: 410, size: 40 }), l2 = L.label(world, '7 semitones: perfect', { x: 980, y: 470, size: 40 })
+          const bd = L.board(hud)
+          // P5c: the octave
+          const P5c = T.P.P5c
+          const oc = L.tuneChart(world, { place: P5c, rows: [-3, 9], lines: {} })
+          const pair = [[940, 485], [1100, 125]].map(([x, y]) => { const b = L.bead(world, { r: 20, color: C.chrome }); b.halo.setAttribute('opacity', '0'); return { b, x, y } })
+          const om = L.gapMeasure(oc.units, { ...L.gapMeasure.onChart(oc, { c: 3, kLo: -3, kHi: 9, notes: [[3, -3], [4, 9]] }), scale: 1 })
+          const a3 = L.label(world, 'A3 · Merc', { x: 896, y: 498, size: 36, anchor: 'end' }), a4 = L.label(world, 'A4 · Tavi', { x: 1144, y: 138, size: 36 })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            if (t >= 4) {
+              note.textContent = 'kit-board: the opening at film times: the rise to P5b, the board opening, row 1, row 2 waiting'
+              const u = L.prog(t, 4.16, 0.8, 'power2.inOut'), op = L.prog(t, 4.65, 0.35, 'power2.out')
+              ch.draw({ a: 1, place: T.lerp(P5a, P5b, u), lines: { C: {} } })
+              gm.draw({ a: 1, rows: () => 1 })
+              ld.draw({ a: 1, dy: -80 * u, item: () => ({ lit: 1 }) })
+              p57.draw({ a: 1, dy: -80 * u })
+              l1.draw({ a: 1 - L.prog(t, 4.16, 0.2, 'none') }); l2.draw({ a: 1 - L.prog(t, 4.16, 0.2, 'none') })
+              const land = L.prog(t, 5.0, 0.2, 'none')
+              bd.draw({ a: 1, open: op, heading: land, rows: (r) => (r === 0 ? { a: land, lit: { name: 1, label: 1, tune: 1 } } : { a: 0 }), wait: { a: L.prog(t, 5.6, 0.2, 'none'), q: 1 }, stem: { a: op } })
+              oc.draw({ a: 0 }); pair.forEach((p) => L.bead4.place(p.b, null)); om.draw({ a: 0 }); a3.draw({ a: 0 }); a4.draw({ a: 0 })
+              return
+            }
+            const seg = Math.min(3, Math.floor(t))
+            note.textContent = 'kit-board: ' + ['P5a: the ruler, its ladder with counts, "P5 · 7" and the two labels', 'P5b: the board open, row 1, row 2 waiting, the stem', 'row 2: "narrower?", then its check', 'P5c: the octave and its measure; the board\'s three rows'][seg]
+            const up = seg >= 1 ? 1 : 0
+            const pl = up ? P5b : P5a
+            ch.draw({ a: seg < 3 ? 1 : 0, place: pl, lines: { C: {} } })
+            gm.draw({ a: seg < 3 ? 1 : 0, rows: () => 1 })
+            ld.draw({ a: seg < 3 ? 1 : 0, dy: up ? -80 : 0, item: () => ({ lit: 1 }) })
+            p57.draw({ a: seg < 3 ? 1 : 0, dy: up ? -80 : 0 })
+            l1.draw({ a: seg === 0 ? 1 : 0 }); l2.draw({ a: seg === 0 ? 1 : 0 })
+            const wait = seg === 1 ? { a: 1, q: 1 } : seg === 2 ? { a: 1, q: 0, guess: { a: 1, line: 1, check: L.prog(t, 2.5, 0.3, 'power2.out') } } : null
+            bd.draw({ a: up, open: 1, heading: 1, rows: (r) => (r === 0 ? { a: 1, lit: { name: 1, label: 1, tune: 1 } } : r === 1 ? { a: seg === 3 ? 1 : 0, lit: { name: 1, label: 1, tune: 1 } } : { a: seg === 3 ? 1 : 0, figLit: 1 }), wait, stem: seg === 1 || seg === 2 ? { a: 1 } : null })
+            oc.draw({ a: seg === 3 ? 1 : 0 })
+            pair.forEach((p) => L.bead4.place(p.b, seg === 3 ? { x: p.x, y: p.y } : null))
+            om.draw({ a: seg === 3 ? 1 : 0 })
+            a3.draw({ a: seg === 3 ? 1 : 0 }); a4.draw({ a: seg === 3 ? 1 : 0 })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 7.5]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f, cx: r.x + r.width / 2 } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const fmt = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 1.5, 2.9, 3.5],
+            check(t) {
+              if (t === 0.5) {
+                const l = BR(gm.line), h = gm.hair.map(BR), ty = gm.ticks.map(BR).map((r) => r.y + r.height / 2)
+                const out = [{ name: 'the ruler at x 308 from the C row (557.75) to the G row (316.25)', got: fmt(l.x + l.width / 2, l.bottom, l.y), want: '308.0, 557.8, 316.3', pass: near(l.x + l.width / 2, 308) && near(l.bottom, 557.75) && near(l.y, 316.25) },
+                  { name: 'a tick at each of the seven row lines it crosses (C row centre to G row centre)', got: `${ty.length}: ${ty.map((y) => y.toFixed(1)).join(' ')}`, want: '7: 540.5 to 333.5', pass: ty.length === 7 && near(ty[0], 540.5) && near(ty[6], 333.5) },
+                  { name: 'hairline from its foot to bead 2\'s left edge (511)', got: fmt(h[0].x, h[0].right), want: '308.0, 511.0', pass: near(h[0].x, 308) && near(h[0].right, 511) },
+                  { name: 'hairline from its top to bead 3\'s left edge (695)', got: fmt(h[1].x, h[1].right), want: '308.0, 695.0', pass: near(h[1].x, 308) && near(h[1].right, 695) }]
+                const L5 = [['C', 271, 557.75, 225], ['D', 182, 488.75, 136], ['E', 271, 419.75, 225], ['F', 182, 385.25, 136], ['G', 271, 316.25, 225]]
+                ld.items.forEach((it, i) => {
+                  const b = tb(it.letter), c = tb(it.count), w = L5[i]
+                  out.push({ name: `ladder "${w[0]}" centred x ${w[1]}, baseline ${(w[2] + 16.9).toFixed(1)} (row + 16.9); its count "${i + 1}" centred x ${w[3]}`, got: `${fmt(b.cx, b.base)}; ${c.cx.toFixed(1)}`, want: `${w[1]}, ${(w[2] + 16.9).toFixed(1)}; ${w[3]}`, pass: near(b.cx, w[1]) && near(b.base, w[2] + 16.9, 0.5) && near(c.cx, w[3]) })
+                })
+                const oc0 = tb(ld.items[3].count), gx = tb(ld.items[4].letter)
+                out.push({ name: 'the outermost count starts at x 122; the right column ends at x 290 ("G")', got: fmt(oc0.x0, gx.x1), want: '122, 290', pass: near(oc0.x0, 122) && near(gx.x1, 290) })
+                const p = tb(p57.el), a = tb(l1.el), b = tb(l2.el)
+                out.push({ name: '"P5 · 7" right-aligned x 282, baseline 283', got: fmt(p.x1, p.base), want: '282, 283', pass: near(p.x1, 282) && near(p.base, 283.25, 1) },
+                  { name: '"5 letters: a fifth" x 980 baseline 410; "7 semitones: perfect" 470', got: fmt(a.x0, a.base, b.x0, b.base), want: '980, 410, 980, 470', pass: near(a.x0, 980) && near(a.base, 410, 1) && near(b.x0, 980) && near(b.base, 470, 1) })
+                return out
+              }
+              if (t === 1.5) {
+                const pn = BR(bd.panel.g), h = tb(bd.heading.el), st = BR(bd.stem), r1 = bd.rows[0].parts.map((p) => tb(p.el)), q = tb(bd.waitQ.el)
+                const fr = [...bd.rows[0].fig.g.querySelectorAll('rect')].map(BR), fig = { x: Math.min(...fr.map((r) => r.x)), right: Math.max(...fr.map((r) => r.right)), y: Math.min(...fr.map((r) => r.y)), bottom: Math.max(...fr.map((r) => r.bottom)) }
+                return [{ name: 'the panel x 270 to 1650, y 535 to 787 (its 2 px stroke outside: geometry 269 to 1651, 534 to 788)', got: fmt(pn.x, pn.right, pn.y, pn.bottom), want: '269.0, 1651.0, 534.0, 788.0', pass: near(pn.x, 269, 0.25) && near(pn.right, 1651, 0.25) && near(pn.y, 534, 0.25) && near(pn.bottom, 788, 0.25) },
+                  { name: 'heading x 300 to 829, baseline 571', got: fmt(h.x0, h.x1, h.base), want: '300, 829, 571', pass: near(h.x0, 300) && near(h.x1, 829) && near(h.base, 571, 1) },
+                  { name: 'row 1: name x 410, label x 800, tune x 980 to 1405, baseline 631', got: fmt(r1[0].x0, r1[1].x0, r1[2].x0, r1[2].x1, r1[0].base), want: '410, 800, 980, 1405, 631', pass: near(r1[0].x0, 410) && near(r1[1].x0, 800) && near(r1[2].x0, 980) && near(r1[2].x1, 1405) && near(r1[0].base, 631, 1) },
+                  { name: 'row 1\'s figure (its five rows) x 300 to 380, y 591 to 639', got: fmt(fig.x, fig.right, fig.y, fig.bottom), want: '300, 380, 591, 639', pass: near(fig.x, 300) && near(fig.right, 380) && near(fig.y, 591) && near(fig.bottom, 639) },
+                  ...[0, 1, 2].map((r) => { const f = [...bd.rows[r].fig.g.querySelectorAll('rect')].map(BR), y0 = Math.min(...f.map((x) => x.y)), y1 = Math.max(...f.map((x) => x.bottom)), cs = bd.rows[r].fig.beads.map((bb) => BR(bb.c)); const top = Math.min(...cs.map((c) => c.y)) - y0, bot = y1 - Math.max(...cs.map((c) => c.bottom)); return { name: `row ${r + 1}'s figure: both beads' ink inside its rows (LEAD-ANSWERS 93), px to the rows' top and foot`, got: fmt(top, bot), want: '>= 3 each', pass: top >= 2.99 && bot >= 2.99 } }),
+                  { name: 'the waiting row\'s lower bead inside its rows (3 px to the foot)', got: (() => { const f = [...bd.waitFig.g.querySelectorAll('rect')].map(BR); return +(Math.max(...f.map((x) => x.bottom)) - BR(bd.waitFig.beads[0].c).bottom).toFixed(2) })(), want: 3, tol: 0.01 },
+                  { name: 'row 2 waits: its "?" at x 410, baseline 695', got: fmt(q.x0, q.base), want: '410, 695', pass: near(q.x0, 410) && near(q.base, 695, 1) },
+                  { name: 'the stem: x 308 from the ruler\'s foot (477.75 at P5b) to the board\'s top edge (535)', got: fmt(st.x + st.width / 2, st.y, st.bottom), want: '308, 477.8, 535', pass: near(st.x + st.width / 2, 308) && near(st.y, 477.75) && near(st.bottom, 535) },
+                  { name: 'the ruler\'s foot at P5b (the C row, 477.75)', got: BR(gm.line).bottom, want: 477.75 }]
+              }
+              if (t === 2.9) {
+                const g = tb(bd.guess.label.el), u = BR(bd.guess.line)
+                return [{ name: '"narrower?" x 410, baseline 695, ink-2 to ink as it is checked', got: fmt(g.x0, g.base), want: '410, 695', pass: near(g.x0, 410) && near(g.base, 695, 1) }, { name: 'its underline 12 px under its baseline (707)', got: u.y + u.height / 2, want: 707, tol: 0.5 }]
+              }
+              const l = BR(om.line), c3 = BR(pair[0].b.core), c4 = BR(pair[1].b.core), a = tb(a3.el), b = tb(a4.el)
+              return [{ name: 'A3 (940, 485) and A4 (1100, 125), r 20', got: fmt(c3.x + 20, c3.y + 20, c4.x + 20, c4.y + 20), want: '940, 485, 1100, 125', pass: near(c3.x + 20, 940) && near(c3.y + 20, 485) && near(c4.x + 20, 1100) && near(c4.y + 20, 125) },
+                { name: 'the measure at x 940 from y 465 to 125, twelve rows', got: `${fmt(l.x + l.width / 2, l.bottom, l.y)}; ${om.rows.length} rows`, want: '940, 465, 125; 12 rows', pass: near(l.x + l.width / 2, 940) && near(l.bottom, 465) && near(l.y, 125) && om.rows.length === 12 },
+                { name: '"A3 · Merc" right-aligned x 896, baseline 498; "A4 · Tavi" x 1144, baseline 138', got: fmt(a.x1, a.base, b.x0, b.base), want: '896, 498, 1144, 138', pass: near(a.x1, 896) && near(a.base, 498, 1) && near(b.x0, 1144) && near(b.base, 138, 1) },
+                { name: 'the board\'s three rows', got: bd.rows.map((r) => r.g.getAttribute('opacity')).join(' '), want: '1.000 1.000 1.000' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

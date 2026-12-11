@@ -1,0 +1,4 @@
+[heavy] slot 2: node lab/s12-recap/probe.mjs s12-recap
+s12-recap: 63/65 pass; 0 console messages; lab/s12-recap/PROBE.md
+FAIL 71 12k (item 8): "Ear Lab's Leap" lands on "Ear" (509.88): alpha before, 0.2 s after | got 540.24: 0 1 | want 509.88: 0 1
+FAIL 45.37 12k (131 item 1, 136 item 5): the carried beads at r 14 with their glow from 514.60 (r, halo) | got 0.0, 0.0, 0.0, 0.0 | want 14.0, 1.0, 14.0, 1.0

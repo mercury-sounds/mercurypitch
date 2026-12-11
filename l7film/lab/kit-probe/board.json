@@ -1,0 +1,13834 @@
+{
+"stills": {
+"1a 3.6, frame 0 with her belief (F0)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+751.8,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "FIND YOUR PITCH · LESSON 07"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more notes = a better singer?",
+"box": [
+860.0,
+324.72,
+1487.36,
+370.32
+],
+"size": 48,
+"base": 360,
+"text": "more notes = a better singer?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+860,
+374,
+1487,
+374
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+684,
+250,
+684,
+778
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "octave bead 1",
+"box": [
+466.0,
+764.0,
+494.0,
+792.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "octave bead 2",
+"box": [
+466.0,
+500.0,
+494.0,
+528.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "octave bead 3",
+"box": [
+466.0,
+236.0,
+494.0,
+264.0
+],
+"w": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves",
+"box": [
+704.0,
+497.4,
+875.9,
+526.4
+],
+"size": 40,
+"base": 526,
+"text": "2 octaves"
+}
+]
+},
+"1c 14.5, the lines, the band and its two words (F-col)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "more notes = a better singer?",
+"box": [
+860.0,
+324.72,
+1487.36,
+370.32
+],
+"size": 48,
+"base": 360,
+"text": "more notes = a better singer?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+860,
+374,
+1487,
+374
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "“Twinkle, Twinkle”",
+"box": [
+890.0,
+153.54,
+1186.5,
+185.67
+],
+"size": 36,
+"base": 180,
+"text": "“Twinkle, Twinkle”"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+330.0,
+127.0,
+798.0,
+813.4
+],
+"out": 0.0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+330.0,
+641.8,
+798.0,
+641.8
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+330.0,
+298.6,
+798.0,
+298.6
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+330.0,
+127.0,
+798.0,
+298.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+330.0,
+641.8,
+798.0,
+813.4
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+161.41,
+452.32,
+309.25,
+487.6
+],
+"size": 48.0,
+"base": 487.12,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+125.74,
+194.92,
+309.22,
+230.2
+],
+"size": 48.0,
+"base": 229.72,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+829.2,
+127.0,
+829.2,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+821.4,
+813.4,
+837.0,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+821.4,
+470.2,
+837.0,
+470.2
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+821.4,
+127.0,
+837.0,
+127.0
+],
+"w": 2.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves · 24 semitones",
+"box": [
+855.2,
+448.62,
+1417.76,
+486.32
+],
+"size": 52.0,
+"base": 485.8,
+"text": "2 octaves · 24 semitones"
+}
+]
+},
+"1d 19.8, the predict (F-col)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "“Twinkle, Twinkle”",
+"box": [
+890.0,
+153.54,
+1186.5,
+185.67
+],
+"size": 36,
+"base": 180,
+"text": "“Twinkle, Twinkle”"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Most of it",
+"box": [
+928,
+232.0,
+1116.16,
+292.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Most of it",
+"box": [
+954.0,
+246.56,
+1090.16,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "Most of it"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Less than half",
+"box": [
+928,
+306.0,
+1180.96,
+366.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Less than half",
+"box": [
+954.0,
+320.56,
+1156.56,
+344.48
+],
+"size": 32,
+"base": 344.16,
+"text": "Less than half"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1195.46,
+310.5,
+1246.46,
+361.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+330.0,
+127.0,
+798.0,
+813.4
+],
+"out": 0.0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+330.0,
+641.8,
+798.0,
+641.8
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+330.0,
+298.6,
+798.0,
+298.6
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+330.0,
+127.0,
+798.0,
+298.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+330.0,
+641.8,
+798.0,
+813.4
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+161.41,
+452.32,
+309.25,
+487.6
+],
+"size": 48.0,
+"base": 487.12,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+125.74,
+194.92,
+309.22,
+230.2
+],
+"size": 48.0,
+"base": 229.72,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+829.2,
+127.0,
+829.2,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+821.4,
+813.4,
+837.0,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+821.4,
+470.2,
+837.0,
+470.2
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+821.4,
+127.0,
+837.0,
+127.0
+],
+"w": 2.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves · 24 semitones",
+"box": [
+855.2,
+448.62,
+1417.76,
+486.32
+],
+"size": 52.0,
+"base": 485.8,
+"text": "2 octaves · 24 semitones"
+}
+]
+},
+"1e 21.5, her guess on the first pill (F-col)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "“Twinkle, Twinkle”",
+"box": [
+890.0,
+153.54,
+1186.5,
+185.67
+],
+"size": 36,
+"base": 180,
+"text": "“Twinkle, Twinkle”"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Most of it",
+"box": [
+928,
+232.0,
+1116.16,
+292.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Most of it",
+"box": [
+954.0,
+246.56,
+1090.16,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "Most of it"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Less than half",
+"box": [
+928,
+306.0,
+1180.96,
+366.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Less than half",
+"box": [
+954.0,
+320.56,
+1156.56,
+344.48
+],
+"size": 32,
+"base": 344.16,
+"text": "Less than half"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "most of it?",
+"box": [
+1132.16,
+246.56,
+1284.96,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "most of it?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+330.0,
+127.0,
+798.0,
+813.4
+],
+"out": 0.0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+330.0,
+641.8,
+798.0,
+641.8
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+330.0,
+298.6,
+798.0,
+298.6
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+330.0,
+127.0,
+798.0,
+298.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+330.0,
+641.8,
+798.0,
+813.4
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+161.41,
+452.32,
+309.25,
+487.6
+],
+"size": 48.0,
+"base": 487.12,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+125.74,
+194.92,
+309.22,
+230.2
+],
+"size": 48.0,
+"base": 229.72,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+829.2,
+127.0,
+829.2,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+821.4,
+813.4,
+837.0,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+821.4,
+470.2,
+837.0,
+470.2
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+821.4,
+127.0,
+837.0,
+127.0
+],
+"w": 2.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves · 24 semitones",
+"box": [
+855.2,
+448.62,
+1417.76,
+486.32
+],
+"size": 52.0,
+"base": 485.8,
+"text": "2 octaves · 24 semitones"
+}
+]
+},
+"1f 26.4, the tune drawn (F-col)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "“Twinkle, Twinkle”",
+"box": [
+890.0,
+153.54,
+1186.5,
+185.67
+],
+"size": 36,
+"base": 180,
+"text": "“Twinkle, Twinkle”"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Most of it",
+"box": [
+928,
+232.0,
+1116.16,
+292.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Most of it",
+"box": [
+954.0,
+246.56,
+1090.16,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "Most of it"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Less than half",
+"box": [
+928,
+306.0,
+1180.96,
+366.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Less than half",
+"box": [
+954.0,
+320.56,
+1156.56,
+344.48
+],
+"size": 32,
+"base": 344.16,
+"text": "Less than half"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "most of it?",
+"box": [
+1132.16,
+246.56,
+1284.96,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "most of it?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+330.0,
+127.0,
+798.0,
+813.4
+],
+"out": 0.0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+330.0,
+641.8,
+798.0,
+641.8
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+330.0,
+298.6,
+798.0,
+298.6
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+330.0,
+127.0,
+798.0,
+298.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+330.0,
+641.8,
+798.0,
+813.4
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+161.41,
+452.32,
+309.25,
+487.6
+],
+"size": 48.0,
+"base": 487.12,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+125.74,
+194.92,
+309.22,
+230.2
+],
+"size": 48.0,
+"base": 229.72,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+829.2,
+127.0,
+829.2,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+821.4,
+813.4,
+837.0,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+821.4,
+470.2,
+837.0,
+470.2
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+821.4,
+127.0,
+837.0,
+127.0
+],
+"w": 2.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves · 24 semitones",
+"box": [
+855.2,
+448.62,
+1417.76,
+486.32
+],
+"size": 52.0,
+"base": 485.8,
+"text": "2 octaves · 24 semitones"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+376.8,
+601.5,
+400.2,
+624.9
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+435.3,
+601.5,
+458.7,
+624.9
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+493.8,
+401.3,
+517.2,
+424.7
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+552.3,
+401.3,
+575.7,
+424.7
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+610.8,
+344.1,
+634.2,
+367.5
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+669.3,
+344.1,
+692.7,
+367.5
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+727.8,
+401.3,
+751.2,
+424.7
+],
+"w": 0.0
+}
+]
+},
+"1g 31.0, the slice and its count (F-col)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "“Twinkle, Twinkle”",
+"box": [
+890.0,
+153.54,
+1186.5,
+185.67
+],
+"size": 36,
+"base": 180,
+"text": "“Twinkle, Twinkle”"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Most of it",
+"box": [
+928,
+232.0,
+1116.16,
+292.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Most of it",
+"box": [
+954.0,
+246.56,
+1090.16,
+270.48
+],
+"size": 32,
+"base": 270.16,
+"text": "Most of it"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Less than half",
+"box": [
+928,
+306.0,
+1180.96,
+366.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Less than half",
+"box": [
+954.0,
+320.56,
+1156.56,
+344.48
+],
+"size": 32,
+"base": 344.16,
+"text": "Less than half"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "a fair guess",
+"box": [
+1132.16,
+246.56,
+1297.93,
+277.04
+],
+"size": 32,
+"base": 270.16,
+"text": "a fair guess"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "pill check",
+"box": [
+899.5,
+325.0,
+921.5,
+347.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+330.0,
+127.0,
+798.0,
+813.4
+],
+"out": 0.0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+330.0,
+641.8,
+798.0,
+641.8
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+330.0,
+298.6,
+798.0,
+298.6
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+330.0,
+127.0,
+798.0,
+298.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+330.0,
+641.8,
+798.0,
+813.4
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+161.41,
+452.32,
+309.25,
+487.6
+],
+"size": 48.0,
+"base": 487.12,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+125.74,
+194.92,
+309.22,
+230.2
+],
+"size": 48.0,
+"base": 229.72,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+829.2,
+127.0,
+829.2,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+821.4,
+813.4,
+837.0,
+813.4
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+821.4,
+470.2,
+837.0,
+470.2
+],
+"w": 2.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+821.4,
+127.0,
+837.0,
+127.0
+],
+"w": 2.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "9 of 24",
+"box": [
+855.2,
+447.45,
+1634.68,
+486.32
+],
+"size": 52.0,
+"base": 485.8,
+"text": "the whole tune: 9 of 24 semitones"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+376.8,
+601.5,
+400.2,
+624.9
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+435.3,
+601.5,
+458.7,
+624.9
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+493.8,
+401.3,
+517.2,
+424.7
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+552.3,
+401.3,
+575.7,
+424.7
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+610.8,
+344.1,
+634.2,
+367.5
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+669.3,
+344.1,
+692.7,
+367.5
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+727.8,
+401.3,
+751.2,
+424.7
+],
+"w": 0.0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+325.45,
+353.85,
+802.55,
+615.15
+],
+"out": 1.95
+}
+]
+},
+"1i 41.9, the chip by Merc (F0)": {
+"hosts": "right",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "chip panel",
+"box": [
+754.5,
+688.5,
+1157.5,
+807.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 1",
+"box": [
+776.0,
+709.45,
+1106.93,
+736.36
+],
+"size": 36,
+"base": 736,
+"text": "comfortable middle:"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 2",
+"box": [
+776.0,
+757.88,
+1135.62,
+786.45
+],
+"size": 30,
+"base": 780,
+"text": "where singing feels easiest"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+684,
+250,
+684,
+778
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+678,
+778,
+690,
+778
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+678,
+514,
+690,
+514
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+678,
+250,
+690,
+250
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+336.0,
+615.0,
+354.0,
+633.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+381.0,
+615.0,
+399.0,
+633.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+426.0,
+461.0,
+444.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+471.0,
+461.0,
+489.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+516.0,
+417.0,
+534.0,
+435.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+561.0,
+417.0,
+579.0,
+435.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+606.0,
+461.0,
+624.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+296.5,
+424.5,
+663.5,
+625.5
+],
+"out": 1.5
+}
+]
+},
+"1j 45.0, the hook (F0)": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "hook line 1",
+"box": [
+618.6,
+85.0,
+1302.0,
+142.9
+],
+"size": 60,
+"base": 130,
+"text": "Why is your comfortable middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "hook line 2",
+"box": [
+577.77,
+154.85,
+1343.97,
+213.05
+],
+"size": 60,
+"base": 200,
+"text": "worth more than your highest note?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "chip panel",
+"box": [
+754.5,
+688.5,
+1157.5,
+807.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 1",
+"box": [
+776.0,
+709.45,
+1106.93,
+736.36
+],
+"size": 36,
+"base": 736,
+"text": "comfortable middle:"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 2",
+"box": [
+776.0,
+757.88,
+1135.62,
+786.45
+],
+"size": 30,
+"base": 780,
+"text": "where singing feels easiest"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "2-octave bracket",
+"box": [
+684,
+250,
+684,
+778
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 1",
+"box": [
+678,
+778,
+690,
+778
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 2",
+"box": [
+678,
+514,
+690,
+514
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket tick 3",
+"box": [
+678,
+250,
+690,
+250
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+336.0,
+615.0,
+354.0,
+633.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+381.0,
+615.0,
+399.0,
+633.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+426.0,
+461.0,
+444.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+471.0,
+461.0,
+489.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+516.0,
+417.0,
+534.0,
+435.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+561.0,
+417.0,
+579.0,
+435.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+606.0,
+461.0,
+624.0,
+479.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+296.5,
+424.5,
+663.5,
+625.5
+],
+"out": 1.5
+}
+]
+},
+"2 47.8, the title under the hook": {
+"hosts": null,
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "hook line 1",
+"box": [
+618.6,
+85.0,
+1302.0,
+142.9
+],
+"size": 60,
+"base": 130,
+"text": "Why is your comfortable middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "hook line 2",
+"box": [
+577.77,
+154.85,
+1343.97,
+213.05
+],
+"size": 60,
+"base": 200,
+"text": "worth more than your highest note?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the title",
+"box": [
+340.86,
+270.6,
+1580.16,
+386.1
+],
+"size": 120,
+"base": 360,
+"text": "Slides, sirens and your range"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Find Your Pitch · Lesson 07",
+"box": [
+678.43,
+425.2,
+1241.59,
+460.48
+],
+"size": 48,
+"base": 460,
+"text": "Find Your Pitch · Lesson 07"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "staff line 1",
+"box": [
+0,
+584,
+1920,
+584
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "staff line 2",
+"box": [
+0,
+612,
+1920,
+612
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "staff line 3",
+"box": [
+0,
+640,
+1920,
+640
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "staff line 4",
+"box": [
+0,
+668,
+1920,
+668
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "staff line 5",
+"box": [
+0,
+696,
+1920,
+696
+],
+"w": 2
+}
+]
+},
+"3c 58.6, the promise complete": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+88.1,
+354.0,
+110.08
+],
+"size": 30,
+"base": 110,
+"text": "BY THE END"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "warm up: one gentle siren",
+"box": [
+760.0,
+268.1,
+1267.21,
+309.46
+],
+"size": 44,
+"base": 300,
+"text": "warm up: one gentle siren"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "start to find your comfortable middle",
+"box": [
+760.0,
+347.55,
+1492.93,
+388.91
+],
+"size": 44,
+"base": 380,
+"text": "start to find your comfortable middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "voice types: what they can and can’t tell you",
+"box": [
+760.0,
+428.1,
+1623.41,
+468.91
+],
+"size": 44,
+"base": 460,
+"text": "voice types: what they can and can’t tell you"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 1 left",
+"box": [
+820,
+630,
+820,
+762
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 1 right",
+"box": [
+890,
+630,
+890,
+762
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 2 left",
+"box": [
+930,
+608,
+930,
+740
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 2 right",
+"box": [
+1000,
+608,
+1000,
+740
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 3 left",
+"box": [
+1040,
+586,
+1040,
+718
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 3 right",
+"box": [
+1110,
+586,
+1110,
+718
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 4 left",
+"box": [
+1150,
+564,
+1150,
+696
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 4 right",
+"box": [
+1220,
+564,
+1220,
+696
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 5 left",
+"box": [
+1260,
+542,
+1260,
+674
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 5 right",
+"box": [
+1330,
+542,
+1330,
+674
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 6 left",
+"box": [
+1370,
+520,
+1370,
+652
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small outline 6 right",
+"box": [
+1440,
+520,
+1440,
+652
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the note",
+"box": [
+468.0,
+612.0,
+492.0,
+636.0
+],
+"w": 0
+}
+]
+},
+"4c 68.0, the question and its ring": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+424.2,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "FROM LESSON 3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the recall's question",
+"box": [
+488.56,
+147.86,
+1428.94,
+202.18
+],
+"size": 56,
+"base": 190,
+"text": "A higher note: what are your vocal folds doing?"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1443.44,
+144.34,
+1494.44,
+195.34
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "vocal folds, from above",
+"box": [
+1222.16,
+677.88,
+1537.84,
+704.73
+],
+"size": 30,
+"base": 700,
+"text": "vocal folds, from above"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the folds",
+"box": [
+1210,
+270.0,
+1550,
+610.0
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the note",
+"box": [
+468.0,
+458.0,
+492.0,
+482.0
+],
+"w": 0
+}
+]
+},
+"4d 72.0, the answer; the folds stretched": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+424.2,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "FROM LESSON 3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the recall's answer",
+"box": [
+672.77,
+144.0,
+1249.57,
+205.92
+],
+"size": 64,
+"base": 192,
+"text": "longer and tighter: faster"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "vocal folds, from above",
+"box": [
+1222.16,
+677.88,
+1537.84,
+704.73
+],
+"size": 30,
+"base": 700,
+"text": "vocal folds, from above"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+300,
+250,
+660,
+778
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the folds",
+"box": [
+1210,
+227.5,
+1550,
+652.5
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the note",
+"box": [
+468.0,
+458.0,
+492.0,
+482.0
+],
+"w": 0
+}
+]
+},
+"5b 77.5, the chart, the folds gone, the chip": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule siren: one smooth glide, up and back down",
+"box": [
+601,
+697.0,
+1317.88,
+763.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "siren: one smooth glide, up and back down",
+"box": [
+619.0,
+713.08,
+1299.88,
+746.92
+],
+"size": 36,
+"base": 739.18,
+"text": "siren: one smooth glide, up and back down"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the note",
+"box": [
+460.0,
+484.0,
+480.0,
+504.0
+],
+"w": 0
+}
+]
+},
+"5d 92.0, \"no steps\" and \"turns round here\"": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 4
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "no steps",
+"box": [
+660.0,
+332.25,
+793.92,
+364.29
+],
+"size": 36,
+"base": 357,
+"text": "no steps"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the turn's bracket",
+"box": [
+1120,
+252,
+1120,
+296
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the turn's bracket, top tick",
+"box": [
+1115,
+252,
+1125,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the turn's bracket, foot tick",
+"box": [
+1115,
+296,
+1125,
+296
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "turns round here",
+"box": [
+1200.0,
+265.9,
+1467.24,
+292.36
+],
+"size": 36,
+"base": 292,
+"text": "turns round here"
+}
+]
+},
+"5e 97.5, \"never the whole range\"; the care card": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+438,
+688,
+1482,
+824
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "comfort line",
+"box": [
+516.0,
+712.84,
+1241.42,
+745.39
+],
+"size": 34,
+"base": 738,
+"text": "Sore, hoarse or unwell today? Just listen along."
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Lesson 3's care line",
+"box": [
+472.0,
+772.1,
+1437.79,
+800.0
+],
+"size": 30,
+"base": 794,
+"text": "Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse."
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 4
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "never the whole range",
+"box": [
+620.0,
+170.9,
+980.57,
+204.74
+],
+"size": 36,
+"base": 197,
+"text": "never the whole range"
+}
+]
+},
+"5f 105.0, the stanza and the care card": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+438,
+688,
+1482,
+824
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "comfort line",
+"box": [
+516.0,
+712.84,
+1241.42,
+745.39
+],
+"size": 34,
+"base": 738,
+"text": "Sore, hoarse or unwell today? Just listen along."
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Lesson 3's care line",
+"box": [
+472.0,
+772.1,
+1437.79,
+800.0
+],
+"size": 30,
+"base": 794,
+"text": "Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse."
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 4
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "never the whole range",
+"box": [
+620.0,
+170.9,
+980.57,
+204.74
+],
+"size": 36,
+"base": 197,
+"text": "never the whole range"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "gentle",
+"box": [
+1077.21,
+358.25,
+1162.79,
+386.45
+],
+"size": 30,
+"base": 380,
+"text": "gentle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "about speaking volume",
+"box": [
+964.41,
+402.25,
+1275.59,
+430.45
+],
+"size": 30,
+"base": 424,
+"text": "about speaking volume"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "only as high as is easy",
+"box": [
+974.73,
+446.25,
+1265.28,
+474.45
+],
+"size": 30,
+"base": 468,
+"text": "only as high as is easy"
+}
+]
+},
+"6c 114.5, the key and the lips": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+1238,
+540,
+1702,
+720
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the lips",
+"box": [
+1262.0,
+555.0,
+1442.0,
+705.0
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "brrr",
+"box": [
+1480.0,
+615.9,
+1546.64,
+642.36
+],
+"size": 36,
+"base": 642,
+"text": "brrr"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 4
+}
+]
+},
+"6d 117.7, the predict": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+1238,
+540,
+1702,
+720
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the lips",
+"box": [
+1262.0,
+555.0,
+1442.0,
+705.0
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "brrr",
+"box": [
+1480.0,
+615.9,
+1546.64,
+642.36
+],
+"size": 36,
+"base": 642,
+"text": "brrr"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule The line changes",
+"box": [
+658,
+550.0,
+949.62,
+610.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "The line changes",
+"box": [
+684.0,
+564.96,
+923.62,
+595.04
+],
+"size": 32,
+"base": 588.16,
+"text": "The line changes"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule The same line",
+"box": [
+658,
+622.0,
+907.12,
+682.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "The same line",
+"box": [
+684.0,
+636.96,
+881.12,
+660.48
+],
+"size": 32,
+"base": 660.16,
+"text": "The same line"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+921.62,
+626.5,
+972.62,
+677.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 4
+}
+]
+},
+"6g 133.5, the side view, large (F-listen; the chart dimmed, its words hidden)": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+698,
+218,
+1702,
+702
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the side view",
+"box": [
+792.0,
+310.0,
+1192.0,
+610.0
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "as in “sing”",
+"box": [
+1204.0,
+317.66,
+1422.72,
+359.46
+],
+"size": 44,
+"base": 350,
+"text": "as in “sing”"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "soft palate:",
+"box": [
+1204.0,
+437.55,
+1432.18,
+478.91
+],
+"size": 44,
+"base": 470,
+"text": "soft palate:"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the soft palate's gloss",
+"box": [
+1204.0,
+497.45,
+1525.66,
+575.29
+],
+"size": 36,
+"base": 524,
+"text": "the back of the roof"
+}
+]
+},
+"6i 147.0, the key and \"one line · three sounds\"": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "one line · three sounds",
+"box": [
+240.0,
+665.9,
+592.26,
+692.36
+],
+"size": 36,
+"base": 692,
+"text": "one line · three sounds"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+1238,
+540,
+1702,
+720
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the side view",
+"box": [
+1370.0,
+555.0,
+1570.0,
+705.0
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+120,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+516,
+580,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+252,
+580,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+120,
+580,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+516,
+580,
+648
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+516,
+1660,
+516
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+252,
+1660,
+252
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+120,
+1660,
+252
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+516,
+1660,
+648
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+366.12,
+344.05,
+401.4
+],
+"size": 48,
+"base": 400.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+168.12,
+344.02,
+203.4
+],
+"size": 48,
+"base": 202.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "three strokes 1",
+"box": [
+580,
+296.0,
+1084.0,
+494
+],
+"w": 24.5
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "three strokes 2",
+"box": [
+1084.0,
+296,
+1156.0,
+296
+],
+"w": 24.5
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "three strokes 3",
+"box": [
+1156.0,
+296,
+1660.0,
+494.0
+],
+"w": 24.5
+}
+]
+},
+"6j 156.0, both drawings and \"partly closed\" (the chart dimmed)": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "one line · three sounds",
+"box": [
+240.0,
+665.9,
+592.26,
+692.36
+],
+"size": 36,
+"base": 692,
+"text": "one line · three sounds"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+698,
+218,
+1702,
+702
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the lips",
+"box": [
+1248.0,
+310.0,
+1608.0,
+610.0
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the side view",
+"box": [
+792.0,
+310.0,
+1192.0,
+610.0
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "partly closed",
+"box": [
+1071.65,
+628.1,
+1328.39,
+668.91
+],
+"size": 44,
+"base": 660,
+"text": "partly closed"
+}
+]
+},
+"6k 166.0, the open question (the chart dimmed)": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"oo\"",
+"box": [
+240,
+740,
+360,
+740
+],
+"w": 10
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "oo",
+"box": [
+388.0,
+733.24,
+442.62,
+757.48
+],
+"size": 48,
+"base": 757,
+"text": "oo"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample, the lip trill",
+"box": [
+500,
+740,
+620,
+740
+],
+"w": 20
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "lip trill",
+"box": [
+648.0,
+722.2,
+783.6,
+766.72
+],
+"size": 48,
+"base": 757,
+"text": "lip trill"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "key sample \"ng\"",
+"box": [
+840,
+740,
+960,
+740
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+988.0,
+733.24,
+1042.77,
+767.32
+],
+"size": 48,
+"base": 757,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "one line · three sounds",
+"box": [
+240.0,
+665.9,
+592.26,
+692.36
+],
+"size": 36,
+"base": 692,
+"text": "one line · three sounds"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "workbench panel",
+"box": [
+698,
+218,
+1702,
+702
+],
+"out": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the \"?\" ring",
+"box": [
+788.5,
+368.5,
+971.5,
+551.5
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "do they help singers?",
+"box": [
+1010.0,
+402.96,
+1612.72,
+463.76
+],
+"size": 64,
+"base": 450,
+"text": "do they help singers?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "studies that test singers: still few",
+"box": [
+1010.0,
+503.45,
+1536.23,
+537.74
+],
+"size": 36,
+"base": 530,
+"text": "studies that test singers: still few"
+}
+]
+},
+"7c 179.5, the range and its two labels": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+520,
+119.8,
+934,
+727
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+520,
+575.2,
+934,
+575.2
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+520,
+271.6,
+934,
+271.6
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+520,
+119.8,
+934,
+271.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+520,
+575.2,
+934,
+727
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+356.21,
+405.52,
+504.05,
+440.8
+],
+"size": 48,
+"base": 440.32,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+320.54,
+177.82,
+504.02,
+213.1
+],
+"size": 48,
+"base": 212.62,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the range's bracket",
+"box": [
+962,
+120,
+962,
+727
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "end bead, top",
+"box": [
+954.0,
+112.0,
+970.0,
+128.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "end bead, foot",
+"box": [
+954.0,
+719.0,
+970.0,
+735.0
+],
+"w": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "range: lowest note to highest",
+"box": [
+990.0,
+351.0,
+1509.13,
+388.6
+],
+"size": 40,
+"base": 380,
+"text": "range: lowest note to highest"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "2 octaves: a guide, not a rule",
+"box": [
+990.0,
+413.9,
+1448.37,
+447.74
+],
+"size": 36,
+"base": 440,
+"text": "2 octaves: a guide, not a rule"
+}
+]
+},
+"7d 190.9, the drift with every ghost tick": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+520,
+119.8,
+934,
+727
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+520,
+575.2,
+934,
+575.2
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+520,
+271.6,
+934,
+271.6
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+520,
+119.8,
+934,
+271.6
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+520,
+575.2,
+934,
+727
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+356.21,
+405.52,
+504.05,
+440.8
+],
+"size": 48,
+"base": 440.32,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+320.54,
+177.82,
+504.02,
+213.1
+],
+"size": 48,
+"base": 212.62,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the range's bracket",
+"box": [
+962,
+120,
+962,
+727
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "end bead, top",
+"box": [
+954.0,
+112.0,
+970.0,
+128.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "end bead, foot",
+"box": [
+954.0,
+719.0,
+970.0,
+735.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule range",
+"box": [
+988.5,
+395.5,
+1099.67,
+452.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "range",
+"box": [
+1004.0,
+416.8,
+1084.17,
+438.1
+],
+"size": 30,
+"base": 431.65,
+"text": "range"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "one study · repeated recordings",
+"box": [
+990.0,
+306.8,
+1440.4,
+336.88
+],
+"size": 32,
+"base": 330,
+"text": "one study · repeated recordings"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "varied by several semitones",
+"box": [
+990.0,
+493.9,
+1437.52,
+527.29
+],
+"size": 36,
+"base": 520,
+"text": "varied by several semitones"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule illustration",
+"box": [
+988.5,
+565.5,
+1165.34,
+622.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "illustration",
+"box": [
+1004.0,
+579.9,
+1149.88,
+601.95
+],
+"size": 30,
+"base": 601.65,
+"text": "illustration"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, top -51",
+"box": [
+952,
+69.4,
+972,
+69.4
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, top -25",
+"box": [
+952,
+94.7,
+972,
+94.7
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, top +25",
+"box": [
+952,
+145.3,
+972,
+145.3
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, top +51",
+"box": [
+952,
+170.6,
+972,
+170.6
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, foot -51",
+"box": [
+952,
+676.4,
+972,
+676.4
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, foot -25",
+"box": [
+952,
+701.7,
+972,
+701.7
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, foot +25",
+"box": [
+952,
+752.3,
+972,
+752.3
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "ghost tick, foot +51",
+"box": [
+952,
+777.6,
+972,
+777.6
+],
+"w": 2
+}
+]
+},
+"8b 198.5, her belief": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "a good singer has the widest range?",
+"box": [
+760.0,
+504.54,
+1339.72,
+538.74
+],
+"size": 36,
+"base": 531,
+"text": "a good singer has the widest range?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+760,
+545,
+1340,
+545
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+}
+]
+},
+"8c 210.0, the gauge and the study's label": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "one small study · quietest notes",
+"box": [
+740.0,
+499.2,
+1402.64,
+543.72
+],
+"size": 48,
+"base": 534,
+"text": "one small study · quietest notes"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the gauge's bar",
+"box": [
+720,
+120,
+1420,
+144
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "less",
+"box": [
+720.0,
+78.25,
+770.28,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "less"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "push",
+"box": [
+1031.8,
+73.9,
+1108.21,
+107.29
+],
+"size": 36,
+"base": 100,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more",
+"box": [
+1348.62,
+85.15,
+1420.02,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "more"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the gauge's print",
+"box": [
+720.0,
+166.1,
+1258.05,
+194.15
+],
+"size": 30,
+"base": 188,
+"text": "illustration: the shape, not measurements"
+}
+]
+},
+"8d 215.5, the predict": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule At the very bottom",
+"box": [
+1078,
+530.0,
+1398.75,
+590.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "At the very bottom",
+"box": [
+1104.0,
+544.96,
+1372.75,
+574.64
+],
+"size": 32,
+"base": 568.16,
+"text": "At the very bottom"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Higher up",
+"box": [
+1078,
+604.0,
+1270.67,
+664.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Higher up",
+"box": [
+1104.0,
+618.96,
+1244.67,
+649.04
+],
+"size": 32,
+"base": 642.16,
+"text": "Higher up"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1285.17,
+608.5,
+1336.17,
+659.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the gauge's bar",
+"box": [
+720,
+120,
+1420,
+144
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "less",
+"box": [
+720.0,
+78.25,
+770.28,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "less"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "push",
+"box": [
+1031.8,
+73.9,
+1108.21,
+107.29
+],
+"size": 36,
+"base": 100,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more",
+"box": [
+1348.62,
+85.15,
+1420.02,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "more"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the gauge's print",
+"box": [
+720.0,
+166.1,
+1258.05,
+194.15
+],
+"size": 30,
+"base": 188,
+"text": "illustration: the shape, not measurements"
+}
+]
+},
+"8e 217.5, her guess on the first pill": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule At the very bottom",
+"box": [
+1078,
+530.0,
+1398.75,
+590.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "At the very bottom",
+"box": [
+1104.0,
+544.96,
+1372.75,
+574.64
+],
+"size": 32,
+"base": 568.16,
+"text": "At the very bottom"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Higher up",
+"box": [
+1078,
+604.0,
+1270.67,
+664.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Higher up",
+"box": [
+1104.0,
+618.96,
+1244.67,
+649.04
+],
+"size": 32,
+"base": 642.16,
+"text": "Higher up"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "at the bottom?",
+"box": [
+1414.75,
+544.64,
+1626.94,
+568.48
+],
+"size": 32,
+"base": 568.16,
+"text": "at the bottom?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the gauge's bar",
+"box": [
+720,
+120,
+1420,
+144
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "less",
+"box": [
+720.0,
+78.25,
+770.28,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "less"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "push",
+"box": [
+1031.8,
+73.9,
+1108.21,
+107.29
+],
+"size": 36,
+"base": 100,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more",
+"box": [
+1348.62,
+85.15,
+1420.02,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "more"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the gauge's print",
+"box": [
+720.0,
+166.1,
+1258.05,
+194.15
+],
+"size": 30,
+"base": 188,
+"text": "illustration: the shape, not measurements"
+}
+]
+},
+"8g 231.0, the kind line": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "a fair guess:",
+"box": [
+940.0,
+522.56,
+1114.8,
+553.04
+],
+"size": 32,
+"base": 546.16,
+"text": "a fair guess:"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "higher notes do need more push",
+"box": [
+940.0,
+566.96,
+1396.72,
+597.04
+],
+"size": 32,
+"base": 590.16,
+"text": "higher notes do need more push"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the gauge's bar",
+"box": [
+720,
+120,
+1420,
+144
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "less",
+"box": [
+720.0,
+78.25,
+770.28,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "less"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "push",
+"box": [
+1031.8,
+73.9,
+1108.21,
+107.29
+],
+"size": 36,
+"base": 100,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more",
+"box": [
+1348.62,
+85.15,
+1420.02,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "more"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the gauge's print",
+"box": [
+720.0,
+166.1,
+1258.05,
+194.15
+],
+"size": 30,
+"base": 188,
+"text": "illustration: the shape, not measurements"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 0",
+"box": [
+921.91,
+736,
+958.0,
+758
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 1",
+"box": [
+890.62,
+714,
+921.91,
+736
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 2",
+"box": [
+864.16,
+692,
+890.62,
+714
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 3",
+"box": [
+842.5,
+670,
+864.16,
+692
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 4",
+"box": [
+825.66,
+648,
+842.5,
+670
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 5",
+"box": [
+813.62,
+626,
+825.66,
+648
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 6",
+"box": [
+806.41,
+604,
+813.62,
+626
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 7",
+"box": [
+804.0,
+582,
+806.41,
+604
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 8",
+"box": [
+804.0,
+560,
+806.41,
+582
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 9",
+"box": [
+806.41,
+538,
+813.62,
+560
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 10",
+"box": [
+813.62,
+516,
+825.66,
+538
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 11",
+"box": [
+825.66,
+494,
+842.5,
+516
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 12",
+"box": [
+842.5,
+472,
+864.16,
+494
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 13",
+"box": [
+864.16,
+450,
+890.62,
+472
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 14",
+"box": [
+890.62,
+428,
+921.91,
+450
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 15",
+"box": [
+921.91,
+406,
+958.0,
+428
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 16",
+"box": [
+958.0,
+384,
+998.91,
+406
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 17",
+"box": [
+998.91,
+362,
+1044.62,
+384
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 18",
+"box": [
+1044.62,
+340,
+1095.16,
+362
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 19",
+"box": [
+1095.16,
+318,
+1150.5,
+340
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 20",
+"box": [
+1150.5,
+296,
+1210.66,
+318
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 21",
+"box": [
+1210.66,
+274,
+1275.62,
+296
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 22",
+"box": [
+1275.62,
+252,
+1345.41,
+274
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 23",
+"box": [
+1345.41,
+230,
+1420.0,
+252
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 0",
+"box": [
+953.0,
+753.0,
+963.0,
+763.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 1",
+"box": [
+916.91,
+731.0,
+926.91,
+741.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 2",
+"box": [
+885.62,
+709.0,
+895.62,
+719.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 3",
+"box": [
+859.16,
+687.0,
+869.16,
+697.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 4",
+"box": [
+837.5,
+665.0,
+847.5,
+675.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 5",
+"box": [
+820.66,
+643.0,
+830.66,
+653.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 6",
+"box": [
+808.62,
+621.0,
+818.62,
+631.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 7",
+"box": [
+801.41,
+599.0,
+811.41,
+609.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 8",
+"box": [
+799.0,
+577.0,
+809.0,
+587.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 9",
+"box": [
+801.41,
+555.0,
+811.41,
+565.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 10",
+"box": [
+808.62,
+533.0,
+818.62,
+543.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 11",
+"box": [
+820.66,
+511.0,
+830.66,
+521.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 12",
+"box": [
+837.5,
+489.0,
+847.5,
+499.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 13",
+"box": [
+859.16,
+467.0,
+869.16,
+477.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 14",
+"box": [
+885.62,
+445.0,
+895.62,
+455.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 15",
+"box": [
+916.91,
+423.0,
+926.91,
+433.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 16",
+"box": [
+953.0,
+401.0,
+963.0,
+411.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 17",
+"box": [
+993.91,
+379.0,
+1003.91,
+389.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 18",
+"box": [
+1039.62,
+357.0,
+1049.62,
+367.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 19",
+"box": [
+1090.16,
+335.0,
+1100.16,
+345.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 20",
+"box": [
+1145.5,
+313.0,
+1155.5,
+323.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 21",
+"box": [
+1205.66,
+291.0,
+1215.66,
+301.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 22",
+"box": [
+1270.62,
+269.0,
+1280.62,
+279.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 23",
+"box": [
+1340.41,
+247.0,
+1350.41,
+257.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 24",
+"box": [
+1415.0,
+225.0,
+1425.0,
+235.0
+],
+"w": 0
+}
+]
+},
+"8h 240.0, the chip, \"least\" and the slice back": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the term's chip",
+"box": [
+148.5,
+60.5,
+691.5,
+179.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 1",
+"box": [
+172.0,
+81.45,
+669.44,
+108.36
+],
+"size": 36,
+"base": 108,
+"text": "comfortable middle = tessitura"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "chip line 2",
+"box": [
+172.0,
+129.88,
+531.62,
+158.45
+],
+"size": 30,
+"base": 152,
+"text": "where singing feels easiest"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the tie",
+"box": [
+690,
+132,
+720,
+132
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+420,
+230,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+420,
+626,
+700,
+626
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+420,
+362,
+700,
+362
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+420,
+230,
+700,
+362
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+420,
+626,
+700,
+758
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+256.21,
+476.12,
+404.05,
+511.4
+],
+"size": 48,
+"base": 510.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+220.54,
+278.12,
+404.02,
+313.4
+],
+"size": 48,
+"base": 312.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the gauge's bar",
+"box": [
+720,
+120,
+1420,
+144
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "less",
+"box": [
+720.0,
+78.25,
+770.28,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "less"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "push",
+"box": [
+1031.8,
+73.9,
+1108.21,
+107.29
+],
+"size": 36,
+"base": 100,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "more",
+"box": [
+1348.62,
+85.15,
+1420.02,
+100.3
+],
+"size": 30,
+"base": 100,
+"text": "more"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the gauge's print",
+"box": [
+720.0,
+166.1,
+1258.05,
+194.15
+],
+"size": 30,
+"base": 188,
+"text": "illustration: the shape, not measurements"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 0",
+"box": [
+921.91,
+736,
+958.0,
+758
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 1",
+"box": [
+890.62,
+714,
+921.91,
+736
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 2",
+"box": [
+864.16,
+692,
+890.62,
+714
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 3",
+"box": [
+842.5,
+670,
+864.16,
+692
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 4",
+"box": [
+825.66,
+648,
+842.5,
+670
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 5",
+"box": [
+813.62,
+626,
+825.66,
+648
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 6",
+"box": [
+806.41,
+604,
+813.62,
+626
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 7",
+"box": [
+804.0,
+582,
+806.41,
+604
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 8",
+"box": [
+804.0,
+560,
+806.41,
+582
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 9",
+"box": [
+806.41,
+538,
+813.62,
+560
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 10",
+"box": [
+813.62,
+516,
+825.66,
+538
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 11",
+"box": [
+825.66,
+494,
+842.5,
+516
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 12",
+"box": [
+842.5,
+472,
+864.16,
+494
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 13",
+"box": [
+864.16,
+450,
+890.62,
+472
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 14",
+"box": [
+890.62,
+428,
+921.91,
+450
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 15",
+"box": [
+921.91,
+406,
+958.0,
+428
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 16",
+"box": [
+958.0,
+384,
+998.91,
+406
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 17",
+"box": [
+998.91,
+362,
+1044.62,
+384
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 18",
+"box": [
+1044.62,
+340,
+1095.16,
+362
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 19",
+"box": [
+1095.16,
+318,
+1150.5,
+340
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 20",
+"box": [
+1150.5,
+296,
+1210.66,
+318
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 21",
+"box": [
+1210.66,
+274,
+1275.62,
+296
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 22",
+"box": [
+1275.62,
+252,
+1345.41,
+274
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "trace 23",
+"box": [
+1345.41,
+230,
+1420.0,
+252
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 0",
+"box": [
+953.0,
+753.0,
+963.0,
+763.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 1",
+"box": [
+916.91,
+731.0,
+926.91,
+741.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 2",
+"box": [
+885.62,
+709.0,
+895.62,
+719.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 3",
+"box": [
+859.16,
+687.0,
+869.16,
+697.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 4",
+"box": [
+837.5,
+665.0,
+847.5,
+675.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 5",
+"box": [
+820.66,
+643.0,
+830.66,
+653.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 6",
+"box": [
+808.62,
+621.0,
+818.62,
+631.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 7",
+"box": [
+801.41,
+599.0,
+811.41,
+609.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 8",
+"box": [
+799.0,
+577.0,
+809.0,
+587.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 9",
+"box": [
+801.41,
+555.0,
+811.41,
+565.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 10",
+"box": [
+808.62,
+533.0,
+818.62,
+543.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 11",
+"box": [
+820.66,
+511.0,
+830.66,
+521.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 12",
+"box": [
+837.5,
+489.0,
+847.5,
+499.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 13",
+"box": [
+859.16,
+467.0,
+869.16,
+477.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 14",
+"box": [
+885.62,
+445.0,
+895.62,
+455.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 15",
+"box": [
+916.91,
+423.0,
+926.91,
+433.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 16",
+"box": [
+953.0,
+401.0,
+963.0,
+411.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 17",
+"box": [
+993.91,
+379.0,
+1003.91,
+389.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 18",
+"box": [
+1039.62,
+357.0,
+1049.62,
+367.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 19",
+"box": [
+1090.16,
+335.0,
+1100.16,
+345.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 20",
+"box": [
+1145.5,
+313.0,
+1155.5,
+323.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 21",
+"box": [
+1205.66,
+291.0,
+1215.66,
+301.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 22",
+"box": [
+1270.62,
+269.0,
+1280.62,
+279.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 23",
+"box": [
+1340.41,
+247.0,
+1350.41,
+257.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dot 24",
+"box": [
+1415.0,
+225.0,
+1425.0,
+235.0
+],
+"w": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "least",
+"box": [
+824.0,
+568.9,
+903.56,
+595.36
+],
+"size": 36,
+"base": 595,
+"text": "least"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+447.0,
+596.0,
+463.0,
+612.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+482.0,
+596.0,
+498.0,
+612.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+517.0,
+442.0,
+533.0,
+458.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+552.0,
+442.0,
+568.0,
+458.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+587.0,
+398.0,
+603.0,
+414.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+622.0,
+398.0,
+638.0,
+414.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+657.0,
+442.0,
+673.0,
+458.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+416.5,
+404.5,
+703.5,
+605.5
+],
+"out": 1.5
+}
+]
+},
+"8j 257.5, the mix-up card complete": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "mix-up card",
+"box": [
+288,
+98,
+1422,
+792
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "COMMON MIX-UP",
+"box": [
+330.0,
+139.8,
+634.2,
+162.3
+],
+"size": 30,
+"base": 162,
+"text": "COMMON MIX-UP"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the belief",
+"box": [
+330.0,
+187.3,
+1056.3,
+245.05
+],
+"size": 60,
+"base": 232,
+"text": "a good singer has the widest range"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "its dashes",
+"box": [
+330,
+246,
+1056,
+246
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "BETTER",
+"box": [
+330.0,
+646.1,
+470.4,
+668.08
+],
+"size": 30,
+"base": 668,
+"text": "BETTER"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the better idea",
+"box": [
+330.0,
+694.0,
+1338.98,
+748.18
+],
+"size": 56,
+"base": 736,
+"text": "a slice, sung with ease, in your comfortable middle"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+760,
+268,
+934,
+604
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+760,
+520,
+934,
+520
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+760,
+352,
+934,
+352
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+760,
+268,
+934,
+352
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+760,
+520,
+934,
+604
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+776.75,
+501.0,
+786.75,
+511.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+798.5,
+501.0,
+808.5,
+511.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+820.25,
+403.0,
+830.25,
+413.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+842.0,
+403.0,
+852.0,
+413.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+863.75,
+375.0,
+873.75,
+385.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+885.5,
+375.0,
+895.5,
+385.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+907.25,
+403.0,
+917.25,
+413.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+756.5,
+378.5,
+937.5,
+507.5
+],
+"out": 1.5
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 0",
+"box": [
+1071.18,
+590,
+1093.56,
+604
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 1",
+"box": [
+1051.79,
+576,
+1071.18,
+590
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 2",
+"box": [
+1035.38,
+562,
+1051.79,
+576
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 3",
+"box": [
+1021.95,
+548,
+1035.38,
+562
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 4",
+"box": [
+1011.51,
+534,
+1021.95,
+548
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 5",
+"box": [
+1004.05,
+520,
+1011.51,
+534
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 6",
+"box": [
+999.57,
+506,
+1004.05,
+520
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 7",
+"box": [
+998.08,
+492,
+999.57,
+506
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 8",
+"box": [
+998.08,
+478,
+999.57,
+492
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 9",
+"box": [
+999.57,
+464,
+1004.05,
+478
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 10",
+"box": [
+1004.05,
+450,
+1011.51,
+464
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 11",
+"box": [
+1011.51,
+436,
+1021.95,
+450
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 12",
+"box": [
+1021.95,
+422,
+1035.38,
+436
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 13",
+"box": [
+1035.38,
+408,
+1051.79,
+422
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 14",
+"box": [
+1051.79,
+394,
+1071.18,
+408
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 15",
+"box": [
+1071.18,
+380,
+1093.56,
+394
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 16",
+"box": [
+1093.56,
+366,
+1118.92,
+380
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 17",
+"box": [
+1118.92,
+352,
+1147.27,
+366
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 18",
+"box": [
+1147.27,
+338,
+1178.6,
+352
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 19",
+"box": [
+1178.6,
+324,
+1212.91,
+338
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 20",
+"box": [
+1212.91,
+310,
+1250.21,
+324
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 21",
+"box": [
+1250.21,
+296,
+1290.49,
+310
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 22",
+"box": [
+1290.49,
+282,
+1333.75,
+296
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "small trace 23",
+"box": [
+1333.75,
+268,
+1380.0,
+282
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "least",
+"box": [
+1018.08,
+478.9,
+1097.64,
+505.36
+],
+"size": 36,
+"base": 505,
+"text": "least"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the push axis",
+"box": [
+946,
+628,
+1380,
+628
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the axis's push",
+"box": [
+1316.34,
+648.25,
+1380.02,
+676.08
+],
+"size": 30,
+"base": 670,
+"text": "push"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "9 of 24",
+"box": [
+363.6,
+396.72,
+744.0,
+490.48
+],
+"size": 48,
+"base": 432,
+"text": "9 of 24 semitones"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the gold rule",
+"box": [
+363.6,
+502,
+514.1,
+502
+],
+"w": 2
+}
+]
+},
+"9b 262.3, six outlines and her two tags": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Bass",
+"box": [
+222,
+370,
+438,
+658
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Baritone",
+"box": [
+474,
+334,
+690,
+622
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Tenor",
+"box": [
+726,
+274,
+942,
+562
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Alto",
+"box": [
+978,
+214,
+1194,
+502
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Mezzo-soprano",
+"box": [
+1230,
+166,
+1446,
+454
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Soprano",
+"box": [
+1482,
+130,
+1698,
+418
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "tenor?",
+"box": [
+780.25,
+223.54,
+887.75,
+250.36
+],
+"size": 36,
+"base": 250,
+"text": "tenor?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "alto?",
+"box": [
+1044.89,
+163.54,
+1127.15,
+190.36
+],
+"size": 36,
+"base": 190,
+"text": "alto?"
+}
+]
+},
+"9c 270.9, six named bands and the chip": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "voice type: a name for a kind of voice",
+"box": [
+250.0,
+718.4,
+780.74,
+748.48
+],
+"size": 32,
+"base": 742,
+"text": "voice type: a name for a kind of voice"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Bass",
+"box": [
+222,
+370,
+438,
+658
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Baritone",
+"box": [
+474,
+334,
+690,
+622
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Tenor",
+"box": [
+726,
+274,
+942,
+562
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Alto",
+"box": [
+978,
+214,
+1194,
+502
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Mezzo-soprano",
+"box": [
+1230,
+166,
+1446,
+454
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Soprano",
+"box": [
+1482,
+130,
+1698,
+418
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Bass",
+"box": [
+279.43,
+312.16,
+380.59,
+346.48
+],
+"size": 48,
+"base": 346,
+"text": "Bass"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Baritone",
+"box": [
+487.63,
+275.8,
+676.39,
+310.48
+],
+"size": 48,
+"base": 310,
+"text": "Baritone"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Tenor",
+"box": [
+771.24,
+216.16,
+896.76,
+250.48
+],
+"size": 48,
+"base": 250,
+"text": "Tenor"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Alto",
+"box": [
+1040.21,
+155.2,
+1131.79,
+190.48
+],
+"size": 48,
+"base": 190,
+"text": "Alto"
+},
+{
+"kind": "type",
+"cls": "CPara",
+"name": "Mezzo-soprano",
+"box": [
+1248.66,
+56.16,
+1427.34,
+151.72
+],
+"size": 48,
+"base": 90,
+"text": "soprano"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Soprano",
+"box": [
+1497.77,
+71.68,
+1682.23,
+115.72
+],
+"size": 48,
+"base": 106,
+"text": "Soprano"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Bass",
+"box": [
+318.0,
+502.0,
+342.0,
+526.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Baritone",
+"box": [
+570.0,
+466.0,
+594.0,
+490.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Tenor",
+"box": [
+822.0,
+406.0,
+846.0,
+430.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Alto",
+"box": [
+1074.0,
+346.0,
+1098.0,
+370.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Mezzo-soprano",
+"box": [
+1326.0,
+298.0,
+1350.0,
+322.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "middle bead Soprano",
+"box": [
+1578.0,
+262.0,
+1602.0,
+286.0
+],
+"w": 0
+}
+]
+},
+"9f 279.5, the predict": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Yes, the same type",
+"box": [
+1278,
+300.0,
+1597.17,
+360.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Yes, the same type",
+"box": [
+1304.0,
+314.96,
+1571.2,
+344.64
+],
+"size": 32,
+"base": 338.16,
+"text": "Yes, the same type"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Not always",
+"box": [
+1278,
+374.0,
+1490.03,
+434.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Not always",
+"box": [
+1304.0,
+388.96,
+1464.03,
+418.64
+],
+"size": 32,
+"base": 412.16,
+"text": "Not always"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1504.53,
+378.5,
+1555.53,
+429.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the range bar",
+"box": [
+700,
+150,
+1220,
+636
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer A",
+"box": [
+761.33,
+102.26,
+898.67,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer A"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer B",
+"box": [
+1022.34,
+102.26,
+1157.7,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer B"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the range bracket",
+"box": [
+686,
+150,
+686,
+636
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "same range",
+"box": [
+453.7,
+387.1,
+666.0,
+415.6
+],
+"size": 40,
+"base": 407,
+"text": "same range"
+}
+]
+},
+"9g 287.5, the two labels": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the range bar",
+"box": [
+700,
+150,
+1220,
+636
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer A",
+"box": [
+761.33,
+102.26,
+898.67,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer A"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer B",
+"box": [
+1022.34,
+102.26,
+1157.7,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer B"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "where it is most comfortable",
+"box": [
+1260.0,
+310.5,
+1773.23,
+340.4
+],
+"size": 40,
+"base": 340,
+"text": "where it is most comfortable"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "how it sounds",
+"box": [
+1260.0,
+371.0,
+1502.04,
+400.4
+],
+"size": 40,
+"base": 400,
+"text": "how it sounds"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the range bracket",
+"box": [
+686,
+150,
+686,
+636
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "same range",
+"box": [
+453.7,
+387.1,
+666.0,
+415.6
+],
+"size": 40,
+"base": 407,
+"text": "same range"
+}
+]
+},
+"9i 299.0, the two singers and her summary": {
+"hosts": "small",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "bar A",
+"box": [
+440,
+150,
+700,
+636
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "bar B",
+"box": [
+1220,
+150,
+1480,
+636
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer A",
+"box": [
+501.33,
+102.26,
+638.67,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer A"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Singer B",
+"box": [
+1282.34,
+102.26,
+1417.7,
+135.74
+],
+"size": 36,
+"base": 128,
+"text": "Singer B"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket A",
+"box": [
+714,
+294,
+714,
+510
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket B",
+"box": [
+1494,
+366,
+1494,
+582
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "could be a soprano",
+"box": [
+401.25,
+663.0,
+738.75,
+700.1
+],
+"size": 40,
+"base": 692,
+"text": "could be a soprano"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "could be a mezzo-soprano",
+"box": [
+1113.72,
+663.0,
+1586.32,
+700.1
+],
+"size": 40,
+"base": 692,
+"text": "could be a mezzo-soprano"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "1 range · 2 comfortable middles · 2 labels",
+"box": [
+597.08,
+750.5,
+1322.92,
+788.6
+],
+"size": 40,
+"base": 780,
+"text": "1 range · 2 comfortable middles · 2 labels"
+}
+]
+},
+"9j 305.0, six bands, the D4 line across them, two texts in the shelf": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "a label, not a box",
+"box": [
+250.0,
+700.28,
+590.2,
+750.68
+],
+"size": 56,
+"base": 742,
+"text": "a label, not a box"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the spans overlap",
+"box": [
+660.0,
+715.9,
+946.24,
+749.29
+],
+"size": 36,
+"base": 742,
+"text": "the spans overlap"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Bass",
+"box": [
+222,
+370,
+438,
+658
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Baritone",
+"box": [
+474,
+334,
+690,
+622
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Tenor",
+"box": [
+726,
+274,
+942,
+562
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Alto",
+"box": [
+978,
+214,
+1194,
+502
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Mezzo-soprano",
+"box": [
+1230,
+166,
+1446,
+454
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Soprano",
+"box": [
+1482,
+130,
+1698,
+418
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Bass",
+"box": [
+279.43,
+312.16,
+380.59,
+346.48
+],
+"size": 48,
+"base": 346,
+"text": "Bass"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Baritone",
+"box": [
+487.63,
+275.8,
+676.39,
+310.48
+],
+"size": 48,
+"base": 310,
+"text": "Baritone"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Tenor",
+"box": [
+771.24,
+216.16,
+896.76,
+250.48
+],
+"size": 48,
+"base": 250,
+"text": "Tenor"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Alto",
+"box": [
+1040.21,
+155.2,
+1131.79,
+190.48
+],
+"size": 48,
+"base": 190,
+"text": "Alto"
+},
+{
+"kind": "type",
+"cls": "CPara",
+"name": "Mezzo-soprano",
+"box": [
+1248.66,
+56.16,
+1427.34,
+151.72
+],
+"size": 48,
+"base": 90,
+"text": "soprano"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Soprano",
+"box": [
+1497.77,
+71.68,
+1682.23,
+115.72
+],
+"size": 48,
+"base": 106,
+"text": "Soprano"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the D4 line",
+"box": [
+222,
+394,
+1698,
+394
+],
+"w": 2
+}
+]
+},
+"9j 307.5, six bands and three texts on one baseline": {
+"hosts": "small",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "a label, not a box",
+"box": [
+250.0,
+700.28,
+590.2,
+750.68
+],
+"size": 56,
+"base": 742,
+"text": "a label, not a box"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the spans overlap",
+"box": [
+660.0,
+715.9,
+946.24,
+749.29
+],
+"size": 36,
+"base": 742,
+"text": "the spans overlap"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "broad bands; books draw them differently",
+"box": [
+1020.0,
+720.1,
+1565.8,
+748.15
+],
+"size": 30,
+"base": 742,
+"text": "broad bands; books draw them differently"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Bass",
+"box": [
+222,
+370,
+438,
+658
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Baritone",
+"box": [
+474,
+334,
+690,
+622
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Tenor",
+"box": [
+726,
+274,
+942,
+562
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Alto",
+"box": [
+978,
+214,
+1194,
+502
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Mezzo-soprano",
+"box": [
+1230,
+166,
+1446,
+454
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "band Soprano",
+"box": [
+1482,
+130,
+1698,
+418
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Bass",
+"box": [
+279.43,
+312.16,
+380.59,
+346.48
+],
+"size": 48,
+"base": 346,
+"text": "Bass"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Baritone",
+"box": [
+487.63,
+275.8,
+676.39,
+310.48
+],
+"size": 48,
+"base": 310,
+"text": "Baritone"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Tenor",
+"box": [
+771.24,
+216.16,
+896.76,
+250.48
+],
+"size": 48,
+"base": 250,
+"text": "Tenor"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Alto",
+"box": [
+1040.21,
+155.2,
+1131.79,
+190.48
+],
+"size": 48,
+"base": 190,
+"text": "Alto"
+},
+{
+"kind": "type",
+"cls": "CPara",
+"name": "Mezzo-soprano",
+"box": [
+1248.66,
+56.16,
+1427.34,
+151.72
+],
+"size": 48,
+"base": 90,
+"text": "soprano"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Soprano",
+"box": [
+1497.77,
+71.68,
+1682.23,
+115.72
+],
+"size": 48,
+"base": 106,
+"text": "Soprano"
+}
+]
+},
+"10e 339.5, the care card, the guide and its title (F0)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "warm-up: one gentle siren",
+"box": [
+900.0,
+88.28,
+1436.54,
+142.18
+],
+"size": 56,
+"base": 130,
+"text": "warm-up: one gentle siren"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+900.0,
+402.0,
+1273.33,
+564
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1273.33,
+402,
+1326.67,
+402
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1326.67,
+402,
+1700.0,
+564.0
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+906,
+198,
+966,
+198
+],
+"w": 24
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+994.0,
+191.24,
+1048.77,
+225.32
+],
+"size": 48,
+"base": 215,
+"text": "ng"
+}
+]
+},
+"10b 312.9, the hill drawn; the head at its start and at its end (F0)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "warm-up: one gentle siren",
+"box": [
+900.0,
+88.28,
+1436.54,
+142.18
+],
+"size": 56,
+"base": 130,
+"text": "warm-up: one gentle siren"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+900.0,
+402.0,
+1273.33,
+564
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1273.33,
+402,
+1326.67,
+402
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1326.67,
+402,
+1700.0,
+564.0
+],
+"w": 18
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the head",
+"box": [
+895.0,
+559.0,
+905.0,
+569.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "the head",
+"box": [
+1695.0,
+559.0,
+1705.0,
+569.0
+],
+"w": 0
+}
+]
+},
+"11a 353.5, three labels on the hill (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+840.0,
+400.8,
+1288.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1288.0,
+400.8,
+1352.0,
+400.8
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1352.0,
+400.8,
+1800.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+847.2,
+156.0,
+919.2,
+156.0
+],
+"w": 28.8
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+952.8,
+147.89,
+1018.52,
+188.78
+],
+"size": 57.6,
+"base": 176.4,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "easy low note",
+"box": [
+888.0,
+612.3,
+1107.6,
+645.69
+],
+"size": 36.0,
+"base": 638.4,
+"text": "easy low note"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "only as far as is easy",
+"box": [
+1155.26,
+338.25,
+1484.75,
+372.09
+],
+"size": 36.0,
+"base": 364.8,
+"text": "only as far as is easy"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "back down",
+"box": [
+1608.0,
+420.3,
+1783.25,
+446.76
+],
+"size": 36.0,
+"base": 446.4,
+"text": "back down"
+}
+]
+},
+"11a 344.5, \"as in “sing”\" beside the tag (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+840.0,
+400.8,
+1288.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1288.0,
+400.8,
+1352.0,
+400.8
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1352.0,
+400.8,
+1800.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+847.2,
+156.0,
+919.2,
+156.0
+],
+"w": 28.8
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+952.8,
+147.89,
+1018.52,
+188.78
+],
+"size": 57.6,
+"base": 176.4,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "as in “sing”",
+"box": [
+1048.8,
+144.65,
+1263.55,
+185.69
+],
+"size": 43.2,
+"base": 176.4,
+"text": "as in “sing”"
+}
+]
+},
+"11b 360.0, her first question and its answer (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+840.0,
+400.8,
+1288.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1288.0,
+400.8,
+1352.0,
+400.8
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1352.0,
+400.8,
+1800.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+847.2,
+156.0,
+919.2,
+156.0
+],
+"w": 28.8
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+952.8,
+147.89,
+1018.52,
+188.78
+],
+"size": 57.6,
+"base": 176.4,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "hit your notes?",
+"box": [
+1080.0,
+234.65,
+1365.55,
+275.15
+],
+"size": 43.2,
+"base": 266.4,
+"text": "hit your notes?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+1080.0,
+283.2,
+1365.6,
+283.2
+],
+"w": 3.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "copy the slide, not the notes",
+"box": [
+1080.0,
+309.48,
+1617.64,
+349.55
+],
+"size": 43.2,
+"base": 340.8,
+"text": "copy the slide, not the notes"
+}
+]
+},
+"11c 370.0, her second question, the small hill and the register line (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+840.0,
+400.8,
+1288.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1288.0,
+400.8,
+1352.0,
+400.8
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1352.0,
+400.8,
+1800.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+847.2,
+156.0,
+919.2,
+156.0
+],
+"w": 28.8
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+952.8,
+147.89,
+1018.52,
+188.78
+],
+"size": 57.6,
+"base": 176.4,
+"text": "ng"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "voice flips?",
+"box": [
+1080.0,
+234.54,
+1293.21,
+275.15
+],
+"size": 43.2,
+"base": 266.4,
+"text": "voice flips?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+1080.0,
+283.2,
+1293.6,
+283.2
+],
+"w": 3.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "a change of register · every voice has them",
+"box": [
+1080.0,
+314.25,
+1764.0,
+348.54
+],
+"size": 36.0,
+"base": 340.8,
+"text": "a change of register · every voice has them"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the small hill",
+"box": [
+1356.0,
+196.8,
+1632.0,
+292.8
+],
+"out": 0.0
+}
+]
+},
+"11f 390.9, two paths and their labels (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "care card",
+"box": [
+234,
+248,
+572,
+678
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the comfort line",
+"box": [
+256.0,
+317.81,
+532.66,
+435.83
+],
+"size": 36,
+"base": 344,
+"text": "Just listen along."
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 1",
+"box": [
+255.0,
+467.0,
+293.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 2",
+"box": [
+303.0,
+467.0,
+341.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 3",
+"box": [
+351.0,
+467.0,
+389.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 4",
+"box": [
+399.0,
+467.0,
+437.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 5",
+"box": [
+447.0,
+467.0,
+485.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "mark 6",
+"box": [
+495.0,
+467.0,
+533.0,
+505.0
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the stop line",
+"box": [
+256.0,
+533.81,
+546.56,
+644.36
+],
+"size": 36,
+"base": 560,
+"text": "if anything feels"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the listener's line",
+"box": [
+256.0,
+743.54,
+509.83,
+814.36
+],
+"size": 36,
+"base": 770,
+"text": "listening along?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the \"ng\" sample",
+"box": [
+847.2,
+156.0,
+919.2,
+156.0
+],
+"w": 28.8
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "ng",
+"box": [
+952.8,
+147.89,
+1018.52,
+188.78
+],
+"size": 57.6,
+"base": 176.4,
+"text": "ng"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+840.0,
+400.8,
+1288.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1288.0,
+400.8,
+1352.0,
+400.8
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1352.0,
+400.8,
+1800.0,
+595.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "Tavi's hill 1",
+"box": [
+840.0,
+141.6,
+1288.0,
+336.0
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "Tavi's hill 2",
+"box": [
+1288.0,
+141.6,
+1352.0,
+141.6
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "Tavi's hill 3",
+"box": [
+1352.0,
+141.6,
+1800.0,
+336.0
+],
+"w": 21.6
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Merc: lower",
+"box": [
+1167.38,
+500.64,
+1472.66,
+542.98
+],
+"size": 57.6,
+"base": 542.4,
+"text": "Merc: lower"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "blue dot",
+"box": [
+1134.0,
+514.8,
+1148.4,
+529.2
+],
+"w": 0.0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Tavi: an octave up",
+"box": [
+1087.65,
+263.76,
+1552.35,
+316.46
+],
+"size": 57.6,
+"base": 304.8,
+"text": "Tavi: an octave up"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "orange dot",
+"box": [
+1053.6,
+277.2,
+1068.0,
+291.6
+],
+"w": 0.0
+}
+]
+},
+"11j 411.5, the four answers": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "How did that feel?",
+"box": [
+755.26,
+251.84,
+1164.22,
+300.64
+],
+"size": 64,
+"base": 300,
+"text": "How did that feel?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Easy",
+"box": [
+294.03,
+350.0,
+490.65,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Easy",
+"box": [
+332.03,
+374.8,
+452.71,
+425.62
+],
+"size": 56,
+"base": 414.28,
+"text": "Easy"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Workable",
+"box": [
+510.65,
+350.0,
+831.93,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Workable",
+"box": [
+548.65,
+373.68,
+793.93,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Workable"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Effortful",
+"box": [
+851.93,
+350.0,
+1143.83,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Effortful",
+"box": [
+889.93,
+372.98,
+1105.83,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Effortful"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Uncomfortable",
+"box": [
+1163.83,
+350.0,
+1625.97,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Uncomfortable",
+"box": [
+1201.83,
+372.98,
+1587.97,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Uncomfortable"
+}
+]
+},
+"11k 433.5, \"Uncomfortable\", its line and the doctor lines": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "How did that feel?",
+"box": [
+755.26,
+251.84,
+1164.22,
+300.64
+],
+"size": 64,
+"base": 300,
+"text": "How did that feel?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Easy",
+"box": [
+294.03,
+350.0,
+490.65,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Easy",
+"box": [
+332.03,
+374.8,
+452.71,
+425.62
+],
+"size": 56,
+"base": 414.28,
+"text": "Easy"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Workable",
+"box": [
+510.65,
+350.0,
+831.93,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Workable",
+"box": [
+548.65,
+373.68,
+793.93,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Workable"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Effortful",
+"box": [
+851.93,
+350.0,
+1143.83,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Effortful",
+"box": [
+889.93,
+372.98,
+1105.83,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Effortful"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Uncomfortable",
+"box": [
+1163.83,
+350.0,
+1625.97,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Uncomfortable",
+"box": [
+1201.83,
+372.98,
+1587.97,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Uncomfortable"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "enough singing for today",
+"box": [
+1130.59,
+468.96,
+1659.22,
+514.08
+],
+"size": 48,
+"base": 504,
+"text": "enough singing for today"
+},
+{
+"kind": "type",
+"cls": "CPara",
+"name": "the doctor lines",
+"box": [
+420.13,
+570.8,
+1499.87,
+788.4
+],
+"size": 40,
+"base": 600,
+"text": "If hoarseness or discomfort lasts more than a couple of weeks,"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "underline \"see a doctor\"",
+"box": [
+478.1,
+672,
+693.1,
+672
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "underline \"get help straight away.\"",
+"box": [
+766.15,
+792,
+1153.85,
+792
+],
+"w": 2
+}
+]
+},
+"11l 439.2, \"Effortful\" and its line": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "How did that feel?",
+"box": [
+755.26,
+251.84,
+1164.22,
+300.64
+],
+"size": 64,
+"base": 300,
+"text": "How did that feel?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Easy",
+"box": [
+294.03,
+350.0,
+490.65,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Easy",
+"box": [
+332.03,
+374.8,
+452.71,
+425.62
+],
+"size": 56,
+"base": 414.28,
+"text": "Easy"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Workable",
+"box": [
+510.65,
+350.0,
+831.93,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Workable",
+"box": [
+548.65,
+373.68,
+793.93,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Workable"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Effortful",
+"box": [
+851.93,
+350.0,
+1143.83,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Effortful",
+"box": [
+889.93,
+372.98,
+1105.83,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Effortful"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Uncomfortable",
+"box": [
+1163.83,
+350.0,
+1625.97,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Uncomfortable",
+"box": [
+1201.83,
+372.98,
+1587.97,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Uncomfortable"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "rest before you sing again",
+"box": [
+724.52,
+468.96,
+1271.24,
+514.08
+],
+"size": 48,
+"base": 504,
+"text": "rest before you sing again"
+}
+]
+},
+"11m 444.0, \"Easy\" and \"Workable\" and their line": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "How did that feel?",
+"box": [
+755.26,
+251.84,
+1164.22,
+300.64
+],
+"size": 64,
+"base": 300,
+"text": "How did that feel?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Easy",
+"box": [
+294.03,
+350.0,
+490.65,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Easy",
+"box": [
+332.03,
+374.8,
+452.71,
+425.62
+],
+"size": 56,
+"base": 414.28,
+"text": "Easy"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Workable",
+"box": [
+510.65,
+350.0,
+831.93,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Workable",
+"box": [
+548.65,
+373.68,
+793.93,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Workable"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Effortful",
+"box": [
+851.93,
+350.0,
+1143.83,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Effortful",
+"box": [
+889.93,
+372.98,
+1105.83,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Effortful"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "capsule Uncomfortable",
+"box": [
+1163.83,
+350.0,
+1625.97,
+450.0
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Uncomfortable",
+"box": [
+1201.83,
+372.98,
+1587.97,
+414.84
+],
+"size": 56,
+"base": 414.28,
+"text": "Uncomfortable"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "one gentle siren, done",
+"box": [
+330.37,
+469.44,
+795.61,
+514.08
+],
+"size": 48,
+"base": 504,
+"text": "one gentle siren, done"
+}
+]
+},
+"11n 450.5, the noticing line and its answer beside the guide (F-turn)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+471.0,
+110.3
+],
+"size": 30,
+"base": 110,
+"text": "NOTHING LISTENS"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "where did the glide feel easiest?",
+"box": [
+180.0,
+340.87,
+750.57,
+391.31
+],
+"size": 52,
+"base": 380,
+"text": "where did the glide feel easiest?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "near your comfortable middle",
+"box": [
+180.0,
+411.0,
+741.21,
+461.18
+],
+"size": 52,
+"base": 450,
+"text": "near your comfortable middle"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the viewer's hill 1",
+"box": [
+840.0,
+271.2,
+1288.0,
+465.6
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the viewer's hill 2",
+"box": [
+1288.0,
+271.2,
+1352.0,
+271.2
+],
+"w": 21.6
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the viewer's hill 3",
+"box": [
+1352.0,
+271.2,
+1800.0,
+465.6
+],
+"w": 21.6
+}
+]
+},
+"12a 456.7, question 1 over the empty chart": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 1",
+"box": [
+687.84,
+67.86,
+1233.84,
+110.56
+],
+"size": 56,
+"base": 110,
+"text": "What does a siren look like?"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1248.34,
+64.34,
+1299.34,
+115.34
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+140,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+536,
+580,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+272,
+580,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+140,
+580,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+536,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+536,
+1660,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+272,
+1660,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+140,
+1660,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+536,
+1660,
+668
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+386.12,
+344.05,
+421.4
+],
+"size": 48,
+"base": 420.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+188.12,
+344.02,
+223.4
+],
+"size": 48,
+"base": 222.92,
+"text": "the ends"
+}
+]
+},
+"12a 451.6, the noticing lines carried across the cut (they leave 451.67 to 451.97, before the gliding lines reach them; the kicker lands 451.83)": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "where did the glide feel easiest?",
+"box": [
+180.0,
+340.87,
+750.57,
+391.31
+],
+"size": 52,
+"base": 380,
+"text": "where did the glide feel easiest?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "near your comfortable middle",
+"box": [
+180.0,
+411.0,
+741.21,
+461.18
+],
+"size": 52,
+"base": 450,
+"text": "near your comfortable middle"
+}
+]
+},
+"12b 461.0, the hill and its two phrases": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 1",
+"box": [
+687.84,
+67.86,
+1233.84,
+110.56
+],
+"size": 56,
+"base": 110,
+"text": "What does a siren look like?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "a smooth hill",
+"box": [
+738.75,
+708.28,
+1000.97,
+750.56
+],
+"size": 56,
+"base": 750,
+"text": "a smooth hill"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "· no steps",
+"box": [
+1009.65,
+713.6,
+1181.29,
+761.48
+],
+"size": 56,
+"base": 750,
+"text": "· no steps"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+140,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+536,
+580,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+272,
+580,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+140,
+580,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+536,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+536,
+1660,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+272,
+1660,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+140,
+1660,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+536,
+1660,
+668
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+386.12,
+344.05,
+421.4
+],
+"size": 48,
+"base": 420.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+188.12,
+344.02,
+223.4
+],
+"size": 48,
+"base": 222.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 1",
+"box": [
+580,
+316.0,
+1084.0,
+514
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 2",
+"box": [
+1084.0,
+316,
+1156.0,
+316
+],
+"w": 4
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "hill 3",
+"box": [
+1156.0,
+316,
+1660.0,
+514.0
+],
+"w": 4
+}
+]
+},
+"12c 468.5, question 2": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 2",
+"box": [
+609.05,
+70.87,
+1312.48,
+121.31
+],
+"size": 52,
+"base": 110,
+"text": "the best singers have the widest range?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "its dashes",
+"box": [
+608.3,
+124,
+1311.7,
+124
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1326.98,
+65.78,
+1377.98,
+116.78
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+140,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+536,
+580,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+272,
+580,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+140,
+580,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+536,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+536,
+1660,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+272,
+1660,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+140,
+1660,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+536,
+1660,
+668
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+386.12,
+344.05,
+421.4
+],
+"size": 48,
+"base": 420.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+188.12,
+344.02,
+223.4
+],
+"size": 48,
+"base": 222.92,
+"text": "the ends"
+}
+]
+},
+"12d 474.5, the slice and its label": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 2",
+"box": [
+609.05,
+70.87,
+1312.48,
+121.31
+],
+"size": 52,
+"base": 110,
+"text": "the best singers have the widest range?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "its dashes",
+"box": [
+608.3,
+124,
+1311.7,
+124
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+140,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+536,
+580,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+272,
+580,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+140,
+580,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+536,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+536,
+1660,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+272,
+1660,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+140,
+1660,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+536,
+1660,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+379.5,
+506.0,
+395.5,
+522.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+407.0,
+506.0,
+423.0,
+522.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+434.5,
+352.0,
+450.5,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+462.0,
+352.0,
+478.0,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+489.5,
+308.0,
+505.5,
+324.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+517.0,
+308.0,
+533.0,
+324.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+544.5,
+352.0,
+560.5,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+356.5,
+314.5,
+583.5,
+515.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "9 of 24",
+"box": [
+620.0,
+396.6,
+1232.48,
+432.48
+],
+"size": 48,
+"base": 432,
+"text": "“Twinkle”: 9 of 24 semitones"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the gold rule",
+"box": [
+852.1,
+444,
+1002.6,
+444
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 2's answer",
+"box": [
+740.87,
+708.28,
+1179.63,
+762.04
+],
+"size": 56,
+"base": 750,
+"text": "not really · only a slice"
+}
+]
+},
+"12d 471.0, \"not really\" under question 2, the column's words still up": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 2",
+"box": [
+609.05,
+70.87,
+1312.48,
+121.31
+],
+"size": 52,
+"base": 110,
+"text": "the best singers have the widest range?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "its dashes",
+"box": [
+608.3,
+124,
+1311.7,
+124
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "column outline",
+"box": [
+360,
+140,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band foot edge",
+"box": [
+360,
+536,
+580,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "column band top edge",
+"box": [
+360,
+272,
+580,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (top end)",
+"box": [
+360,
+140,
+580,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (foot end)",
+"box": [
+360,
+536,
+580,
+668
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) foot",
+"box": [
+580,
+536,
+1660,
+536
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "band edge (field) top",
+"box": [
+580,
+272,
+1660,
+272
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, top end)",
+"box": [
+580,
+140,
+1660,
+272
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "Z",
+"name": "hatch (field, foot end)",
+"box": [
+580,
+536,
+1660,
+668
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "middle",
+"box": [
+196.21,
+386.12,
+344.05,
+421.4
+],
+"size": 48,
+"base": 420.92,
+"text": "middle"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the ends",
+"box": [
+160.54,
+188.12,
+344.02,
+223.4
+],
+"size": 48,
+"base": 222.92,
+"text": "the ends"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 1",
+"box": [
+379.5,
+506.0,
+395.5,
+522.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 2",
+"box": [
+407.0,
+506.0,
+423.0,
+522.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 3",
+"box": [
+434.5,
+352.0,
+450.5,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 4",
+"box": [
+462.0,
+352.0,
+478.0,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 5",
+"box": [
+489.5,
+308.0,
+505.5,
+324.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 6",
+"box": [
+517.0,
+308.0,
+533.0,
+324.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "tune bead 7",
+"box": [
+544.5,
+352.0,
+560.5,
+368.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "gold frame",
+"box": [
+356.5,
+314.5,
+583.5,
+515.5
+],
+"out": 1.5
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "not really",
+"box": [
+740.87,
+708.28,
+933.93,
+762.04
+],
+"size": 56,
+"base": 750,
+"text": "not really"
+}
+]
+},
+"12e 481.5, question 3 over one bar": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 3",
+"box": [
+629.04,
+67.86,
+1292.64,
+122.18
+],
+"size": 56,
+"base": 110,
+"text": "Same range: the same voice type?"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "ring timer",
+"box": [
+1307.14,
+64.34,
+1358.14,
+115.34
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the range bar",
+"box": [
+700,
+150,
+1220,
+636
+],
+"out": 0
+}
+]
+},
+"12f 488.5, two bars, two brackets, her guess checked": {
+"hosts": "corners",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+87.8,
+377.4,
+115.4
+],
+"size": 30,
+"base": 110,
+"text": "QUICK CHECK"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "question 3",
+"box": [
+629.04,
+67.86,
+1292.64,
+122.18
+],
+"size": 56,
+"base": 110,
+"text": "Same range: the same voice type?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "not always?",
+"box": [
+863.9,
+665.54,
+1056.14,
+699.29
+],
+"size": 36,
+"base": 692,
+"text": "not always?"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "her dashes",
+"box": [
+864,
+706,
+1056,
+706
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "her check",
+"box": [
+1072.0,
+669.0,
+1094.0,
+691.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "bar A",
+"box": [
+380,
+150,
+640,
+636
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "bar B",
+"box": [
+1280,
+150,
+1540,
+636
+],
+"out": 0
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket A",
+"box": [
+654,
+294,
+654,
+510
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "bracket B",
+"box": [
+1554,
+366,
+1554,
+582
+],
+"w": 3
+}
+]
+},
+"12h 495.0, the rest card large, left of the hosts": {
+"hosts": "right",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "rest card",
+"box": [
+107.0,
+225.0,
+1097.0,
+669.0
+],
+"out": 3.0
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest eyebrow",
+"box": [
+152.0,
+275.81,
+854.35,
+375.68
+],
+"size": 45.0,
+"base": 309.0,
+"text": "after “Effortful”, “Uncomfortable”"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Rest today",
+"box": [
+147.95,
+405.54,
+541.12,
+509.22
+],
+"size": 108.0,
+"base": 486.0,
+"text": "Rest today"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the rule under \"Rest today\"",
+"box": [
+152.0,
+513.0,
+542.0,
+513.0
+],
+"w": 3.0
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest lines",
+"box": [
+152.0,
+534.6,
+924.65,
+633.0
+],
+"size": 45.0,
+"base": 567.0,
+"text": "The Vocal Range Test will be here when"
+}
+]
+},
+"12h 500.0, the rest card": {
+"hosts": "right",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "rest card",
+"box": [
+1032,
+94,
+1692,
+390
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest eyebrow",
+"box": [
+1062.0,
+127.88,
+1530.23,
+194.45
+],
+"size": 30,
+"base": 150,
+"text": "after “Effortful”, “Uncomfortable”"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Rest today",
+"box": [
+1059.3,
+214.36,
+1321.41,
+283.48
+],
+"size": 72,
+"base": 268,
+"text": "Rest today"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the rule under \"Rest today\"",
+"box": [
+1062,
+286,
+1322,
+286
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest lines",
+"box": [
+1062.0,
+300.4,
+1577.1,
+366.0
+],
+"size": 30,
+"base": 322,
+"text": "The Vocal Range Test will be here when"
+}
+]
+},
+"12k 528.5, the two cards": {
+"hosts": "right",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "rest card",
+"box": [
+1032,
+94,
+1692,
+390
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest eyebrow",
+"box": [
+1062.0,
+127.88,
+1530.23,
+194.45
+],
+"size": 30,
+"base": 150,
+"text": "after “Effortful”, “Uncomfortable”"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Rest today",
+"box": [
+1059.3,
+214.36,
+1321.41,
+283.48
+],
+"size": 72,
+"base": 268,
+"text": "Rest today"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "the rule under \"Rest today\"",
+"box": [
+1062,
+286,
+1322,
+286
+],
+"w": 2
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "rest lines",
+"box": [
+1062.0,
+300.4,
+1577.1,
+366.0
+],
+"size": 30,
+"base": 322,
+"text": "The Vocal Range Test will be here when"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "practise card",
+"box": [
+128,
+94,
+1012,
+822
+],
+"out": 2
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Felt easy or workable?",
+"box": [
+162.0,
+127.95,
+466.23,
+156.07
+],
+"size": 30,
+"base": 150,
+"text": "Felt easy or workable?"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Practise it.",
+"box": [
+162.0,
+174.35,
+335.0,
+200.36
+],
+"size": 36,
+"base": 200,
+"text": "Practise it."
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "Vocal Range Test",
+"box": [
+162.0,
+224.48,
+716.88,
+316.88
+],
+"size": 96,
+"base": 296,
+"text": "Vocal Range Test"
+},
+{
+"kind": "stroke",
+"cls": "G",
+"name": "card rule",
+"box": [
+162,
+330,
+980,
+330
+],
+"w": 2
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the glyph",
+"box": [
+162,
+360,
+298,
+400
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "glide · hold · sing back five notes",
+"box": [
+322.0,
+363.45,
+827.35,
+397.74
+],
+"size": 36,
+"base": 390,
+"text": "glide · hold · sing back five notes"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the address",
+"box": [
+162.0,
+434.0,
+945.85,
+480.32
+],
+"size": 48,
+"base": 470,
+"text": "mercurypitch.com/vocal-range-test"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "free, in your browser",
+"box": [
+162.0,
+501.88,
+441.63,
+530.08
+],
+"size": 30,
+"base": 524,
+"text": "free, in your browser"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the card's notes",
+"box": [
+162.0,
+570.1,
+736.8,
+682.3
+],
+"size": 30,
+"base": 592,
+"text": "a broad voice-type guide: a label, not a box"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the card's comfort line",
+"box": [
+162.0,
+744.1,
+780.15,
+772.3
+],
+"size": 30,
+"base": 766,
+"text": "Sore, hoarse or unwell today? Just listen along."
+}
+]
+},
+"13a 535.6, the grid and the tease line": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "T",
+"name": "kicker",
+"box": [
+120.0,
+88.1,
+330.6,
+110.08
+],
+"size": 30,
+"base": 110,
+"text": "NEXT TIME"
+},
+{
+"kind": "type",
+"cls": "Para",
+"name": "the tease line",
+"box": [
+840.0,
+298.1,
+1324.77,
+398.91
+],
+"size": 44,
+"base": 330,
+"text": "Same song, same speed."
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the grid",
+"box": [
+200,
+300,
+760,
+620
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 1",
+"box": [
+220.84,
+332.16,
+249.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "1"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 2",
+"box": [
+290.84,
+331.68,
+319.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "2"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 3",
+"box": [
+360.84,
+332.16,
+389.16,
+366.48
+],
+"size": 48,
+"base": 366,
+"text": "3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 4",
+"box": [
+430.84,
+332.16,
+459.16,
+366.12
+],
+"size": 48,
+"base": 366,
+"text": "4"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 5",
+"box": [
+500.84,
+332.16,
+529.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "1"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 6",
+"box": [
+570.84,
+331.68,
+599.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "2"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 7",
+"box": [
+640.84,
+332.16,
+669.16,
+366.48
+],
+"size": 48,
+"base": 366,
+"text": "3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 8",
+"box": [
+710.84,
+332.16,
+739.16,
+366.12
+],
+"size": 48,
+"base": 366,
+"text": "4"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 1",
+"box": [
+221.0,
+436.0,
+249.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 3",
+"box": [
+361.0,
+436.0,
+389.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 5",
+"box": [
+501.0,
+436.0,
+529.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 7",
+"box": [
+641.0,
+436.0,
+669.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 2",
+"box": [
+289.5,
+534.5,
+320.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 4",
+"box": [
+429.5,
+534.5,
+460.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 6",
+"box": [
+569.5,
+534.5,
+600.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 8",
+"box": [
+709.5,
+534.5,
+740.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the row's \"?\"",
+"box": [
+784.0,
+531.72,
+808.14,
+567.48
+],
+"size": 48,
+"base": 567,
+"text": "?"
+}
+]
+},
+"13b 542.5, Lesson 8's hook": {
+"hosts": "right",
+"items": [
+{
+"kind": "type",
+"cls": "Para",
+"name": "Lesson 8's hook",
+"box": [
+840.0,
+255.3,
+1464.0,
+460.6
+],
+"size": 60,
+"base": 300,
+"text": "on 2 and 4 instead of 1 and 3?"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the grid",
+"box": [
+200,
+300,
+760,
+620
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 1",
+"box": [
+220.84,
+332.16,
+249.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "1"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 2",
+"box": [
+290.84,
+331.68,
+319.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "2"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 3",
+"box": [
+360.84,
+332.16,
+389.16,
+366.48
+],
+"size": 48,
+"base": 366,
+"text": "3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 4",
+"box": [
+430.84,
+332.16,
+459.16,
+366.12
+],
+"size": 48,
+"base": 366,
+"text": "4"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 5",
+"box": [
+500.84,
+332.16,
+529.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "1"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 6",
+"box": [
+570.84,
+331.68,
+599.16,
+366.0
+],
+"size": 48,
+"base": 366,
+"text": "2"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 7",
+"box": [
+640.84,
+332.16,
+669.16,
+366.48
+],
+"size": 48,
+"base": 366,
+"text": "3"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "beat 8",
+"box": [
+710.84,
+332.16,
+739.16,
+366.12
+],
+"size": 48,
+"base": 366,
+"text": "4"
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 1",
+"box": [
+221.0,
+436.0,
+249.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 3",
+"box": [
+361.0,
+436.0,
+389.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 5",
+"box": [
+501.0,
+436.0,
+529.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "clap 7",
+"box": [
+641.0,
+436.0,
+669.0,
+464.0
+],
+"w": 0
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 2",
+"box": [
+289.5,
+534.5,
+320.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 4",
+"box": [
+429.5,
+534.5,
+460.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 6",
+"box": [
+569.5,
+534.5,
+600.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "stroke",
+"cls": "C",
+"name": "dashed clap 8",
+"box": [
+709.5,
+534.5,
+740.5,
+565.5
+],
+"w": 3
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the row's \"?\"",
+"box": [
+784.0,
+531.72,
+808.14,
+567.48
+],
+"size": 48,
+"base": 567,
+"text": "?"
+}
+]
+},
+"14 the end card": {
+"hosts": "end",
+"items": [
+{
+"kind": "stroke",
+"cls": "R",
+"name": "lockup",
+"box": [
+120,
+80,
+574,
+180
+],
+"out": 0
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "the address",
+"box": [
+120.0,
+272.0,
+1165.14,
+333.76
+],
+"size": 64,
+"base": 320,
+"text": "mercurypitch.com/vocal-range-test"
+},
+{
+"kind": "type",
+"cls": "T",
+"name": "The Vocal Range Test is free, in your browser",
+"box": [
+120.0,
+362.88,
+983.94,
+404.24
+],
+"size": 44,
+"base": 395,
+"text": "The Vocal Range Test is free, in your browser"
+},
+{
+"kind": "stroke",
+"cls": "R",
+"name": "the grid, small",
+"box": [
+1470,
+150,
+1722,
+294
+],
+"out": 0
+}
+]
+}
+}
+}

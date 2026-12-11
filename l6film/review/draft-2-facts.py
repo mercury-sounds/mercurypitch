@@ -1,0 +1,372 @@
+# One-off for the fix round after script critic 01 (applied once, in two parts; not for re-running): rewrites the parts of FACTS.md the director's
+# calls change. Kept beside the reviews as the record of what the round changed there.
+import re
+p = 'FACTS.md'; s = open(p).read()
+
+def sub(old, new, count=1):
+    global s
+    assert s.count(old) == count, (s.count(old), old[:60])
+    s = s.replace(old, new)
+
+def fact(n, text):
+    """Replace film fact n (from its number to the next fact or section)."""
+    global s
+    m = re.search(r'^%d\. \*\*.*?(?=^\d+\. \*\*|^## )' % n, s, re.S | re.M)
+    assert m, n
+    s = s[:m.start()] + text.rstrip('\n') + '\n' + s[m.end():]
+
+def row(start, text):
+    """Replace one table row of section 1 or 3, found by how it starts."""
+    global s
+    m = re.search(r'^%s.*\n' % re.escape(start), s, re.M)
+    assert m, start
+    s = s[:m.start()] + text + '\n' + s[m.end():]
+
+# ---- header
+sub('''`claim | source | how it was verified`, as the series' facts files are kept. This is the film's
+facts file, draft 1, 20 November 2026, written with script draft 1 and before any critic. Nothing
+goes on screen or in a line that is not here; each line's facts are listed beside it in
+`script.json` and `SCRIPT-DRAFT.md`.''',
+'''`claim | source | how it was verified`, as the series' facts files are kept. This is the film's
+facts file, draft 2, 20 November 2026, after script critic 01 (`review/script-01/REPORT.md`) and
+the director's calls on it (`LEAD-ANSWERS.md`). Draft 1 is kept in `review/draft-1/`. Draft 2 adds
+no fact number: it rewords 84 to 94 where a line or a picture changed, and adds two sounds and two
+pauses to 82 and 83. Nothing goes on screen or in a line that is not here; each line's facts are
+listed beside it in `script.json` and `SCRIPT-DRAFT.md`. Line ids are stable from draft 1: a new
+line takes a letter (b3a, b40a, o12a), and a dropped id (o3, o13) is not reused.''')
+sub('''`b5ddaf2d7`, 18 November 2026, where the lesson's folder last changed at `4cab3f53d`). `origin/main`
+(`2fce8f04a`, 19 November) changes two `file:line` citations in that file (facts 46a and 54) and no
+claim (`git diff b5ddaf2d7 origin/main`).''',
+'''`b5ddaf2d7`, 18 November 2026, where the lesson's folder last changed at `4cab3f53d`). `origin/main`
+(`2fce8f04a`, 19 November) changes two `file:line` citations in that file (facts 46a and 54) and no
+claim (`git diff b5ddaf2d7 origin/main`); the director checked it again at `60a28e807` on 20
+November and found the same (LEAD-ANSWERS 1).''')
+sub('''the voice presets: 34 checks, all passing on 20 November 2026.''',
+    '''the voice presets: 35 checks, all passing on 20 November 2026.''')
+
+# ---- section 1, the lesson's facts
+row('| 1 |', '| 1 | The hook: "Why can you start "Twinkle, Twinkle" on any note and it is still the same tune?" | o2 (with "So" before it, 84); s01\'s hook in type; answered in one line by b3a, and in full by b17, b18 and b26 |')
+row('| 4 |', '| 4 | The objectives, the misconception, the signature, the checkpoint and the drills follow the CURRICULUM card | b4 (the promise); o1 (the misconception); s07 (the signature); s11 (the checkpoint); b48 to b51 |')
+row('| 7 |', '| 7 | The recall is Lesson 4\'s quick check, asked afresh: its question 4, word for word, with its answer and feedback | b4a, `q0`, b5; s04 (85) |')
+row('| 8 |', '| 8 | An interval is the distance between two notes | b5a (the word), b10; s06 |')
+row('| 10 |', '| 10 | An interval\'s number counts letters, both ends included: C up to G is five letters, a fifth | b27, b31 (C up to F: four letters); s09; s06\'s letters under two moves (87) |')
+row('| 11 |', '| 11 | Names by semitones: 5 perfect fourth, 7 perfect fifth, 12 octave (1 and 2, the minor and major second, stay on the page) | b28, b31, b32, b46; s09\'s board |')
+row('| 13 |', '| 13 | Ear Lab\'s Leap labels its answers P4, P5 and P8 (and m2 and M2, which the film does not show) | s09\'s board and brackets ("P5 · 7"), on screen only; b51 |')
+row('| 14 |', '| 14 | A step is a move to the next letter; a leap is anything bigger | b5a (the words), b15, b45, o13a, b46; s06\'s words under the numbers and its two letter strips |')
+row('| 16 |', '| 16 | Contour: which way a tune moves from each note to the next, up, down or the same, whatever the size | b8, o5, b9, o9; s05\'s marks |')
+row('| 17 |', '| 17 | To transpose is to move every note by the same interval, which keeps every interval | b3a, b5a (the word), b16, b17, b18, b26, b41, b44; `lift`; s07 |')
+row('| 18 |', '| 18 | Movable do: a transposed tune keeps its do-re-mi names; the first line is do do so so la la so from any start | b5, o8, b19; s07\'s names switch |')
+row('| 22 |', '| 22 | The intervals the film names: C4 up to G4, 7; A4 down to G4, 2, a tone; F4 down to E4, 1, a semitone | b12, b13, b14, b29; `fifth`, `tone`, `semitone`, `fifth-2`, `fourth-fifth` |')
+row('| 25 |', '| 25 | "Auld Lang Syne" opens C4 to F4, 5 semitones up, a perfect fourth; its first line\'s eight notes | b30, o12a, b31, b46; `auld`, `fourth-fifth`, `fourth-q` |')
+row('| 34 |', '| 34 | Familiar tunes that kept their rhythm and contour but not their sizes were recognised less often than ones that kept the sizes too | b24 (one clause), b47; s08\'s study card, which carries the rest (89) |')
+row('| 36 |', '| 36 | The cold open moves the first line up 6 semitones: no note shared, every note a black key, every gap the same | b1, b2, b3, b3a, o7, b43, b44; `line-fs`; s01 |')
+row('| 37 |', '| 37 | The swapped version, C4 C4 D4 D4 A4 A4 G4: five notes kept, every up and down kept, two gaps changed (2 where the tune has 7, 7 where it has 2) | b20 to b23, o10, b46a, b47; `compare`, `swapped`, `swapped-q`; s08 |')
+row('| 38 |', '| 38 | The tune line: each note at its height, one row per semitone, like MercuryPitch\'s pitch line; letters spelled as Lesson 4 spells each key | b6, b16, b17; every chart; s07\'s letters |')
+row('| 39 |', '| 39 | MercuryPitch and its drills are free | b49 ("Free:"); s12, s14 |')
+row('| 42 |', '| 42 | It starts low in the voice range saved in Settings (Singing Voice Range) | on screen only since draft 2: one short line on the card (93) |')
+row('| 43 |', '| 43 | It scores each note in the octave it plays, with no octave folding | not in the film since draft 2: the card\'s octave sentence goes to the description (93) |')
+row('| 50 |', '| 50 | "Sore, hoarse or unwell today? Just listen along.", and the comfort check\'s six conditions | b34; the six conditions in short, on screen only (91); the card\'s care line, small (93) |')
+row('| 55 |', '| 55 | The doctor lines | on screen only: small type from b34, full size from b39\'s "Uncomfortable?" through `rest`, and again from b40a through `feel`; the YouTube description (91) |')
+row('| 56 |', '| 56 | The sing-along\'s starts: do on D3, then F3; an octave up, D4, then F4; each inside the app\'s presets for its voice | `sing-d`, `sing-f`; the readout\'s "+3 semitones", on screen only; s10, s11 |')
+row('| 59 |', '| 59 | "How did that feel?", its four answers, the lines each leads to, and the rest card | b39, b40, b40a, b41, b50 |')
+row('| 63 to 65, 68 to 70 |', '| 63 to 65, 68 to 70 | The page\'s sounds: `line-c`, `line-fs`, `lines-c`, a gap\'s pair, `swapped`, the anchors\' snippets and intervals, quiz question 3\'s pair, the sing-along and its count-in | the film\'s sounds (82) |')
+row('| L4 quick check 4 |', '| L4 quick check 4 | "In D major, which note is mi?", its answer F♯ and its feedback, "Do is D, re is E, mi is F♯. The names move with home." (`src/features/lessons/lesson-04/quiz-questions.ts:107-115`) | b4a, b5 |')
+row('| L4 film (its script, `s09-names`) |', '| L4 film (its script, `s09-names`) | Lesson 4\'s film taught the same line: "Slide to D, and doh is D, ray is E, mee is F sharp." / "Home moves, and the names move with it." | b4a, b5: the recall asks back what that film said |')
+
+# ---- section 2, the film's own facts
+sub('''    | `fifth` | Merc | C4, then G4: "twin-kle, twin-kle"'s leap | 1.55 s | 22, 64 |''',
+    '''    | `fifth` (`fifth`, `fifth-2`) | Merc | C4, then G4: "twin-kle, twin-kle"'s leap | 1.55 s | 22, 64, 68 |''')
+sub('''    | `auld` | Merc |''',
+    '''    | `swapped` (`swapped`, `swapped-q`) | Merc | the swapped version alone: C4 C4 D4 D4 A4 A4, then G4 a minim | 4.0 s | 37, 65 |
+    | `auld` | Merc |''')
+sub('''    | `fourth` (`fourth`, `fourth-q`) | Merc | C4, then F4: "Should auld" | 1.55 s | 25, 68, 69 |''',
+    '''    | `fourth-fifth` | Merc | the fourth, 0.6 s of quiet, then the fifth, both from C4: C4, then F4; C4, then G4 | 3.7 s | 22, 25, 68 |
+    | `fourth` (`fourth-q`) | Merc | C4, then F4: "Should auld" | 1.55 s | 25, 69 |''')
+sub('''    Every onset and length is in `tools/facts-check.py` (`SOUNDS`; `--md` prints them) | the''',
+    '''    Draft 2 adds `swapped` (the page's own example, which draft 1 played only inside `compare`)
+    and `fourth-fifth` (two of the page's pairs, one after the other, with the 0.6 s of quiet the
+    page puts between two lines), and plays `fifth` a second time in chapter 5. Every onset and
+    length is in `tools/facts-check.py` (`SOUNDS`; `--md` prints them) | the''')
+
+fact(83, '''83. **The bed and the silences (a specification for the sound round).** A quiet open fifth on C,
+    C3 130.81, G3 196.00 and C4 261.63 Hz, Lesson 2's pad on this film's home note, only in the
+    eight act transitions (`act1` to `act5`, `sing`, `recap`, `next`) and under the dressed pauses
+    `hook`, `q0`, `q-jumps`, `q-slide`, `predict2`, `q-auld`, `rest`, `feel`, `q1`, `q2`, `q3`,
+    `break` and `card`. It is silent under every line and every sound, and in four pauses that
+    keep only the room tone: `predict` and `lift`, because a pad on C between the tune from C and
+    the tune from F♯ would make C the home the moved tune is heard against, and the page plays
+    the two with nothing between them; and `turn-d` and `turn-f`, where the viewer sings alone,
+    as the page's guide sweeps in silence. Room tone runs under the whole film. The title and end
+    stings are Lesson 1's chimes | MASTER-PLAN D9; PRODUCTION-PIPELINE § 3; L5 film FACTS 81;
+    LEAD-ANSWERS 6 (the director: as specified) | design; checked by ear in the sound round, since
+    no one has heard it. Draft 2: `q-names` is gone with its hold, and `q-slide`, `rest` and
+    `feel` are new; `rest` sits between the version in D and the version in F, where the pad's C
+    and G belong to the key that follows
+''')
+fact(84, '''84. **The cold open and the promise.** Frame 0 is the picture Lesson 5's film ends on (L5 film
+    FACTS 90). `line-c` is that film's tune again. b1 is the page's predict, its first sentence
+    ("Merc moves the whole tune up six semitones.") as "Now I'll move the whole tune up six
+    semitones." Draft 1 said "every single note" here, Lesson 5's tease line; with o1 and b2 that
+    made three tellings of "every note" before a predict whose other choice is "some of the
+    notes", so there was little left to commit to (critic 01, item 5). o1 is LESSON.md's Tavi
+    line, word for word: the lesson's misconception as her sincere guess. b2 is LESSON.md's Merc
+    line, word for word, then the page's predict asked aloud with its two choices ("the gaps
+    between the notes" as "the gaps between them"), over a 2.0 s hold (`predict`;
+    CURIOSITY-MOMENTS § 3.2's 2 s). `lift` is the page's slide before Play from F♯ ("The line
+    lifts off the rows, slides up six of them and settles before Merc sings"), 1.4 s with no
+    voice; the page takes 0.74 s to land and 0.22 s to settle. The page's reveal is "The gaps.
+    Not one note matches, but every gap is the same, so it's still "Twinkle, Twinkle"." The film
+    says it in three turns, in this order: b3, "Not one note matches."; o2, the hook (1), "So"
+    before it, asked while nothing has yet said what did match; then b3a, "The gaps: every gap
+    is the same." In draft 1 the gaps came before the hook, so Tavi asked why 0.3 s after Merc
+    had said why. The page's kind line for the other choice ("a fair guess") is not voiced: the
+    film calls no choice wrong and Tavi's own guess was further off. b4 is the page's promise
+    without its first clause ("what keeps a tune the same on any note"), which the cold open has
+    by then shown | LESSON.md, Header and Cold open; `learn/06.html:351`, `:380-383`, `:440-458`,
+    `:492`; `lesson-06/cold-open.ts`; `kit/tune-line-motion.ts:14-15`, `:31-32`; LEAD-ANSWERS,
+    call 5 | carried, and read in the built page
+''')
+fact(85, '''85. **The recall and the four words.** b4a is Lesson 4's quick-check question 4, word for word
+    after "From Lesson 4:", and b5 is its answer and its feedback, word for word. Merc asks it
+    since draft 2: read out by Tavi it was neither a guess nor a why (critic 01, item 9). The
+    page also asks Lesson 4's question 1 (the pattern of steps); the film carries one, as
+    Lessons 4 and 5's films did, and takes the one this lesson generalises: the names move with
+    home, and so does a tune. b5a names the page's four words as they land ("Four words you'll
+    meet": interval, step, leap, transpose); each is defined in its chapter (interval in b10,
+    step and leap in b15, transposing in b18), where it comes back on screen. In draft 1 they
+    landed with no line and sat at the frame's top edge for six minutes | LESSON.md, Recall and
+    Four words; L4 quick check 4; LEAD-ANSWERS, calls 9 and 11 | carried
+''')
+fact(87, '''87. **Chapter 2, how far.** o6 is Step 2's heading, "Then" before it. b10 is the four words'
+    "Interval". b11 turns `lines-c` into a count, "How many big jumps do you hear?" (Step 1's
+    "a big jump"), with a 1.5 s hold after it (`q-jumps`); b12 answers "One." (23) and is Step
+    2's sentence. `fifth`, `tone` and `semitone` are each gap's two notes, as a tap on a gap
+    plays them (64), each straight after its sentence. b13 and b14 are Step 2's next two
+    sentences. b15 is Step 2's rule, and since draft 2 its letters are on screen while it is
+    said: A to G under "lit-tle star", "next letter: a step", and C (D E F) G under the leap,
+    "skips three: a leap", which is Step 2's Notice ("a leap skips notes the tune could have
+    stepped through: C up to G passes D, E and F") and prepares chapter 5's count. The page's
+    count, "one leap and six steps", is on screen only, with the six repeats beside it (23)
+    | LESSON.md, Step 2; LEAD-ANSWERS, call 8 | carried
+''')
+fact(88, '''88. **Chapter 3, the slide.** o7 is Tavi's what-if, "That was six up. Does it hold anywhere: up
+    four, or down?": it builds on the cold open where draft 1's "Won't the gaps stretch?" asked
+    again what Merc had answered there (critic 01, item 6). b16 asks the chapter's predict, on
+    what is new here, the two strips under the notes: "Which changes under the notes: the
+    numbers or the letters?", over a 1.5 s hold (`q-slide`). b16a and b17 are Step 3's text with
+    two slides named: up four semitones to start on E4 (E E B B C♯ C♯ B), then down seven to
+    start on A3 (A A E E F♯ F♯ E), each spelled one letter per degree, as Lesson 4 spells the
+    key and as WEB-SPEC's table has them; b17 opens on the predict's answer, "The letters." (the
+    page's Notice: "the gap numbers and the do-re-mi never change. Only the letters under the
+    notes do."). A slide is silent and the tune plays once it has landed, as on the page. b18 is
+    the four words' "Transpose"; draft 1's second sentence, "It's why "Twinkle" was still
+    "Twinkle" from F♯", went when o7 took over the link to the cold open. o8 and b19 are Step
+    3's do-re-mi sentences; draft 1's hold between them (`q-names`) went, so the chapter has one
+    hold; "as do moved with home in Lesson 4" is on screen | LESSON.md, Step 3; WEB-SPEC, Toys 1
+    (the table of starts); LEAD-ANSWERS, call 6 | carried; arithmetic and spelling by
+    `facts-check.py`
+''')
+fact(89, '''89. **Chapter 4, the swap and the mix-up.** o9 is Step 4's heading with chapter 1's word after
+    it. b20 is Step 4's predict ("the first line's seven notes" as "the seven notes"). b21 says
+    what will play and asks the predict, over a 2.0 s hold (`predict2`). `compare` plays the
+    tune, then the swapped version, as the page's reveal waits until both have been heard. b22
+    and b23 are the reveal, word for word, and under the Yes pill the picture carries the page's
+    kind line ("Most notes did match, so "yes" was a fair guess"). Then `swapped` plays the
+    swapped version again, alone, its two traded gaps lighting as they sound: in draft 1 the
+    refutation rested on one hearing with 46 s of talk after it (critic 01, item 4). The study
+    is a card and one clause since draft 2. The card carries what was compared (34: familiar
+    folk tunes, their rhythm and their ups and downs kept; versions with new sizes against
+    versions that kept the sizes too) and the source's short name. b24 says the result in the
+    mix-up card's own terms ("Versions with new sizes were recognised less often than ones that
+    kept the sizes too", as "familiar tunes with new sizes ... than ones that kept them"). o10 is
+    her re-explanation of the card's evidence ("change every note but keep the intervals, and
+    it's still "Twinkle". Keep five notes but swap two intervals, and it isn't.") and her
+    conclusion as a question. b25 opens "Right.", because she is right: draft 1's "That's a
+    common mix-up." pointed at her correct conclusion (critic 01, item 2). It then names the
+    mix-up as the thing she has just left ("Thinking of it as a list") and gives the card's "Why
+    it seems right", word for word; b26 is its better idea, word for word. Merc never says "most
+    people think" (the lesson has no data for that) | LESSON.md, Step 4 and Quick check 4;
+    LEAD-ANSWERS, calls 2 and 4 | carried
+''')
+fact(90, '''90. **Chapter 5, the names.** o11 is Step 5's heading. b27 and b28 are Step 5's first three
+    sentences. o12 is her question, and since draft 2 it is answered in sound: b29 names the
+    fifth's anchor (22, 31) and `fifth-2` sounds it at once; in draft 1 the chapter that names
+    the fifth never played it (critic 01, item 3). b29a is Step 5's "hear a leap, and ask which
+    tune starts that way". b30 turns Step 5's Notice ("both leap up, and the fifth is a tone
+    wider") into a question by ear, with `auld` and a 1.5 s hold (`q-auld`), the fifth now 12 s
+    behind it instead of 198 s. o12a is Tavi's guess after the hold, "Narrower?"; b31 confirms
+    it: C, D, E, F are four letters (10), five semitones make a perfect fourth (11, 25).
+    `fourth-fifth` then plays the two leaps side by side from one C, so the tone between them is
+    heard. b32 is the board's octave row (11, 19) and `octave` its two notes, sung by Merc and
+    then Tavi, as in Lesson 1's film. The board has three rows in the film; the page's rows for
+    the tone and the semitone stay on the page | LESSON.md, Step 5; LEAD-ANSWERS, calls 3 and 9
+    | carried
+''')
+fact(91, '''91. **The viewer's turn.** The film's exercise is the first line of the tune, seven notes from do
+    up to la (a sixth), once from each of two starts three semitones apart: half of the page's
+    exercise, which is both lines, 9.6 s, with a breath after "star" (58, 58a). At 0.6 s a
+    crotchet the line is 4.8 s and needs no breath mark. The starts are the page's own at Move do
+    0: do on D3 for the lower voice or D4 for the higher, then on F3 or F4 (56, 70). Merc and
+    Tavi sing each version together, an octave apart, so either voice hears its model, as
+    Lesson 5's film sang its model note in both octaves; then do sounds once in both octaves
+    (the page's count-in, 70, in the hosts' "ooh"); then the viewer has 4.8 s of room tone with
+    the guide's sweep. b33 states the task. b34 is the comfort line (50). b35 is the voice line
+    in Lesson 4's film's form ("Start on my note, or an octave up") with the page's three ways to
+    sing it (58). b36 and b37 are the page's lines, word for word (53, 54). b38 gives the order:
+    the page plays Merc's version first and then counts the viewer in (WEB-SPEC, Toys 6, state
+    5).
+
+    Draft 2 changed the care after the first turn, all of it on the director's call 1 (critic
+    01, item 1: in draft 1 a viewer told to rest was led into a second turn under "Sing with the
+    line"):
+    - b39 asks the page's "How did that feel?", says Effortful's line word for word and
+      Uncomfortable's without its "Thanks for saying so." (59), and now ends "and just listen to
+      the next one", so a viewer who rests is told what to do with the second version. The page
+      puts the guide away after either answer (59; REQ-GVC-021); a film cannot, so it says so.
+    - `rest`, 4.0 s with no voice: the doctor lines (55), at full size from "Uncomfortable?",
+      stand clear before Merc speaks to anyone else. Measured on the scratch clock, b40 starts
+      4.6 s after b39 ends.
+    - b40 is the page's Easy and Workable line after one version, word for word after its two
+      labels: "That's one starting note. Now the other version, from a new note." Draft 1 added
+      "three semitones higher"; no line now invites anyone higher, and "+3 semitones" is the
+      readout's only (56).
+    - "Resting? Just listen" stands beside the guide through the second version, as large as
+      "Sing with the line" (on screen only).
+    - b40a asks "How did that feel?" again after the second version, as the page asks after
+      each (59), with one rest line for both Effortful and Uncomfortable, "Rest your voice.";
+      the four answers with their own lines and the doctor lines at full size stand through a
+      1.5 s hold (`feel`).
+    - b41 is "One tune, two starting notes: that's transposing.": the page's "you just
+      transposed it" is said to someone who sang both, and the film's line is heard by listeners
+      too (critic 01, small).
+
+    The comfort check's six conditions (50) are on screen in short, under the comfort line, not
+    voiced; the doctor lines are on screen and in the YouTube description, not voiced
+    (LEAD-ANSWERS 3: as Lesson 4's film, the coach to confirm). Nothing listens: no microphone,
+    no line for the viewer, no reading (60). Move do and the page's status lines stay on the
+    page | LESSON.md, Sing it; L4 film's script (`s13-your-turn`); L5 film FACTS 87; LEAD-ANSWERS
+    2, 3 and call 1 | carried; the ranges checked by `facts-check.py` (97)
+''')
+fact(92, '''92. **The recap.** Three of the page's four quick-check questions, asked open (no choices on
+    screen), all by Merc since draft 2, each answered with its correct answer: question 1 (b43,
+    without its replay; b44); question 3, word for word (b45, `fourth-q`), where Tavi commits
+    after the hold (o13a, "A leap?") and b46 confirms with its feedback; and question 4 as a
+    sound, "Listen. Is this "Twinkle"?" (b46a, `swapped-q`), answered by b47 (its answer and its
+    feedback's first sentence). In draft 1 Tavi read question 4 out as 25 words with nothing to
+    hear (critic 01, items 4 and 9). o13a is not on the director's list: it is the device of
+    call 9 used once more, because with o13 gone Tavi would otherwise speak no line from 5:55 to
+    the tease (DECISIONS 45). Question 2 (the leap is 7 semitones, a perfect fifth) stays on the
+    page: the film says it in chapters 2 and 5 | LESSON.md, Quick check; LEAD-ANSWERS, calls 4
+    and 9 | carried
+''')
+fact(93, '''93. **The practise card and the rest card, in two beats.** First, Interval Trainer alone: b48 is
+    the card's first sentence after "Practise it."; b49 is "Free:" and the address, which is
+    large on screen. Under it, one short line, on screen only, is the voice-range step, "First
+    set your voice range: Settings › Singing Voice Range" (42). Small, at the card's foot: the
+    first-visit line (96) and the card's care line, word for word ("Sore, hoarse or unwell
+    today? Just listen along. Sing at about speaking volume, and stop immediately if anything
+    feels uncomfortable."). Then the second beat: b50, the rest card ("Rest today", "Interval
+    Trainer will be here when your voice feels comfortable") after a question that says whom it
+    is for, the page's own condition (after "Effortful", "Uncomfortable" or "Just listen today")
+    in Lesson 5's film's form; and b51, the second drill's first sentence, word for word, and
+    "It needs no singing." (59: Leap needs no voice; it has no microphone), with "Free:
+    mercurypitch.com/ear-lab, then tap Shape, then Leap" in type. The rest of the page's card
+    ("Four of its six intervals are this lesson's: the tone, fourth, fifth and octave."; "It
+    wants each note in the octave it plays, not an octave away") goes in the YouTube
+    description, whose links carry `?lesson=06` and whose first link is the lesson's page
+    (LEAD-ANSWERS 4). Draft 1 put both cards on one frame, 134 words in 38 s, and voiced the
+    octave sentence (critic 01, item 7). A film cannot know which ending a viewer had, so it
+    gives both cards | LESSON.md, Wrap, Practise it; L5 film FACTS 89; LEAD-ANSWERS, call 7
+    | carried
+''')
+fact(94, '''94. **Next time.** b52; b53 is Lesson 7's tease line and o14 its hook, both word for word (5):
+    the series' text, the owner's to change (LEAD-ANSWERS, call 10). The figure is
+    CURIOSITY-MOMENTS § 2's for Lesson 6, a still of Lesson 7's two-octave column, its middle
+    half lit, with no tune; since draft 2 the film builds it from its own octave, chapter 5's
+    third row stood up and stacked twice (12 semitones and 12 make the column's 24, L7 FACTS
+    23), with no note names on it, so it draws a span and nobody's voice. Nothing sounds but the
+    voices, and the film never says or shows how much of the column a song takes: that is
+    Lesson 7's predict (CURIOSITY-MOMENTS § 1 rule 6) | CURIOSITY-MOMENTS § 2, Lessons 6 and 7;
+    LESSON.md, Wrap | carried; arithmetic (12 + 12 = 24)
+''')
+open(p, 'w').write(s)
+print('FACTS.md: header, section 1 and facts 82 to 94 rewritten')
+
+# ---- second part: sections 3 to 6
+s = open(p).read()
+sub('the fifth now 12 s\n    behind it instead of 198 s', 'the fifth now 10 s\n    behind it instead of 198 s')
+sub('the tease (DECISIONS 45)', 'the tease (DECISIONS 47)')
+a = s.index('## 3. The vocal coach\'s lines'); b = s.index('## 4. Illustrations without claims')
+s = s[:a] + '''## 3. The vocal coach's lines
+
+Lesson 6 is a theory lesson, so the coach's gates do not bind it (LESSON.md, For the vocal coach),
+but it asks the viewer to sing a line twice, and the director has the coach confirm the care
+(LEAD-ANSWERS 3). Every film line that carries a voice line or exercise on LESSON.md's list for
+the coach is marked `[coach]` in `script.json`, word for word here as the film says it. Lines new
+or changed in draft 2 are marked "(new)" or "(changed)".
+
+| Line | Word for word | The lesson's item, and what the film changed |
+| ---- | ------------- | -------------------------------------------- |
+| b33 | "Your turn: one line of "Twinkle, Twinkle", from two different notes." | "The exercise": the page sings the first two lines; the film sings the first line only (91) |
+| b34 | "Sore, hoarse or unwell today? Just listen along." | "The comfort check before Sing it" (50); its six conditions are on screen in short, not voiced |
+| b35 | "Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on ooh." | "The voice choice" (52) and "sung on the words, on do-re-mi or on "ooh"" (58); the film has no Move do |
+| b36 | "Sing at about speaking volume." | ""Sing at about speaking volume."" (53) |
+| b37 | "Stop immediately if anything feels uncomfortable." | "The stop line" (54) |
+| b38 | "We sing it first. Then one note to start you, and the line is yours." | The order: Merc's version first, then the count-in on do, then the viewer (70); the film's wording |
+| `sing-d`, `count-d`, `turn-d` | (Merc and Tavi sing the first line from D3 and D4, 4.8 s; do once, 1.0 s; the viewer's 4.8 s) | "The range" and "The exercise" (56, 58, 70): D3 to B3, or D4 to B4 |
+| b39 (changed) | "How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice, and just listen to the next one." | "How did that feel? and its endings", asked after the first version so discomfort is caught there (59). Changed: it ends "and just listen to the next one", since the film cannot put the guide away as the page does. "Thanks for saying so." is dropped |
+| `rest` (new) | (4.0 s with no voice: the doctor lines at full size) | "Lesson 3's doctor lines" (55): they stand clear before the next line |
+| b40 (changed) | "Easy or workable? That's one starting note. Now the other version, from a new note." | "The two new Easy and Workable lines" (59): the page's line, word for word, after its two labels. Changed: draft 1's "three semitones higher" is gone; no line invites anyone higher |
+| "Resting? Just listen" (new, on screen) | (beside the guide through the second version, as large as "Sing with the line") | The page shows no guide after "Effortful" or "Uncomfortable" (59); the film's guide stays, so it says whom it is not for |
+| `sing-f`, `count-f`, `turn-f` | (the same from F3 and F4) | As `sing-d`: F3 to D4, or F4 to D5 |
+| b40a (new) | "How did that feel? Effortful or uncomfortable? Rest your voice." | "How did that feel?" is asked after each version (59); the film's second asking has one rest line for both answers, and each answer's own line is on screen with the doctor lines |
+| `feel` (new) | (1.5 s with no voice: the four answers, their lines and the doctor lines) | As b40a |
+| b41 (changed) | "One tune, two starting notes: that's transposing." | The Easy and Workable line after both versions (59), "you just transposed it", reworded so it is true of a viewer who listened |
+| The doctor lines (on screen) | "If hoarseness or discomfort lasts more than a couple of weeks, see a doctor (a GP or an ear, nose and throat specialist). If it's very painful, or breathing or swallowing is hard, get help straight away." | "Lesson 3's doctor lines" (55): on screen and in the description, not voiced, as in Lesson 4's film (LEAD-ANSWERS 3); full size through `rest` and `feel` |
+| b48 | "Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back." | "The practice card's Interval Trainer" (40) |
+| b49 (changed) | "Free: mercurypitch dot com slash pitch training." | As b48. Changed: the address alone. Draft 1's "It wants each note in the octave it plays, so set your voice range in Settings first." is out of the voice: the range step is one short line on screen, and the octave sentence goes to the description (93) |
+| The card's care line (on screen, small) | "Sore, hoarse or unwell today? Just listen along. Sing at about speaking volume, and stop immediately if anything feels uncomfortable." | The practice card's care line (50, 53, 54), word for word, small at the card's foot since draft 2 |
+| b50 | "Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer will be here when your voice feels comfortable." | "To confirm: after "Effortful" the Wrap shows the rest card" (59); the opening question is the film's |
+| b51 | "For your ear, Ear Lab's Leap plays two notes, going up or down, and you name the interval. It needs no singing." | "Leap has no microphone, so the rest card still offers it" (59); "It needs no singing." is the film's |
+
+Not in the film, so not on this list: the second line of the tune as an exercise, the breath
+after "star", Move do, the page's status lines, readout and ring labels, the "Just listen today"
+card's own line, and the proposed plainer answers (Easy, OK, Hard work, Uncomfortable), which the
+film takes when Lesson 3 does.
+
+''' + s[b:]
+
+sub('''- Merc singing the swapped version is a demonstration of a changed tune, not of a mistake.''',
+'''- Merc singing the swapped version is a demonstration of a changed tune, not of a mistake. In
+  the recap it is drawn plain while the question is open, and dashed only on the answer.
+- The anchor board has three rows in the film, the fifth, the fourth and the octave. The two
+  brackets side by side under `fourth-fifth` are drawn from one C, so the tone between them is a
+  length on the chart, not a claim about how they sound.
+- "a fair guess: most notes did match", under the Yes pill, is the page's kind line (89); the
+  film calls no choice wrong.''')
+sub('''- The two-octave column in the tease is Lesson 7's figure, a drawing of a span, not of anyone's
+  voice.''',
+'''- The two-octave column in the tease is Lesson 7's figure, built from this film's octave stacked
+  twice, with no note names: a drawing of a span, not of anyone's voice or of any voice type.''')
+sub('''- Supported, but cut for length: the page's count said aloud ("one leap and six steps", on
+  screen instead); the steps' interval names said aloud (on the board instead); Lesson 4's
+  recall question 1; quick-check question 2; the second line as a sung exercise.''',
+'''- Any line that invites the viewer higher: draft 1's "three semitones higher" is gone from b40,
+  and the three semitones are the readout's (91).
+- Supported, but cut for length: the page's count said aloud ("one leap and six steps", on
+  screen instead); the tone's and the semitone's interval names (the page's board has them; the
+  film's has three rows since draft 2); Lesson 4's recall question 1; quick-check question 2; the
+  second line as a sung exercise; the study's full sentence (on its card instead); Step 3's
+  "it's why "Twinkle" was still "Twinkle" from F♯"; the card's octave and four-of-six sentences
+  (in the description instead).''')
+sub('''- **The plainer four answers** to "How did that feel?" are a proposal on Lesson 3's list. The
+  film uses the page's labels as built today (`lesson-06/sing-flow.ts:132-140`).''',
+'''- **The plainer four answers** to "How did that feel?" are a proposal on Lesson 3's list. The
+  film uses the page's labels as built today (`lesson-06/sing-flow.ts:132-140`).
+- **What only a person can settle** (script critic 01's list, none of it checked): whether the
+  swapped version sounds like another tune or like "Twinkle" with a slip, which the film now
+  plays three times; whether 4.8 s, entered off one note, is room to sing the line; how the pad
+  on C sits in `rest`, between the version in D and the version in F; every pronunciation; and
+  the coach's view of each changed care line (§ 3).''')
+open(p, 'w').write(s)
+print('FACTS.md: sections 3 to 6 rewritten')

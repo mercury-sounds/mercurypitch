@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: chapter 2's key and workbench (bench.js L.key, L.sample, L.workbench, L.lips, L.sideView; HANDOFFS
+         § The chart at P1, "The key", "The workbench"; STORYBOARD 6b to 6k). F0 throughout (the key and the panel are
+         frame-fixed). Lab seconds; the board's times in brackets:
+           0.2           the key's three entries (108.11); 0.8 the panel with the lips and "brrr" (112.94), the
+                         lips fluttering                                                  still 1.5 = 6c
+           1.75 to 2.05  "brrr" and the lips leave (126.45 to 126.75; LEAD-ANSWERS 130)
+           2.0 to 2.8    THE GROW (126.70 to 127.50): the chart dims, the panel grows about its lower-right corner
+                         with nothing in it (LEAD-ANSWERS 130)
+           2.8 to 4.2    the side view draws on at its grown size (127.50 to 128.90), x 792 to 1192, y 310 to 610
+                         (the drawings scale about L.BENCH.PIVOT, LEAD-ANSWERS 131); 4.26 "as in “sing”" lands
+                         (128.96), x 1204; 4.3 to 4.6 the tongue draws; 4.6 its back goes up; 4.55 to 4.95 the
+                         arrow through the nose; 4.75 the soft palate lights and its gloss lands (times packed: the
+                         board's run to 134.61)                                        still 5.0 = 6g
+           5.5 to 6.16   the ease back (135.30 to 135.96), the panel's type leaving as it starts, the side view
+                         scaling back with it; the chart up from 5.7; 6.4 "one line · three sounds"   still 7.0 = 6i
+           7.2           the key's second and third entries scale 1.08 (147.97)
+           8.0 to 8.8    the grow again (149.00 to 149.80): the side view scales with it and the lips come back at
+                         its right (8.0 to 8.4), the pair centred in the grown panel (side view x 792 to 1192, lips
+                         x 1248 to 1608, y 310 to 610); 9.0 the closing arrows; "partly closed" under the two,
+                         centred x 1200, baseline 660 (9.3)                            still 10.0 = 6j
+           10.5 to 10.9  the content's switch to the open question (158.62 to 158.84); 11.6 the "?" and its ring
+                         scale 1.08 (161.09); 12.0 the second line lights                 still 12.8 = 6k -->
+    <div id="kit-bench" data-composition-id="kit-bench" data-start="0" data-duration="13.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-bench-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-bench', D = 13.5
+          const C = L.C, P = L.prog, BN = L.BENCH
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const types = L.typeLayer(room, { max: 1.1 })
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const key = L.key(hud)
+          const wb = L.workbench(hud)
+          const note = L.labNote(hud)
+          const co = ch.column
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)')
+          L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(ch.el.fieldEdges[0], 'band edge (field) foot'); L.B(ch.el.fieldEdges[1], 'band edge (field) top')
+          L.B(ch.el.fieldHatch[0], 'hatch (field, top end)'); L.B(ch.el.fieldHatch[1], 'hatch (field, foot end)')
+          L.B(key.el.samples[0], 'key sample "oo"'); L.B(key.el.samples[1], 'key sample, the lip trill'); L.B(key.el.samples[2], 'key sample "ng"', 'mean')
+          L.B(key.el.names[0], 'oo', 'type'); L.B(key.el.names[1], 'lip trill', 'type'); L.B(key.el.names[2], 'ng', 'type'); L.B(key.el.summary, 'one line · three sounds', 'type')
+          L.B(wb.el.panel, 'workbench panel', 'outer'); L.B(wb.el.lipsBox, 'the lips'); L.B(wb.el.sideBox, 'the side view')
+          L.B(wb.el.brrr, 'brrr', 'type'); L.B(wb.el.asIn, 'as in “sing”', 'type'); L.B(wb.el.palate, 'soft palate:', 'type'); L.B(wb.el.gloss, "the soft palate's gloss", 'type')
+          L.B(wb.el.partly, 'partly closed', 'type'); L.B(wb.el.ring, 'the "?" ring', 'c'); L.B(wb.el.q1, 'do they help singers?', 'type'); L.B(wb.el.q2, 'studies that test singers: still few', 'type')
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); types.draw(t, cam); dust(t)
+            note.textContent = `kit-bench  ${t.toFixed(2)} s`
+            const three = t >= 6.2
+            L.B(ch.el.plain, three ? 'three strokes *' : 'hill *')
+            const grow = P(t, 2.0, 0.8, 'power2.inOut') - P(t, 5.5, 0.66, 'power2.inOut') + P(t, 8.0, 0.8, 'power2.inOut')
+            const dim = P(t, 2.0, 0.3, 'none') - P(t, 5.7, 0.3, 'none') + P(t, 8.0, 0.3, 'none')
+            ch.draw({ place: 'P1', px: 1, dim, column: { look: 1, band: 1, hatch: 1, words: 1 }, field: {}, zones: 1,
+              siren: { plain: { a: 1 }, trill: three ? { a: P(t, 6.2, 0.2, 'none') } : null, ng: three ? { a: P(t, 6.2, 0.2, 'none') } : null } })
+            key.draw({ a: P(t, 0.2, 0.2, 'none'), entries: (i) => ({ scale: i ? L.pulse(t, [7.2], 'chip') : 1 }), summary: { a: P(t, 6.4, 0.2, 'none') } })
+            const sw = P(t, 10.5, 0.2, 'none'), qin = P(t, 10.7, 0.2, 'none')
+            const typeOut = 1 - P(t, 5.5, 0.2, 'none'), drop = 1 - sw
+            wb.draw({ a: P(t, 0.8, 0.2, 'none'), grow,
+              lips: 1 - P(t, 1.75, 0.3, 'none'), brrr: 1 - P(t, 1.75, 0.3, 'none'), side: (t >= 2.8 ? 1 : 0) * drop, lipsR: P(t, 8.0, 0.4, 'none') * drop,
+              sideOn: P(t, 2.8, 1.4, 'none'), tongueOn: P(t, 4.3, 0.3, 'none'),
+              b13: P(t, 4.26, 0.2, 'none') * typeOut * (t < 7 ? 1 : 0), b14: P(t, 9.3, 0.2, 'none') * drop, q: qin,
+              T: t, flutter: 1 - 0.7 * P(t, 8.0, 0.4, 'none'), tongue: P(t, 4.6, 0.25, 'power2.inOut'), nose: P(t, 4.55, 0.4, 'power2.inOut'), palate: P(t, 4.75, 0.2, 'none'),
+              close: P(t, 9.0, 0.6, 'power2.out'), text: { palate: P(t, 4.75, 0.2, 'none'), gloss: P(t, 4.75, 0.2, 'none') },
+              qScale: L.pulse(t, [11.6], 'chip'), qLit: P(t, 12.0, 0.3, 'none') })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const inside = (g, b) => { const r = g.getBoundingClientRect(); return Math.max(b[0] - r.x, b[1] - r.y, r.right - b[2], r.bottom - b[3]) }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 1.5, board: '6c 114.5' }, { t: 1.9 }, { t: 2.4 }, { t: 3.4 }, { t: 5.0, board: '6g 133.5' }, { t: 5.8 }, { t: 7.0, board: '6i 147.0' }, { t: 8.4 }, { t: 10.0, board: '6j 156.0' }, { t: 12.8, board: '6k 166.0' }],
+            seek: [[5.0, 1.5, 2.4], [7.0, 3.4, 5.8], [12.8, 5.0, 10.0], [3.4, 5.0, 8.4]],
+            clip: [{ from: 1.6, len: 2.8 }, { from: 5.3, len: 3.7 }], contrast: [1.5, 5.0, 7.0, 10.0, 12.8],
+            times: [1.5, 2.06, 2.4, 3.4, 5.0, 5.8, 8.4, 10.0],
+            check(t) {
+              const gs = root.querySelectorAll('.lips'), sv = root.querySelectorAll('.side-view')
+              // the panel's inner edge on screen (its outline is stroked outside its box)
+              const pb = () => { const r = wb.el.panel.getBoundingClientRect(); return [r.x + 1, r.y + 1, r.right - 1, r.bottom - 1] }
+              const showing = () => [...gs, ...sv].filter((g) => parseFloat(getComputedStyle(g).opacity) > 0.001)
+              if (t === 1.5) return [{ name: 'the small lips\' ink inside their box (x 1262 to 1442, y 537 to 687): the most it passes an edge', got: Math.max(0, inside(gs[0], BN.LIPS_S)), want: 0, tol: 0.5 }]
+              if (t === 2.06 || t === 2.4) return [{ name: (t === 2.4 ? 'mid-grow (`b13`)' : 'the grow\'s start') + ': no drawing in the panel (LEAD-ANSWERS 130; drawings showing)', got: showing().length, want: 0, tol: 0 }]
+              if (t === 3.4) return [{ name: 'the side view drawing on at its grown size (its scale)', got: sv[0].getScreenCTM().a, want: 2, tol: 0.001 },
+                { name: 'drawing on: part of its outline drawn (the face stroke\'s dash, 0 to 1)', got: parseFloat(sv[0].querySelectorAll('path')[1].getAttribute('stroke-dasharray')), want: 0.4286, tol: 0.001 },
+                { name: 'its box where it lands (x 792 to 1192, y 310 to 610): the most its ink passes an edge', got: Math.max(0, inside(sv[0], BN.SIDE_L)), want: 0, tol: 0.5 }]
+              if (t === 5.8 || t === 8.4) return [{ name: 'mid-grow: every drawing showing inside the panel\'s inner edge (the most one passes it, px)', got: Math.max(0, ...showing().map((g) => inside(g, pb()))), want: 0, tol: 0 },
+                { name: 'mid-grow: the drawings\' scale is the panel\'s, 1 + u (its scale less 1 + u)', got: wb.el.content.getScreenCTM().a - (1 + (wb.el.panel.getBoundingClientRect().width - 2 - 460) / 540), want: 0, tol: 0.002 }]
+              if (t === 5.0) return [{ name: 'the grown side view\'s ink inside its box (x 792 to 1192, y 310 to 610)', got: Math.max(0, inside(sv[0], BN.SIDE_L)), want: 0, tol: 0.5 },
+                { name: '`b13`\'s type 12 px right of the side view\'s box (its x)', got: parseFloat(wb.el.asIn.getAttribute('x')) - BN.SIDE_L[2], want: 12, tol: 0 },
+                { name: 'the grown drawing at twice the small one\'s size (its scale against the small one\'s 1)', got: sv[0].getScreenCTM().a, want: 2, tol: 0.001 }]
+              const pr = [Math.min(BN.SIDE_B[0], BN.LIPS_B[0]), Math.min(BN.SIDE_B[1], BN.LIPS_B[1]), Math.max(BN.SIDE_B[2], BN.LIPS_B[2]), Math.max(BN.SIDE_B[3], BN.LIPS_B[3])]
+              return [{ name: 'both drawings inside their boxes (the side view x 792 to 1192, the lips x 1248 to 1608, y 310 to 610)', got: Math.max(0, inside(gs[1], BN.LIPS_B), inside(sv[0], BN.SIDE_B)), want: 0, tol: 0.5 },
+                { name: 'the pair\'s boxes centred in the grown panel: their centre x (the panel\'s 1200)', got: (pr[0] + pr[2]) / 2, want: 1200, tol: 0.01 },
+                { name: 'and centre y (the panel\'s 460)', got: (pr[1] + pr[3]) / 2, want: 460, tol: 0.01 },
+                { name: 'the scale point (L.BENCH.PIVOT x; the lead\'s about 1732)', got: BN.PIVOT[0], want: 1732, tol: 0 }, { name: 'its y (about 764)', got: BN.PIVOT[1], want: 764, tol: 0 },
+                { name: 'the smallest type in the grown panel (px)', got: Math.min(...[wb.el.partly, wb.el.asIn, wb.el.palate, ...wb.el.gloss, wb.el.q1, wb.el.q2].map((el) => parseFloat(getComputedStyle(el).fontSize))), want: 36, tol: 0 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

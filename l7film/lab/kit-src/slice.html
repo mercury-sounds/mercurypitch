@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the slice (slice.js L.slice, L.SLICE.lift, .count, .close; marks.js L.termChip; HANDOFFS § The slice,
+         § The cold open; STORYBOARD 1f to 1i, 8h, 12d). Lab seconds; the board's times in brackets:
+           0.5 to 4.5    the tune draws as it plays at F-col (22.36 to 26.36): each line lights, an amber bead lands lit
+                         on it, the thread reaches the next bead on its onset            still 4.7 = 1f
+           5.0 to 5.6    a light runs the thread (27.60); 5.5 to 6.3 the gold frame closes round the tune (28.10 to 28.90)
+           7.0           the nine steps light gold, foot to top, and ease back; the label's switch (30.12)   still 8.4 = 1g
+           8.95 to 10.96 THE LIFT AND THE SLIDE (35.59 to 37.60): off 0.2 s, up six lines, 0.4 s at rest in the hatch,
+                         back, set down; "you choose where" on 9.21                     still 10.0 (at rest in the hatch)
+           11.0 to 12.2  the two words hide, the pull to F0; 12.4 the zones dim and the chip lands   still 13.2 = 1i
+           13.5 (a lab cut)  P4 (8h): the frame draws on (13.6 to 14.2), the beads and the thread come up, the nine
+                         steps light with no number                                     still 16.2 = 8h
+           16.5 (a lab cut)  PR (12d): the slice in the recap's chart                    still 17.0 = 12d -->
+    <div id="kit-slice" data-composition-id="kit-slice" data-start="0" data-duration="17.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-slice-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-slice', D = 17.5
+          const C = L.C, CO = L.COLUMN, SL = L.SLICE, P = L.prog
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F-col' })
+          cam.to(11.0, 1.2, 'F0')
+          const types = L.typeLayer(room, { max: 1.3 })
+          const co = L.column(world, { typeLayer: types })
+          const sl = L.slice(world)
+          const ycw = L.label(hud, 'you choose where', { x: 890, y: 410, size: 48, family: 'serif', float: true })
+          const chip = L.termChip(hud, { x0: 756, y0: 690, x1: 1156, y1: 806, lines: [{ text: 'comfortable middle:', x: 776, y: 736, size: 36 }, { text: 'where singing feels easiest', x: 776, y: 780, size: 30 }] })
+          const note = L.labNote(hud)
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)')
+          L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(co.el.halves, '2-octave bracket'); co.el.ticks.forEach((el, i) => L.B(el, 'bracket tick ' + (i + 1)))
+          L.B(co.el.labels[1], '2 octaves · 24 semitones', 'type'); L.B(co.el.labels[2], '9 of 24', 'type')
+          sl.el.beads.forEach((el, i) => L.B(el, 'tune bead ' + (i + 1), 'c'))
+          L.B(sl.el.frame, 'gold frame', 'outer')
+          L.B(ycw.el, 'you choose where', 'type'); L.B(chip.box, 'chip panel', 'outer'); L.B(chip.els[0], 'chip line 1', 'type'); L.B(chip.els[1], 'chip line 2', 'type')
+          const ON = SL.onsets(0.5)
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t)
+            note.textContent = `kit-slice  ${t.toFixed(2)} s`
+            if (t < 13.5) {
+              const lift = SL.lift(t, 8.95)
+              const [o, n] = L.swap(t, 7.0, 0)
+              const zdim = P(t, 12.4, 0.3, 'none'), wA = 1 - P(t, 11.0, 0.3, 'none')
+              const lineLit = (k) => Math.max(...SL.N.map((nn, i) => (nn === k ? P(t, ON[i][0], 0.15, 'none') * (1 - P(t, ON[i][1], 0.6, 'none')) : 0)))
+              co.draw({ place: 'C0', px, look: 1, wordSize: 48 / 1.3, band: 1 - 0.75 * zdim, hatch: 1 - 0.75 * zdim, words: wA, linesA: lift.lines, lit: lineLit,
+                bracket: { a: 1, ticks: 1 }, labels: (i) => (i === 1 ? { a: o.a * wA, dy: o.dy } : i === 2 ? { a: n.a * (1 - P(t, 10.8, 0.3, 'none')), dy: n.dy } : { a: 0 }) })
+              const cl = SL.close(t, 5.5)
+              sl.draw({ place: 'C0', px,
+                beads: (i) => ({ a: P(t, ON[i][0], 0.2, 'none'), lit: P(t, ON[i][0], 0.2, 'none') * (1 - P(t, ON[i][1], 0.3, 'none')) }),
+                thread: (i) => P(t, ON[i][0], ON[i][1] - ON[i][0], 'none'), run: L.run(t, 5.0),
+                frame: { a: P(t, 5.5, 0.2, 'none'), top: cl.top, bot: cl.bot, lit: L.lit(t, [8.7, 12.8]) }, count: SL.count(t, 7.0), lift })
+              ycw.draw({ a: P(t, 9.21, 0.2, 'none') })
+              chip.draw({ a: P(t, 12.4, 0.2, 'none'), lit: (i) => P(t, i ? 12.6 : 12.9, 0.3, 'none') })
+            } else {
+              const pr = t >= 16.5, place = pr ? 'PR' : 'P4', t0 = pr ? 16.5 : 13.6
+              co.draw({ place, px, look: 1, band: 1, hatch: 1, words: 1 })
+              sl.draw({ place, px, beads: () => ({ a: pr ? 1 : P(t, 14.2, 0.34, 'none') }), thread: () => (pr ? 1 : P(t, 14.2, 0.34, 'none')),
+                frame: { a: 1, draw: pr ? 1 : P(t, t0, 0.6, 'power2.inOut') }, count: pr ? null : SL.count(t, 15.0) })
+              ycw.draw({ a: 0 }); chip.draw({ a: 0 })
+            }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 13.5], [13.5, 16.5], [16.5, 17.5]] }
+          const cen = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }
+          const offsets = () => { const f = sl.el.frame.getBoundingClientRect(); return sl.el.beads.map((el) => { const c = cen(el); return [c[0] - f.x, c[1] - f.y, f.right - c[0], f.bottom - c[1]] }).flat() }
+          let rest = null
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 2.6 }, { t: 4.7, board: '1f 26.4' }, { t: 5.9 }, { t: 7.5 }, { t: 8.4, board: '1g 31.0' }, { t: 9.5 }, { t: 10.0 }, { t: 13.2, board: '1i 41.9' }, { t: 16.2, board: '8h 240.0', absent: ['chip line 1', 'chip line 2'] }, { t: 17.0, board: '12d 474.5', absent: ['9 of 24'] }],
+            seek: [[10.0, 4.7, 8.4], [13.2, 9.5, 10.5], [16.2, 10.0, 13.9]],
+            clip: { from: 8.6, len: 3.4 }, contrast: [4.7, 8.4, 10.0, 13.2, 16.2],
+            times: [4.7, 8.9, 9.1, 9.3, 9.55, 9.8, 10.0, 10.5, 10.9, 10.98],
+            check(t) {
+              if (t === 4.7) {
+                const rows = SL.N.map((n, i) => ({ name: `bead ${i + 1}'s centre on its line (n ${n}) at F-col`, got: cen(sl.el.beads[i])[1], want: cen(co.el.lines[n])[1], tol: 0.05 }))
+                rows.push({ name: 'the beads 58.5 px apart on screen', got: cen(sl.el.beads[1])[0] - cen(sl.el.beads[0])[0], want: 58.5, tol: 0.05 })
+                return rows
+              }
+              const o = offsets()
+              if (t === 8.9) { rest = o; return [{ name: 'the slice at rest: bead 1 on the line n 7', got: cen(sl.el.beads[0])[1], want: cen(co.el.lines[7])[1], tol: 0.05 }] }
+              const lf = SL.lift(t, 8.95)
+              const rows = [{ name: `rigid at ${t} (${lf.phase}): the seven beads keep their offsets to the frame's four corners`, got: Math.max(...o.map((v, i) => Math.abs(v - rest[i]))), want: 0, tol: 0.02 },
+                { name: `silent at ${t}: no bead lit`, got: sl.g.querySelectorAll('.note-bead > circle[data-clear-skip]:not([opacity="0.000"])').length, want: 0, tol: 0 }]
+              if (t === 10.0) rows.push({ name: 'at rest in the hatch: the frame six lines up and 6 px off them (world y 288: 176.4 on screen at F-col; HANDOFFS gives the lines it stands over, y 184)', got: sl.el.frame.getBoundingClientRect().y, want: 176.4, tol: 1 })
+              if (t === 10.98) rows.push({ name: 'set down: bead 1 back on the line n 7', got: cen(sl.el.beads[0])[1], want: cen(co.el.lines[7])[1], tol: 0.05 })
+              return rows
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

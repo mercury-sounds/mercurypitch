@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the recap and the practise cards (recap.js L.RECAP, L.panel, L.glyph; tune.js at PR; mixup.js
+         L.beliefRow; gap.js L.gapMeasure; HANDOFFS § The recap and the practise cards, § The cuts S11 to S12; STORYBOARD
+         12a to 12k). F0, screen px:
+           0.0 to 1.2  the matched cut's rows: the guide's rows on F-turn's pixels (x 1032 to 1800, y 150 to 524)
+                       grow into the recap chart's upper thirteen rows from 0.1 (1.2 s, power2.inOut)
+           1.2 to 2.0  card 1: the line on C and its copy on F sharp, gold pairs; the question and its ring timer;
+                       the six gold numbers; "the intervals"
+           2.0 to 3.0  card 2: C and F, the measure, "a leap?" checked, "P4 · 5", 'like "Should auld"' (no ticks under
+                       the chart: LEAD-ANSWERS 93); no
+                       tune line (12c removes it: its segment from bead 2 to bead 3 would run through "P4 · 5" and
+                       'like "Should auld"'; LEAD-ANSWERS 70, the line for card 1 only)
+           3.0 to 4.0  card 3: the swapped line dashed, the ghosts, "2 intervals changed", the stacked numbers, "the
+                       sizes count too"
+           4.0 to 7.0  the practise cards, every line, in one composited layer (L.floatStage, LEAD-ANSWERS 77); the
+                       drift from 4.6 (1.2 s, sine.inOut, up 14) a CSS move of that layer -->
+    <div id="kit-recap" data-composition-id="kit-recap" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-recap-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-recap', D = 7
+          const C = L.C, T = L.TUNE, RC = L.RECAP
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const ch = L.tuneChart(world, { place: T.P.PR, rows: [0, 15], lines: { C: { rows: 'C' }, Fs: { rows: 'Fs' }, sw: { rows: 'sw' }, ghost: { rows: 'C', style: 'ghost' } } })
+          const Q = RC.QUESTION
+          const qs = Q.TEXTS.map((txt) => L.label(hud, txt, { x: Q.x, y: Q.y, size: Q.size, family: 'serif', anchor: 'middle' }))
+          const ring = L.ringTimer(hud, { after: qs[0] })
+          const C1 = RC.CARD1
+          const nums = T.GAPS(T.LINES.C).map(T.gapText).map((txt, i) => L.label(hud, txt, { x: C1.x[i], y: C1.y[i], size: C1.size, anchor: 'middle', fill: C.gold }))
+          const ans = L.label(hud, C1.answer.text, { x: C1.answer.x, y: C1.answer.y, size: C1.answer.size, family: 'serif', anchor: 'middle' })
+          const C2 = RC.CARD2
+          const pair = [C2.C, C2.F].map(([x, y]) => { const b = L.bead(world, { r: C2.r, color: C.chrome }); b.halo.setAttribute('opacity', '0'); return { b, x, y } })
+          const gm = L.gapMeasure(world, { x: C2.C[0], yLo: C2.C[1] - C2.r, yHi: C2.F[1], hair: [[C2.C[0], C2.F[1], C2.F[0] - C2.r]] })
+          const guess = L.beliefRow(hud, { text: C2.guess.text, x: C2.guess.x, y: C2.guess.y, size: C2.guess.size, q: false })
+          const p45 = L.label(hud, C2.label.text, { x: C2.label.x, y: C2.label.y, size: C2.label.size, anchor: 'end' })
+          const like = L.label(hud, C2.like.text, { x: C2.like.x, y: C2.like.y, size: C2.like.size, anchor: 'end', fill: C.ink2 })
+          const C3 = RC.CARD3
+          const changed = L.label(hud, C3.changed.text, { x: C3.changed.x, y: C3.changed.y, size: C3.changed.size })
+          const sizes = L.label(hud, C3.sizes.text, { x: C3.sizes.x, y: C3.sizes.y, size: C3.sizes.size, family: 'serif' })
+          const tune3 = C3.tune.map((n) => L.label(hud, n.text, { x: n.x, y: C3.tuneY, size: 48, anchor: 'middle' }))
+          const swap3 = C3.swap.map((n) => L.beliefRow(hud, { text: n.text, x: n.x, y: C3.swapY, size: 48, anchor: 'middle', q: false, check: false, underline: C3.underlineY - C3.swapY }))
+          // the practise cards
+          const IT = RC.IT, RS = RC.REST, LP = RC.LEAP
+          const cardsF = L.floatStage(hud), cards = cardsF.g
+          const itPanel = L.panel(cards, { x0: IT.panel.x0, y0: IT.panel.y0, x1: IT.panel.x1, y1: IT.panel.feet[5] })
+          const lab = (o, extra = {}) => L.label(cards, o.text, { x: o.x, y: o.y, size: o.size, family: o.family || 'outfit', weight: o.weight || 600, ...extra })
+          const itPr = lab(IT.practise), itTi = lab(IT.title), itFree = lab(IT.free, { family: 'mono', weight: 500, fill: C.ink2, tracking: 0.18 }), itAd = lab(IT.address), itTap = lab(IT.tap)
+          const itSe = lab(IT.sentence, { fill: C.ink2 })
+          const rule = L.svg('rect', { x: IT.rule.x0, y: IT.rule.y - 1, width: IT.rule.x1 - IT.rule.x0, height: 2, fill: C.chrome }, cards)
+          const itGl = L.glyph(cards, 'pair', IT.glyph)
+          const itRange = L.para(cards, IT.range.lines, { x: IT.range.x, y: IT.range.y, pitch: IT.range.pitch, size: IT.range.size, weight: IT.range.weight, fill: C.ink2 })
+          const itCare = L.para(cards, IT.care.lines, { x: IT.care.x, y: IT.care.y, pitch: IT.care.pitch, size: IT.care.size, family: 'inter', weight: 400, fill: C.ink2 })
+          const adUnder = L.underline(cards, { x1: 616, x2: 943, y: IT.address.underline.y, color: C.chrome, width: 2 })
+          const rsPanel = L.panel(cards, RS.panel)
+          const rsEye = L.para(cards, RS.eyebrow.lines, { x: RS.eyebrow.x, y: RS.eyebrow.y, pitch: RS.eyebrow.pitch, size: 30, weight: 500, fill: C.ink2 })
+          const rsTi = lab(RS.title), rsBody = L.para(cards, RS.body.lines, { x: RS.body.x, y: RS.body.y, pitch: RS.body.pitch, size: 30, weight: 500, fill: C.ink2 })
+          const lpPanel = L.panel(cards, LP.panel)
+          const lpEye = lab(LP.eyebrow, { fill: C.ink2 }), lpTi = lab(LP.title), lpLine = lab(LP.line)
+          const lpGl = L.glyph(cards, 'pair', LP.glyph)
+          const lpAd = L.para(cards, LP.address.lines, { x: LP.address.x, y: LP.address.y, pitch: LP.address.pitch, size: 30 })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const seg = t < 1.2 ? 0 : t < 2 ? 1 : t < 3 ? 2 : t < 4 ? 3 : 4
+            note.textContent = 'kit-recap: ' + ['the matched cut\'s rows grow into the recap chart', 'card 1: what stayed the same', 'card 2: a step or a leap', 'card 3: is this "Twinkle"?', 'the practise cards; the drift from 4.6'][seg]
+            const u = L.prog(t, 0.1, 1.2, 'power2.inOut')
+            const pa = RC.placeAt(u)
+            ch.draw({ a: seg < 4 ? 1 : 0, place: seg === 0 ? pa.place : T.P.PR, rows: seg === 0 ? { k0: 3, k1: 15, x1: pa.x1, keys: u } : {}, lines: {
+              C: { a: seg === 1 ? 1 : 0, segs: () => ({ gold: 1 }) }, Fs: { a: seg === 1 ? 1 : 0, segs: () => ({ gold: 1 }) },
+              sw: { a: seg === 3 ? 1 : 0, style: 'dashed' }, ghost: { a: seg === 3 ? 1 : 0 } } })
+            qs.forEach((q, i) => q.draw({ a: seg === i + 1 ? 1 : 0 }))
+            ring.draw(t, seg === 1 ? 1.3 : 99, 0.6)
+            nums.forEach((n) => n.draw({ a: seg === 1 ? 1 : 0 })); ans.draw({ a: seg === 1 ? 1 : 0 })
+            pair.forEach((p) => L.bead4.place(p.b, seg === 2 ? { x: p.x, y: p.y } : null))
+            gm.draw({ a: seg === 2 ? 1 : 0 })
+            guess.draw({ a: seg === 2 ? 1 : 0, check: seg === 2 ? L.prog(t, 2.4, 0.3, 'power2.out') : 0 })
+            p45.draw({ a: seg === 2 ? 1 : 0 }); like.draw({ a: seg === 2 ? 1 : 0 })
+            changed.draw({ a: seg === 3 ? 1 : 0 }); sizes.draw({ a: seg === 3 ? 1 : 0 })
+            tune3.forEach((n) => n.draw({ a: seg === 3 ? 1 : 0 })); swap3.forEach((n) => n.draw({ a: seg === 3 ? 1 : 0 }))
+            const c = seg === 4 ? 1 : 0
+            cardsF.place({ a: c, dy: RC.drift(t, 4.6) })
+            for (const p of [itPanel, rsPanel, lpPanel]) p.draw({ a: c })
+            for (const l of [itPr, itTi, itFree, itAd, itTap, itSe, rsTi, lpEye, lpTi, lpLine]) l.draw({ a: c })
+            for (const p of [itRange, itCare, rsEye, rsBody, lpAd]) p.draw({ a: c })
+            itGl.draw({ a: c }); lpGl.draw({ a: c }); adUnder.draw(c, c)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1.2], [1.2, 2], [2, 3], [3, 4], [4, 7]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { sx: m.a * p.x + m.c * p.y + m.e, x0: r.x, x1: r.right, cx: r.x + r.width / 2, base: m.b * p.x + m.d * p.y + m.f } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const fmt = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          const at = (name, el, x, y, how = 'sx') => { const b = tb(el); return { name: `${name}: ${how === 'sx' ? 'x' : how === 'x1' ? 'right-aligned x' : 'centred x'} ${x}, baseline ${y}`, got: fmt(b[how], b.base), want: fmt(x, y), pass: near(b[how], x) && near(b.base, y, 1) } }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.1, 0.7, 1.6, 2.7, 3.5, 4.3, 5.9],
+            check(t) {
+              const rowsBox = () => { const rs = [...ch.units.querySelectorAll('.rows > g')].filter((g) => +g.getAttribute('opacity') > 0).map(BR); return [Math.min(...rs.map((r) => r.x)), Math.max(...rs.map((r) => r.right)), Math.min(...rs.map((r) => r.y)), Math.max(...rs.map((r) => r.bottom))] }
+              const boxIs = (name, w) => { const b = rowsBox(); return { name, got: fmt(...b), want: fmt(...w), pass: b.every((v, i) => near(v, w[i], 1)) } }
+              if (t === 0.1) return [boxIs('the matched cut: the rows on F-turn\'s guide rows, x 1032 to 1800, y 150 to 524 (each row\'s line 1 px)', [1032, 1800, 150, 524])]
+              if (t === 0.7) { const r = RC.rowsAt(L.ease('power2.inOut')(0.5)); return [boxIs('mid-glide: rows on L.RECAP.rowsAt (their top edge held at 150)', [r.x0, r.x1, r.y0, r.y1])] }
+              if (t === 1.6) {
+                const q = tb(qs[0].el), rc = BR(ring.g)
+                const out = [{ name: '"What stayed the same?" x 737 to 1184, baseline 116', got: fmt(q.x0, q.x1, q.base), want: '737, 1184, 116', pass: near(q.x0, 737, 3) && near(q.x1, 1184, 3) && near(q.base, 116, 1) },
+                  { name: 'its ring timer 16 px after its end, on its middle (y 96)', got: fmt(rc.x + rc.width / 2, rc.y + rc.height / 2), want: fmt(q.x1 + 16 + 18, 96), pass: near(rc.y + rc.height / 2, 96, 1.5) }]
+                nums.forEach((n, i) => out.push(at(`card 1's "${n.text()}" (gold)`, n.el, C1.x[i], C1.y[i], 'cx')))
+                out.push(at('"the intervals"', ans.el, 960, 772, 'cx'))
+                const c0 = ch.lines.C.beads.map((b) => BR(b.b.core)).map((r) => [r.x + r.width / 2, r.y + r.height / 2])
+                out.push({ name: 'PR: bead 1 (399.6, 670.8), bead 7 (1474.8, 435.6)', got: fmt(...c0[0], ...c0[6]), want: '399.6, 670.8, 1474.8, 435.6', pass: near(c0[0][0], 399.6, 0.5) && near(c0[0][1], 670.8, 0.5) && near(c0[6][0], 1474.8, 0.5) && near(c0[6][1], 435.6, 0.5) })
+                return out
+              }
+              if (t === 2.7) {
+                const g = tb(guess.label.el), ck = BR(guess.check.g), l = BR(gm.line), h = BR(gm.hair[0])
+                return [at('"a leap?"', guess.label.el, 979, 517), { name: '"a leap?" to x 1109', got: g.x1, want: 1109 },
+                  { name: 'its check x 1125 to 1149', got: fmt(ck.x, ck.right), want: '1125, 1149', pass: near(ck.x, 1125, 3) && near(ck.right, 1149, 3) },
+                  at('"P4 · 5"', p45.el, 740, 577, 'x1'), at('"like “Should auld”"', like.el, 740, 623, 'x1'),
+                  { name: 'the measure at x 758 from the C bead\'s top (648.4) to y 502.8; its hairline to the F bead (914.8)', got: fmt(l.x + l.width / 2, l.bottom, l.y, h.right), want: '758, 648.4, 502.8, 914.8', pass: near(l.x + l.width / 2, 758) && near(l.bottom, 648.4) && near(l.y, 502.8) && near(h.right, 914.8) },
+                  { name: 'no ticks in card 2 (LEAD-ANSWERS 93): RECAP.CARD2 holds none and no line stands at y 706', got: (RC.CARD2.ticks || []).length + document.querySelectorAll('#' + ID + ' line[y1="706"]').length, want: 0, tol: 0 },
+                  { name: 'no tune line in card 2 (12c; LEAD-ANSWERS 70)', got: +ch.lines.C.g.getAttribute('opacity'), want: 0, tol: 0 }]
+              }
+              if (t === 3.5) {
+                const u = BR(swap3[0].line)
+                return [at('"2 intervals changed"', changed.el, 340, 250), at('"the sizes count too"', sizes.el, 340, 316),
+                  at('the tune\'s "+7"', tune3[0].el, 668, 748, 'cx'), at('the tune\'s "+2"', tune3[1].el, 1027, 748, 'cx'),
+                  at('the swap\'s "+2"', swap3[0].label.el, 668, 800, 'cx'), at('the swap\'s "+7"', swap3[1].label.el, 1027, 800, 'cx'),
+                  { name: 'its L.GUESS underline at y 810', got: u.y + u.height / 2, want: 810, tol: 0.5 },
+                  { name: 'the swapped beads 3 and 4 at (758, 603.6) and (937.2, 603.6)', got: fmt(...[2, 3].flatMap((i) => { const r = BR(ch.lines.sw.beads[i].b.core); return [r.x + r.width / 2, r.y + r.height / 2] })), want: '758, 603.6, 937.2, 603.6', pass: [2, 3].every((i, j) => { const r = BR(ch.lines.sw.beads[i].b.core); return near(r.x + r.width / 2, [758, 937.2][j], 0.5) && near(r.y + r.height / 2, 603.6, 0.5) }) }]
+              }
+              if (t === 4.3) {
+                const out = [at('"Practise it."', itPr.el, 170, 150), at('"Interval Trainer"', itTi.el, 170, 250), at('the sentence', itSe.el, 226, 338), at('"FREE"', itFree.el, 170, 398), at('the address', itAd.el, 170, 458), at('"then tap Interval Trainer"', itTap.el, 170, 594)]
+                const ad = tb(itAd.el), un = BR(adUnder.g), r = BR(rule), gl = BR(itGl.g), care = itCare.els.map(tb)
+                out.push({ name: 'the address to x 943; underlined at y 474 from "pitch" (x 616 to 943)', got: fmt(ad.x1, un.x, un.right, un.y + un.height / 2), want: '943, 616, 943, 474', pass: near(ad.x1, 943) && near(un.x, 616, 1) && near(un.right, 943, 1) && near(un.y + un.height / 2, 474, 1) },
+                  { name: 'the rule at y 272, x 170 to 970', got: fmt(r.x, r.right, r.y + 1), want: '170, 970, 272', pass: near(r.x, 170, 0.5) && near(r.right, 970, 0.5) && near(r.y + 1, 272, 0.5) },
+                  { name: 'its glyph x 170 to 210, y 318 to 346 (two beads r 8, the second 24 right and 12 higher)', got: fmt(gl.x, gl.right, gl.y, gl.bottom), want: '170, 210, 318, 346', pass: near(gl.x, 170) && near(gl.right, 210) && near(gl.y, 318) && near(gl.bottom, 346) },
+                  { name: 'the care lines: baselines 652 686 720, to x 870', got: `${care.map((b) => b.base.toFixed(1)).join(' ')}; ${Math.max(...care.map((b) => b.x1)).toFixed(1)}`, want: '652.0 686.0 720.0; <= 870', pass: care.every((b, i) => near(b.base, 652 + 34 * i, 1)) && Math.max(...care.map((b) => b.x1)) <= 872 },
+                  at('the rest card\'s "Rest today"', rsTi.el, 1064, 244), at('the Leap card\'s eyebrow', lpEye.el, 1064, 408), at('"Ear Lab’s Leap"', lpTi.el, 1064, 475), at('"two notes: name the interval"', lpLine.el, 1112, 530))
+                const pn = [itPanel, rsPanel, lpPanel].map((p) => BR(p.g))
+                out.push({ name: 'panels (geometry, the 2 px stroke centred 1 px out): IT 129 to 1011 from 95; rest 1033 to 1691, 95 to 351; Leap 373 to 621', got: fmt(pn[0].x, pn[0].right, pn[0].y, pn[1].x, pn[1].right, pn[1].y, pn[1].bottom, pn[2].y, pn[2].bottom), want: '129, 1011, 95, 1033, 1691, 95, 351, 373, 621', pass: near(pn[0].x, 129, 0.25) && near(pn[0].right, 1011, 0.25) && near(pn[0].y, 95, 0.25) && near(pn[1].x, 1033, 0.25) && near(pn[1].bottom, 351, 0.25) && near(pn[2].y, 373, 0.25) && near(pn[2].bottom, 621, 0.25) })
+                const d = lpGl.dots.map((e) => BR(e)).map((r) => [r.x + 8, r.y + 8])
+                out.push({ name: 'the Leap card\'s glyph beads r 8 at (1072, 521) and (1090, 509)', got: fmt(...d[0], ...d[1]), want: '1072, 521, 1090, 509', pass: near(d[0][0], 1072, 0.5) && near(d[0][1], 521, 0.5) && near(d[1][0], 1090, 0.5) && near(d[1][1], 509, 0.5) })
+                return out
+              }
+              const d = lpGl.dots.map((e) => BR(e)).map((r) => [r.x + 8, r.y + 8])
+              return [{ name: 'the drift landed: the cards up 14 px (the Leap glyph at (1072, 507) and (1090, 495), where L.COLUMN.carry starts)', got: fmt(...d[0], ...d[1]), want: '1072, 507, 1090, 495', pass: near(d[0][1], 507, 0.5) && near(d[1][1], 495, 0.5) }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

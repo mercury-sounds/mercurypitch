@@ -1,0 +1,35 @@
+== calibrate.py (Lesson 4 voiced, per host and per line)
+L4 events 101 captions 123 L4 end of last caption 550.922
+L4 voiced MERC: 55 lines 709 words 316.5 s 134.4 wpm
+L4 voiced TAVI: 14 lines 193 words 80.8 s 143.3 wpm
+L4 voiced all: 69 lines 902 words 397.3 s 136.2 wpm
+MERC dur = 1.00 + 0.369*words (sd 1.10) | dur = 1.03 + 0.0716*chars (sd 1.05)
+TAVI dur = 0.06 + 0.414*words (sd 0.75) | dur = 0.26 + 0.0821*chars (sd 0.71)
+L6 scratch: total 554.5; speech 381.0; non-speech 173.5; words {'MERC': 833, 'TAVI': 143}; lines {'MERC': 60, 'TAVI': 14}
+  L6 scratch MERC: 833 words 328.3 s 152.3 wpm
+  L6 scratch TAVI: 143 words 52.7 s 162.8 wpm
+Estimate A (flat L4 voiced wpm per host): speech 431.7 -> total 605.3 = 10:05.3
+Estimate B (per-line, words model):       speech 427.3 -> total 600.9 = 10:00.9
+Estimate C (per-line, chars model):       speech 438.9 -> total 612.5 = 10:12.5  (line-noise sd about 8.5 s)
+
+== calibrate2.py (Lesson 2 and Lesson 4 voiced, flat pace per host)
+L2 voiced MERC: 55 lines 628 words 270.2 s 139.4 wpm; mean words/line 11.4
+L2 voiced TAVI: 12 lines 129 words 42.0 s 184.4 wpm; mean words/line 10.8
+  -> L6 at this pace: speech 405.0 s, total 578.5 = 9:38.5
+L4 voiced MERC: 55 lines 709 words 316.5 s 134.4 wpm; mean words/line 12.9
+L4 voiced TAVI: 14 lines 193 words 80.8 s 143.3 wpm; mean words/line 13.8
+  -> L6 at this pace: speech 431.7 s, total 605.3 = 10:05.3
+
+== Lesson 4's own overshoot over a Lesson-2-pace estimate
+L4 words at L2 pace: 368.0 s of speech; L4 voiced speech 397.3 s; overshoot 29.3 s
+
+== cuts (voiced at Lesson 4's pace: flat 0.446 s a Merc word, or the per-line fit 1.00 + 0.369 s a word; scratch from the takes)
+b22 trim 23->14 words        voiced 3.3 to 4.0 (mid 3.7); scratch 3.5; running voiced 3.7, scratch 3.5
+b20 trim 31->22 words        voiced 3.3 to 4.0 (mid 3.7); scratch 3.4; running voiced 7.3, scratch 6.9
+b51 trim 22->11 words        voiced 4.1 to 4.9 (mid 4.5); scratch 3.8; running voiced 11.8, scratch 10.7
+b29a whole line, 10 words    voiced 4.8 to 5.0 (mid 4.9); scratch 3.5; running voiced 16.8, scratch 14.2
+b24 whole line, 17 words     voiced 7.6 to 7.9 (mid 7.8); scratch 7.8; running voiced 24.5, scratch 22.0
+flat L4 pace         as is 10:05.3; after all five 9:40.8; after the first four 9:48.5
+per-line words fit   as is 10:00.9; after all five 9:36.4; after the first four 9:44.1
+per-line chars fit   as is 10:12.5; after all five 9:48.0; after the first four 9:55.7
+L2 pace              as is 9:38.5; after all five 9:14.0; after the first four 9:21.7

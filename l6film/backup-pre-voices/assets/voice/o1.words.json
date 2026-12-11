@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.059,
+ "words": [
+  {
+   "w": "If",
+   "t": 0.02,
+   "e": 0.255
+  },
+  {
+   "w": "every",
+   "t": 0.315,
+   "e": 0.675
+  },
+  {
+   "w": "note",
+   "t": 0.75,
+   "e": 0.98
+  },
+  {
+   "w": "changes,",
+   "t": 1.035,
+   "e": 1.785
+  },
+  {
+   "w": "isn't",
+   "t": 2.12,
+   "e": 2.375
+  },
+  {
+   "w": "it",
+   "t": 2.4,
+   "e": 2.45
+  },
+  {
+   "w": "a",
+   "t": 2.475,
+   "e": 2.525
+  },
+  {
+   "w": "different",
+   "t": 2.6,
+   "e": 2.95
+  },
+  {
+   "w": "tune?",
+   "t": 3.025,
+   "e": 3.525
+  }
+ ]
+}

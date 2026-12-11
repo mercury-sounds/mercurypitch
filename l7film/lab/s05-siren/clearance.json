@@ -1,0 +1,137 @@
+{
+ "D": 32.695,
+ "windows": [
+  [
+   0,
+   0.4200000000000017
+  ],
+  [
+   0.4200000000000017,
+   1.8199999999999932
+  ],
+  [
+   1.8199999999999932,
+   4.319999999999993
+  ],
+  [
+   4.319999999999993,
+   7.2749999999999915
+  ],
+  [
+   7.2749999999999915,
+   14.794999999999998
+  ],
+  [
+   14.794999999999998,
+   20.19
+  ],
+  [
+   20.19,
+   23.674999999999997
+  ],
+  [
+   23.674999999999997,
+   32.695
+  ]
+ ],
+ "frames": 1969,
+ "rows": [
+  {
+   "a": "\"turns round here\" #9",
+   "b": "line in range-chart #11",
+   "min": 12.563,
+   "at": 17.59188888888889,
+   "first": null,
+   "last": 12.567,
+   "w": [
+    14.794999999999998,
+    20.19
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"siren: one smooth glide, up and back down\" #6",
+   "b": "its own outline (rect in chip #7)",
+   "min": 13.742,
+   "at": 3.802539999999993,
+   "w": [
+    1.8199999999999932,
+    4.319999999999993
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Sore, hoarse or unwell today? Just listen along.\" #12",
+   "b": "its own outline (rect #13)",
+   "min": 22.5,
+   "at": 20.406708133971293,
+   "w": [
+    20.19,
+    23.674999999999997
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #14",
+   "b": "its own outline (rect #13)",
+   "min": 25.787,
+   "at": 20.423377990430623,
+   "w": [
+    20.19,
+    23.674999999999997
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #15",
+   "b": "its own outline (rect #13)",
+   "min": 32.65,
+   "at": 20.423377990430623,
+   "w": [
+    20.19,
+    23.674999999999997
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse.\" #16",
+   "b": "its own outline (rect #13)",
+   "min": 22,
+   "at": 21.30688038277512,
+   "w": [
+    20.19,
+    23.674999999999997
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"turns round here\" #9",
+   "b": "line in range-chart #11",
+   "min": 12.563,
+   "at": 17.59188888888889,
+   "first": null,
+   "last": 12.567,
+   "w": [
+    14.794999999999998,
+    20.19
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

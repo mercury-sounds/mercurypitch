@@ -1,0 +1,121 @@
+open            0.600    0.600   0.00 mark   
+line-c          0.600    4.600   4.00 sound  
+b1              4.900    8.075   3.17 line   b: Now@4.92 I'll@5.35 move@5.53 the@5.78 whole@5.88 tune@6.23 up@6.61 six@6.83 semitones.@7.13
+o1              8.275   11.820   3.54 line   o: If@8.29 every@8.59 note@9.03 changes,@9.31 isn't@10.39 it@10.68 a@10.75 different@10.88 tune?@11.30
+b2             12.120   20.365   8.24 line   b: Let's@12.14 change@12.46 every@12.98 one@13.26 and@13.48 listen.@13.63 What@14.75 will@14.90 still@15.11 match@15.24 the@15.80 version@15.96 from@16.43 C:@16.70 some@17.66 of@17.83 the@17.92 notes,@18.08 or@18.75 the@18.95 gaps@19.13 between@19.64 them?@20.11
+predict        20.715   22.715   2.00 pause  
+lift           22.715   24.115   1.40 pause  
+line-fs        24.215   28.215   4.00 sound  
+b3             28.565   30.195   1.63 line   b: Not@28.59 one@28.89 note@29.14 matches.@29.43
+o2             30.495   36.440   5.95 line   o: So@30.52 why@30.79 can@31.11 you@31.24 start@31.39 "Twinkle,@31.91 Twinkle"@32.84 on@33.39 any@33.51 note@33.79 and@34.66 it@34.76 is@34.86 still@35.01 the@35.31 same@35.49 tune?@35.91
+b3a            36.790   39.100   2.31 line   b: The@36.81 gaps:@36.98 every@37.59 gap@37.88 is@38.20 the@38.36 same.@38.53
+hook           39.500   40.300   0.80 pause  
+title          40.700   43.900   3.20 sting  
+b4             44.300   53.170   8.87 line   b: By@44.32 the@44.53 end,@44.71 you'll@45.17 tell@45.36 a@45.59 step@45.71 from@45.84 a@46.21 leap,@46.34 name@47.23 a@47.53 few@47.69 intervals@47.94 by@48.44 tunes@48.74 you@49.26 know,@49.41 and@50.23 sing@50.53 one@50.86 phrase@51.19 from@51.71 two@51.96 different@52.19 notes.@52.56
+b4a            53.770   57.530   3.76 line   b: From@53.79 Lesson@54.02 4:@54.49 in@55.37 D@55.52 major,@55.77 which@56.32 note@56.59 is@56.89 mee?@57.09
+q0             57.880   59.680   1.80 pause  
+b5             60.030   65.580   5.55 line   b: F@60.05 sharp.@60.40 Doh@61.14 is@61.37 D,@61.57 ray@61.90 is@62.15 E,@62.35 mee@62.70 is@62.87 F@63.05 sharp.@63.30 The@64.05 names@64.12 move@64.62 with@64.87 home.@65.05
+b5a            66.080   70.430   4.35 line   b: Four@66.10 words@66.42 you'll@66.72 meet:@66.92 interval,@67.84 step,@68.38 leap@68.84 and@69.15 transpose.@69.28
+act1           71.130   71.130   0.00 mark   
+o4             73.330   74.945   1.61 line   o: What@73.35 shape@73.72 is@74.06 a@74.22 tune?@74.38
+b6             75.245   83.085   7.84 line   b: Here's@75.27 that@75.60 first@75.90 line@76.25 on@76.60 a@76.70 chart@76.82 like@77.32 MercuryPitch's:@77.60 each@79.36 note@79.72 at@80.10 its@80.22 height,@80.45 one@81.24 row@81.70 per@82.06 semitone.@82.30
+b7             83.385   86.515   3.13 line   b: Listen@83.41 again,@83.86 and@84.63 watch@84.78 which@85.18 way@85.43 it@85.66 goes.@85.83
+shape          86.865   90.865   4.00 sound  
+b8             91.215   98.860   7.64 line   b: Same,@91.23 up,@91.79 same,@92.05 up,@92.78 same,@93.06 down.@93.75 Which@94.89 way@95.13 a@95.35 tune@95.50 goes@95.93 from@96.33 each@96.59 note@96.85 to@97.13 the@97.23 next@97.35 is@97.83 its@97.98 contour.@98.20
+o5             99.160  105.440   6.28 line   o: So@99.18 the@99.33 contour@99.46 is@100.08 the@100.26 ups,@100.48 the@101.16 downs@101.31 and@101.96 the@102.06 repeats:@102.16 a@103.44 shape@103.63 I@104.02 could@104.16 draw@104.33 with@104.61 a@104.73 finger?@104.86
+b9            105.740  109.580   3.84 line   b: Yes.@105.76 Contour@106.31 says@106.78 which@107.08 way.@107.36 It@108.14 doesn't@108.21 say@108.53 how@108.78 far.@109.06
+act2          110.280  110.280   0.00 mark   
+o6            112.480  114.810   2.33 line   o: Then@112.50 how@112.92 far@113.30 apart@113.65 are@114.08 the@114.17 notes?@114.30
+b10           115.110  122.180   7.07 line   b: The@115.13 distance@115.31 between@115.84 two@116.31 notes@116.53 is@116.96 an@117.11 interval.@117.30 We'll@118.38 count@118.61 it@119.07 in@119.31 semitones:@119.51 one@120.84 row@121.21 each.@121.66
+b11           122.530  127.205   4.67 line   b: Here@122.55 are@122.78 the@122.90 tune's@123.07 first@123.65 two@123.97 lines.@124.20 How@125.34 many@125.47 big@125.75 jumps@126.05 do@126.48 you@126.60 hear?@126.80
+lines-c       127.555  135.555   8.00 sound  
+q-jumps       135.755  137.255   1.50 pause  
+b12           137.605  144.190   6.58 line   b: One.@137.62 From@138.29 the@138.39 first@138.56 "twinkle"@139.09 to@139.54 the@139.66 second,@139.84 the@140.41 tune@140.69 leaps@141.14 up@141.41 seven@141.66 semitones,@142.06 C@143.26 to@143.51 G.@143.66
+fifth         144.490  146.040   1.55 sound  
+b13           146.390  149.450   3.06 line   b: On@146.41 "little@146.61 star"@146.91 it@147.47 steps@147.59 down@147.94 two,@148.31 a@148.74 tone.@148.88
+tone          149.750  151.300   1.55 sound  
+b14           151.650  154.320   2.67 line   b: On@151.67 "I@151.91 wonder",@152.06 just@152.66 one,@153.00 a@153.38 semitone.@153.53
+semitone      154.620  156.170   1.55 sound  
+b15           156.520  163.945   7.42 line   b: A@156.54 step@156.66 goes@156.96 to@157.31 the@157.38 next@157.50 letter:@157.83 in@158.68 this@158.81 tune,@159.09 a@159.68 semitone@159.83 or@160.66 a@160.83 tone.@160.98 Anything@162.12 bigger@162.68 is@163.00 a@163.21 leap.@163.50
+act3          164.645  164.645   0.00 mark   
+o7            166.845  172.185   5.34 line   o: You@166.87 moved@167.07 the@167.32 tune@167.45 six@167.90 up.@168.25 Does@169.12 that@169.27 work@169.50 anywhere:@169.80 up@170.68 four,@170.88 or@171.45 down?@171.62
+b16           172.485  178.005   5.52 line   b: Let's@172.50 try@172.84 both.@173.22 Which@174.13 changes@174.37 under@174.90 the@175.15 notes:@175.29 the@176.19 numbers@176.34 or@176.97 the@177.17 letters?@177.32
+q-slide       178.355  179.855   1.50 pause  
+b16a          180.205  185.815   5.61 line   b: I@180.22 lift@180.40 the@180.66 line@180.78 off@181.18 the@181.38 chart,@181.50 and@182.44 slide@182.62 it@183.03 up@183.10 four@183.35 semitones,@183.72 to@184.65 start@184.78 on@185.12 E.@185.42
+line-e        186.165  190.165   4.00 sound  
+b17           190.515  200.655  10.14 line   b: The@190.53 letters.@190.71 Every@191.84 note@192.19 moved@192.61 by@193.06 the@193.26 same@193.44 four@193.88 semitones,@194.28 so@195.24 every@195.77 interval@196.11 stayed@196.61 the@196.99 same.@197.16 Now@198.28 down@198.63 seven,@199.09 to@199.56 start@199.69 on@200.01 A.@200.26
+line-a        201.005  205.005   4.00 sound  
+b18           205.355  210.805   5.45 line   b: That's@205.38 transposing:@205.69 moving@207.25 a@207.59 whole@207.72 tune,@208.13 every@208.91 note@209.26 by@209.64 the@209.79 same@209.97 interval.@210.26
+o8            211.105  216.470   5.37 line   o: The@211.12 letters@211.29 changed@211.84 every@212.50 time.@212.94 Do@213.99 the@214.09 doh@214.24 ray@214.62 mee@214.91 names@215.06 change@215.51 too?@216.04
+b19           216.820  223.660   6.84 line   b: No.@216.84 From@217.53 any@217.67 start,@217.87 the@218.32 first@218.47 line@218.80 is@219.17 doh@219.35 doh@219.65 soh@220.05 soh@220.35 lah@220.60 lah@220.82 soh.@221.12 Only@222.03 the@222.37 letters@222.50 change.@222.97
+act4          224.360  224.360   0.00 mark   
+o9            226.560  230.560   4.00 line   o: So@226.58 is@226.93 it@227.10 the@227.24 ups@227.45 and@227.66 downs@228.00 I@228.53 remember:@228.70 the@229.72 contour?@229.85
+b20           230.860  239.720   8.86 line   b: Let's@230.88 test@231.18 that.@231.52 This@232.40 version@232.65 keeps@233.15 every@233.57 up@233.90 and@234.08 down,@234.25 and@234.82 five@235.05 of@235.45 the@235.54 seven@235.72 notes.@236.07 But@237.07 its@237.22 two@237.47 rises@237.75 swap@238.45 sizes.@238.90
+b21           240.020  243.805   3.79 line   b: Here's@240.04 the@240.37 tune,@240.54 then@241.02 the@241.14 swap.@241.32 Is@242.34 it@242.47 still@242.64 "Twinkle"?@243.07
+predict2      244.155  246.155   2.00 pause  
+compare       246.505  255.105   8.60 sound  
+b22           255.455  261.035   5.58 line   b: It@255.47 changes:@255.61 the@256.81 first@256.96 rise@257.33 is@257.81 now@257.96 two@258.28 semitones,@258.56 and@259.56 the@259.66 second@259.86 is@260.33 seven.@260.56
+b23           261.235  264.275   3.04 line   b: Two@261.25 intervals@261.46 changed,@261.94 and@262.93 so@263.11 did@263.36 the@263.54 tune.@263.71
+swapped       264.625  268.625   4.00 sound  
+o10           268.925  276.990   8.06 line   o: So@268.94 changing@269.27 every@270.10 note@270.52 kept@270.94 the@271.17 tune,@271.35 and@272.22 keeping@272.38 most@272.88 of@273.20 them@273.30 lost@273.52 it.@274.05 A@274.90 tune@275.06 isn't@275.67 a@275.90 list@276.00 of@276.25 notes?@276.43
+b25           277.290  286.055   8.77 line   b: Right.@277.31 Thinking@278.02 of@278.38 it@278.51 as@278.68 a@278.83 list@278.98 is@279.36 a@279.51 common@279.65 mix-up:@280.11 on@281.37 a@281.46 piano,@281.58 a@282.61 tune@282.88 is@283.38 a@283.53 row@283.68 of@283.98 particular@284.18 keys@284.83 to@285.31 press.@285.49
+b26           286.405  292.275   5.87 line   b: The@286.43 better@286.60 idea:@287.00 a@288.18 tune@288.31 is@288.77 a@288.93 pattern@289.06 of@289.50 intervals,@289.70 so@290.50 it@290.65 can@290.75 start@290.95 on@291.32 any@291.50 note.@291.80
+act5          292.975  292.975   0.00 mark   
+o11           295.175  297.165   1.99 line   o: Do@295.19 the@295.32 distances@295.44 have@296.27 names?@296.55
+b27           297.465  308.330  10.87 line   b: Musicians@297.49 name@298.12 an@298.35 interval@298.56 by@299.02 counting@299.25 letters,@299.73 both@300.27 ends@300.68 included.@301.02 C@302.24 up@302.45 to@302.62 G:@302.80 C,@303.69 D,@304.25 E,@304.78 F,@305.18 G.@305.48 Five@306.38 letters,@306.82 so@307.30 it's@307.48 a@307.65 fifth.@307.85
+b28           308.680  311.400   2.72 line   b: Seven@308.70 semitones@309.10 make@309.95 it@310.12 a@310.20 perfect@310.40 fifth.@310.87
+o12           311.700  315.245   3.54 line   o: How@311.72 would@312.07 I@312.23 remember@312.43 what@313.16 a@313.27 perfect@313.38 fifth@314.05 sounds@314.45 like?@314.88
+b29           315.545  320.010   4.46 line   b: By@315.56 a@315.77 tune@315.92 you@316.27 know.@316.40 A@317.25 perfect@317.40 fifth@317.92 opens@318.27 "Twinkle,@318.80 Twinkle".@319.35
+fifth-2       320.310  321.860   1.55 sound  
+b30           322.210  327.790   5.58 line   b: This@322.23 tune@322.50 opens@322.99 with@323.45 a@323.58 different@323.68 leap.@324.05 Is@325.01 it@325.15 wider@325.35 than@325.78 a@325.88 fifth,@326.13 or@326.72 narrower?@327.00
+auld          328.140  332.140   4.00 sound  
+q-auld        332.340  333.840   1.50 pause  
+o12a          334.040  334.885   0.84 line   o: Narrower?@334.06
+b31           335.085  342.295   7.21 line   b: Yes.@335.11 "Auld@335.86 Lang@336.10 Syne"@336.48 opens@336.93 C@337.35 up@337.53 to@337.73 F:@337.92 four@338.80 letters,@339.18 five@339.76 semitones,@340.23 a@341.08 perfect@341.24 fourth.@341.75
+fourth-fifth  342.595  346.295   3.70 sound  
+b32           346.595  351.035   4.44 line   b: And@346.62 twelve@346.79 semitones@347.21 is@347.96 an@348.06 octave:@348.28 Lesson@349.31 1's@349.79 two@350.12 A's.@350.39
+octave        351.335  353.085   1.75 sound  
+sing          353.785  353.785   0.00 mark   
+b33           355.985  360.655   4.67 line   b: Your@356.00 turn:@356.26 one@357.25 line@357.51 of@357.81 "Twinkle,@358.01 Twinkle",@358.56 from@359.21 two@359.46 different@359.71 notes.@360.06
+b34           360.955  364.820   3.87 line   b: Sore,@360.98 hoarse@361.45 or@361.95 unwell@362.20 today?@362.65 Just@363.50 listen@363.83 along.@364.23
+b35           365.170  372.290   7.12 line   b: Otherwise,@365.19 sing@365.92 with@366.17 my@366.34 note,@366.56 or@367.02 Tavi's,@367.20 an@367.87 octave@368.06 up:@368.31 on@369.36 the@369.47 words,@369.64 on@370.17 doh@370.37 ray@370.67 mee,@370.96 or@371.37 on@371.62 ooh.@371.92
+b36           372.490  374.720   2.23 line   b: Sing@372.51 at@372.98 about@373.13 speaking@373.48 volume.@373.95
+b37           374.920  378.435   3.52 line   b: Stop@374.94 immediately@375.38 if@376.37 anything@376.51 feels@377.03 uncomfortable.@377.56
+b38           378.785  383.625   4.84 line   b: We@378.81 sing@379.03 it@379.28 first.@379.48 Then@380.52 one@380.70 note@380.93 to@381.20 start@381.36 you,@381.83 and@382.06 the@382.15 line@382.31 is@382.75 yours.@382.95
+sing-d        384.225  389.025   4.80 sound  
+count-d       389.325  390.325   1.00 sound  
+turn-d        390.325  395.125   4.80 pause  
+b39           395.725  408.490  12.77 line   b: How@395.75 did@395.95 that@396.10 feel?@396.40 Effortful?@397.30 Keep@398.22 it@398.45 gentle:@398.62 rest@399.27 before@399.61 you@399.98 sing@400.18 again.@400.43 Uncomfortable?@401.42 That's@402.49 enough@402.90 singing@403.27 for@403.65 today:@403.82 rest@404.48 your@404.75 voice.@404.95 Either@406.06 way,@406.45 just@406.77 listen@407.15 to@407.55 the@407.68 next@407.80 one.@408.12
+rest          408.790  412.790   4.00 pause  
+b40           413.090  419.235   6.14 line   b: Easy@413.11 or@413.73 workable?@414.00 That's@415.05 one@415.31 starting@415.56 note.@416.00 Now@416.80 the@417.25 other@417.40 version,@417.70 from@418.31 a@418.45 new@418.56 note.@418.75
+sing-f        419.835  424.635   4.80 sound  
+count-f       424.935  425.935   1.00 sound  
+turn-f        425.935  430.735   4.80 pause  
+b40a          431.335  435.805   4.47 line   b: How@431.36 did@431.55 that@431.70 feel?@432.00 Effortful@432.64 or@433.30 uncomfortable?@433.55 Rest@434.68 your@435.00 voice.@435.20
+feel          436.105  437.605   1.50 pause  
+b41           437.955  441.605   3.65 line   b: One@437.98 tune,@438.32 two@438.82 starting@439.07 notes:@439.49 that's@440.31 transposing.@440.54
+recap         442.805  442.805   0.00 mark   
+b42           443.105  444.010   0.91 line   b: Quick@443.12 check.@443.38
+b43           444.360  449.205   4.84 line   b: I@444.38 sang@444.61 the@444.91 line@445.01 from@445.38 C,@445.66 then@446.16 from@446.38 F@446.66 sharp.@446.99 What@447.88 stayed@448.11 the@448.49 same?@448.66
+q1            449.555  451.355   1.80 pause  
+b44           451.655  455.215   3.56 line   b: The@451.68 intervals@451.86 between@452.41 the@452.79 notes:@452.94 every@453.87 one@454.16 stayed@454.38 put.@454.81
+b45           455.565  459.795   4.23 line   b: Listen.@455.58 From@456.31 the@456.43 first@456.60 note@456.93 to@457.18 the@457.25 second:@457.43 a@458.37 step@458.48 or@458.90 a@459.15 leap?@459.30
+fourth-q      460.095  461.645   1.55 sound  
+q2            461.845  463.645   1.80 pause  
+o13a          463.845  464.680   0.83 line   o: A@463.87 leap?@464.01
+b46           464.880  469.285   4.41 line   b: Yes:@464.90 five@465.50 semitones@465.87 up,@466.50 a@467.06 perfect@467.19 fourth,@467.72 like@468.15 "Should@468.45 auld".@468.71
+b46a          469.635  471.495   1.86 line   b: Listen.@469.65 Is@470.27 this@470.44 "Twinkle"?@470.79
+swapped-q     471.795  475.795   4.00 sound  
+q3            475.995  477.795   1.80 pause  
+b47           478.395  485.095   6.70 line   b: No:@478.42 two@478.84 intervals@479.04 changed.@479.51 The@480.73 ups@480.84 and@481.08 downs@481.37 aren't@481.89 the@482.06 whole@482.17 tune;@482.57 the@483.26 sizes@483.54 count@484.17 too.@484.62
+break         485.095  486.995   1.90 pause  
+b48           487.295  493.930   6.63 line   b: Practise@487.31 it.@487.67 Interval@488.60 Trainer@489.08 plays@489.55 two@489.91 notes,@490.15 the@490.85 second@491.03 always@491.43 higher,@491.90 then@492.63 you@492.85 sing@493.05 them@493.30 back.@493.50
+b49           494.230  497.640   3.41 line   b: Free:@494.25 mercurypitch@494.82 dot@495.55 com@495.92 slash@496.30 pitch@496.85 training.@497.12
+b50           498.440  508.285   9.85 line   b: Felt@498.46 effortful@498.89 or@499.67 uncomfortable,@499.96 or@501.06 listened@501.39 along@501.84 today?@502.26 Rest@503.36 today.@503.77 Interval@504.86 Trainer@505.31 will@505.79 be@505.96 here@506.19 when@506.54 your@506.69 voice@506.89 feels@507.34 comfortable.@507.67
+b51           508.635  512.585   3.95 line   b: For@508.65 your@508.84 ear,@509.11 try@509.49 Ear@509.88 Lab's@510.09 Leap.@510.56 It@511.38 needs@511.49 no@511.79 singing.@512.12
+card          512.585  514.585   2.00 pause  
+next          515.285  515.285   0.00 mark   
+b52           515.485  516.525   1.04 line   b: Next@515.50 time.@515.83
+b53           516.875  519.775   2.90 line   b: Books@516.89 often@517.38 give@517.83 a@518.00 voice@518.10 type@518.42 two@518.77 octaves.@519.02
+o14           520.075  524.040   3.96 line   o: Why@520.10 is@520.51 your@520.66 comfortable@520.85 middle@521.46 worth@521.78 more@522.51 than@522.71 your@522.81 highest@523.01 note?@523.59
+end           524.440  530.440   6.00 sting  

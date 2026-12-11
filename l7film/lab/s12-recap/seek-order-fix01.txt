@@ -1,0 +1,9 @@
+s12-recap 77.39 direct, and after 77.29, 77.37: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 77.90 direct, and after 77.8, 77.88: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 78.14 direct, and after 78.04, 78.12: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 78.80 direct, and after 78.7, 78.78: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 78.94 direct, and after 78.84, 78.92: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 49.60 direct, and after 49.5, 49.58: 0 px differ (0 by 16 or more, largest 0)
+s12-recap 49.80 direct, and after 49.7, 49.78: 0 px differ (0 by 16 or more, largest 0)
+s13-next 0.10 direct, and after 0, 0.05: 0 px differ (0 by 16 or more, largest 0)
+s13-next 0.40 direct, and after 0.3, 0.38: 968 px differ (0 by 16 or more, largest 8) in x 107 to 308, y 88 to 109

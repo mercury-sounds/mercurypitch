@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- The probe's harness for lab/kit-src/room.html (lab/kit-src/probe.mjs): the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the room and the camera (lesson.js L.room, L.filmDust; frames.js L.frameRig, L.MOVES, L.roomCut,
+         L.typeLayer; HANDOFFS § Framings, § Camera moves). Every framing lands and holds; every move of L.MOVES
+         but the pass into the bead (lab/kit-src/open.html) runs on its own curve and ease, at its film length
+         except one marked SHORT (the promise's pull, 7.8 s to 4 s; the end push runs its film 6.2 s). The slow pushes
+         (3 s or more, 10 % of scale or less: the two 6 % pushes, the end push) take real parallax, far 0 and near 2.5,
+         with no change of light (L.SLOW_K, LEAD-ANSWERS 88): lab/kit-room/PARALLAX.md. F-bead and F-start
+         are reached by cuts, as in the film. The matched cut at `recap` crossfades the room from F-turn
+         (L.roomCut). The world is S1's tune chart with a cross at each framing's anchor, and one world label in
+         a type layer rastered at 1.5x (the promise's labels' layer, the largest world type: F-start); a hud label is frame-fixed and must never
+         scale; the floor and the two host boxes at the corners are screen space and must not move. Lab times. -->
+    <div id="kit-room" data-composition-id="kit-room" data-start="0" data-duration="36.8" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-room-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-room', D = 36.8
+          const C = L.C, T = L.TUNE
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), top = L.stage(room.top), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const tlay = L.typeLayer(room, { max: 1.5 })
+
+          // the world: S1's chart (the line on C, its arrows and the dashed copy on F sharp), and the anchors
+          const arrows = T.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 6 }))
+          const ch = L.tuneChart(world, { place: T.P.S1, rows: [0, 15], lines: { copy: { rows: 'Fs', style: 'dashed' }, line: { rows: 'C' } }, q: {}, arrows })
+          const A = { a: [420, 745], b: [420, 565], c: [420, 610], d: [713, 477], e: [860, 820], f: [840, 450], g: [1000, 200], h: [1640, 512], k: [960, 540] }
+          const mk = {}
+          for (const [n, [x, y]] of Object.entries(A)) {
+            const g = L.svg('g', {}, world)
+            L.svg('path', { d: `M${x - 14} ${y}H${x + 14}M${x} ${y - 14}V${y + 14}`, stroke: C.aqua, 'stroke-width': 2, 'stroke-opacity': 0.8 }, g)
+            mk[n] = L.svg('circle', { cx: x, cy: y, r: 4, fill: C.aqua }, g)
+            g.setAttribute('data-clear-skip', '')
+          }
+          // a world label in the type layer (rastered at 1.5x: up to F-start the camera only scales it down; F-bead's 2.4x shows no world type), and its twin drawn
+          // in the mid layer, 60 px lower, so a still shows the two at the same size
+          const wl = L.label(tlay.g, 'world label · type layer', { x: 1000, y: 880, size: 36 })
+          const wl2 = L.label(world, 'world label · mid layer', { x: 1000, y: 940, size: 36 })
+          for (const el of [wl.el, wl2.el]) el.setAttribute('data-clear-skip', '')          // instruments, for tools/clearance.mjs
+          // a frame-fixed label (hud), and two host-sized boxes in screen space at the corners
+          const fixed = L.label(hud, 'frame-fixed · hud', { x: 1440, y: 120, size: 36 })
+          fixed.el.setAttribute('data-clear-skip', '')
+          const boxes = [L.HOSTS.corners.merc, L.HOSTS.corners.tavi].map((p) => {
+            const b = L.mercBox(p.x, p.feetY, p.size)
+            return L.svg('rect', { x: b.x0, y: b.y0, width: b.x1 - b.x0, height: b.y1 - b.y0, fill: 'none', stroke: C.chrome, 'stroke-opacity': 0.5, 'stroke-width': 2, 'stroke-dasharray': '6 6' }, top)
+          })
+          L.text(hud, 'kit-room: the room and the camera (L.MOVES at lab times)', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 }).setAttribute('data-clear-skip', '')
+          const name = L.text(hud, '', { x: 1896, y: 1060, size: 26, family: 'mono', weight: 500, fill: C.ink2, anchor: 'end', opacity: 1 })
+          name.setAttribute('data-clear-skip', '')
+
+          // the moves (lab time): [name, at, dur, to, ease]
+          const CUT = 0.001
+          const M = [
+            ['push (L.MOVES 1)', 0.4, 2.2, 'F-lift', 'power2.inOut'],
+            ['cut (the pass ends here)', 3.0, CUT, 'F-bead', 'none'],
+            ['cut (44.30)', 3.4, CUT, 'F-start', 'none'],
+            ['pull (SHORT: 7.8 s)', 3.8, 4.0, 'F0', 'sine.inOut'],
+            ['push (L.steady(8))', 8.2, 8.0, 'F-two', L.steady(8)],
+            ['pull', 16.6, 1.2, 'F0', 'power2.inOut'],
+            ['push (L.steady(8.6))', 18.2, 8.6, 'F-swap', L.steady(8.6)],
+            ['pull', 26.84, 0.8, 'F0', 'power2.inOut'],
+            ['push', 28.0, 1.2, 'F-turn', 'power2.inOut'],
+            ['matched cut (recap)', 29.6, CUT, 'F0', 'none'],
+            ['push (3 %, 6.2 s)', 30.0, 6.2, 'F-end', 'sine.inOut'],
+          ]
+          const cam = L.frameRig(room, { from: 'F0' })
+          for (const [, at, dur, to, ease] of M) cam.to(at, dur, to, ease)
+          const cut = L.roomCut(room, { from: 'F-turn', at: 29.6 + CUT })
+          const label = (t) => {
+            let s = 'F0'
+            for (const [n, at, dur, to] of M) {
+              if (t >= at + dur) s = to.toUpperCase()
+              else if (t >= at) s = `${n.toUpperCase()} TO ${to.toUpperCase()}`
+            }
+            return s
+          }
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t)
+            tlay.draw(t, cam)
+            dust(t)
+            cut.draw(t, t)
+            ch.draw({ lines: { copy: { a: 1 }, line: {} }, arrows: () => 1, q: { a: 1 } })
+            wl.draw({ a: 1 }); wl2.draw({ a: 1 }); fixed.draw({ a: 1 })
+            name.textContent = label(t)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+
+          // the probe: each framing landed, each anchor on its HANDOFFS screen point
+          const cen = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }
+          const LAND = [
+            [0.2, 'F0', [['a', 420, 745]]],
+            [2.8, 'F-lift', [['a', 320, 790], ['k', 968, 544]]],
+            [3.2, 'F-bead', [['b', 960, 540], ['a', 960, 972]]],
+            [3.6, 'F-start', [['c', 330, 700], ['a', 330, 902.5]]],
+            [8.0, 'F0', [['a', 420, 745]]],
+            [16.4, 'F-two', [['d', 713, 477], ['a', 402.4, 761.1]]],
+            [18.0, 'F0', [['a', 420, 745]]],
+            [26.82, 'F-swap', [['e', 860, 820], ['a', 393.6, 740.5]]],
+            [27.8, 'F0', [['a', 420, 745]]],
+            [29.4, 'F-turn', [['f', 840, 450], ['g', 1032, 150], ['h', 1800, 524.4]]],
+            [29.7, 'F0 (after the matched cut)', [['a', 420, 745]]],
+            [36.5, 'F-end', [['k', 960, 540], ['a', 403.8, 751.15]]],
+          ]
+          const MID = [[1.5, 'push to F-lift', 0.4, 2.2], [5.8, 'pull to F0 from F-start', 3.8, 4.0], [12.2, 'push to F-two', 8.2, 8.0], [17.2, 'pull to F0', 16.6, 1.2], [22.5, 'push to F-swap', 18.2, 8.6], [27.24, 'pull to F0', 26.84, 0.8], [28.6, 'push to F-turn', 28.0, 1.2], [33.1, 'push to F-end', 30.0, 6.2]]
+          let fixedRef = null, boxRef = null
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: LAND.map((l) => l[0]).concat(MID.map((m) => m[0])),
+            check(t) {
+              const out = []
+              const row = LAND.find((l) => l[0] === t)
+              if (row) for (const [n, x, y] of row[2]) {
+                const [X, Y] = cen(mk[n])
+                out.push({ name: `${row[1]}: world (${A[n]}) x`, got: X, want: x }, { name: `${row[1]}: world (${A[n]}) y`, got: Y, want: y })
+              }
+              const mid = MID.find((m) => m[0] === t)
+              if (mid) {
+                const f = cam.scale(t, 'far'), m = cam.scale(t, 'mid'), n = cam.scale(t, 'near')
+                // LEAD-ANSWERS 88: a slow push (3 s or more, 10 % of scale or less) holds the far layer still and moves the near
+                // layers 2.5 times the chart; every other move parts them far 0.25, mid 1, near 1.6
+                const slow = cam.slowAt(t), fm = cam.matrix(t, 'far')
+                if (slow) out.push({ name: `mid-move, ${mid[1]} (a slow push): the far layer still (scale, x, y), near > mid > 1`, got: `${f.toFixed(4)} ${fm.e.toFixed(2)} ${fm.f.toFixed(2)} / ${m.toFixed(4)} / ${n.toFixed(4)}`, want: '1.0000 0.00 0.00 / mid < near', pass: Math.abs(f - 1) < 1e-6 && Math.abs(fm.e) < 0.005 && Math.abs(fm.f) < 0.005 && m > 1 && n > m && Math.abs((n - 1) / (m - 1) - 2.5) < 1e-6 })
+                else if (cam.moves.some((mv) => mv.slow && mv.at + mv.dur <= mid[2] + 1e-6 && mv.at + mv.dur > mid[2] - 0.5)) {
+                  // the return from a slow push: each layer comes back from where the push left it, so the far layer, still
+                  // through the push, stays still (at F0's place) and the near layers return 2.5 times the chart
+                  out.push({ name: `mid-move, ${mid[1]} (the return from a slow push): far still at 1, near > mid > 1, near 2.5 times the chart`, got: `${f.toFixed(4)} / ${m.toFixed(4)} / ${n.toFixed(4)}`, want: '1.0000 / mid < near', pass: Math.abs(f - 1) < 1e-6 && m > 1 && n > m && Math.abs((n - 1) / (m - 1) - 2.5) < 1e-6 })
+                } else out.push({ name: `mid-move, ${mid[1]}: the layers part (far < mid < near, all above 1)`, got: `${f.toFixed(4)} / ${m.toFixed(4)} / ${n.toFixed(4)}`, want: 'far < mid < near', pass: f > 1 && f < m && m < n })
+                // the parting over the whole move: the near layer's path against the chart (worst corner), in px
+                let path = 0
+                for (let x = mid[2] + 1 / 60; x <= mid[2] + mid[3] + 1e-9; x += 1 / 60) path += cam.slide(x) / 60
+                out.push({ name: `${mid[1]}: the near layer's path against the chart over the move (px; speed mid-move ${cam.slide(t).toFixed(1)} px/s)`, got: path, want: '>= 15', pass: path >= 15 })
+              }
+              if (t === 16.4 || t === 26.82) {
+                // a push on L.steady never stands still: every 0.5 s window moves the frame's corners 1 px or more
+                const [a0, d0] = t === 16.4 ? [8.2, 8.0] : [18.2, 8.6]
+                let minMove = Infinity
+                for (let x = a0; x + 0.5 <= a0 + d0 + 1e-9; x += 1 / 30) {
+                  let mv = 0
+                  for (const [u, v] of [[0, 0], [1920, 0], [0, 1080], [1920, 1080]]) { const p = cam.inv(u, v, a0 - 0.1), q0 = cam.map(p[0], p[1], x), q1 = cam.map(p[0], p[1], x + 0.5); mv = Math.max(mv, Math.hypot(q1[0] - q0[0], q1[1] - q0[1])) }
+                  minMove = Math.min(minMove, mv)
+                }
+                out.push({ name: `the push on L.steady(${d0}): least movement in any 0.5 s window (px)`, got: minMove, want: '>= 1', pass: minMove >= 1 })
+              }
+              // LEAD-ANSWERS 88: a slow push changes no light (73's lift by its span is gone): mid-push the staves and the bokeh
+              // stand at their rest alpha, as every frame at rest
+              const stA = +room.staves.style.opacity, boA = +room.bokeh.style.opacity
+              if ([12.2, 22.5, 33.1].includes(t)) out.push({ name: `${mid[1]} (a slow push): no change of light: staves and bokeh at their rest alpha (1 / 4, 1 / 5)`, got: `${stA.toFixed(3)} / ${boA.toFixed(3)}`, want: '0.250 / 0.200', pass: Math.abs(stA - 0.25) < 0.001 && Math.abs(boA - 0.2) < 0.001 })
+              if (row && ![3.2, 3.6].includes(t)) out.push({ name: `${row[1]}, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)`, got: `${stA.toFixed(3)} / ${boA.toFixed(3)}`, want: '0.250 / 0.200', pass: Math.abs(stA - 0.25) < 0.001 && Math.abs(boA - 0.2) < 0.001 })
+              if (t === 29.7) out.push({ name: 'after the matched cut: near scale back to 1', got: cam.scale(t, 'near'), want: 1, tol: 0.0005 })
+              // the type layer's label lands where the mid layer's twin would (60 px higher), at the same size
+              const r1 = wl.el.getBoundingClientRect(), r2 = wl2.el.getBoundingClientRect()
+              const s = cam.scale(t)
+              out.push({ name: 'type layer: its label\'s left edge on the mid layer twin\'s', got: r1.x, want: r2.x, tol: 0.75 })
+              out.push({ name: 'type layer: its label 60 world px above its twin', got: (r2.y - r1.y) / s, want: 60, tol: 0.75 })
+              const kk = Number(tlay.div.style.transform.match(/matrix\(([\d.]+)/)[1])
+              if (s <= tlay.max + 1e-9) out.push({ name: 'type layer: its CSS scale (camera s / 1.5) never above 1', got: kk, want: '<= 1', pass: kk <= 1 + 1e-6 })
+              else out.push({ name: 'type layer at F-bead (2.4x, beyond its 1.5x: no world type shows here in the film): CSS scale', got: kk, want: 1.6, tol: 0.001 })
+              // the frame-fixed label and the host boxes do not move or scale
+              const fr = fixed.el.getBoundingClientRect()
+              const br = boxes.map((b) => b.getBoundingClientRect())
+              if (!fixedRef) { fixedRef = fr; boxRef = br }
+              out.push({ name: 'frame-fixed label: same box (x, y, w, h) as at the first probe', got: [fr.x, fr.y, fr.width, fr.height].map((v) => v.toFixed(2)).join(' '), want: [fixedRef.x, fixedRef.y, fixedRef.width, fixedRef.height].map((v) => v.toFixed(2)).join(' ') })
+              out.push({ name: 'host boxes at the corners: same boxes as at the first probe', got: br.map((r) => `${r.x.toFixed(1)},${r.y.toFixed(1)},${r.width.toFixed(1)}`).join(' '), want: boxRef.map((r) => `${r.x.toFixed(1)},${r.y.toFixed(1)},${r.width.toFixed(1)}`).join(' ') })
+              const fl = room.floor.getBoundingClientRect()
+              out.push({ name: 'floor line stays at y 840 (screen space)', got: fl.y, want: 840, tol: 0.5 })
+              return out
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

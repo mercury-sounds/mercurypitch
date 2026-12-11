@@ -1,0 +1,60 @@
+diff -r lab/final-run/before/compositions/s01-cold-open.html compositions/s01-cold-open.html
+5c5
+<     <div id="s01-cold-open" data-composition-id="s01-cold-open" data-start="0" data-duration="40.700" data-width="1920" data-height="1080">
+---
+>     <div id="s01-cold-open" data-composition-id="s01-cold-open" data-start="0" data-duration="42.235" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s03-promise.html compositions/s03-promise.html
+5c5
+<     <div id="s03-promise" data-composition-id="s03-promise" data-start="0" data-duration="9.470" data-width="1920" data-height="1080">
+---
+>     <div id="s03-promise" data-composition-id="s03-promise" data-start="0" data-duration="9.770" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s04-recall.html compositions/s04-recall.html
+5c5
+<     <div id="s04-recall" data-composition-id="s04-recall" data-start="0" data-duration="17.210" data-width="1920" data-height="1080">
+---
+>     <div id="s04-recall" data-composition-id="s04-recall" data-start="0" data-duration="23.515" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s05-shape.html compositions/s05-shape.html
+5c5
+<     <div id="s05-shape" data-composition-id="s05-shape" data-start="0" data-duration="39.150" data-width="1920" data-height="1080">
+---
+>     <div id="s05-shape" data-composition-id="s05-shape" data-start="0" data-duration="40.425" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s06-far.html compositions/s06-far.html
+5c5
+<     <div id="s06-far" data-composition-id="s06-far" data-start="0" data-duration="54.365" data-width="1920" data-height="1080">
+---
+>     <div id="s06-far" data-composition-id="s06-far" data-start="0" data-duration="58.070" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s07-slide.html compositions/s07-slide.html
+5c5
+<     <div id="s07-slide" data-composition-id="s07-slide" data-start="0" data-duration="59.715" data-width="1920" data-height="1080">
+---
+>     <div id="s07-slide" data-composition-id="s07-slide" data-start="0" data-duration="62.505" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s08-swap.html compositions/s08-swap.html
+5c5
+<     <div id="s08-swap" data-composition-id="s08-swap" data-start="0" data-duration="68.615" data-width="1920" data-height="1080">
+---
+>     <div id="s08-swap" data-composition-id="s08-swap" data-start="0" data-duration="66.940" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s09-names.html compositions/s09-names.html
+5c5
+<     <div id="s09-names" data-composition-id="s09-names" data-start="0" data-duration="60.810" data-width="1920" data-height="1080">
+---
+>     <div id="s09-names" data-composition-id="s09-names" data-start="0" data-duration="68.095" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s10-sing.html compositions/s10-sing.html
+5c5
+<     <div id="s10-sing" data-composition-id="s10-sing" data-start="0" data-duration="30.590" data-width="1920" data-height="1080">
+---
+>     <div id="s10-sing" data-composition-id="s10-sing" data-start="0" data-duration="32.765" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s11-your-turn.html compositions/s11-your-turn.html
+5c5
+<     <div id="s11-your-turn" data-composition-id="s11-your-turn" data-start="0" data-duration="58.430" data-width="1920" data-height="1080">
+---
+>     <div id="s11-your-turn" data-composition-id="s11-your-turn" data-start="0" data-duration="61.320" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s12-recap.html compositions/s12-recap.html
+5c5
+<     <div id="s12-recap" data-composition-id="s12-recap" data-start="0" data-duration="72.480" data-width="1920" data-height="1080">
+---
+>     <div id="s12-recap" data-composition-id="s12-recap" data-start="0" data-duration="74.325" data-width="1920" data-height="1080">
+diff -r lab/final-run/before/compositions/s13-next.html compositions/s13-next.html
+5c5
+<     <div id="s13-next" data-composition-id="s13-next" data-start="0" data-duration="10.205" data-width="1920" data-height="1080">
+---
+>     <div id="s13-next" data-composition-id="s13-next" data-start="0" data-duration="9.905" data-width="1920" data-height="1080">

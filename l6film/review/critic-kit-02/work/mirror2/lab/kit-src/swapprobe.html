@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- critic's probe: L.swap, as the kit ships it, on 11d's switch ("Your turn." to "How did that feel?") at x 260 -->
+    <div id="kit-swapprobe" data-composition-id="kit-swapprobe" data-start="0" data-duration="1.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-swapprobe-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-swapprobe', D = 1.5
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: false })
+          const hud = L.stage(room.hud)
+          const a = L.label(hud, 'Your turn.', { x: 260, y: 300, size: 110, family: 'serif' })
+          const b = L.label(hud, 'How did that feel?', { x: 260, y: 300, size: 64, family: 'serif' })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const [o, n] = L.swap(t, 0.5, 0, 'Your turn.', 'How did that feel?')
+            a.draw({ a: o.a, dy: o.dy }); b.draw({ a: n.a, dy: n.dy })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

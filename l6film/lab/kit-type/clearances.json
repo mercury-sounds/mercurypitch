@@ -1,0 +1,550 @@
+{
+ "rows": [
+  {
+   "what": "Some of the notes inside its own capsule Some of the notes",
+   "board": 12.6,
+   "rendered": 12.7,
+   "stills": [
+    "1e predict (F-lift)",
+    "1g line-fs (F-lift)",
+    "1h 29.8, not one note (F-lift)",
+    "1i 31.0, hook line 1 with the \"?\" (F-lift)",
+    "1i 34.0, the hook's first line alone (F-lift)",
+    "1j 38.9, the answer complete (F-lift)",
+    "pulse 1d 17.66, pill 1 as it lands (F-lift)",
+    "pulse 1d 18.08, the seven beads (F-lift)",
+    "pulse 1d 18.95, pill 2 as it lands (F-lift)",
+    "pulse 1i 30.79, the copy's \"?\" as the hook lands (F-lift)",
+    "pulse 1i 33.51 and 33.79, the two first beads (F-lift)"
+   ]
+  },
+  {
+   "what": "The gaps between the notes inside its own capsule The gaps between the notes",
+   "board": 13.0,
+   "rendered": 12.8,
+   "stills": [
+    "1e predict (F-lift)",
+    "1g line-fs (F-lift)",
+    "1h 29.8, not one note (F-lift)",
+    "1i 31.0, hook line 1 with the \"?\" (F-lift)",
+    "1i 34.0, the hook's first line alone (F-lift)",
+    "1j 38.9, the answer complete (F-lift)",
+    "pulse 1d 17.66, pill 1 as it lands (F-lift)",
+    "pulse 1d 18.08, the seven beads (F-lift)",
+    "pulse 1d 18.95, pill 2 as it lands (F-lift)",
+    "pulse 1i 30.79, the copy's \"?\" as the hook lands (F-lift)",
+    "pulse 1i 33.51 and 33.79, the two first beads (F-lift)"
+   ]
+  },
+  {
+   "what": "D to stair 1",
+   "board": 12.0,
+   "rendered": 12.0,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 1 \"do\" inside its own stair 1",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 2 \"re\" inside its own stair 2",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 4 \"fa\" inside its own stair 4",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 5 \"so\" inside its own stair 5",
+   "board": 12.5,
+   "rendered": 12.2,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 6 \"la\" inside its own stair 6",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 8 \"do\" inside its own stair 8",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 3 \"mi\" inside its own stair 3",
+   "board": 13.0,
+   "rendered": 13.0,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "name 7 \"ti\" inside its own stair 7",
+   "board": 13.0,
+   "rendered": 13.0,
+   "stills": [
+    "4b q0 (F0)",
+    "4c 65.3, answered (F0)",
+    "4d 70.0, four words (F0)",
+    "pulse 4c 61.14, \"D\" (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "chip interval inside its own capsule chip interval",
+   "board": 12.3,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "6c 121.5, the interval (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "chip leap inside its own capsule chip leap",
+   "board": 12.3,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "6i 164.0, chapter 2 whole",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "chip step inside its own capsule chip step",
+   "board": 12.9,
+   "rendered": 12.8,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "6i 157.6, the step and its letters",
+    "6i 164.0, chapter 2 whole",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "chip transpose inside its own capsule chip transpose",
+   "board": 12.9,
+   "rendered": 12.8,
+   "stills": [
+    "11j 441.0, one tune, two starting notes (F-turn)",
+    "4d 70.0, four words (F0)",
+    "7j 210.5, transposing",
+    "7l 218.3, the visit to E",
+    "7l 223.5, the names",
+    "pulse 4d chip \"transpose\" as it lands (F0)",
+    "pulse 7j 207.25, the seven beads on A"
+   ]
+  },
+  {
+   "what": "FOUR WORDS YOU'LL MEET to capsule chip interval",
+   "board": 12.4,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "pulse 4d chip \"interval\" as it lands (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "FOUR WORDS YOU'LL MEET to capsule chip leap",
+   "board": 12.4,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "FOUR WORDS YOU'LL MEET to capsule chip step",
+   "board": 12.4,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "pulse 4d chip \"leap\" as it lands (F0)",
+    "pulse 4d chip \"step\" as it lands (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "FOUR WORDS YOU'LL MEET to capsule chip transpose",
+   "board": 12.4,
+   "rendered": 12.2,
+   "stills": [
+    "4d 70.0, four words (F0)",
+    "pulse 4d chip \"transpose\" as it lands (F0)"
+   ]
+  },
+  {
+   "what": "The letters inside its own capsule The letters",
+   "board": 12.9,
+   "rendered": 12.9,
+   "stills": [
+    "7d q-slide",
+    "7e 185.0, up four",
+    "7g 194.5, the arrows and \"+4\"",
+    "pulse 7e 185.42, the first letter \"E\""
+   ]
+  },
+  {
+   "what": "The numbers inside its own capsule The numbers",
+   "board": 12.9,
+   "rendered": 12.9,
+   "stills": [
+    "7d q-slide",
+    "7e 185.0, up four",
+    "7g 194.5, the arrows and \"+4\"",
+    "pulse 7e 185.42, the first letter \"E\""
+   ]
+  },
+  {
+   "what": "letter 1 \"A\" to line A 1",
+   "board": 12.2,
+   "rendered": 12.5,
+   "stills": [
+    "pulse 7h 200.26, the first letter \"A\"",
+    "pulse 7j 207.25, the seven beads on A"
+   ]
+  },
+  {
+   "what": "switch Do-re-mi to the switch's shared edge",
+   "board": 12.5,
+   "rendered": 12.4,
+   "stills": [
+    "7l 218.3, the visit to E",
+    "7l 223.5, the names"
+   ]
+  },
+  {
+   "what": "mark 1 \"same\" to dashed ring 1",
+   "board": 12.5,
+   "rendered": 12.6,
+   "stills": [
+    "8c 239.5, the dashed copy",
+    "8e predict2",
+    "8g 263.9, the reveal",
+    "8h 266.0, the swapped version alone",
+    "pulse 8c 233.57, the six marks",
+    "pulse 8h 265.63 and 266.63, the swap's two numbers"
+   ]
+  },
+  {
+   "what": "mark 1 \"same\" to dashed ring 2",
+   "board": 12.5,
+   "rendered": 12.6,
+   "stills": [
+    "8c 239.5, the dashed copy",
+    "8e predict2",
+    "8g 263.9, the reveal",
+    "8h 266.0, the swapped version alone",
+    "pulse 8c 233.57, the six marks",
+    "pulse 8h 265.63 and 266.63, the swap's two numbers"
+   ]
+  },
+  {
+   "what": "number 2 \"+7\" to swap number +2",
+   "board": 12.8,
+   "rendered": 13.0,
+   "stills": [
+    "8c 239.5, the dashed copy",
+    "8e predict2",
+    "8g 263.9, the reveal",
+    "8h 266.0, the swapped version alone",
+    "pulse 8h 265.63 and 266.63, the swap's two numbers"
+   ]
+  },
+  {
+   "what": "No: it changes inside its own capsule No: it changes",
+   "board": 13.0,
+   "rendered": 12.8,
+   "stills": [
+    "8e predict2",
+    "8f compare, pushed (F-swap)",
+    "8g 263.9, the reveal"
+   ]
+  },
+  {
+   "what": "Yes: most notes are the same inside its own capsule Yes: most notes are the same",
+   "board": 13.0,
+   "rendered": 12.9,
+   "stills": [
+    "8e predict2",
+    "8f compare, pushed (F-swap)",
+    "8g 263.9, the reveal"
+   ]
+  },
+  {
+   "what": "a fair guess: most notes did match to capsule Yes: most notes are the same",
+   "board": 12.1,
+   "rendered": 12.0,
+   "stills": [
+    "8g 263.9, the reveal"
+   ]
+  },
+  {
+   "what": "THE BETTER IDEA to a tune is a pattern of intervals",
+   "board": 12.9,
+   "rendered": 13.0,
+   "stills": [
+    "8k 292.0, the mix-up card"
+   ]
+  },
+  {
+   "what": "ladder G to ruler tick 7",
+   "board": 12.3,
+   "rendered": 12.3,
+   "stills": [
+    "9c 305.0, the letters counted (P5a)",
+    "9d 311.0, the fifth named (P5a)",
+    "9g 321.0, the board opens (P5b)",
+    "pulse 9e 314.45, the leap's two beads (P5a)"
+   ]
+  },
+  {
+   "what": "the comfort line to the conditions",
+   "board": 12.3,
+   "rendered": 12.0,
+   "stills": [
+    "10f 378.0, the care block whole (F0)"
+   ]
+  },
+  {
+   "what": "name mi to name fa",
+   "board": 12.5,
+   "rendered": 12.5,
+   "stills": [
+    "10f 378.0, the care block whole (F0)",
+    "10g 383.9, the block closed up (F-turn)",
+    "11c turn-d, mid-sweep (F-turn)",
+    "11c turn-d, the sweep at its start and end (F-turn)",
+    "11d 400.0, the answers with the stop line (F-turn)",
+    "11e rest, the doctor lines at full size (F-turn)",
+    "11g turn-f, mid-sweep (F-turn)",
+    "11j 441.0, one tune, two starting notes (F-turn)"
+   ]
+  },
+  {
+   "what": "the stop line to the doctor lines, small",
+   "board": 12.6,
+   "rendered": 12.5,
+   "stills": [
+    "10f 378.0, the care block whole (F0)"
+   ]
+  },
+  {
+   "what": "readout Merc to readout Tavi",
+   "board": 12.7,
+   "rendered": 12.8,
+   "stills": [
+    "10f 378.0, the care block whole (F0)",
+    "10g 383.9, the block closed up (F-turn)",
+    "11c turn-d, mid-sweep (F-turn)",
+    "11c turn-d, the sweep at its start and end (F-turn)",
+    "11d 400.0, the answers with the stop line (F-turn)",
+    "11e rest, the doctor lines at full size (F-turn)",
+    "11g turn-f, mid-sweep (F-turn)",
+    "11j 441.0, one tune, two starting notes (F-turn)"
+   ]
+  },
+  {
+   "what": "at about speaking volume to the stop line",
+   "board": 12.9,
+   "rendered": 13.0,
+   "stills": [
+    "10f 378.0, the care block whole (F0)"
+   ]
+  },
+  {
+   "what": "on the words · on do-re-mi · on \"ooh\" to at about speaking volume",
+   "board": 12.9,
+   "rendered": 12.8,
+   "stills": [
+    "10f 378.0, the care block whole (F0)"
+   ]
+  },
+  {
+   "what": "the conditions to on the words · on do-re-mi · on \"ooh\"",
+   "board": 12.9,
+   "rendered": 12.5,
+   "stills": [
+    "10f 378.0, the care block whole (F0)"
+   ]
+  },
+  {
+   "what": "readout Merc to sweep",
+   "board": 13.0,
+   "rendered": 13.0,
+   "stills": [
+    "11c turn-d, mid-sweep (F-turn)"
+   ]
+  },
+  {
+   "what": "either way: just listen to the next one to the doctor lines, full size",
+   "board": 12.4,
+   "rendered": 12.2,
+   "stills": [
+    "11e rest, the doctor lines at full size (F-turn)"
+   ]
+  },
+  {
+   "what": "Effortful inside its own capsule Effortful",
+   "board": 12.5,
+   "rendered": 12.6,
+   "stills": [
+    "11d 400.0, the answers with the stop line (F-turn)",
+    "11e rest, the doctor lines at full size (F-turn)",
+    "11j 441.0, one tune, two starting notes (F-turn)"
+   ]
+  },
+  {
+   "what": "Uncomfortable inside its own capsule Uncomfortable",
+   "board": 12.5,
+   "rendered": 12.6,
+   "stills": [
+    "11d 400.0, the answers with the stop line (F-turn)",
+    "11e rest, the doctor lines at full size (F-turn)",
+    "11j 441.0, one tune, two starting notes (F-turn)"
+   ]
+  },
+  {
+   "what": "Workable inside its own capsule Workable",
+   "board": 12.9,
+   "rendered": 12.9,
+   "stills": [
+    "11d 400.0, the answers with the stop line (F-turn)",
+    "11e rest, the doctor lines at full size (F-turn)",
+    "11j 441.0, one tune, two starting notes (F-turn)"
+   ]
+  },
+  {
+   "what": "Sing with the line to Resting? Just listen",
+   "board": 12.6,
+   "rendered": 12.5,
+   "stills": [
+    "11g turn-f, mid-sweep (F-turn)"
+   ]
+  },
+  {
+   "what": "Ear Lab's Leap to glyph bead 2",
+   "board": 12.9,
+   "rendered": 12.8,
+   "stills": [
+    "12k 512.5, the three cards"
+   ]
+  },
+  {
+   "what": "Leap address inside its own Leap card",
+   "board": 12.9,
+   "rendered": 12.8,
+   "stills": [
+    "12k 512.5, the three cards"
+   ]
+  },
+  {
+   "what": "For your ear · no singing inside its own Leap card",
+   "board": 13.0,
+   "rendered": 13.0,
+   "stills": [
+    "12k 512.5, the three cards"
+   ]
+  },
+  {
+   "what": "For your ear · no singing to Ear Lab's Leap",
+   "board": 13.0,
+   "rendered": 12.8,
+   "stills": [
+    "12k 512.5, the three cards"
+   ]
+  }
+ ],
+ "new_fails": []
+}

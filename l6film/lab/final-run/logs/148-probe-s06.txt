@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s05-shape/probe.mjs s06-far
+s06-far: 80 of 80 checks pass; lab/s06-far/PROBE.md

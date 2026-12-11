@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- The probe's harness for lab/kit-src/stairs.html (lab/kit-src/probe.mjs): the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the staircase on D (stairs.js L.stairs; marks.js L.chipRow, L.ringTimer; HANDOFFS § The recall;
+         STORYBOARD 4a to 4d). The chart's rows at P0, F0, screen px:
+           0.0 to 2.0  the stairs rise from 0.20 (0.08 s apart, 0.4 s each, the last up by 0.96), their names; then,
+                       as the film lands them after the rise (4a), "E" over stair 2 (1.1), "?" over stair 3 (1.3), "D"
+                       beside the house (1.5); the question and its ring timer
+           2.0 to 4.0  the answer: "F♯" over stair 3, "mi = F♯", "the names move with home"; the house lit; "D" at
+                       the peak of its pulse (1.2) at 3.0
+           4.0 to 6.0  the four words: the kicker and the chips (centred row, 24 px apart), "interval" lit
+           6.0 to 7.0  S5's first frames: the drawing dimmed to 25 %, its names and letters hidden -->
+    <div id="kit-stairs" data-composition-id="kit-stairs" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-stairs-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-stairs', D = 7
+          const C = L.C, T = L.TUNE, S = L.STAIRS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const ch = L.tuneChart(world, { place: T.P.P0, rows: [0, 15], lines: {} })
+          const st = L.stairs(world)
+          const Q = S.QUESTION, A = S.ANSWER, M = S.MOVE, W = S.WORDS
+          const q = L.label(hud, Q.text, { x: Q.x, y: Q.y, size: Q.size, anchor: 'middle' })
+          const ring = L.ringTimer(hud, { after: q })
+          const ans = L.label(hud, A.text, { x: A.x, y: A.y, size: A.size, family: 'serif', anchor: 'middle', overlap: true })   // over the names: clear ink to ink, em boxes meet
+          const mv = L.label(hud, M.text, { x: M.x, y: M.y, size: M.size, family: 'serif', anchor: 'middle' })
+          const kick = L.label(hud, W.kicker.text, { x: W.kicker.x, y: W.kicker.y, size: 30, family: 'mono', weight: 500, fill: C.ink2, tracking: 0.18, anchor: 'middle' })
+          const chips = L.chipRow(hud, W.chips, { centre: W.centre, y: W.y, gap: W.gap, size: W.size, h: W.h })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const seg = t < 2 ? 0 : t < 4 ? 1 : t < 6 ? 2 : 3
+            note.textContent = 'kit-stairs: ' + ['the stairs rise; the question and its ring', 'the answer; the house lit; "D" pulsing (1.2 at 3.0)', 'the four words', 'S5: dimmed to 25 %, the type hidden'][seg]
+            ch.draw({})
+            const rise = S.riseAt(t, 0.2)
+            const pulse = 1 + 0.2 * Math.max(0, 1 - Math.abs(t - 3.0) / 0.3)
+            st.draw({ rise: seg === 0 ? rise : () => 1, lit: (n) => (seg >= 1 && n === 2 ? 1 : 0), letters: { E: seg === 0 ? L.prog(t, 1.1, 0.2, 'none') : 1, Q: seg === 0 ? L.prog(t, 1.3, 0.2, 'none') : 0, Fs: seg >= 1 ? 1 : 0 }, D: seg === 0 ? L.prog(t, 1.5, 0.2, 'none') : 1, letterScale: { D: seg === 1 ? pulse : 1 }, house: { a: 1, lit: seg >= 1 ? 1 : 0 }, dim: seg === 3 ? 1 : 0 })
+            q.draw({ a: seg === 0 ? 1 : 0 })
+            ring.draw(t, 0.4, 1.5)
+            ans.draw({ a: seg === 1 ? 1 : 0 }); mv.draw({ a: seg === 1 ? 1 : 0 })
+            kick.draw({ a: seg === 2 ? 1 : 0 })
+            chips.draw((i) => ({ alpha: seg === 2 ? 1 : 0, lit: i === 0 ? 1 : 0 }))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 2], [2, 4], [4, 6], [6, 7]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          // a type's screen box: its advance left and right, and its baseline
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f, cx: r.x + r.width / 2 } }
+          const R = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.6, 1.5, 3.0, 3.5, 5.0, 6.5],
+            check(t) {
+              const out = []
+              if (t === 0.6) {
+                const h = st.stairs.map((s) => +s.block.getAttribute('height'))
+                return [{ name: 'rising: stair 1 (from 0.20, 0.4 s, power2.out) height of 76 at 0.60', got: h[0], want: 76, tol: 0.5 }, { name: 'stair 6 not yet risen (starts 0.60)', got: h[5], want: 0, tol: 0.01 }]
+              }
+              if (t === 1.5) {
+                S.H.forEach((hh, n) => {
+                  const b = R(st.stairs[n].block)
+                  out.push({ name: `stair ${n + 1}: tread y ${535 - 30 * hh}`, got: b.y, want: 535 - 30 * hh }, { name: `stair ${n + 1}: x ${500 + 120 * n - 56} to ${500 + 120 * n + 56}`, got: `${b.x.toFixed(1)} to ${b.right.toFixed(1)}`, want: `${(500 + 120 * n - 56).toFixed(1)} to ${(500 + 120 * n + 56).toFixed(1)}` }, { name: `stair ${n + 1}: foot 611`, got: b.bottom, want: 611 })
+                  const nm = tb(st.stairs[n].name)
+                  out.push({ name: `name "${S.NAMES[n]}": centred x ${500 + 120 * n}`, got: nm.cx, want: 500 + 120 * n }, { name: `name "${S.NAMES[n]}": baseline 598`, got: nm.base, want: 598 })
+                })
+                const rim = R(st.stairs[0].rim)
+                out.push({ name: 'the rim outside the block: its 2 px stroke centred 1 px out (geometry x 443), so its ink runs 442 to 444, the box\'s edge 444 its inner edge', got: rim.x, want: 500 - 56 - 1, tol: 0.25 })
+                const e = tb(st.E.el), qq = tb(st.Q.el), d = tb(st.D.el), hs = R(st.house)
+                out.push({ name: '"E" centred over stair 2 (620), baseline 459', got: `${e.cx.toFixed(1)}, ${e.base.toFixed(1)}`, want: '620.0, 459.0', pass: Math.abs(e.cx - 620) <= 2 && Math.abs(e.base - 461) <= 2 },
+                  { name: '"?" centred over stair 3 (740), baseline 399', got: `${qq.cx.toFixed(1)}, ${qq.base.toFixed(1)}`, want: '740.0, 399.0', pass: Math.abs(qq.cx - 740) <= 2 && Math.abs(qq.base - 401) <= 2 },
+                  { name: '"D" right-aligned x 448, baseline 521', got: `${d.x1.toFixed(1)}, ${d.base.toFixed(1)}`, want: '448.0, 521.0', pass: Math.abs(d.x1 - 448) <= 2 && Math.abs(d.base - 521) <= 2 },
+                  { name: 'the house: x 472 to 528, y 469 to 521 (its outline centred on the path, 3 px)', got: `${(hs.x + 1.5).toFixed(1)} to ${(hs.right - 1.5).toFixed(1)}, ${(hs.y + 1.5).toFixed(1)} to ${(hs.bottom - 1.5).toFixed(1)}`, want: '472 to 528, 469 to 521', pass: Math.abs(hs.x + 1.5 - 472) <= 2 && Math.abs(hs.right - 1.5 - 528) <= 2 && Math.abs(hs.y + 1.5 - 469) <= 2.5 && Math.abs(hs.bottom - 1.5 - 521) <= 2 })
+                const qb = tb(q.el), rc = R(ring.g)
+                out.push({ name: 'the question: x 642 to 1198, baseline 690', got: `${qb.x0.toFixed(1)} to ${qb.x1.toFixed(1)}, ${qb.base.toFixed(1)}`, want: '641.6 to 1198.4, 690', pass: Math.abs(qb.x0 - 641.6) <= 2 && Math.abs(qb.x1 - 1198.4) <= 2 && Math.abs(qb.base - 690) <= 1 },
+                  { name: 'its ring timer centred (1232, 675)', got: `${(rc.x + rc.width / 2).toFixed(1)}, ${(rc.y + rc.height / 2).toFixed(1)}`, want: '1232, 675', pass: Math.abs(rc.x + rc.width / 2 - 1232) <= 2 && Math.abs(rc.y + rc.height / 2 - 675) <= 2 })
+                return out
+              }
+              if (t === 3.0) {
+                const d = R(st.D.el)
+                return [{ name: '"D" at the peak of its pulse (1.2 about its left baseline): its right edge to the house\'s left wall (472)', got: 472 - d.right, want: 16.8, tol: 2 }]
+              }
+              if (t === 3.5) {
+                const fs = tb(st.Fs.el), a = tb(ans.el), m = tb(mv.el)
+                return [{ name: '"F♯" centred over stair 3, baseline 399', got: `${fs.cx.toFixed(1)}, ${fs.base.toFixed(1)}`, want: '740, 399', pass: Math.abs(fs.cx - 740) <= 2 && Math.abs(fs.base - 401) <= 2 },
+                  { name: '"mi = F♯" centred x 920, baseline 690', got: `${a.cx.toFixed(1)}, ${a.base.toFixed(1)}`, want: '920, 690', pass: Math.abs(a.cx - 920) <= 2 && Math.abs(a.base - 690) <= 1 },
+                  { name: '"the names move with home" centred, baseline 752', got: `${m.cx.toFixed(1)}, ${m.base.toFixed(1)}`, want: '920, 752', pass: Math.abs(m.cx - 920) <= 2 && Math.abs(m.base - 752) <= 1 },
+                  { name: 'the house lit (its ink fill)', got: st.house.getAttribute('fill-opacity'), want: '1.000' }]
+              }
+              if (t === 5.0) {
+                const want = [[566, 747], [771, 885], [909, 1023], [1047, 1274]]
+                chips.chips.forEach((c, i) => out.push({ name: `chip "${W.chips[i]}": x ${want[i][0]} to ${want[i][1]}`, got: `${c.x0.toFixed(1)} to ${c.x1.toFixed(1)}`, want: `${want[i][0]} to ${want[i][1]}`, pass: Math.abs(c.x0 - want[i][0]) <= 2 && Math.abs(c.x1 - want[i][1]) <= 2 }))
+                const b = R(chips.chips[0].box)
+                out.push({ name: 'the chips 66 high, y 693 to 759 inside, the 1.5 px stroke outside: geometry 692.25 to 759.75 (ink 691.5 to 760.5)', got: `${b.y.toFixed(2)} to ${b.bottom.toFixed(2)}`, want: '692.25 to 759.75', pass: Math.abs(b.y - 692.25) <= 0.1 && Math.abs(b.bottom - 759.75) <= 0.1 })
+                const cb = tb(chips.chips[0].el)
+                out.push({ name: 'the chip\'s word on L.capBase (cy 726, 44 px)', got: cb.base, want: L.capBase(726, 44), tol: 0.5 })
+                const k = tb(kick.el)
+                out.push({ name: 'the kicker centred x 920, baseline 676', got: `${k.cx.toFixed(1)}, ${k.base.toFixed(1)}`, want: '920, 676', pass: Math.abs(k.cx - 920) <= 2 && Math.abs(k.base - 676) <= 1 })
+                return out
+              }
+              return [{ name: 'S5: the blocks at 25 %', got: +st.g.querySelector('g').getAttribute('opacity'), want: 0.25, tol: 0.001 }, { name: 'their names hidden', got: +st.stairs[0].name.getAttribute('opacity'), want: 0, tol: 0.001 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

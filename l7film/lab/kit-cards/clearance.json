@@ -1,0 +1,249 @@
+{
+ "D": 39.5,
+ "windows": [
+  [
+   0,
+   4
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   14,
+   19
+  ],
+  [
+   19,
+   29.3
+  ],
+  [
+   29.3,
+   39.5
+  ]
+ ],
+ "frames": 2376,
+ "rows": [
+  {
+   "a": "\"middle\" #11",
+   "b": "rect in slice #8",
+   "min": 12.973,
+   "at": 10.8497875,
+   "first": null,
+   "last": 12.973,
+   "w": [
+    10,
+    14
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"after “Effortful”, “Uncomfortable”\" #23",
+   "b": "its own outline (rect #24)",
+   "min": 28,
+   "at": 19.416626213592235,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"or listening along\" #25",
+   "b": "its own outline (rect #24)",
+   "min": 28,
+   "at": 19.416626213592235,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Rest today\" #26",
+   "b": "its own outline (rect #24)",
+   "min": 24.625,
+   "at": 19.816587378640776,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"The Vocal Range Test will be here when\" #27",
+   "b": "its own outline (rect #24)",
+   "min": 28,
+   "at": 20.616509708737865,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"your voice feels comfortable\" #28",
+   "b": "its own outline (rect #24)",
+   "min": 22,
+   "at": 20.616509708737865,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Felt easy or workable?\" #29",
+   "b": "its own outline (rect #30)",
+   "min": 31.875,
+   "at": 22.116364077669903,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Practise it.\" #31",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 22.516325242718445,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Vocal Range Test\" #32",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 22.91628640776699,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"glide · hold · sing back five notes\" #33",
+   "b": "its own outline (rect #30)",
+   "min": 183.483,
+   "at": 24.016179611650486,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"mercurypitch.com/vocal-range-test\" #34",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 25.41604368932039,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"free, in your browser\" #35",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 25.816004854368934,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"it scores the five notes and the hold\" #36",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 26.015985436893203,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"the span: today’s measurement, not a score\" #37",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 26.215966019417476,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"a broad voice-type guide: a label, not a box\" #38",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 26.415946601941748,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Sore, hoarse or unwell today? Just listen along.\" #39",
+   "b": "its own outline (rect #30)",
+   "min": 32,
+   "at": 26.61592718446602,
+   "w": [
+    19,
+    29.3
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"middle\" #11",
+   "b": "rect in slice #8",
+   "min": 12.973,
+   "at": 10.8497875,
+   "first": null,
+   "last": 12.973,
+   "w": [
+    10,
+    14
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

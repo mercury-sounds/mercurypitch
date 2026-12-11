@@ -1,0 +1,116 @@
+"""Which chunks a change to the shot files touches: compare every chunk's render inputs in an earlier
+copy of the shots with today's, so only the chunks whose frames change are rendered again.
+
+  python3 -I tools/merc-inputs.py <old shots dir>            writes merc/review/inputs.md
+  python3 -I tools/merc-inputs.py <old shots dir> --touch    also marks the unchanged chunks current
+
+New in Lesson 7's fix round 01 (tools/CHANGES.md). A chunk's frames are a function of (tools/merc-pass.mjs):
+  - the pass's render fields (variant, size, quality, fps, filmStart, view, mirror, sparkles, light,
+    glideMouth, timeScale) and the chunk's own entry (from, to, size, glideMouth, light, parts, and
+    floorOff since fix round 02);
+  - every state cue and voice entry up to the chunk's last frame (the pre-roll replays them all);
+  - the pose bias and the arcs on the chunk's own frames (both are read only when a frame is drawn).
+A chunk whose inputs are the same in both copies renders the same frames, byte for byte, so its WebM
+stands. tools/merc-queue.py and tools/merc-verify.py call a chunk current while its files are newer
+than its shot file; `--touch` sets the unchanged chunks' WebM and sidecar times to now (after the shot
+write), so both read them as current, and leaves every changed chunk to the queue. It writes no
+frames and changes no file's content.
+"""
+import glob
+import json
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+TOP = ('variant', 'size', 'quality', 'fps', 'filmStart', 'view', 'mirror', 'sparkles', 'light', 'glideMouth', 'timeScale')
+CHUNK = ('from', 'to', 'size', 'glideMouth', 'light', 'parts', 'floorOff')
+
+
+def at(keys, t, names):
+    """A track's value at shot time t, as tools/merc-pass.mjs reads it: arcs linear between keys,
+    the bias smoothstep between keys, each held past its ends."""
+    if not keys:
+        return None
+    if t <= keys[0]['t']:
+        return tuple(keys[0].get(n, 0) for n in names)
+    for a, b in zip(keys, keys[1:]):
+        if t < b['t']:
+            u = (t - a['t']) / (b['t'] - a['t'])
+            if names != ('v',):
+                u = u * u * (3 - 2 * u)
+            return tuple(round(a.get(n, 0) + (b.get(n, 0) - a.get(n, 0)) * u, 9) for n in names)
+    return tuple(keys[-1].get(n, 0) for n in names)
+
+
+def inputs(shot, c):
+    fps = shot['fps']
+    end = c['to'] / fps
+    cues = sorted(shot.get('cues', []), key=lambda x: x['t'])
+    bias = sorted(shot.get('bias', []), key=lambda x: x['t'])
+    arcs = sorted(shot.get('arcs', []), key=lambda x: x['t'])
+    return {
+        'top': {k: shot.get(k) for k in TOP},
+        'chunk': {k: c.get(k) for k in CHUNK},
+        'cues': [x for x in cues if x['t'] <= end + 1e-9],
+        'voice': [v for v in shot.get('voice', []) if v.get('t0', v.get('offset', 0)) <= end + 1e-9],
+        'drawn': [(at(bias, i / fps, ('yaw', 'lookX', 'lookY')), at(arcs, i / fps, ('v',))) for i in range(c['from'], c['to'] + 1)],
+    }
+
+
+def chunks(shot):
+    return shot.get('chunks') or [{'id': shot['id'], 'from': 0, 'to': round(shot['duration'] * shot['fps']) - 1, 'size': shot['size']}]
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if not args:
+        sys.exit(__doc__)
+    old_dir = args[0]
+    rows, same = [], []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'merc', 'shots', '*.json'))):
+        new = json.load(open(path))
+        op = os.path.join(old_dir, os.path.basename(path))
+        old = json.load(open(op)) if os.path.exists(op) else None
+        olds = {c['id']: c for c in chunks(old)} if old else {}
+        for c in chunks(new):
+            o = olds.get(c['id'])
+            if o is None:
+                rows.append((new['id'], c['id'], 'new'))
+                continue
+            a, b = inputs(old, o), inputs(new, c)
+            diff = [k for k in a if a[k] != b[k]]
+            if diff:
+                where = ''
+                if 'drawn' in diff:
+                    fs = [c['from'] + i for i, (x, y) in enumerate(zip(a['drawn'], b['drawn'])) if x != y]
+                    where = f" (frames {fs[0]} to {fs[-1]}, {len(fs)} of them: {fs[0] / new['fps'] + new['filmStart']:.3f} to {fs[-1] / new['fps'] + new['filmStart']:.3f} s)"
+                rows.append((new['id'], c['id'], 'changed: ' + ', '.join(diff) + where))
+            else:
+                rows.append((new['id'], c['id'], 'the same'))
+                same.append(c['id'])
+    touched = []
+    if '--touch' in sys.argv:
+        now = time.time()
+        for cid in same:
+            files = [os.path.join(ROOT, 'assets', 'merc', cid + '-merc.' + x) for x in ('webm', 'json')]
+            if all(os.path.exists(f) for f in files):
+                for f in files:
+                    os.utime(f, (now, now))
+                touched.append(cid)
+    L = ['# Which chunks the shot change touches', '',
+         f'Generated by `tools/merc-inputs.py`, comparing the shots in `{os.path.relpath(old_dir, ROOT)}` with',
+         '`merc/shots/`. A chunk renders the same frames while its inputs are the same: the pass\'s render',
+         'fields and its own entry, every cue and voice entry up to its last frame, and the bias and arcs on',
+         'its own frames. Do not edit.', '', '| Pass | Chunk | Inputs |', '| ---- | ----- | ------ |']
+    L += [f'| {p} | {c} | {t} |' for p, c, t in rows]
+    L += ['', f"{sum(1 for r in rows if r[2] != 'the same')} of {len(rows)} chunks change; {len(same)} are the same"
+          + (f'; {len(touched)} of those marked current (`--touch`, {time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())} UTC).' if touched else '.')]
+    os.makedirs(os.path.join(ROOT, 'merc', 'review'), exist_ok=True)
+    open(os.path.join(ROOT, 'merc', 'review', 'inputs.md'), 'w').write('\n'.join(L) + '\n')
+    print('\n'.join(L))
+
+
+if __name__ == '__main__':
+    main()

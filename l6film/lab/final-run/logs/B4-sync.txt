@@ -1,0 +1,2 @@
+[heavy] slot 1: python3 -I tools/sync-check.py renders/film-final-60.mp4 --film --out review/final-film/sync
+sync-check film-final-60: 117 lights, 117 found: light less sound -32.0 to +6.3 ms (median +1.2); 0 over 33 ms, 0 not found

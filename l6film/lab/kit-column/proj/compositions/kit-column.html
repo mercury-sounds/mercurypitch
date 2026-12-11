@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the tease's column and the end card (column.js L.column, L.COLUMN.carry, .shrink, .place; tease.js
+         L.lockup, L.TEASE.END; recap.js L.glyph; HANDOFFS § The tease and the end card, § The cuts S12 to S13 and S13
+         to S14; STORYBOARD 12k, 13a, 13b, 14). Four windows of film time, each drawn from film time T:
+           lab 0.0 to 2.0  film 514.00 to 516.00: the Leap card's glyph beads leave (from where the drift left them)
+                           on L.COLUMN.carry (514.20 to 515.80), the first octave's rows in (515.20 to 515.90), the
+                           bracket and "an octave · 12" (516.10); the kicker "NEXT TIME" and the tease line
+           lab 2.0 to 3.5  film 518.60 to 520.10: the second octave rises 264 px (518.77, 0.4 s, power2.out), the
+                           bracket grows to y 250 (519.17 to 519.50), "2 octaves" (519.57); the tease line leaves
+           lab 3.5 to 4.5  film 521.00 to 522.00: the middle half lit, the ends dimmed; Lesson 7's hook; the top bead's
+                           echo ring
+           lab 4.5 to 6.5  film 524.00 to 526.00: the hook leaves up fast (524.14 to 524.44); the column flies to the
+                           end card's box on L.COLUMN.shrink (524.13 to 525.33), its bracket and label fading (524.13 to
+                           524.53); the lockup's wipe (524.59, 0.4 s), the address (524.99), "free" -->
+    <div id="kit-column" data-composition-id="kit-column" data-start="0" data-duration="6.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-column-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-column', D = 6.5
+          const C = L.C, CO = L.COLUMN, TE = L.TEASE
+          const W = [[0, 514.0], [2.0, 518.6], [3.5, 521.0], [4.5, 524.0]]
+          const filmT = (t) => { const w = W.filter((x) => t >= x[0]).pop(); return w[1] + (t - w[0]) }
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const co = L.column(world)
+          const glyph = L.glyph(hud, 'pair', { x: 1072, y: 507, dx: 18, dy: -12 })
+          const kick = L.kicker(hud, CO.WORDS.kicker)
+          const WL = CO.WORDS.line
+          const line = L.label(hud, WL.text, { x: WL.x, y: WL.y, size: WL.size })
+          const hook = CO.WORDS.hook.map((h) => L.label(hud, h.text, { x: h.x, y: h.y, size: CO.WORDS.hookSize, family: 'serif' }))
+          const E = TE.END
+          const lock = L.lockup(hud, E.lockup)
+          const addr = L.label(hud, E.address.text, { x: E.address.x, y: E.address.y, size: E.address.size })
+          const free = L.label(hud, E.free.text, { x: E.free.x, y: E.free.y, size: E.free.size, weight: E.free.weight })
+          const cue = (s) => s                               // film times typed only in this lab (the board's)
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = filmT(t)
+            note.textContent = `kit-column: film ${T.toFixed(2)}`
+            const carried = CO.carry(T)
+            const landed = carried && carried[0].u >= 1
+            const sh = CO.shrink(T)
+            const rowsIn = L.prog(T, cue(515.2), 0.7, 'power2.out')
+            const lbl = 1 - L.prog(T, cue(524.13), 0.4, 'none')
+            co.draw({ a: 1, rowsA: rowsIn, second: L.prog(T, cue(518.77), CO.RISE.dur, 'none'),
+              beads: (i) => ({ a: i < 2 ? (landed ? 1 : 0) : 1 }), carried: carried && !landed ? carried : null,
+              bracket: { a: lbl * L.prog(T, cue(516.1), 0.2, 'none'), to: L.lerp(CO.BRACKET.y1, CO.BRACKET.y2, L.prog(T, cue(519.17), 0.33, 'power2.inOut')), draw: 1 },
+              label1: { a: lbl * L.prog(T, cue(516.1), 0.2, 'none') * (1 - L.prog(T, cue(519.57), 0.1, 'none')) }, label2: { a: lbl * L.prog(T, cue(519.57), 0.2, 'none') },
+              middle: L.prog(T, cue(521.1), 0.4, 'power2.inOut') * (1 - L.prog(T, cue(524.13), 0.3, 'none')), place: sh > 0 ? CO.place(sh) : null, t: T, rings: [{ t: cue(521.3) }] })
+            glyph.draw({ a: T < 514.2 ? 1 : 0 })
+            kick.draw(T, cue(515.44), cue(519.8))
+            line.draw({ a: L.prog(T, cue(516.6), 0.3, 'none') * (1 - L.prog(T, cue(519.8), 0.3, 'none')) })
+            hook.forEach((h) => h.draw({ a: L.prog(T, cue(520.5), 0.3, 'none') * (1 - L.prog(T, cue(524.14), 0.3, 'power3.in')), dy: -40 * L.prog(T, cue(524.14), 0.3, 'power3.in') }))
+            lock.draw({ wipe: L.prog(T, cue(524.59), 0.4, 'power2.inOut'), a: T >= 524.59 ? 1 : 0 })
+            addr.draw({ a: L.prog(T, cue(524.99), 0.3, 'none') }); free.draw({ a: L.prog(T, cue(525.2), 0.3, 'none') })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { sx: m.a * p.x + m.c * p.y + m.e, x1: r.right, base: m.b * p.x + m.d * p.y + m.f } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const fmt = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          const cen = (el) => { const r = BR(el); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2] }
+          const rowsBox = (grp) => { const rs = grp.rows.map((r) => BR(r.fill)); return [Math.min(...rs.map((r) => r.x)), Math.max(...rs.map((r) => r.right)), Math.min(...rs.map((r) => r.y)), Math.max(...rs.map((r) => r.bottom))] }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [1.0, 1.95, 3.45, 4.2, 6.45],
+            check(t) {
+              if (t === 1.0) {
+                const t0 = L.cue('card', 'start', 1.62), c = CO.carry(515.0), u = L.ease('power2.inOut')((515.0 - t0) / 1.6)
+                return [{ name: 'the carry at 515.00 (from card + 1.62): bead 1 on its cubic, x on the chord\'s, y bowed under it, r between 8 and 14', got: fmt(c[0].x, c[0].y, c[0].r), want: `x ${L.lerp(1072, 480, u).toFixed(1)}, y below the chord ${L.lerp(507, 778, u).toFixed(1)}, r ${L.lerp(8, 14, u).toFixed(1)}`, pass: near(c[0].x, L.lerp(1072, 480, u), 1) && c[0].y > L.lerp(507, 778, u) && near(c[0].r, L.lerp(8, 14, u), 0.01) }]
+              }
+              if (t === 1.95) {
+                const c = co.beads.map((b) => cen(b.core)), rb = rowsBox(co.first), br = BR(co.bracket.g), l1 = tb(co.label1.el)
+                return [{ name: 'landed: the carried beads at (480, 778) and (480, 514), r 14', got: fmt(...c[0], ...c[1]), want: '480, 778, 14, 480, 514, 14', pass: near(c[0][0], 480, 0.5) && near(c[0][1], 778, 0.5) && near(c[0][2], 14, 0.3) && near(c[1][1], 514, 0.5) },
+                  { name: 'the first octave\'s rows x 300 to 660, y 514 to 778', got: fmt(...rb), want: '300, 660, 514, 778', pass: near(rb[0], 300) && near(rb[1], 660) && near(rb[2], 514) && near(rb[3], 778) },
+                  { name: 'the bracket at x 684 from y 778 to 514', got: fmt(br.x, br.right, br.y, br.bottom), want: 'x 674 to 685 (tick 10), 514, 778', pass: near(br.y, 514, 1.5) && near(br.bottom, 778, 1.5) && br.right <= 686 && br.right >= 683 },
+                  { name: '"an octave · 12" x 704, baseline 658', got: fmt(l1.sx, l1.base), want: '704, 658', pass: near(l1.sx, 704) && near(l1.base, 658, 1) },
+                  { name: 'the tease line x 780 to 1610, baseline 330', got: fmt(tb(line.el).sx, tb(line.el).x1, tb(line.el).base), want: '780, 1610, 330', pass: near(tb(line.el).sx, 780) && near(tb(line.el).x1, 1610) && near(tb(line.el).base, 330, 1) }]
+              }
+              if (t === 3.45) {
+                const rb = rowsBox(co.second), c2 = cen(co.beads[2].core), br = BR(co.bracket.g), l2 = tb(co.label2.el)
+                return [{ name: 'the second octave risen: rows y 250 to 514', got: fmt(...rb), want: '300, 660, 250, 514', pass: near(rb[2], 250) && near(rb[3], 514) },
+                  { name: 'its top bead at (480, 250)', got: fmt(c2[0], c2[1]), want: '480, 250', pass: near(c2[0], 480, 0.5) && near(c2[1], 250, 0.5) },
+                  { name: 'the bracket grown to y 250', got: br.y, want: 250, tol: 1.5 },
+                  { name: '"2 octaves" x 704, baseline 526', got: fmt(l2.sx, l2.base), want: '704, 526', pass: near(l2.sx, 704) && near(l2.base, 526, 1) }]
+              }
+              if (t === 4.2) {
+                const fills = co.first.rows.map((r) => +r.fill.getAttribute('opacity'))
+                const h = CO.WORDS.hook.map((w, i) => tb(hook[i].el))
+                return [{ name: 'the middle half lit: rows 6 to 17 at full, the six at each end at 40 %', got: `${fills[5].toFixed(2)} ${fills[6].toFixed(2)} ${fills[11].toFixed(2)}`, want: '0.40 1.00 1.00', pass: near(fills[5], 0.4, 0.01) && near(fills[6], 1, 0.01) },
+                  { name: 'Lesson 7\'s hook x 780, baselines 330 and 410, to x 1463 and 1546', got: fmt(h[0].sx, h[0].base, h[0].x1, h[1].base, h[1].x1), want: '780, 330, 1463, 410, 1546', pass: near(h[0].sx, 780) && near(h[0].base, 330, 1) && near(h[0].x1, 1463, 3) && near(h[1].base, 410, 1) && near(h[1].x1, 1546, 3) }]
+              }
+              const rb = rowsBox(co.first), rb2 = rowsBox(co.second), lk = BR(lock.g), ad = tb(addr.el), fr = tb(free.el)
+              return [{ name: 'the column in the end card\'s box: x 1560 to 1722, y 150 to 388', got: fmt(Math.min(rb[0], rb2[0]), Math.max(rb[1], rb2[1]), Math.min(rb[2], rb2[2]), Math.max(rb[3], rb2[3])), want: '1560, 1722, 150, 388', pass: near(rb[0], 1560) && near(rb[1], 1722) && near(rb2[2], 150) && near(rb[3], 388) },
+                { name: 'its bracket and labels gone', got: fmt(+co.bracket.g.getAttribute('opacity'), +co.label1.el.getAttribute('opacity'), +co.label2.el.getAttribute('opacity')), want: '0.0, 0.0, 0.0' },
+                { name: 'the lockup x 120 to 574, y 80 to 180', got: fmt(lk.x, lk.right, lk.y, lk.bottom), want: 'within 120, 574, 80, 180', pass: lk.x >= 119 && lk.right <= 575 && lk.y >= 79 && lk.bottom <= 181 },
+                { name: 'the address x 120 to 1191, baseline 320', got: fmt(ad.sx, ad.x1, ad.base), want: '120, 1191, 320', pass: near(ad.sx, 120) && near(ad.x1, 1191) && near(ad.base, 320, 1) },
+                { name: '"Interval Trainer and Leap are free" x 120 to 777, baseline 395', got: fmt(fr.sx, fr.x1, fr.base), want: '120, 777, 395', pass: near(fr.sx, 120) && near(fr.x1, 777) && near(fr.base, 395, 1) }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

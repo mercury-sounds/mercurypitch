@@ -1,0 +1,269 @@
+{
+ "D": 7,
+ "windows": [
+  [
+   0,
+   2
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   7
+  ]
+ ],
+ "frames": 424,
+ "rows": [
+  {
+   "a": "\"do\" #4",
+   "b": "rect in stairs #5",
+   "min": 12,
+   "at": 0.4164583333333333,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"re\" #6",
+   "b": "rect in stairs #7",
+   "min": 12,
+   "at": 0.4830916666666667,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"fa\" #10",
+   "b": "rect in stairs #11",
+   "min": 12,
+   "at": 0.649675,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"so\" #12",
+   "b": "rect in stairs #13",
+   "min": 12,
+   "at": 0.7329666666666667,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"la\" #14",
+   "b": "rect in stairs #15",
+   "min": 12,
+   "at": 0.8162583333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do\" #18",
+   "b": "rect in stairs #19",
+   "min": 12,
+   "at": 0.9661833333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #24",
+   "b": "rect in stairs #5",
+   "min": 12,
+   "at": 1.5159083333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #24",
+   "b": "line in stairs #25",
+   "min": 12.5,
+   "at": 1.5159083333333334,
+   "first": null,
+   "last": 12.5,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"do\" #4",
+   "b": "rect in stairs #5",
+   "min": 12,
+   "at": 0.4164583333333333,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"re\" #6",
+   "b": "rect in stairs #7",
+   "min": 12,
+   "at": 0.4830916666666667,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"fa\" #10",
+   "b": "rect in stairs #11",
+   "min": 12,
+   "at": 0.649675,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"so\" #12",
+   "b": "rect in stairs #13",
+   "min": 12,
+   "at": 0.7329666666666667,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"la\" #14",
+   "b": "rect in stairs #15",
+   "min": 12,
+   "at": 0.8162583333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do\" #18",
+   "b": "rect in stairs #19",
+   "min": 12,
+   "at": 0.9661833333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #24",
+   "b": "rect in stairs #5",
+   "min": 12,
+   "at": 1.5159083333333334,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #24",
+   "b": "line in stairs #25",
+   "min": 12.5,
+   "at": 1.5159083333333334,
+   "first": null,
+   "last": 12.5,
+   "w": [
+    0,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

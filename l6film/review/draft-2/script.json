@@ -1,0 +1,934 @@
+{
+ "title": "Find Your Pitch, Lesson 6: Intervals: the distance between notes",
+ "voices": {
+  "blue": {
+   "voice": "am_michael",
+   "speed": 0.84
+  },
+  "orange": {
+   "voice": "af_heart",
+   "speed": 0.78
+  }
+ },
+ "gap": 0.3,
+ "events": [
+  {
+   "id": "open",
+   "type": "mark",
+   "gap": 0.6
+  },
+  {
+   "id": "line-c",
+   "type": "sound",
+   "sound": "line-c",
+   "dur": 4.0,
+   "gap": 0.0,
+   "facts": "20, 63, 81, 82 (the tease's tune again, from C)"
+  },
+  {
+   "id": "b1",
+   "type": "line",
+   "who": "blue",
+   "text": "Now I'll move the whole tune up six semitones.",
+   "facts": "36, 84 (the page's predict, its first sentence; Lesson 5's tease line)",
+   "gap": 0.3
+  },
+  {
+   "id": "o1",
+   "type": "line",
+   "who": "orange",
+   "text": "If every note changes, isn't it a different tune?",
+   "facts": "84 (her guess, LESSON.md's cold open word for word: the lesson's misconception)",
+   "gap": 0.2
+  },
+  {
+   "id": "b2",
+   "type": "line",
+   "who": "blue",
+   "text": "Let's change every one and listen. What will still match the version from C: some of the notes, or the gaps between them?",
+   "facts": "36, 84 (the page's Merc line, then its predict and two choices)",
+   "gap": 0.3
+  },
+  {
+   "id": "predict",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "lift",
+   "type": "pause",
+   "dur": 1.4,
+   "gap": 0.0,
+   "facts": "17, 36, 84 (the line lifts off the rows and slides up six, silent)"
+  },
+  {
+   "id": "line-fs",
+   "type": "sound",
+   "sound": "line-fs",
+   "dur": 4.0,
+   "gap": 0.1,
+   "facts": "36, 63, 81, 82"
+  },
+  {
+   "id": "b3",
+   "type": "line",
+   "who": "blue",
+   "text": "Not one note matches.",
+   "facts": "36, 84 (the page's reveal, its second sentence)",
+   "gap": 0.35
+  },
+  {
+   "id": "o2",
+   "type": "line",
+   "who": "orange",
+   "text": "So why can you start \"Twinkle, Twinkle\" on any note and it is still the same tune?",
+   "facts": "1, 84 (the hook, as Tavi's question)",
+   "gap": 0.3
+  },
+  {
+   "id": "b3a",
+   "type": "line",
+   "who": "blue",
+   "text": "The gaps: every gap is the same.",
+   "facts": "17, 36, 84 (the page's reveal, its first and third sentences, after the hook)",
+   "gap": 0.35
+  },
+  {
+   "id": "hook",
+   "type": "pause",
+   "dur": 0.8,
+   "gap": 0.4
+  },
+  {
+   "id": "title",
+   "type": "sting",
+   "dur": 3.2,
+   "gap": 0.4
+  },
+  {
+   "id": "b4",
+   "type": "line",
+   "who": "blue",
+   "text": "By the end, you'll tell a step from a leap, name a few intervals by tunes you know, and sing one phrase from two different notes.",
+   "facts": "4, 84 (the page's promise, without its first clause)",
+   "gap": 0.4
+  },
+  {
+   "id": "b4a",
+   "type": "line",
+   "who": "blue",
+   "text": "From Lesson 4: in D major, which note is mee?",
+   "facts": "7, 80, 85 (L4 quick check 4, word for word, after \"From Lesson 4\")",
+   "gap": 0.6
+  },
+  {
+   "id": "q0",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b5",
+   "type": "line",
+   "who": "blue",
+   "text": "F sharp. Doh is D, ray is E, mee is F sharp. The names move with home.",
+   "facts": "7, 18, 80, 85 (its answer and its feedback)",
+   "gap": 0.35
+  },
+  {
+   "id": "b5a",
+   "type": "line",
+   "who": "blue",
+   "text": "Four words you'll meet: interval, step, leap and transpose.",
+   "facts": "8, 14, 17, 85 (the page's four words, named as they land)",
+   "gap": 0.5
+  },
+  {
+   "id": "act1",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o4",
+   "type": "line",
+   "who": "orange",
+   "text": "What shape is a tune?",
+   "facts": "- (a question: Step 1's heading, word for word)",
+   "gap": 2.2
+  },
+  {
+   "id": "b6",
+   "type": "line",
+   "who": "blue",
+   "text": "Here's that first line on a chart like MercuryPitch's: each note at its height, one row per semitone.",
+   "facts": "9, 38, 86",
+   "gap": 0.3
+  },
+  {
+   "id": "b7",
+   "type": "line",
+   "who": "blue",
+   "text": "Listen again, and watch which way it goes.",
+   "facts": "16, 86",
+   "gap": 0.3
+  },
+  {
+   "id": "shape",
+   "type": "sound",
+   "sound": "line-c",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "20, 63, 82"
+  },
+  {
+   "id": "b8",
+   "type": "line",
+   "who": "blue",
+   "text": "Same, up, same, up, same, down. Which way a tune goes from each note to the next is its contour.",
+   "facts": "16, 22, 86",
+   "gap": 0.35
+  },
+  {
+   "id": "o5",
+   "type": "line",
+   "who": "orange",
+   "text": "So the contour is the ups, the downs and the repeats: a shape I could draw with a finger?",
+   "facts": "16, 86 (her re-explanation: Step 1's Notice)"
+  },
+  {
+   "id": "b9",
+   "type": "line",
+   "who": "blue",
+   "text": "Yes. Contour says which way. It doesn't say how far.",
+   "facts": "16, 86 (Step 2's first sentence)",
+   "gap": 0.3
+  },
+  {
+   "id": "act2",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o6",
+   "type": "line",
+   "who": "orange",
+   "text": "Then how far apart are the notes?",
+   "facts": "- (a question: Step 2's heading)",
+   "gap": 2.2
+  },
+  {
+   "id": "b10",
+   "type": "line",
+   "who": "blue",
+   "text": "The distance between two notes is an interval. We'll count it in semitones: one row each.",
+   "facts": "8, 9, 87",
+   "gap": 0.3
+  },
+  {
+   "id": "b11",
+   "type": "line",
+   "who": "blue",
+   "text": "Here are the tune's first two lines. How many big jumps do you hear?",
+   "facts": "20, 23, 87",
+   "gap": 0.35
+  },
+  {
+   "id": "lines-c",
+   "type": "sound",
+   "sound": "lines-c",
+   "dur": 8.0,
+   "gap": 0.35,
+   "facts": "20, 64, 82"
+  },
+  {
+   "id": "q-jumps",
+   "type": "pause",
+   "dur": 1.5,
+   "gap": 0.2
+  },
+  {
+   "id": "b12",
+   "type": "line",
+   "who": "blue",
+   "text": "One. From the first \"twinkle\" to the second, the tune leaps up seven semitones, C to G.",
+   "facts": "22, 23, 87",
+   "gap": 0.35
+  },
+  {
+   "id": "fifth",
+   "type": "sound",
+   "sound": "fifth",
+   "dur": 1.55,
+   "gap": 0.3,
+   "facts": "22, 64, 82"
+  },
+  {
+   "id": "b13",
+   "type": "line",
+   "who": "blue",
+   "text": "On \"little star\" it steps down two, a tone.",
+   "facts": "9, 22, 87",
+   "gap": 0.35
+  },
+  {
+   "id": "tone",
+   "type": "sound",
+   "sound": "tone",
+   "dur": 1.55,
+   "gap": 0.3,
+   "facts": "22, 64, 82"
+  },
+  {
+   "id": "b14",
+   "type": "line",
+   "who": "blue",
+   "text": "On \"I wonder\", just one, a semitone.",
+   "facts": "9, 22, 87",
+   "gap": 0.35
+  },
+  {
+   "id": "semitone",
+   "type": "sound",
+   "sound": "semitone",
+   "dur": 1.55,
+   "gap": 0.3,
+   "facts": "22, 64, 82"
+  },
+  {
+   "id": "b15",
+   "type": "line",
+   "who": "blue",
+   "text": "A step goes to the next letter: in this tune, a semitone or a tone. Anything bigger is a leap.",
+   "facts": "14, 15, 87",
+   "gap": 0.35
+  },
+  {
+   "id": "act3",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o7",
+   "type": "line",
+   "who": "orange",
+   "text": "That was six up. Does it hold anywhere: up four, or down?",
+   "facts": "17, 36, 88 (her what-if, building on the cold open)",
+   "gap": 2.2
+  },
+  {
+   "id": "b16",
+   "type": "line",
+   "who": "blue",
+   "text": "Let's try both. Which changes under the notes: the numbers or the letters?",
+   "facts": "17, 38, 88 (the predict: the gap numbers or the letters)",
+   "gap": 0.3
+  },
+  {
+   "id": "q-slide",
+   "type": "pause",
+   "dur": 1.5,
+   "gap": 0.35
+  },
+  {
+   "id": "b16a",
+   "type": "line",
+   "who": "blue",
+   "text": "I lift the line off the chart, and slide it up four semitones, to start on E.",
+   "facts": "17, 88",
+   "gap": 0.35
+  },
+  {
+   "id": "line-e",
+   "type": "sound",
+   "sound": "line-e",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "17, 62a, 82, 88"
+  },
+  {
+   "id": "b17",
+   "type": "line",
+   "who": "blue",
+   "text": "The letters. Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A.",
+   "facts": "17, 38, 88 (the predict's answer, then Step 3's reason)",
+   "gap": 0.35
+  },
+  {
+   "id": "line-a",
+   "type": "sound",
+   "sound": "line-a",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "17, 82, 88, 95"
+  },
+  {
+   "id": "b18",
+   "type": "line",
+   "who": "blue",
+   "text": "That's transposing: moving a whole tune, every note by the same interval.",
+   "facts": "17, 88",
+   "gap": 0.35
+  },
+  {
+   "id": "o8",
+   "type": "line",
+   "who": "orange",
+   "text": "The letters changed every time. Do the doh ray mee names change too?",
+   "facts": "18, 38, 80, 88 (her question; Lesson 4's names)",
+   "gap": 0.3
+  },
+  {
+   "id": "b19",
+   "type": "line",
+   "who": "blue",
+   "text": "No. From any start, the first line is doh doh soh soh lah lah soh. Only the letters change.",
+   "facts": "18, 80, 88",
+   "gap": 0.35
+  },
+  {
+   "id": "act4",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o9",
+   "type": "line",
+   "who": "orange",
+   "text": "So is it the ups and downs I remember: the contour?",
+   "facts": "16, 89 (Step 4's heading, with chapter 1's word: her guess)",
+   "gap": 2.2
+  },
+  {
+   "id": "b20",
+   "type": "line",
+   "who": "blue",
+   "text": "Let's test that. This version keeps five of the seven notes, and every up and down. But it swaps the sizes of its two rises, the leap and the step up.",
+   "facts": "37, 89 (Step 4's predict)",
+   "gap": 0.3
+  },
+  {
+   "id": "b21",
+   "type": "line",
+   "who": "blue",
+   "text": "Here's the tune, then the swap. Is it still \"Twinkle\"?",
+   "facts": "37, 89 (Step 4's predict, and what will play)",
+   "gap": 0.3
+  },
+  {
+   "id": "predict2",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "compare",
+   "type": "sound",
+   "sound": "compare",
+   "dur": 8.6,
+   "gap": 0.35,
+   "facts": "37, 63, 65, 82, 89"
+  },
+  {
+   "id": "b22",
+   "type": "line",
+   "who": "blue",
+   "text": "It changes. Five notes match, and every up and down, but now the first rise is two semitones and the second is seven.",
+   "facts": "37, 89 (Step 4's reveal)",
+   "gap": 0.35
+  },
+  {
+   "id": "b23",
+   "type": "line",
+   "who": "blue",
+   "text": "Two intervals changed, and so did the tune.",
+   "facts": "37, 89",
+   "gap": 0.2
+  },
+  {
+   "id": "swapped",
+   "type": "sound",
+   "sound": "swapped",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "37, 65, 82, 89 (the swapped version again, alone)"
+  },
+  {
+   "id": "b24",
+   "type": "line",
+   "who": "blue",
+   "text": "In one study, familiar tunes with new sizes were recognised less often than ones that kept them.",
+   "facts": "34, 89 (the mix-up card's study, its second sentence, shortened)",
+   "gap": 0.35
+  },
+  {
+   "id": "o10",
+   "type": "line",
+   "who": "orange",
+   "text": "So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes?",
+   "facts": "36, 37, 89 (her re-explanation, and the mix-up card's belief as her question)"
+  },
+  {
+   "id": "b25",
+   "type": "line",
+   "who": "blue",
+   "text": "Right. Thinking of it as a list is a common mix-up: on a piano, a tune is a row of particular keys to press.",
+   "facts": "89 (she is right, and he says so; the mix-up card's name and why it seems right)",
+   "gap": 0.3
+  },
+  {
+   "id": "b26",
+   "type": "line",
+   "who": "blue",
+   "text": "The better idea: a tune is a pattern of intervals, so it can start on any note.",
+   "facts": "17, 32, 89 (the mix-up card's better idea)",
+   "gap": 0.35
+  },
+  {
+   "id": "act5",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o11",
+   "type": "line",
+   "who": "orange",
+   "text": "Do the distances have names?",
+   "facts": "- (a question: Step 5's heading, word for word)",
+   "gap": 2.2
+  },
+  {
+   "id": "b27",
+   "type": "line",
+   "who": "blue",
+   "text": "Musicians name an interval by counting letters, both ends included. C up to G: C, D, E, F, G. Five letters, so it's a fifth.",
+   "facts": "10, 90",
+   "gap": 0.3
+  },
+  {
+   "id": "b28",
+   "type": "line",
+   "who": "blue",
+   "text": "The number of semitones gives the rest of the name: a fifth of seven semitones is a perfect fifth.",
+   "facts": "11, 12, 90",
+   "gap": 0.35
+  },
+  {
+   "id": "o12",
+   "type": "line",
+   "who": "orange",
+   "text": "How would I remember what a perfect fifth sounds like?",
+   "facts": "90 (her question)"
+  },
+  {
+   "id": "b29",
+   "type": "line",
+   "who": "blue",
+   "text": "By a tune you know. A perfect fifth opens \"Twinkle, Twinkle\".",
+   "facts": "22, 31, 90",
+   "gap": 0.3
+  },
+  {
+   "id": "fifth-2",
+   "type": "sound",
+   "sound": "fifth",
+   "dur": 1.55,
+   "gap": 0.3,
+   "facts": "22, 68, 82"
+  },
+  {
+   "id": "b29a",
+   "type": "line",
+   "who": "blue",
+   "text": "Hear a leap, and ask which tune starts that way.",
+   "facts": "31, 90",
+   "gap": 0.35
+  },
+  {
+   "id": "b30",
+   "type": "line",
+   "who": "blue",
+   "text": "This tune opens with a different leap. Is it wider than a fifth, or narrower?",
+   "facts": "25, 90",
+   "gap": 0.35
+  },
+  {
+   "id": "auld",
+   "type": "sound",
+   "sound": "auld",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "25, 27 to 30, 68, 82"
+  },
+  {
+   "id": "q-auld",
+   "type": "pause",
+   "dur": 1.5,
+   "gap": 0.2
+  },
+  {
+   "id": "o12a",
+   "type": "line",
+   "who": "orange",
+   "text": "Narrower?",
+   "facts": "25, 90 (her guess, after the hold)",
+   "gap": 0.2
+  },
+  {
+   "id": "b31",
+   "type": "line",
+   "who": "blue",
+   "text": "Yes. \"Auld Lang Syne\" opens C up to F: four letters, five semitones, a perfect fourth.",
+   "facts": "10, 11, 25, 90",
+   "gap": 0.2
+  },
+  {
+   "id": "fourth-fifth",
+   "type": "sound",
+   "sound": "fourth-fifth",
+   "dur": 3.7,
+   "gap": 0.3,
+   "facts": "22, 25, 68, 82, 90 (the fourth, then the fifth: a tone wider)"
+  },
+  {
+   "id": "b32",
+   "type": "line",
+   "who": "blue",
+   "text": "And twelve semitones is an octave: Lesson 1's two A's.",
+   "facts": "11, 19, 90",
+   "gap": 0.3
+  },
+  {
+   "id": "octave",
+   "type": "sound",
+   "sound": "octave",
+   "dur": 1.75,
+   "gap": 0.3,
+   "facts": "19, 68, 82"
+  },
+  {
+   "id": "sing",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "b33",
+   "type": "line",
+   "who": "blue",
+   "text": "Your turn: one line of \"Twinkle, Twinkle\", from two different notes.",
+   "facts": "4, 58, 91 [coach]",
+   "gap": 2.2
+  },
+  {
+   "id": "b34",
+   "type": "line",
+   "who": "blue",
+   "text": "Sore, hoarse or unwell today? Just listen along.",
+   "facts": "50 [coach]",
+   "gap": 0.3
+  },
+  {
+   "id": "b35",
+   "type": "line",
+   "who": "blue",
+   "text": "Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on ooh.",
+   "facts": "52, 56, 58, 80, 91 [coach] (Lesson 4's film's form)",
+   "gap": 0.35
+  },
+  {
+   "id": "b36",
+   "type": "line",
+   "who": "blue",
+   "text": "Sing at about speaking volume.",
+   "facts": "53 [coach]",
+   "gap": 0.2
+  },
+  {
+   "id": "b37",
+   "type": "line",
+   "who": "blue",
+   "text": "Stop immediately if anything feels uncomfortable.",
+   "facts": "54 [coach]",
+   "gap": 0.2
+  },
+  {
+   "id": "b38",
+   "type": "line",
+   "who": "blue",
+   "text": "We sing it first. Then one note to start you, and the line is yours.",
+   "facts": "58, 70, 91 [coach] (new wording: the order)",
+   "gap": 0.35
+  },
+  {
+   "id": "sing-d",
+   "type": "sound",
+   "sound": "sing-d",
+   "dur": 4.8,
+   "gap": 0.6,
+   "facts": "56, 58, 70, 82, 91, 97 [coach]"
+  },
+  {
+   "id": "count-d",
+   "type": "sound",
+   "sound": "count-d",
+   "dur": 1.0,
+   "gap": 0.3,
+   "facts": "70, 82, 91 [coach]"
+  },
+  {
+   "id": "turn-d",
+   "type": "pause",
+   "dur": 4.8,
+   "gap": 0.0,
+   "facts": "58, 60, 91 [coach]"
+  },
+  {
+   "id": "b39",
+   "type": "line",
+   "who": "blue",
+   "text": "How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice, and just listen to the next one.",
+   "facts": "55, 59, 91 [coach] (the page's lines, after the first version; changed: who rests is told to listen)",
+   "gap": 0.6
+  },
+  {
+   "id": "rest",
+   "type": "pause",
+   "dur": 4.0,
+   "gap": 0.3,
+   "facts": "55, 91 [coach] (the doctor lines at full size, with no voice)"
+  },
+  {
+   "id": "b40",
+   "type": "line",
+   "who": "blue",
+   "text": "Easy or workable? That's one starting note. Now the other version, from a new note.",
+   "facts": "56, 59, 91 [coach] (the page's line, word for word; changed: no \"higher\")",
+   "gap": 0.3
+  },
+  {
+   "id": "sing-f",
+   "type": "sound",
+   "sound": "sing-f",
+   "dur": 4.8,
+   "gap": 0.6,
+   "facts": "56, 58, 70, 82, 91, 97 [coach]"
+  },
+  {
+   "id": "count-f",
+   "type": "sound",
+   "sound": "count-f",
+   "dur": 1.0,
+   "gap": 0.3,
+   "facts": "70, 82, 91 [coach]"
+  },
+  {
+   "id": "turn-f",
+   "type": "pause",
+   "dur": 4.8,
+   "gap": 0.0,
+   "facts": "58, 60, 91 [coach]"
+  },
+  {
+   "id": "b40a",
+   "type": "line",
+   "who": "blue",
+   "text": "How did that feel? Effortful or uncomfortable? Rest your voice.",
+   "facts": "59, 91 [coach] (new: asked again after the second version)",
+   "gap": 0.6
+  },
+  {
+   "id": "feel",
+   "type": "pause",
+   "dur": 1.5,
+   "gap": 0.3,
+   "facts": "55, 59, 91 [coach] (the four answers and the doctor lines, with no voice)"
+  },
+  {
+   "id": "b41",
+   "type": "line",
+   "who": "blue",
+   "text": "One tune, two starting notes: that's transposing.",
+   "facts": "17, 59, 91 [coach] (changed: true of a listener too)",
+   "gap": 0.35
+  },
+  {
+   "id": "recap",
+   "type": "mark",
+   "gap": 1.2
+  },
+  {
+   "id": "b42",
+   "type": "line",
+   "who": "blue",
+   "text": "Quick check.",
+   "facts": "-"
+  },
+  {
+   "id": "b43",
+   "type": "line",
+   "who": "blue",
+   "text": "I sang the line from C, then from F sharp. What stayed the same?",
+   "facts": "36, 80, 92 (quiz question 1)",
+   "gap": 0.35
+  },
+  {
+   "id": "q1",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b44",
+   "type": "line",
+   "who": "blue",
+   "text": "The intervals between the notes: every one stayed put.",
+   "facts": "17, 36, 92"
+  },
+  {
+   "id": "b45",
+   "type": "line",
+   "who": "blue",
+   "text": "Listen. From the first note to the second: a step or a leap?",
+   "facts": "14, 69, 92 (quiz question 3, word for word)",
+   "gap": 0.35
+  },
+  {
+   "id": "fourth-q",
+   "type": "sound",
+   "sound": "fourth",
+   "dur": 1.55,
+   "gap": 0.3,
+   "facts": "25, 69, 82"
+  },
+  {
+   "id": "q2",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.2
+  },
+  {
+   "id": "o13a",
+   "type": "line",
+   "who": "orange",
+   "text": "A leap?",
+   "facts": "14, 92 (her guess, after the hold)",
+   "gap": 0.2
+  },
+  {
+   "id": "b46",
+   "type": "line",
+   "who": "blue",
+   "text": "Yes: five semitones up, a perfect fourth, like \"Should auld\".",
+   "facts": "11, 14, 25, 92",
+   "gap": 0.2
+  },
+  {
+   "id": "b46a",
+   "type": "line",
+   "who": "blue",
+   "text": "Listen. Is this \"Twinkle\"?",
+   "facts": "37, 92 (quiz question 4, as a sound)",
+   "gap": 0.35
+  },
+  {
+   "id": "swapped-q",
+   "type": "sound",
+   "sound": "swapped",
+   "dur": 4.0,
+   "gap": 0.3,
+   "facts": "37, 65, 82"
+  },
+  {
+   "id": "q3",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.2
+  },
+  {
+   "id": "b47",
+   "type": "line",
+   "who": "blue",
+   "text": "No: two intervals changed. The ups and downs aren't the whole tune; the sizes count too.",
+   "facts": "34, 37, 92",
+   "gap": 0.6
+  },
+  {
+   "id": "break",
+   "type": "pause",
+   "dur": 1.9,
+   "gap": 0.0
+  },
+  {
+   "id": "b48",
+   "type": "line",
+   "who": "blue",
+   "text": "Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back.",
+   "facts": "40, 93 [coach] (the card, word for word)",
+   "gap": 0.3
+  },
+  {
+   "id": "b49",
+   "type": "line",
+   "who": "blue",
+   "text": "Free: mercurypitch dot com slash pitch training.",
+   "facts": "39, 44, 80, 93, 96 [coach] (changed: the address alone; the range step is on screen)",
+   "gap": 0.3
+  },
+  {
+   "id": "b50",
+   "type": "line",
+   "who": "blue",
+   "text": "Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer will be here when your voice feels comfortable.",
+   "facts": "59, 93 [coach] (the rest card, after a question that says who it is for)",
+   "gap": 0.8
+  },
+  {
+   "id": "b51",
+   "type": "line",
+   "who": "blue",
+   "text": "For your ear, Ear Lab's Leap plays two notes, going up or down, and you name the interval. It needs no singing.",
+   "facts": "13, 45, 46, 46a, 59, 93 [coach]",
+   "gap": 0.35
+  },
+  {
+   "id": "card",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.0
+  },
+  {
+   "id": "next",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "b52",
+   "type": "line",
+   "who": "blue",
+   "text": "Next time.",
+   "facts": "-",
+   "gap": 0.2
+  },
+  {
+   "id": "b53",
+   "type": "line",
+   "who": "blue",
+   "text": "Books often give a voice type two octaves.",
+   "facts": "5, 94 (L7 FACTS 23)",
+   "gap": 0.35
+  },
+  {
+   "id": "o14",
+   "type": "line",
+   "who": "orange",
+   "text": "Why is your comfortable middle worth more than your highest note?",
+   "facts": "5, 94 (L7 FACTS 1)"
+  },
+  {
+   "id": "end",
+   "type": "sting",
+   "dur": 6.0,
+   "gap": 0.4
+  }
+ ]
+}

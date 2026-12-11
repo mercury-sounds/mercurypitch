@@ -1,0 +1,67 @@
+sung sounds: 18 total 61.7 s
+-- stretches with no sung sound > 30 s
+  0:29.1 to 1:25.3  56.2 s  (before shape)
+  1:29.3 to 2:06.0  36.7 s  (before lines-c)
+  3:16.1 to 4:06.3  50.2 s  (before compare)
+  4:14.9 to 5:43.1  88.2 s  (before auld)
+  6:05.6 to 6:36.7  31.1 s  (before sing-d)
+  7:41.9 to 9:04.6  82.6 s  (before END)
+blue 53 lines 822 words 326.1 s 151 wpm 82% of words
+orange 14 lines 178 words 65.8 s 162 wpm 18% of words
+-- Tavi lines and gap since her previous line
+  0:09.1 o1  since last Tavi end: 9.1 s | If every note changes, isn't it a different tune?
+  0:34.1 o2  since last Tavi end: 21.4 s | So why can you start "Twinkle, Twinkle" on any note and it i
+  0:56.9 o3  since last Tavi end: 16.9 s | From Lesson 4: in D major, which note is mee?
+  1:11.8 o4  since last Tavi end: 10.9 s | What shape is a tune?
+  1:37.6 o5  since last Tavi end: 24.2 s | So the contour is the ups, the downs and the repeats: a shap
+  1:50.9 o6  since last Tavi end: 7.0 s | Then how far apart are the notes?
+  2:45.3 o7  since last Tavi end: 52.0 s | What happens to those numbers if I slide the whole tune? Won
+  3:26.3 o8  since last Tavi end: 35.6 s | The letters changed every time. Do the doh ray mee names cha
+  3:43.6 o9  since last Tavi end: 11.9 s | So is it the ups and downs I remember: the contour?
+  4:39.8 o10  since last Tavi end: 52.2 s | So changing every note kept the tune, and keeping most of th
+  5:03.6 o11  since last Tavi end: 15.7 s | Do the distances have names?
+  5:24.6 o12  since last Tavi end: 19.1 s | How would I remember what a perfect fifth sounds like?
+  7:49.0 o13  since last Tavi end: 140.8 s | A version keeps five of the seven notes and every up and dow
+  8:54.0 o14  since last Tavi end: 55.2 s | Why is your comfortable middle worth more than your highest 
+  after last Tavi line to end: 6.6 s
+longest run of Merc lines: 18 lines, 5:28.5 to 7:48.6
+-- pauses
+  0:21.6 predict   2.0 s
+  0:23.6 lift      1.4 s
+  0:40.4 hook      0.8 s
+  1:01.2 q0        1.8 s
+  2:14.2 q-jumps   1.5 s
+  3:32.0 q-names   1.5 s
+  4:03.9 predict2  2.0 s
+  5:47.3 q-auld    1.5 s
+  6:42.8 turn-d    4.8 s
+  7:12.5 turn-f    4.8 s
+  7:29.9 q1        1.8 s
+  7:42.1 q2        1.8 s
+  7:59.1 q3        1.8 s
+  8:08.2 break     1.9 s
+  8:46.5 card      2.0 s
+[(0.6, 'open'), (69.555, 'act1'), (108.705, 'act2'), (163.07, 'act3'), (221.39, 'act4'), (301.365, 'act5'), (366.295, 'sing'), (443.11, 'recap'), (529.205, 'next')]
+-- lines over 9 s
+  0:45.2 b4 11.1 s 33w
+  3:02.5 b17 9.2 s 21w
+  3:16.4 b18 9.6 s 21w
+  3:47.9 b20 11.6 s 31w
+  4:27.8 b24 11.8 s 25w
+  5:05.9 b27 10.9 s 25w
+  6:48.2 b39 9.4 s 22w
+  7:49.0 o13 9.8 s 25w
+  8:17.3 b49 10.8 s 24w
+  8:28.6 b50 9.8 s 20w
+-- per section: dur, words, sung-sound seconds, pause seconds
+  cold open               41.6 s   71 words  speech  26.1  sound  8.0  pause  4.2  other  3.3
+  title+promise+recall    28.0 s   60 words  speech  20.5  sound  0.0  pause  1.8  other  5.7
+  ch1 shape               39.1 s   80 words  speech  30.3  sound  4.0  pause  0.0  other  4.8
+  ch2 far                 54.4 s   90 words  speech  33.8  sound 12.6  pause  1.5  other  6.4
+  ch3 slide               58.3 s  108 words  speech  43.3  sound  8.0  pause  1.5  other  5.5
+  ch4 swap                80.0 s  163 words  speech  63.3  sound  8.6  pause  2.0  other  6.1
+  ch5 names               64.9 s  121 words  speech  49.8  sound  7.3  pause  1.5  other  6.3
+  sing+turn               76.8 s  114 words  speech  47.5  sound 11.6  pause  9.6  other  8.1
+  recap                   45.1 s   90 words  speech  34.4  sound  1.6  pause  5.4  other  3.8
+  practise                41.0 s   82 words  speech  34.9  sound  0.0  pause  3.9  other  2.2
+  next+end                15.4 s   21 words  speech   7.9  sound  0.0  pause  0.0  other  7.5

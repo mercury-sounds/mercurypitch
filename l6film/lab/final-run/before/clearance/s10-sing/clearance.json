@@ -1,0 +1,287 @@
+{
+ "D": 30.59,
+ "windows": [
+  [
+   0,
+   30.59
+  ]
+ ],
+ "frames": 1836,
+ "rows": [
+  {
+   "a": "\"Just listen along.\" #23",
+   "b": "\"hurts or uncomfortable ·\" #24",
+   "min": 12,
+   "at": 11.285792915531335,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"talking or singing feels like hard work\" #27",
+   "min": 12,
+   "at": 11.985945504087193,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do = D3 · Merc\" #34",
+   "b": "\"do = D4 · Tavi\" #36",
+   "min": 12,
+   "at": 13.586294277929154,
+   "first": null,
+   "last": 14.4,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "b": "\"talking or singing feels like hard work\" #27",
+   "min": 12,
+   "at": 15.753433242506812,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "min": 12,
+   "at": 15.753433242506812,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"at about speaking volume\" #39",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "min": 12,
+   "at": 19.370888283378747,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #40",
+   "b": "\"at about speaking volume\" #39",
+   "min": 12,
+   "at": 21.321313351498638,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"feels uncomfortable.\" #41",
+   "min": 12,
+   "at": 21.321313351498638,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Get ready\" #53",
+   "b": "\"Sing with the line\" #54",
+   "min": 12,
+   "at": 28.339509536784742,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"Just listen along.\" #23",
+   "b": "\"hurts or uncomfortable ·\" #24",
+   "min": 12,
+   "at": 11.285792915531335,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"talking or singing feels like hard work\" #27",
+   "min": 12,
+   "at": 11.985945504087193,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do = D3 · Merc\" #34",
+   "b": "\"do = D4 · Tavi\" #36",
+   "min": 12,
+   "at": 13.586294277929154,
+   "first": null,
+   "last": 14.4,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "b": "\"talking or singing feels like hard work\" #27",
+   "min": 12,
+   "at": 15.753433242506812,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "min": 12,
+   "at": 15.753433242506812,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"at about speaking volume\" #39",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #38",
+   "min": 12,
+   "at": 19.370888283378747,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #40",
+   "b": "\"at about speaking volume\" #39",
+   "min": 12,
+   "at": 21.321313351498638,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #28",
+   "b": "\"feels uncomfortable.\" #41",
+   "min": 12,
+   "at": 21.321313351498638,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Get ready\" #53",
+   "b": "\"Sing with the line\" #54",
+   "min": 12,
+   "at": 28.339509536784742,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    30.59
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,25 @@
+[heavy] slot 1: npx --yes hyperframes@0.8.97 check
+◆  Checking l6film
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ℹ t=29.48s container_overflow p.serif inside div.scene overflowed right 43.44px — Element extends outside a clipping layout container.
+        Fix: Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.
+  0 error(s), 0 warning(s), 1 info(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 10/10 text checks pass WCAG AA
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed

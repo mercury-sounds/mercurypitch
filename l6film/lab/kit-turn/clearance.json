@@ -1,0 +1,694 @@
+{
+ "D": 8.5,
+ "windows": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   8.5
+  ]
+ ],
+ "frames": 515,
+ "rows": [
+  {
+   "a": "\"Just listen along.\" #3",
+   "b": "\"Sore, hoarse or unwell today?\" #1",
+   "min": 7,
+   "at": 0,
+   "first": 7,
+   "last": 7,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Just listen along.\" #3",
+   "b": "\"hurts or uncomfortable ·\" #4",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"hurts or uncomfortable ·\" #4",
+   "b": "\"unusually hoarse or tired ·\" #5",
+   "min": 11,
+   "at": 0,
+   "first": 11,
+   "last": 11,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"unusually hoarse or tired ·\" #5",
+   "b": "\"usual notes suddenly gone · ill ·\" #6",
+   "min": 6,
+   "at": 0,
+   "first": 6,
+   "last": 6,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"talking or singing is hard work\" #7",
+   "b": "\"usual notes suddenly gone · ill ·\" #6",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"on the words · on do-re-mi · on “ooh”\" #8",
+   "b": "\"talking or singing is hard work\" #7",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"at about speaking volume\" #9",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #8",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #10",
+   "b": "\"at about speaking volume\" #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #10",
+   "b": "\"feels uncomfortable.\" #11",
+   "min": 7,
+   "at": 0,
+   "first": 7,
+   "last": 7,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #12",
+   "b": "\"feels uncomfortable.\" #11",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #12",
+   "b": "\"than a couple of weeks, see a doctor\" #13",
+   "min": 11,
+   "at": 0,
+   "first": 11,
+   "last": 11,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"(a GP or an ear, nose and throat\" #14",
+   "b": "\"than a couple of weeks, see a doctor\" #13",
+   "min": 4,
+   "at": 0,
+   "first": 4,
+   "last": 4,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"(a GP or an ear, nose and throat\" #14",
+   "b": "\"specialist). If it’s very painful, or\" #15",
+   "min": 6,
+   "at": 0,
+   "first": 6,
+   "last": 6,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"breathing or swallowing is hard, get\" #16",
+   "b": "\"specialist). If it’s very painful, or\" #15",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"breathing or swallowing is hard, get\" #16",
+   "b": "\"help straight away.\" #17",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Get ready\" #19",
+   "b": "\"Sing with the line\" #20",
+   "min": 12,
+   "at": 1.8658000000000001,
+   "first": null,
+   "last": 12,
+   "w": [
+    1,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Resting? Just listen\" #21",
+   "b": "\"Sing with the line\" #20",
+   "min": 12,
+   "at": 2,
+   "first": 12,
+   "last": 12,
+   "w": [
+    2,
+    3
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts\" #32",
+   "b": "\"either way: just listen to the next one\" #31",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"more than a couple of weeks,\" #33",
+   "b": "\"see a doctor (a GP or an ear,\" #34",
+   "min": 10,
+   "at": 4,
+   "first": 10,
+   "last": 10,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If it’s very painful, or breathing\" #36",
+   "b": "\"nose and throat specialist).\" #35",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If it’s very painful, or breathing\" #36",
+   "b": "\"or swallowing is hard,\" #37",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"get help straight away.\" #38",
+   "b": "\"or swallowing is hard,\" #37",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [
+  {
+   "a": "\"(a GP or an ear, nose and throat\" #14",
+   "b": "\"than a couple of weeks, see a doctor\" #13",
+   "min": 4,
+   "at": 0,
+   "first": 4,
+   "last": 4,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"talking or singing is hard work\" #7",
+   "b": "\"usual notes suddenly gone · ill ·\" #6",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"breathing or swallowing is hard, get\" #16",
+   "b": "\"specialist). If it’s very painful, or\" #15",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"breathing or swallowing is hard, get\" #16",
+   "b": "\"help straight away.\" #17",
+   "min": 5,
+   "at": 0,
+   "first": 5,
+   "last": 5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"unusually hoarse or tired ·\" #5",
+   "b": "\"usual notes suddenly gone · ill ·\" #6",
+   "min": 6,
+   "at": 0,
+   "first": 6,
+   "last": 6,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"(a GP or an ear, nose and throat\" #14",
+   "b": "\"specialist). If it’s very painful, or\" #15",
+   "min": 6,
+   "at": 0,
+   "first": 6,
+   "last": 6,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Just listen along.\" #3",
+   "b": "\"Sore, hoarse or unwell today?\" #1",
+   "min": 7,
+   "at": 0,
+   "first": 7,
+   "last": 7,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #10",
+   "b": "\"feels uncomfortable.\" #11",
+   "min": 7,
+   "at": 0,
+   "first": 7,
+   "last": 7,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"more than a couple of weeks,\" #33",
+   "b": "\"see a doctor (a GP or an ear,\" #34",
+   "min": 10,
+   "at": 4,
+   "first": 10,
+   "last": 10,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"hurts or uncomfortable ·\" #4",
+   "b": "\"unusually hoarse or tired ·\" #5",
+   "min": 11,
+   "at": 0,
+   "first": 11,
+   "last": 11,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #12",
+   "b": "\"than a couple of weeks, see a doctor\" #13",
+   "min": 11,
+   "at": 0,
+   "first": 11,
+   "last": 11,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts\" #32",
+   "b": "\"either way: just listen to the next one\" #31",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If it’s very painful, or breathing\" #36",
+   "b": "\"nose and throat specialist).\" #35",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If it’s very painful, or breathing\" #36",
+   "b": "\"or swallowing is hard,\" #37",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"get help straight away.\" #38",
+   "b": "\"or swallowing is hard,\" #37",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    8.5
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "close": [
+  {
+   "a": "\"Just listen along.\" #3",
+   "b": "\"hurts or uncomfortable ·\" #4",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"on the words · on do-re-mi · on “ooh”\" #8",
+   "b": "\"talking or singing is hard work\" #7",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"at about speaking volume\" #9",
+   "b": "\"on the words · on do-re-mi · on “ooh”\" #8",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately if anything\" #10",
+   "b": "\"at about speaking volume\" #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"If hoarseness or discomfort lasts more\" #12",
+   "b": "\"feels uncomfortable.\" #11",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Get ready\" #19",
+   "b": "\"Sing with the line\" #20",
+   "min": 12,
+   "at": 1.8658000000000001,
+   "first": null,
+   "last": 12,
+   "w": [
+    1,
+    2
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Resting? Just listen\" #21",
+   "b": "\"Sing with the line\" #20",
+   "min": 12,
+   "at": 2,
+   "first": 12,
+   "last": 12,
+   "w": [
+    2,
+    3
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

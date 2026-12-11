@@ -1,0 +1,4 @@
+first: seeks 59; DOM sha256 57641fa09d674337
+after: seeks 19.6, 35.92, 59; DOM sha256 4490f97be5bf5aaa
+straight: seeks 58.00 to 59.00 every 1/60 s; DOM sha256 57641fa09d674337
+after_twice: seeks 19.6, 35.92, 59, 59; DOM sha256 4490f97be5bf5aaa

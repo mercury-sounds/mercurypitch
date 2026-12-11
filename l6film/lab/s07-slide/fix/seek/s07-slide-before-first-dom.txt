@@ -1,0 +1,1457 @@
+DIV class=scene id=s07-slide-scene style=background: rgb(13, 17, 23);
+ DIV class=layer back data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none;
+  DIV data-layout-allow-overflow= style=position: absolute; left: -640px; top: -750px; width: 1800px; height: 1800px; border-radius: 50%; background: radial-gradient(closest-side, rgba(88, 166, 255, 0.086), rgba(88, 166, 255, 0.03) 55%, rgba(88, 166, 255, 0) 100%); :: 
+  DIV data-layout-allow-overflow= style=position: absolute; left: 860px; top: -690px; width: 1640px; height: 1640px; border-radius: 50%; background: radial-gradient(closest-side, rgba(188, 140, 255, 0.07), rgba(188, 140, 255, 0.024) 55%, rgba(188, 140, 255, 0) 100%); :: 
+  DIV data-layout-allow-overflow= style=position: absolute; left: -460px; top: 240px; width: 1520px; height: 1520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(45, 212, 191, 0.055), rgba(45, 212, 191, 0.02) 55%, rgba(45, 212, 191, 0) 100%); :: 
+ DIV class=layer far data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0px 0px; transform: matrix(1, 0, 0, 1, 0, 0);
+  svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+   g class=staves style=opacity: 0.25;
+    g mask=url(#kit-staves-1-m)
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-295 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-273 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-251 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-229 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-207 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-55 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-33 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=-11 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=11 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=33 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=185 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=207 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=229 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=251 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=273 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=425 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=447 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=469 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=491 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=513 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=665 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=687 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=709 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=731 :: 
+     rect fill-opacity=0.1400 fill=#c3ccd6 height=2 width=4700 x=-1400 y=753 :: 
+   defs 
+    linearGradient gradientUnits=userSpaceOnUse id=kit-staves-1-g x1=0 x2=0 y1=780 y2=830
+     stop offset=0 stop-color=#fff :: 
+     stop offset=1 stop-color=#000 :: 
+    mask height=10000 id=kit-staves-1-m maskUnits=userSpaceOnUse width=10000 x=-4000 y=-4000
+     rect fill=url(#kit-staves-1-g) height=10000 width=10000 x=-4000 y=-4000 :: 
+ DIV class=layer under data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0px 0px; transform: matrix(1, 0, 0, 1, 0, 0);
+  svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+   g class=bokeh style=opacity: 0.2;
+    circle cx=1899.3 cy=623.0 fill=url(#kit-bokeh-2) r=110.7 :: 
+    circle cx=1816.4 cy=763.5 fill=url(#kit-bokeh-3) r=113.7 :: 
+    circle cx=1320.7 cy=1061.9 fill=url(#kit-bokeh-4) r=102.0 :: 
+    circle cx=1078.6 cy=1150.1 fill=url(#kit-bokeh-5) r=81.7 :: 
+    circle cx=546.8 cy=1122.9 fill=url(#kit-bokeh-6) r=56.5 :: 
+    circle cx=130.5 cy=929.3 fill=url(#kit-bokeh-7) r=113.0 :: 
+    circle cx=38.3 cy=445.5 fill=url(#kit-bokeh-8) r=95.5 :: 
+    circle cx=94.0 cy=166.2 fill=url(#kit-bokeh-9) r=52.3 :: 
+    circle cx=418.4 cy=77.2 fill=url(#kit-bokeh-10) r=82.4 :: 
+    circle cx=800.8 cy=-4.8 fill=url(#kit-bokeh-11) r=81.8 :: 
+    circle cx=1328.2 cy=-11.0 fill=url(#kit-bokeh-12) r=57.6 :: 
+    circle cx=1896.6 cy=315.5 fill=url(#kit-bokeh-13) r=65.9 :: 
+    circle cx=585.4 cy=551.3 fill=url(#kit-bokeh-14) r=22.6 :: 
+    circle cx=1368.6 cy=688.3 fill=url(#kit-bokeh-15) r=17.0 :: 
+    circle cx=401.0 cy=679.9 fill=url(#kit-bokeh-16) r=18.0 :: 
+    circle cx=898.5 cy=779.7 fill=url(#kit-bokeh-17) r=18.5 :: 
+    circle cx=658.2 cy=619.3 fill=url(#kit-bokeh-18) r=18.2 :: 
+    circle cx=1284.9 cy=723.4 fill=url(#kit-bokeh-19) r=20.7 :: 
+    circle cx=1487.2 cy=494.6 fill=url(#kit-bokeh-20) r=27.3 :: 
+    circle cx=1294.8 cy=395.1 fill=url(#kit-bokeh-21) r=20.5 :: 
+    circle cx=450.2 cy=680.5 fill=url(#kit-bokeh-22) r=21.2 :: 
+   defs 
+    radialGradient id=kit-bokeh-2
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2614 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2091 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-3
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2645 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2116 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-4
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2299 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1840 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-5
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2017 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1614 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-6
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2774 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2219 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-7
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2062 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1649 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-8
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.1960 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1568 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-9
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2397 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1918 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-10
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2582 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2066 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-11
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2130 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1704 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-12
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.1763 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1411 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-13
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.1820 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1456 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-14
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2408 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1927 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-15
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2882 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2305 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-16
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2535 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2028 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-17
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2687 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2149 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-18
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2849 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2279 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-19
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2358 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1886 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-20
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2182 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.1746 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-21
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2571 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2056 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+    radialGradient id=kit-bokeh-22
+     stop offset=0 stop-color=#c3ccd6 stop-opacity=0.2556 :: 
+     stop offset=0.62 stop-color=#c3ccd6 stop-opacity=0.2045 :: 
+     stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+ DIV class=layer floor-layer data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none;
+  DIV class=floor data-layout-allow-overflow= style=position: absolute; left: 0px; top: 840px; width: 1920px; height: 240px; background: linear-gradient(rgba(120, 150, 190, 0.086) 0px, rgba(120, 150, 190, 0.03) 70px, rgba(13, 17, 23, 0) 170px); border-top: 1px solid rgba(195, 204, 214, 0.14); mask-image: linear-gradient(90deg, transparent 0%, rgb(0, 0, 0) 9%, rgb(0, 0, 0) 91%, transparent 100%); opacity: 1; :: 
+ DIV class=layer mid data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0px 0px; transform: matrix(1, 0, 0, 1, 0, 0);
+  svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+   rect fill-opacity=0.12 fill=#c3ccd6 height=54 opacity=0.000 width=1160 x=280 y=669.08 :: 
+   rect fill-opacity=0.12 fill=#c3ccd6 height=54 opacity=0.000 width=1160 x=280 y=770.08 :: 
+   g class=tune-chart opacity=1.000
+    defs 
+     filter color-interpolation-filters=sRGB filterUnits=userSpaceOnUse height=6000 id=kit-tune-23-ghost-light width=6000 x=-2000 y=-2000
+      feComponentTransfer 
+       feFuncR intercept=0 slope=1 type=linear :: 
+       feFuncG intercept=0 slope=1 type=linear :: 
+       feFuncB intercept=0 slope=1 type=linear :: 
+     filter color-interpolation-filters=sRGB filterUnits=userSpaceOnUse height=6000 id=kit-tune-23-line-light width=6000 x=-2000 y=-2000
+      feComponentTransfer 
+       feFuncR intercept=0 slope=1.0000 type=linear :: 
+       feFuncG intercept=0 slope=1.0000 type=linear :: 
+       feFuncB intercept=0 slope=1.0000 type=linear :: 
+    g class=tune-units transform=matrix(1.00000 0 0 1.00000 -60.00 -195.00)
+     g class=rows
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=850 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=879.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=820 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=849.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=790 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=819.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=760 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=789.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=730 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=759.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=700 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=729.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=670 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=699.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=640 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=669.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=610 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=639.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=580 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=609.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=550 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=579.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=520 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=549.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=490 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=519.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=460 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=489.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=430 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=459.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=400 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=429.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=370 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=399.5 :: 
+      g opacity=1.000
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=340 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=369.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=310 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=339.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=280 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=309.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=250 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=279.5 :: 
+     g class=arrow-count
+      rect fill-opacity=0.18 fill=#c3ccd6 height=30 opacity=0.000 width=160 x=1300 y=490 :: 
+      rect fill-opacity=0.18 fill=#c3ccd6 height=30 opacity=0.000 width=160 x=1300 y=460 :: 
+      rect fill-opacity=0.18 fill=#c3ccd6 height=30 opacity=0.000 width=160 x=1300 y=430 :: 
+      rect fill-opacity=0.18 fill=#c3ccd6 height=30 opacity=0.000 width=160 x=1300 y=400 :: 
+     g class=arrows
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+      g opacity=0
+       path fill=none stroke-linecap=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+       path fill=none stroke-linecap=round stroke-linejoin=round stroke-opacity=0.4 stroke-width=1.5 stroke=#c3ccd6 :: 
+     g class=lines
+      g class=line line-ghost opacity=0
+       g 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path fill=none stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path fill=none stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path fill=none stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path fill=none opacity=0 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+       path fill=none opacity=0 stroke-linecap=round stroke-linejoin=round stroke-width=4 stroke=#e6edf3 :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=6 stroke=#e6edf3 :: 
+       g 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-24-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-24-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-24-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-24-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-25-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-25-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-25-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-25-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-26-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-26-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-26-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-26-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-27-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-27-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-27-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-27-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-28-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-28-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-28-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-28-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-29-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-29-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-29-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-29-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g 
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0 r=32 :: 
+         circle fill=none opacity=0 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=0
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-30-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-30-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-30-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-30-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0 r=19 :: 
+         circle fill=none opacity=0 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=8 stroke=#e6edf3 :: 
+       circle fill=#e6edf3 opacity=0 r=10 :: 
+      g class=line line-line opacity=1.000
+       g 
+        g 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M420.00 745.00 L580.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M580.00 745.00 L740.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M740.00 535.00 L900.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M900.00 535.00 L1060.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M1060.00 475.00 L1220.00 475.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+       path d=M420.00 745.00 L580.00 745.00 L740.00 535.00 L900.00 535.00 L1060.00 475.00 L1220.00 475.00 L1380.00 535.00 fill=none opacity=0.000 stroke-linecap=round stroke-linejoin=round stroke-width=4 stroke=#e6edf3 :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=6 stroke=#e6edf3 :: 
+       g 
+        g opacity=1.000 transform=translate(420.00 745.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-31-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-31-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-31-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-31-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(580.00 745.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-32-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-32-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-32-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-32-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(740.00 535.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-33-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-33-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-33-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-33-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(900.00 535.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-34-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-34-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-34-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-34-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1060.00 475.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-35-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-35-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-35-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-35-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1220.00 475.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-36-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-36-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-36-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-36-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1380.00 535.00)
+         circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=32.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-37-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-37-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-37-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-37-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=8 stroke=#e6edf3 :: 
+       circle fill=#e6edf3 opacity=0 r=10 :: 
+     g  :: 
+     g class=echo
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+    g class=tune-strips
+     g class=strip strip-letters opacity=1.000 transform=
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=713 :: C
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=713 :: C
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=713 :: C
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=713 :: C
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=713 :: G
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=713 :: G
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=713 :: G
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=713 :: G
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=713 :: A
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=713 :: A
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=713 :: A
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=713 :: A
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=713 :: G
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=713 :: G
+     g class=strip strip-names opacity=1.000 transform=
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=767 :: do
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=767 :: do
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=767 :: do
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=767 :: do
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=767 :: so
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=767 :: so
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=767 :: so
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=767 :: so
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=767 :: la
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=767 :: la
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=767 :: la
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=767 :: la
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=767 :: so
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=767 :: so
+     g class=strip strip-gaps opacity=1.000 transform=
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=440.00 y=814 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=440.00 y=814 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=600.00 y=814 :: +7
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=600.00 y=814 :: +7
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=760.00 y=814 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=760.00 y=814 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=920.00 y=814 :: +2
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=920.00 y=814 :: +2
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1080.00 y=814 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1080.00 y=814 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1240.00 y=814 :: −2
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1240.00 y=814 :: −2
+      g opacity=0.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1400.00 y=814 :: −2
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1400.00 y=814 :: −2
+   g class=tune-chart opacity=0.000
+    defs 
+     filter color-interpolation-filters=sRGB filterUnits=userSpaceOnUse height=6000 id=kit-tune-38-l2-light width=6000 x=-2000 y=-2000
+      feComponentTransfer 
+       feFuncR intercept=0 slope=1.0000 type=linear :: 
+       feFuncG intercept=0 slope=1.0000 type=linear :: 
+       feFuncB intercept=0 slope=1.0000 type=linear :: 
+    g class=tune-units transform=matrix(0.75000 0 0 0.75000 -25.00 149.00)
+     g class=rows
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=850 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=879.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=820 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=849.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=790 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=819.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=760 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=789.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=730 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=759.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=700 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=729.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=670 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=699.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=640 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=669.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=610 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=639.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=580 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=609.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=550 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=579.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=520 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=549.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0600 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=490 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=519.5 :: 
+      g opacity=0.250
+       rect fill-opacity=0.0250 fill=#e6edf3 height=30 width=1160.00 x=340.00 y=460 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 width=1160.00 x=340.00 y=489.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=430 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=459.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=400 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=429.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=370 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=399.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=340 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=369.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=310 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=339.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.06 fill=#e6edf3 height=30 y=280 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=309.5 :: 
+      g opacity=0.000
+       rect fill-opacity=0.025 fill=#e6edf3 height=30 y=250 :: 
+       rect fill-opacity=0.06 fill=#e6edf3 height=1 y=279.5 :: 
+     g class=arrows :: 
+     g class=lines
+      g class=line line-l2 opacity=0.100
+       g 
+        g 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M420.00 595.00 L580.00 595.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M580.00 595.00 L740.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M740.00 625.00 L900.00 625.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M900.00 625.00 L1060.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M1060.00 685.00 L1220.00 685.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+        g 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=1.000 stroke-linecap=round stroke-width=4 stroke=#c3ccd6 :: 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.3 stroke-width=10 stroke=#ffd84d :: 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=5 stroke=#ffd84d :: 
+         path d=M1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-width=4 stroke=#e6edf3 :: 
+       path d=M420.00 595.00 L580.00 595.00 L740.00 625.00 L900.00 625.00 L1060.00 685.00 L1220.00 685.00 L1380.00 745.00 fill=none opacity=0.000 stroke-linecap=round stroke-linejoin=round stroke-width=4 stroke=#e6edf3 :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=6 stroke=#e6edf3 :: 
+       g 
+        g opacity=1.000 transform=translate(420.00 595.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-39-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-39-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-39-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-39-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(580.00 595.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-40-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-40-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-40-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-40-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(740.00 625.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-41-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-41-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-41-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-41-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(900.00 625.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-42-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-42-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-42-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-42-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1060.00 685.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-43-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-43-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-43-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-43-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1220.00 685.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-44-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-44-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-44-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-44-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+        g opacity=1.000 transform=translate(1380.00 745.00)
+         circle fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36.00 :: 
+         circle fill=none opacity=0.000 r=19 stroke-opacity=0.35 stroke-width=2 stroke=#c3ccd6 :: 
+         g opacity=1.000
+          g class=bead
+           defs 
+            radialGradient id=kit-bead-45-h
+             stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+             stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+            radialGradient cx=0.36 cy=0.32 id=kit-bead-45-b r=0.75
+             stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+             stop offset=0.38 stop-color=#c3ccd6 :: 
+             stop offset=1 stop-color=#c3ccd6 :: 
+           circle data-clear-skip= fill=url(#kit-bead-45-h) opacity=0 r=35.00 :: 
+           g 
+            circle fill=url(#kit-bead-45-b) r=20 :: 
+            circle fill=none r=19.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+         circle fill=#58a6ff opacity=0.000 r=19 :: 
+         circle fill=none opacity=0.000 r=19 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+         circle fill=none opacity=0.000 r=30 stroke-dasharray=7 6 stroke-width=3 stroke=#a8b3bf :: 
+       path fill=none opacity=0 pathLength=1 stroke-linecap=round stroke-linejoin=round stroke-width=8 stroke=#e6edf3 :: 
+       circle fill=#e6edf3 opacity=0 r=10 :: 
+     g  :: 
+     g class=echo
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+      circle fill=none opacity=0 stroke-width=2 stroke=#c3ccd6 :: 
+    g class=tune-strips
+     g class=strip strip-gaps opacity=0.000 transform=
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=350.00 y=820 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=350.00 y=820 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=470.00 y=820 :: −1
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=470.00 y=820 :: −1
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=590.00 y=820 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=590.00 y=820 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=710.00 y=820 :: −2
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=710.00 y=820 :: −2
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=830.00 y=820 :: 0
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=830.00 y=820 :: 0
+      g opacity=1.000
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=950.00 y=820 :: −2
+       text data-layout-allow-overlap= fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=950.00 y=820 :: −2
+   path d=M1010.00 196.25 L1115.60 235.85 fill=none opacity=0.000 stroke-linecap=round stroke-opacity=0.4 stroke-width=3.00 stroke=#c3ccd6 :: 
+   circle cx=1130.00 cy=241.25 fill=none opacity=0.000 r=14.25 stroke-dasharray=5.25 4.50 stroke-opacity=0.4 stroke-width=2.25 stroke=#c3ccd6 :: 
+   g class=specimen opacity=0.000
+    g opacity=0.250
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=582 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=629.5 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=48 width=500 x=1180 y=534 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=581.5 :: 
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=486 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=533.5 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=48 width=500 x=1180 y=438 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=485.5 :: 
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=390 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=437.5 :: 
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=342 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=389.5 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=48 width=500 x=1180 y=294 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=341.5 :: 
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=246 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=293.5 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=48 width=500 x=1180 y=198 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=245.5 :: 
+     rect fill-opacity=0.025 fill=#e6edf3 height=48 width=500 x=1180 y=150 :: 
+     rect fill-opacity=0.06 fill=#e6edf3 height=1 width=500 x=1180 y=197.5 :: 
+    g 
+     g opacity=1
+      g class=gap-measure opacity=0.100
+       g 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=534.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=486.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=438.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=390.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=342.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=294.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0.000 width=500.00 x=1180.00 y=246.00 :: 
+       line opacity=1 stroke-linecap=round stroke-width=2 stroke=#c3ccd6 x1=1352 x2=1352 y1=606 y2=270.00 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=582 y2=582 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=534 y2=534 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=486 y2=486 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=438 y2=438 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=390 y2=390 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=342 y2=342 :: 
+       line opacity=1.000 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=294 y2=294 :: 
+       line opacity=1.000 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1416.00 y1=606 y2=606 :: 
+       line opacity=1.000 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1546.00 y1=270 y2=270 :: 
+      text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 64px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=end x=1330 y=460 :: +7
+      text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 36px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1180 y=678 :: C up to G: 7 semitones
+      g class=ladder opacity=0.000 transform=
+       g opacity=1.000
+        text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=622.92 :: C
+       g opacity=1.000
+        text fill=rgb(168,179,191) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=526.92 :: D
+       g opacity=1.000
+        text fill=rgb(168,179,191) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=430.92 :: E
+       g opacity=1.000
+        text fill=rgb(168,179,191) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=382.92 :: F
+       g opacity=1.000
+        text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=286.92 :: G
+     g opacity=0
+      g class=gap-measure opacity=0
+       g 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0 width=500.00 x=1180.00 y=198.00 :: 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0 width=500.00 x=1180.00 y=150.00 :: 
+       line stroke-linecap=round stroke-width=2 stroke=#c3ccd6 x1=1352 x2=1352 y1=270 y2=270 :: 
+       line opacity=0 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=246 y2=246 :: 
+       line opacity=0 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=198 y2=198 :: 
+       line opacity=0 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1352 y1=174 y2=174 :: 
+       line opacity=0 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1352 y1=270 y2=270 :: 
+      text fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 64px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=end x=1330 y=244 :: −2
+      text fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 36px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1610 y=235 :: a tone
+      g class=ladder opacity=0 :: 
+     g opacity=0
+      g class=gap-measure opacity=0
+       g 
+        rect fill-opacity=0.18 fill=#c3ccd6 height=48.00 opacity=0 width=500.00 x=1180.00 y=342.00 :: 
+       line stroke-linecap=round stroke-width=2 stroke=#c3ccd6 x1=1352 x2=1352 y1=414 y2=414 :: 
+       line opacity=0 stroke-width=2 stroke=#c3ccd6 x1=1347 x2=1357 y1=390 y2=390 :: 
+       line opacity=0 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1352 y1=366 y2=366 :: 
+       line opacity=0 stroke-width=1.5 stroke=#c3ccd6 x1=1352 x2=1352 y1=414 y2=414 :: 
+      text fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 64px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=end x=1330 y=412 :: −1
+      text fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 36px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1610 y=403 :: a semitone
+      g class=ladder opacity=0
+       g 
+        text fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=382.92 :: F
+       g 
+        text fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1222 y=430.92 :: E
+    g opacity=0.100 transform=translate(1440.00 606.00) scale(1.0000)
+     circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36 :: 
+     g class=bead
+      defs 
+       radialGradient id=kit-bead-46-h
+        stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+        stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+       radialGradient cx=0.36 cy=0.32 id=kit-bead-46-b r=0.75
+        stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+        stop offset=0.38 stop-color=#c3ccd6 :: 
+        stop offset=1 stop-color=#c3ccd6 :: 
+      circle data-clear-skip= fill=url(#kit-bead-46-h) opacity=0 r=42.00 :: 
+      g 
+       circle fill=url(#kit-bead-46-b) r=24 :: 
+       circle fill=none r=23.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+    g opacity=0.100 transform=translate(1570.00 270.00) scale(1.0000)
+     circle data-clear-skip= fill-opacity=0.18 fill=#58a6ff opacity=0.000 r=36 :: 
+     g class=bead
+      defs 
+       radialGradient id=kit-bead-47-h
+        stop offset=0 stop-color=#c3ccd6 stop-opacity=0.45 :: 
+        stop offset=1 stop-color=#c3ccd6 stop-opacity=0 :: 
+       radialGradient cx=0.36 cy=0.32 id=kit-bead-47-b r=0.75
+        stop offset=0 stop-color=#ffffff stop-opacity=0.9 :: 
+        stop offset=0.38 stop-color=#c3ccd6 :: 
+        stop offset=1 stop-color=#c3ccd6 :: 
+      circle data-clear-skip= fill=url(#kit-bead-47-h) opacity=0 r=42.00 :: 
+      g 
+       circle fill=url(#kit-bead-47-b) r=24 :: 
+       circle fill=none r=23.25 stroke-opacity=0.22 stroke-width=1.5 stroke=#ffffff :: 
+    text fill=#e6edf3 opacity=0 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=0 y=0 :: 
+   g class=chip data-own=chip opacity=0.000 transform=translate(0.00 0.00) translate(469.25 542) scale(1.0000) translate(-469.25 -542)
+    rect fill-opacity=0.6 fill=#0d1117 height=55.50 rx=8.75 stroke-opacity=0.600 stroke-width=1.5 stroke=#c3ccd6 width=88.00 x=425.25 y=514.25 :: 
+    text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=440.00 y=549.65 :: step
+    rect fill=#c3ccd6 height=2 width=0.00 x=440.00 y=573 :: 
+   g class=chip data-own=chip opacity=0.000 transform=translate(0.00 0.00) translate(543.46 300) scale(1.0000) translate(-543.46 -300)
+    rect fill-opacity=0.6 fill=#0d1117 height=55.50 rx=8.75 stroke-opacity=0.600 stroke-width=1.5 stroke=#c3ccd6 width=88.42 x=499.25 y=272.25 :: 
+    text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=514.00 y=307.65 :: leap
+    rect fill=#c3ccd6 height=2 width=0.00 x=514.00 y=331 :: 
+   text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=350 y=326 :: same
+   text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 36px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1180 y=678 :: 1 leap · 6 steps · 6 repeats
+   g class=guess data-own=guess opacity=0.000
+    defs 
+     mask height=10000 id=kit-guess-48 maskUnits=userSpaceOnUse width=10000 x=-4000 y=-4000
+      path d=M360.00 526.00 L360.00 440.00 fill=none pathLength=1 stroke-dasharray=1 1 stroke-dashoffset=0.0000 stroke-linecap=round stroke-width=14 stroke=#fff :: 
+    path d=M360.00 526.00 L360.00 440.00 fill=none mask=url(#kit-guess-48) stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+    path d=M354.25 450.53 L360.00 440.00 L365.75 450.53 fill=none opacity=1 stroke-linecap=round stroke-linejoin=round stroke-width=3 stroke=#a8b3bf :: 
+   g class=guess data-own=guess opacity=0.000
+    defs 
+     mask height=10000 id=kit-guess-49 maskUnits=userSpaceOnUse width=10000 x=-4000 y=-4000
+      path d=M360.00 574.00 L360.00 620.00 fill=none pathLength=1 stroke-dasharray=1 1 stroke-dashoffset=0.0000 stroke-linecap=round stroke-width=14 stroke=#fff :: 
+    path d=M360.00 574.00 L360.00 620.00 fill=none mask=url(#kit-guess-49) stroke-dasharray=10 8 stroke-width=3 stroke=#a8b3bf :: 
+    path d=M365.75 609.47 L360.00 620.00 L354.25 609.47 fill=none opacity=1 stroke-linecap=round stroke-linejoin=round stroke-width=3 stroke=#a8b3bf :: 
+    text fill=#a8b3bf opacity=1.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=394 y=500 :: ?
+   text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1356 y=297 :: +4
+   g class=chip data-own=chip opacity=1.000 transform=translate(0.00 0.00) translate(1537.91 250) scale(1.0000) translate(-1537.91 -250)
+    rect fill-opacity=0.6 fill=#0d1117 height=55.50 rx=8.75 stroke-opacity=0.600 stroke-width=1.5 stroke=#c3ccd6 width=165.33 x=1455.25 y=222.25 :: 
+    text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1470.00 y=257.65 :: transpose
+    rect fill=#c3ccd6 height=2 width=0.00 x=1470.00 y=281 :: 
+   g class=para data-own=para opacity=1.000 transform=
+    text data-layout-allow-overlap= fill=rgb(230,237,243) opacity=1.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1456 y=318 :: every note moved
+    text data-layout-allow-overlap= fill=rgb(230,237,243) opacity=1.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1456 y=358 :: by the same interval
+   g class=para data-own=para opacity=1.000 transform=
+    text data-layout-allow-overlap= fill=#e6edf3 opacity=1.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1456 y=430 :: the names move
+    text data-layout-allow-overlap= fill=#e6edf3 opacity=1.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1456 y=470 :: with home (Lesson 4)
+ DIV class=layer type-layer data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; transform-origin: 0px 0px; will-change: transform; pointer-events: none; transform: matrix(0.892857, 0, 0, 0.892857, 0, 0);
+  svg data-layout-allow-overflow= height=1210 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 2150 1210 width=2150
+   g transform=scale(1.12)
+    g class=strip strip-syl opacity=0.000 transform=
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=414 :: Twin-
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=360.00 y=414 :: Twin-
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=414 :: kle,
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=520.00 y=414 :: kle,
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=414 :: twin-
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=680.00 y=414 :: twin-
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=414 :: kle,
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=840.00 y=414 :: kle,
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=414 :: lit-
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1000.00 y=414 :: lit-
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=414 :: tle
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1160.00 y=414 :: tle
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=414 :: star
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1320.00 y=414 :: star
+    g class=strip strip-syl opacity=0.000 transform=
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=290.00 y=768 :: How
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=290.00 y=768 :: How
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=410.00 y=768 :: I
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=410.00 y=768 :: I
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=530.00 y=768 :: won-
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=530.00 y=768 :: won-
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=650.00 y=768 :: der
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=650.00 y=768 :: der
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=770.00 y=768 :: what
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=770.00 y=768 :: what
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=890.00 y=768 :: you
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=890.00 y=768 :: you
+     g opacity=1.000
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=1 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1010.00 y=768 :: are
+      text data-layout-allow-overlap= fill=#a8b3bf opacity=0 style=font-family: 'Outfit'; font-weight: 500; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=middle x=1010.00 y=768 :: are
+ DIV class=layer near data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0px 0px; transform: matrix(1, 0, 0, 1, 0, 0);
+  svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+   circle cx=-233.9 cy=-529.3 fill=rgba(195,204,214,0.5) opacity=0.344 r=2.95 :: 
+   circle cx=1544.2 cy=433.7 fill=rgba(195,204,214,0.5) opacity=0.386 r=2.02 :: 
+   circle cx=1514.0 cy=939.3 fill=rgba(195,204,214,0.5) opacity=0.257 r=1.23 :: 
+   circle cx=1378.5 cy=33.3 fill=rgba(195,204,214,0.5) opacity=0.382 r=1.34 :: 
+   circle cx=491.6 cy=950.5 fill=rgba(195,204,214,0.5) opacity=0.241 r=2.01 :: 
+   circle cx=2606.8 cy=416.0 fill=rgba(195,204,214,0.5) opacity=0.246 r=2.30 :: 
+   circle cx=1714.7 cy=-360.6 fill=rgba(195,204,214,0.5) opacity=0.313 r=1.18 :: 
+   circle cx=-803.3 cy=1071.4 fill=rgba(195,204,214,0.5) opacity=0.262 r=1.61 :: 
+   circle cx=1252.6 cy=-458.7 fill=rgba(195,204,214,0.5) opacity=0.378 r=1.53 :: 
+   circle cx=-808.1 cy=430.5 fill=rgba(195,204,214,0.5) opacity=0.329 r=1.22 :: 
+   circle cx=2653.6 cy=976.5 fill=rgba(195,204,214,0.5) opacity=0.245 r=2.01 :: 
+   circle cx=756.7 cy=-527.8 fill=rgba(195,204,214,0.5) opacity=0.201 r=2.23 :: 
+   circle cx=1450.6 cy=700.8 fill=rgba(195,204,214,0.5) opacity=0.303 r=2.93 :: 
+   circle cx=1164.3 cy=-493.4 fill=rgba(195,204,214,0.5) opacity=0.283 r=2.39 :: 
+   circle cx=1608.4 cy=584.0 fill=rgba(195,204,214,0.5) opacity=0.246 r=1.75 :: 
+   circle cx=2466.7 cy=994.9 fill=rgba(195,204,214,0.5) opacity=0.200 r=0.82 :: 
+   circle cx=1730.2 cy=1034.1 fill=rgba(195,204,214,0.5) opacity=0.295 r=2.16 :: 
+   circle cx=1082.7 cy=1181.7 fill=rgba(195,204,214,0.5) opacity=0.198 r=2.23 :: 
+   circle cx=-176.2 cy=134.3 fill=rgba(195,204,214,0.5) opacity=0.349 r=1.92 :: 
+   circle cx=617.7 cy=742.8 fill=rgba(195,204,214,0.5) opacity=0.292 r=2.70 :: 
+   circle cx=1320.7 cy=-561.0 fill=rgba(195,204,214,0.5) opacity=0.227 r=2.90 :: 
+   circle cx=2215.8 cy=1231.6 fill=rgba(195,204,214,0.5) opacity=0.264 r=1.22 :: 
+   circle cx=-303.6 cy=650.5 fill=rgba(195,204,214,0.5) opacity=0.301 r=1.77 :: 
+   circle cx=918.1 cy=460.1 fill=rgba(195,204,214,0.5) opacity=0.339 r=1.04 :: 
+   circle cx=472.4 cy=533.6 fill=rgba(195,204,214,0.5) opacity=0.369 r=1.90 :: 
+   circle cx=2122.5 cy=214.4 fill=rgba(195,204,214,0.5) opacity=0.340 r=2.56 :: 
+   circle cx=2046.9 cy=941.8 fill=rgba(195,204,214,0.5) opacity=0.399 r=1.96 :: 
+   circle cx=1939.8 cy=-654.2 fill=rgba(195,204,214,0.5) opacity=0.245 r=2.50 :: 
+   circle cx=1063.4 cy=362.0 fill=rgba(195,204,214,0.5) opacity=0.281 r=1.85 :: 
+   circle cx=1255.6 cy=766.9 fill=rgba(195,204,214,0.5) opacity=0.224 r=1.54 :: 
+   circle cx=1203.7 cy=-499.5 fill=rgba(195,204,214,0.5) opacity=0.183 r=2.65 :: 
+   circle cx=1488.6 cy=112.9 fill=rgba(195,204,214,0.5) opacity=0.352 r=2.25 :: 
+   circle cx=715.7 cy=1.4 fill=rgba(195,204,214,0.5) opacity=0.186 r=1.64 :: 
+   circle cx=1056.8 cy=281.1 fill=rgba(195,204,214,0.5) opacity=0.181 r=1.50 :: 
+   circle cx=274.8 cy=-453.4 fill=rgba(195,204,214,0.5) opacity=0.284 r=2.62 :: 
+   circle cx=813.8 cy=-62.1 fill=rgba(195,204,214,0.5) opacity=0.207 r=1.66 :: 
+   circle cx=1070.8 cy=-48.2 fill=rgba(195,204,214,0.5) opacity=0.293 r=2.11 :: 
+   circle cx=-196.4 cy=791.2 fill=rgba(195,204,214,0.5) opacity=0.226 r=1.82 :: 
+   circle cx=1959.5 cy=-342.9 fill=rgba(195,204,214,0.5) opacity=0.351 r=1.02 :: 
+   circle cx=43.7 cy=-416.7 fill=rgba(195,204,214,0.5) opacity=0.286 r=1.97 :: 
+   circle cx=2005.1 cy=-107.4 fill=rgba(195,204,214,0.5) opacity=0.278 r=2.55 :: 
+   circle cx=-691.2 cy=278.0 fill=rgba(195,204,214,0.5) opacity=0.352 r=1.17 :: 
+   circle cx=1729.6 cy=-698.7 fill=rgba(195,204,214,0.5) opacity=0.181 r=2.10 :: 
+   circle cx=1706.0 cy=1253.0 fill=rgba(195,204,214,0.5) opacity=0.358 r=2.95 :: 
+   circle cx=2012.4 cy=-379.9 fill=rgba(195,204,214,0.5) opacity=0.293 r=1.40 :: 
+   circle cx=1569.4 cy=971.3 fill=rgba(195,204,214,0.5) opacity=0.184 r=1.17 :: 
+   circle cx=-840.3 cy=687.9 fill=rgba(195,204,214,0.5) opacity=0.396 r=1.20 :: 
+   circle cx=939.5 cy=-479.4 fill=rgba(195,204,214,0.5) opacity=0.291 r=1.51 :: 
+   circle cx=322.7 cy=-105.8 fill=rgba(195,204,214,0.5) opacity=0.331 r=1.94 :: 
+   circle cx=951.9 cy=312.9 fill=rgba(195,204,214,0.5) opacity=0.398 r=2.43 :: 
+   circle cx=35.0 cy=612.1 fill=rgba(195,204,214,0.5) opacity=0.292 r=0.87 :: 
+   circle cx=1286.5 cy=-279.8 fill=rgba(195,204,214,0.5) opacity=0.221 r=1.18 :: 
+   circle cx=1989.1 cy=-646.9 fill=rgba(195,204,214,0.5) opacity=0.336 r=0.95 :: 
+   circle cx=1828.2 cy=302.1 fill=rgba(195,204,214,0.5) opacity=0.187 r=1.14 :: 
+   circle cx=2797.2 cy=392.0 fill=rgba(195,204,214,0.5) opacity=0.201 r=2.50 :: 
+   circle cx=1395.1 cy=476.1 fill=rgba(195,204,214,0.5) opacity=0.383 r=1.48 :: 
+   circle cx=542.5 cy=595.4 fill=rgba(195,204,214,0.5) opacity=0.181 r=2.12 :: 
+   circle cx=-193.3 cy=1180.2 fill=rgba(195,204,214,0.5) opacity=0.193 r=1.94 :: 
+   circle cx=60.2 cy=267.8 fill=rgba(195,204,214,0.5) opacity=0.350 r=1.99 :: 
+   circle cx=686.7 cy=937.2 fill=rgba(195,204,214,0.5) opacity=0.387 r=2.37 :: 
+   circle cx=2542.7 cy=136.6 fill=rgba(195,204,214,0.5) opacity=0.286 r=2.48 :: 
+   circle cx=42.3 cy=189.7 fill=rgba(195,204,214,0.5) opacity=0.389 r=3.00 :: 
+   circle cx=1512.6 cy=1267.2 fill=rgba(195,204,214,0.5) opacity=0.399 r=0.89 :: 
+   circle cx=2235.9 cy=320.2 fill=rgba(195,204,214,0.5) opacity=0.258 r=2.26 :: 
+   circle cx=-438.0 cy=-669.0 fill=rgba(195,204,214,0.5) opacity=0.202 r=2.33 :: 
+   circle cx=78.7 cy=-175.8 fill=rgba(195,204,214,0.5) opacity=0.180 r=1.80 :: 
+   circle cx=2018.0 cy=766.4 fill=rgba(195,204,214,0.5) opacity=0.211 r=1.96 :: 
+   circle cx=2012.6 cy=-35.1 fill=rgba(195,204,214,0.5) opacity=0.211 r=2.48 :: 
+   circle cx=829.6 cy=-399.9 fill=rgba(195,204,214,0.5) opacity=0.398 r=1.13 :: 
+   circle cx=2510.4 cy=841.8 fill=rgba(195,204,214,0.5) opacity=0.397 r=2.44 :: 
+   circle cx=233.6 cy=459.7 fill=rgba(195,204,214,0.5) opacity=0.366 r=2.34 :: 
+   circle cx=-839.6 cy=-189.3 fill=rgba(195,204,214,0.5) opacity=0.180 r=1.01 :: 
+   circle cx=592.3 cy=871.1 fill=rgba(195,204,214,0.5) opacity=0.279 r=0.81 :: 
+   circle cx=648.9 cy=496.0 fill=rgba(195,204,214,0.5) opacity=0.192 r=2.49 :: 
+   circle cx=1555.4 cy=266.4 fill=rgba(195,204,214,0.5) opacity=0.400 r=2.42 :: 
+   circle cx=156.2 cy=979.0 fill=rgba(195,204,214,0.5) opacity=0.384 r=1.30 :: 
+   circle cx=675.4 cy=-95.7 fill=rgba(195,204,214,0.5) opacity=0.180 r=2.86 :: 
+   circle cx=1375.4 cy=-384.3 fill=rgba(195,204,214,0.5) opacity=0.308 r=1.23 :: 
+   circle cx=1828.7 cy=-649.6 fill=rgba(195,204,214,0.5) opacity=0.202 r=1.61 :: 
+   circle cx=482.9 cy=-587.0 fill=rgba(195,204,214,0.5) opacity=0.214 r=0.89 :: 
+   circle cx=2548.2 cy=1270.5 fill=rgba(195,204,214,0.5) opacity=0.214 r=2.97 :: 
+   circle cx=2731.5 cy=605.0 fill=rgba(195,204,214,0.5) opacity=0.385 r=2.86 :: 
+   circle cx=1041.0 cy=-61.4 fill=rgba(195,204,214,0.5) opacity=0.232 r=1.55 :: 
+   circle cx=1749.3 cy=1087.3 fill=rgba(195,204,214,0.5) opacity=0.391 r=1.81 :: 
+   circle cx=1424.7 cy=-498.4 fill=rgba(195,204,214,0.5) opacity=0.346 r=1.86 :: 
+   circle cx=710.3 cy=203.6 fill=rgba(195,204,214,0.5) opacity=0.184 r=2.41 :: 
+   circle cx=1050.8 cy=344.0 fill=rgba(195,204,214,0.5) opacity=0.247 r=2.80 :: 
+   circle cx=337.4 cy=-576.5 fill=rgba(195,204,214,0.5) opacity=0.396 r=2.55 :: 
+   circle cx=452.3 cy=818.0 fill=rgba(195,204,214,0.5) opacity=0.180 r=2.41 :: 
+   circle cx=2447.5 cy=-267.2 fill=rgba(195,204,214,0.5) opacity=0.186 r=2.16 :: 
+   circle cx=-455.6 cy=1244.0 fill=rgba(195,204,214,0.5) opacity=0.274 r=1.69 :: 
+   circle cx=-420.1 cy=1017.7 fill=rgba(195,204,214,0.5) opacity=0.400 r=2.98 :: 
+   circle cx=921.9 cy=-21.9 fill=rgba(195,204,214,0.5) opacity=0.215 r=2.00 :: 
+   circle cx=-368.3 cy=551.9 fill=rgba(195,204,214,0.5) opacity=0.193 r=1.23 :: 
+   circle cx=1245.1 cy=1360.2 fill=rgba(195,204,214,0.5) opacity=0.383 r=1.56 :: 
+   circle cx=2305.1 cy=-460.1 fill=rgba(195,204,214,0.5) opacity=0.206 r=1.02 :: 
+   circle cx=2343.2 cy=-634.4 fill=rgba(195,204,214,0.5) opacity=0.321 r=2.57 :: 
+   circle cx=-826.5 cy=769.3 fill=rgba(195,204,214,0.5) opacity=0.390 r=1.30 :: 
+   circle cx=885.0 cy=48.9 fill=rgba(195,204,214,0.5) opacity=0.193 r=2.31 :: 
+   circle cx=281.2 cy=-31.1 fill=rgba(195,204,214,0.5) opacity=0.209 r=0.99 :: 
+   circle cx=1070.5 cy=-431.6 fill=rgba(195,204,214,0.5) opacity=0.182 r=1.36 :: 
+   circle cx=273.1 cy=-326.3 fill=rgba(195,204,214,0.5) opacity=0.222 r=2.49 :: 
+   circle cx=1389.2 cy=-328.5 fill=rgba(195,204,214,0.5) opacity=0.382 r=0.92 :: 
+   circle cx=180.1 cy=1030.9 fill=rgba(195,204,214,0.5) opacity=0.184 r=2.29 :: 
+   circle cx=699.3 cy=-218.7 fill=rgba(195,204,214,0.5) opacity=0.197 r=1.43 :: 
+   circle cx=1512.7 cy=1328.0 fill=rgba(195,204,214,0.5) opacity=0.336 r=2.17 :: 
+   circle cx=1531.7 cy=607.8 fill=rgba(195,204,214,0.5) opacity=0.312 r=2.62 :: 
+   circle cx=233.8 cy=854.8 fill=rgba(195,204,214,0.5) opacity=0.369 r=1.00 :: 
+   circle cx=754.7 cy=-490.7 fill=rgba(195,204,214,0.5) opacity=0.298 r=1.37 :: 
+   circle cx=32.2 cy=495.2 fill=rgba(195,204,214,0.5) opacity=0.316 r=2.64 :: 
+   circle cx=1507.1 cy=31.0 fill=rgba(195,204,214,0.5) opacity=0.343 r=2.63 :: 
+   circle cx=1716.1 cy=73.3 fill=rgba(195,204,214,0.5) opacity=0.328 r=2.52 :: 
+   circle cx=-468.7 cy=274.8 fill=rgba(195,204,214,0.5) opacity=0.385 r=2.36 :: 
+   circle cx=1455.4 cy=-66.4 fill=rgba(195,204,214,0.5) opacity=0.329 r=1.90 :: 
+   circle cx=783.7 cy=-627.1 fill=rgba(195,204,214,0.5) opacity=0.400 r=2.55 :: 
+   circle cx=2033.5 cy=323.9 fill=rgba(195,204,214,0.5) opacity=0.382 r=1.15 :: 
+   circle cx=2354.4 cy=298.4 fill=rgba(195,204,214,0.5) opacity=0.375 r=1.77 :: 
+   circle cx=537.9 cy=746.0 fill=rgba(195,204,214,0.5) opacity=0.298 r=1.82 :: 
+   circle cx=674.2 cy=-263.2 fill=rgba(195,204,214,0.5) opacity=0.189 r=2.49 :: 
+   circle cx=-105.8 cy=790.1 fill=rgba(195,204,214,0.5) opacity=0.400 r=1.88 :: 
+   circle cx=246.5 cy=209.1 fill=rgba(195,204,214,0.5) opacity=0.332 r=2.53 :: 
+   circle cx=1928.9 cy=1278.7 fill=rgba(195,204,214,0.5) opacity=0.197 r=2.49 :: 
+   circle cx=2503.3 cy=1070.2 fill=rgba(195,204,214,0.5) opacity=0.312 r=1.26 :: 
+   circle cx=-113.5 cy=1047.2 fill=rgba(195,204,214,0.5) opacity=0.328 r=2.03 :: 
+   circle cx=2338.4 cy=-215.4 fill=rgba(195,204,214,0.5) opacity=0.397 r=1.41 :: 
+   circle cx=2136.7 cy=651.6 fill=rgba(195,204,214,0.5) opacity=0.182 r=1.18 :: 
+   circle cx=2009.3 cy=1191.0 fill=rgba(195,204,214,0.5) opacity=0.181 r=2.71 :: 
+   circle cx=2170.6 cy=497.2 fill=rgba(195,204,214,0.5) opacity=0.362 r=2.99 :: 
+   circle cx=100.9 cy=-482.8 fill=rgba(195,204,214,0.5) opacity=0.222 r=2.75 :: 
+   circle cx=687.1 cy=1043.6 fill=rgba(195,204,214,0.5) opacity=0.248 r=1.59 :: 
+   circle cx=1330.7 cy=-222.2 fill=rgba(195,204,214,0.5) opacity=0.392 r=1.62 :: 
+   circle cx=2319.1 cy=813.4 fill=rgba(195,204,214,0.5) opacity=0.180 r=2.03 :: 
+   circle cx=2533.5 cy=1240.6 fill=rgba(195,204,214,0.5) opacity=0.180 r=1.96 :: 
+   circle cx=-400.3 cy=1117.8 fill=rgba(195,204,214,0.5) opacity=0.320 r=1.79 :: 
+   circle cx=175.8 cy=171.3 fill=rgba(195,204,214,0.5) opacity=0.356 r=2.10 :: 
+   circle cx=2164.6 cy=69.5 fill=rgba(195,204,214,0.5) opacity=0.180 r=1.12 :: 
+   circle cx=1267.1 cy=1222.6 fill=rgba(195,204,214,0.5) opacity=0.225 r=1.64 :: 
+   circle cx=438.6 cy=-438.8 fill=rgba(195,204,214,0.5) opacity=0.376 r=2.21 :: 
+   circle cx=1943.9 cy=383.6 fill=rgba(195,204,214,0.5) opacity=0.301 r=1.08 :: 
+   circle cx=2790.6 cy=273.5 fill=rgba(195,204,214,0.5) opacity=0.194 r=2.14 :: 
+   circle cx=2459.3 cy=-101.6 fill=rgba(195,204,214,0.5) opacity=0.293 r=2.42 :: 
+   circle cx=1682.9 cy=-33.8 fill=rgba(195,204,214,0.5) opacity=0.194 r=2.55 :: 
+   circle cx=1138.5 cy=-597.3 fill=rgba(195,204,214,0.5) opacity=0.262 r=2.43 :: 
+   circle cx=-781.9 cy=381.1 fill=rgba(195,204,214,0.5) opacity=0.317 r=1.42 :: 
+   circle cx=1144.2 cy=625.6 fill=rgba(195,204,214,0.5) opacity=0.270 r=1.87 :: 
+   circle cx=1204.4 cy=20.0 fill=rgba(195,204,214,0.5) opacity=0.257 r=2.04 :: 
+   circle cx=1974.4 cy=1010.2 fill=rgba(195,204,214,0.5) opacity=0.314 r=2.50 :: 
+   circle cx=911.0 cy=-350.8 fill=rgba(195,204,214,0.5) opacity=0.220 r=1.85 :: 
+   circle cx=1085.5 cy=1394.6 fill=rgba(195,204,214,0.5) opacity=0.322 r=2.90 :: 
+   circle cx=1757.8 cy=133.9 fill=rgba(195,204,214,0.5) opacity=0.392 r=1.86 :: 
+   circle cx=1330.4 cy=382.8 fill=rgba(195,204,214,0.5) opacity=0.392 r=2.01 :: 
+   circle cx=1085.1 cy=459.5 fill=rgba(195,204,214,0.5) opacity=0.361 r=1.37 :: 
+   circle cx=1686.8 cy=-123.4 fill=rgba(195,204,214,0.5) opacity=0.272 r=2.33 :: 
+   circle cx=-809.7 cy=-492.8 fill=rgba(195,204,214,0.5) opacity=0.231 r=2.56 :: 
+   circle cx=1398.7 cy=-569.6 fill=rgba(195,204,214,0.5) opacity=0.181 r=2.76 :: 
+   circle cx=403.2 cy=845.6 fill=rgba(195,204,214,0.5) opacity=0.330 r=2.43 :: 
+   circle cx=2170.7 cy=797.3 fill=rgba(195,204,214,0.5) opacity=0.208 r=1.17 :: 
+   circle cx=830.2 cy=107.6 fill=rgba(195,204,214,0.5) opacity=0.400 r=2.57 :: 
+   circle cx=10.9 cy=-640.1 fill=rgba(195,204,214,0.5) opacity=0.194 r=2.75 :: 
+   circle cx=2491.8 cy=437.9 fill=rgba(195,204,214,0.5) opacity=0.400 r=2.81 :: 
+   circle cx=836.7 cy=344.9 fill=rgba(195,204,214,0.5) opacity=0.185 r=1.21 :: 
+   circle cx=1816.0 cy=-203.3 fill=rgba(195,204,214,0.5) opacity=0.318 r=1.28 :: 
+   circle cx=514.1 cy=941.7 fill=rgba(195,204,214,0.5) opacity=0.242 r=1.96 :: 
+   circle cx=333.5 cy=239.8 fill=rgba(195,204,214,0.5) opacity=0.228 r=2.09 :: 
+   circle cx=-453.2 cy=1355.1 fill=rgba(195,204,214,0.5) opacity=0.393 r=0.85 :: 
+   circle cx=324.2 cy=776.1 fill=rgba(195,204,214,0.5) opacity=0.383 r=2.92 :: 
+   circle cx=-495.5 cy=177.2 fill=rgba(195,204,214,0.5) opacity=0.292 r=2.45 :: 
+   circle cx=1807.2 cy=216.0 fill=rgba(195,204,214,0.5) opacity=0.256 r=2.43 :: 
+   circle cx=657.4 cy=886.7 fill=rgba(195,204,214,0.5) opacity=0.208 r=2.96 :: 
+   circle cx=1413.5 cy=-53.5 fill=rgba(195,204,214,0.5) opacity=0.309 r=1.63 :: 
+   circle cx=1374.0 cy=830.6 fill=rgba(195,204,214,0.5) opacity=0.190 r=1.70 :: 
+   circle cx=1918.4 cy=568.6 fill=rgba(195,204,214,0.5) opacity=0.233 r=1.93 :: 
+   circle cx=-239.5 cy=-238.4 fill=rgba(195,204,214,0.5) opacity=0.262 r=1.20 :: 
+   circle cx=855.9 cy=392.1 fill=rgba(195,204,214,0.5) opacity=0.397 r=1.48 :: 
+   circle cx=328.7 cy=12.8 fill=rgba(195,204,214,0.5) opacity=0.216 r=2.50 :: 
+   circle cx=2776.7 cy=-92.7 fill=rgba(195,204,214,0.5) opacity=0.356 r=1.31 :: 
+   circle cx=398.2 cy=-669.4 fill=rgba(195,204,214,0.5) opacity=0.400 r=1.26 :: 
+   circle cx=1383.4 cy=1384.5 fill=rgba(195,204,214,0.5) opacity=0.242 r=2.13 :: 
+   circle cx=2045.8 cy=517.1 fill=rgba(195,204,214,0.5) opacity=0.217 r=1.75 :: 
+   circle cx=4.8 cy=-90.6 fill=rgba(195,204,214,0.5) opacity=0.181 r=2.00 :: 
+   circle cx=-342.0 cy=1185.9 fill=rgba(195,204,214,0.5) opacity=0.393 r=2.54 :: 
+   circle cx=-12.0 cy=1180.9 fill=rgba(195,204,214,0.5) opacity=0.210 r=2.76 :: 
+   circle cx=1817.4 cy=-50.2 fill=rgba(195,204,214,0.5) opacity=0.241 r=1.50 :: 
+   circle cx=586.0 cy=-28.0 fill=rgba(195,204,214,0.5) opacity=0.188 r=2.15 :: 
+   circle cx=-769.1 cy=-294.8 fill=rgba(195,204,214,0.5) opacity=0.288 r=2.45 :: 
+   circle cx=318.6 cy=1112.3 fill=rgba(195,204,214,0.5) opacity=0.380 r=2.44 :: 
+   circle cx=499.2 cy=279.2 fill=rgba(195,204,214,0.5) opacity=0.293 r=2.38 :: 
+   circle cx=-292.0 cy=508.5 fill=rgba(195,204,214,0.5) opacity=0.382 r=1.34 :: 
+   circle cx=1212.0 cy=-324.5 fill=rgba(195,204,214,0.5) opacity=0.257 r=1.06 :: 
+   circle cx=998.0 cy=356.5 fill=rgba(195,204,214,0.5) opacity=0.379 r=1.20 :: 
+   circle cx=334.7 cy=-613.5 fill=rgba(195,204,214,0.5) opacity=0.251 r=1.73 :: 
+   circle cx=1942.9 cy=1280.1 fill=rgba(195,204,214,0.5) opacity=0.342 r=1.68 :: 
+   circle cx=1673.0 cy=1331.2 fill=rgba(195,204,214,0.5) opacity=0.399 r=2.36 :: 
+   circle cx=1727.6 cy=1247.0 fill=rgba(195,204,214,0.5) opacity=0.226 r=1.85 :: 
+   circle cx=2755.0 cy=358.6 fill=rgba(195,204,214,0.5) opacity=0.181 r=1.03 :: 
+   circle cx=642.2 cy=-677.0 fill=rgba(195,204,214,0.5) opacity=0.331 r=1.12 :: 
+   circle cx=2764.8 cy=1083.4 fill=rgba(195,204,214,0.5) opacity=0.352 r=1.77 :: 
+   circle cx=640.3 cy=-549.9 fill=rgba(195,204,214,0.5) opacity=0.196 r=2.49 :: 
+   circle cx=1427.9 cy=-524.9 fill=rgba(195,204,214,0.5) opacity=0.310 r=1.37 :: 
+   circle cx=1987.2 cy=366.9 fill=rgba(195,204,214,0.5) opacity=0.398 r=1.17 :: 
+ DIV class=layer top data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none;
+  DIV class=clip host data-layout-allow-overflow= style=pointer-events: none; position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px;
+   DIV class=merc data-layout-allow-overflow= data-merc-box=m-blue id=s07-slide-m-blue-box style=position: absolute; left: -20px; top: 639.36px; width: 240px; height: 240px; transform-origin: 50% 83.6%; overflow: visible; opacity: 1; transform: translate(0px, 0px) scale(1);
+    DIV data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 240px; height: 240px; overflow: visible; transform: none;
+     DIV class=refl-box data-layout-allow-overflow= style=position: absolute; left: 0px; top: 161.28px; width: 240px; height: 240px; overflow: hidden; transform: scaleY(-1); opacity: 0.16; filter: blur(3px); mask-image: linear-gradient(0deg, rgb(0, 0, 0) 30%, transparent 62%);
+     DIV class=merc-body data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 240px; height: 240px;
+  DIV class=clip host data-layout-allow-overflow= style=pointer-events: none; position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px;
+   DIV class=merc data-layout-allow-overflow= data-merc-box=m-orange id=s07-slide-m-orange-box style=position: absolute; left: 1700px; top: 639.36px; width: 240px; height: 240px; transform-origin: 50% 83.6%; overflow: visible; opacity: 1; transform: translate(0px, 0px) scale(1);
+    DIV data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 240px; height: 240px; overflow: visible; transform: scaleX(-1);
+     DIV class=refl-box data-layout-allow-overflow= style=position: absolute; left: 0px; top: 161.28px; width: 240px; height: 240px; overflow: hidden; transform: scaleY(-1); opacity: 0.16; filter: blur(3px); mask-image: linear-gradient(0deg, rgb(0, 0, 0) 30%, transparent 62%);
+     DIV class=merc-body data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 240px; height: 240px;
+ DIV class=layer vignette data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; background: radial-gradient(78% 74% at 50% 46%, rgba(13, 17, 23, 0) 62%, rgba(4, 6, 9, 0.34) 100%); :: 
+ DIV class=layer hud data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none;
+  svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+   text fill=#e6edf3 opacity=0.000 style=font-family: 'Outfit'; font-weight: 600; font-size: 36px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1456 y=646 :: Which changes?
+   g opacity=0.000 transform=translate(1753.59 633.31)
+    circle fill=none r=18 stroke-opacity=0.25 stroke-width=3 stroke=#c3ccd6 :: 
+    circle fill=none pathLength=1 r=18 stroke-dasharray=1.0000 1 stroke-linecap=round stroke-width=3 stroke=#c3ccd6 transform=rotate(-90) :: 
+    circle fill=#a8b3bf r=3.5 :: 
+   g class=pill data-own=pill opacity=0.000 transform=translate(0.00 0.00) translate(1551.73 696.08) scale(1.0000) translate(-1551.73 -696.08)
+    rect fill-opacity=0.7 fill=#0d1117 height=56.00 rx=28.00 stroke-opacity=0.700 stroke-width=2 stroke=#c3ccd6 width=193.47 x=1455.00 y=668.08 :: 
+    text fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1480.00 y=703.73 :: The letters
+    g data-x=1428.00 opacity=1.000 transform=translate(1428.00 696.08)
+     path d=M-11 1 L-3 9 L12 -9 fill=none pathLength=1 stroke-dasharray=1 1 stroke-dashoffset=0.0000 stroke-linecap=round stroke-linejoin=round stroke-width=4 stroke=#e6edf3 :: 
+   g class=pill data-own=pill opacity=0.000 transform=translate(0.00 0.00) translate(1567.95 797.08) scale(1.0000) translate(-1567.95 -797.08)
+    rect fill-opacity=0.7 fill=#0d1117 height=56.00 rx=28.00 stroke-opacity=0.280 stroke-width=2 stroke=#c3ccd6 width=225.89 x=1455.00 y=769.08 :: 
+    text fill=#e6edf3 opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1480.00 y=804.73 :: The numbers
+    g data-x=1428.00 opacity=0.000 transform=translate(1428.00 797.08)
+     path d=M-11 1 L-3 9 L12 -9 fill=none pathLength=1 stroke-dasharray=1 1 stroke-dashoffset=1.0000 stroke-linecap=round stroke-linejoin=round stroke-width=4 stroke=#e6edf3 :: 
+   g class=names-switch opacity=1.000
+    g data-own=switch
+     defs 
+      clipPath id=kit-switch-50
+       rect height=108.00 rx=8 width=158.13 x=1456 y=669.08 :: 
+     rect clip-path=url(#kit-switch-50) fill-opacity=0.12 fill=#c3ccd6 height=54 opacity=0.000 width=158.13 x=1456 y=669.08 :: 
+     rect clip-path=url(#kit-switch-50) fill-opacity=0.12 fill=#c3ccd6 height=54 opacity=1.000 width=158.13 x=1456 y=723.08 :: 
+     rect fill=none height=109.50 rx=8.75 stroke-opacity=0.6 stroke-width=1.5 stroke=#c3ccd6 width=159.63 x=1455.25 y=668.33 :: 
+     text fill=rgb(168,179,191) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1470 y=703.73 :: Letters
+     text fill=rgb(230,237,243) opacity=1 style=font-family: 'Outfit'; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: pre; text-anchor=start x=1470 y=758.03 :: Do-re-mi
+    line stroke-opacity=0.6 stroke-width=1.5 stroke=#c3ccd6 x1=1456 x2=1614.13 y1=723.08 y2=723.08 :: 
+   svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920 :: 
+  DIV class=float-layer data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; will-change: transform, opacity; transform-origin: 0px 0px; opacity: 0; transform: translate3d(0px, 0px, 0px);
+   svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+    text fill=#a8b3bf opacity=1 style=font-family: 'JetBrains Mono'; font-weight: 500; font-size: 30px; letter-spacing: 0.18em; white-space: pre; text-anchor=start x=120 y=110 :: 03 · SLIDE THE WHOLE TUNE
+  DIV class=chapter-card-layer data-clear-skip= data-layout-allow-overflow= style=position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; pointer-events: none; will-change: transform; transform-origin: 960px 420px; transform: translate(0px, -90px) scale(1.03);
+   svg data-layout-allow-overflow= height=1080 style=position: absolute; left: 0px; top: 0px; overflow: visible; viewBox=0 0 1920 1080 width=1920
+    g class=chapter-card data-clear-skip= opacity=0.000
+     defs 
+      linearGradient gradientUnits=userSpaceOnUse id=kit-card-51-chrome x1=0 x2=0 y1=350 y2=490
+       stop offset=0 stop-color=#ffffff :: 
+       stop offset=0.3 stop-color=#dce3eb :: 
+       stop offset=0.58 stop-color=#a6b1bd :: 
+       stop offset=0.78 stop-color=#e6edf3 :: 
+       stop offset=1 stop-color=#b6c0cb :: 
+     g 
+      text fill=#2dd4bf opacity=1 style=font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-size: 250px; white-space: pre; text-anchor=start x=335.63 y=480 :: 03
+      text data-layout-allow-overlap= fill=url(#kit-card-51-chrome) opacity=1 style=font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-size: 140px; white-space: pre; text-anchor=start x=588.13 y=480 :: Slide the whole tune

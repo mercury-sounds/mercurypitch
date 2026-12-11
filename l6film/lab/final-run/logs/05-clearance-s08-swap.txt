@@ -1,0 +1,5 @@
+[heavy] slot 2: node tools/clearance.mjs s08-swap
+s08-swap: 4017 frames over 66.94 of 66.94 s; 0 failures; 0 still pairs under 12 px; 3 pairs 12 to 13 px; lab/s08-swap/CLEARANCE.md
+  12-13 "a fair guess: most notes did match" #52 | rect in pill #53 12.0 px at 31.386
+  12-13 "+2" #32 | "up" #39 12.2 px at 9.401
+  12-13 "Do-re-mi" #27 | line in names-switch #28 12.2 px at 0.000

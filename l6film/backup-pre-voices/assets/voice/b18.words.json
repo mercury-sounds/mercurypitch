@@ -1,0 +1,66 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.074,
+ "words": [
+  {
+   "w": "That's",
+   "t": 0.02,
+   "e": 0.285
+  },
+  {
+   "w": "transposing:",
+   "t": 0.335,
+   "e": 1.37
+  },
+  {
+   "w": "moving",
+   "t": 1.895,
+   "e": 2.185
+  },
+  {
+   "w": "a",
+   "t": 2.235,
+   "e": 2.285
+  },
+  {
+   "w": "whole",
+   "t": 2.36,
+   "e": 2.715
+  },
+  {
+   "w": "tune,",
+   "t": 2.775,
+   "e": 3.315
+  },
+  {
+   "w": "every",
+   "t": 3.555,
+   "e": 3.835
+  },
+  {
+   "w": "note",
+   "t": 3.91,
+   "e": 4.235
+  },
+  {
+   "w": "by",
+   "t": 4.285,
+   "e": 4.41
+  },
+  {
+   "w": "the",
+   "t": 4.435,
+   "e": 4.51
+  },
+  {
+   "w": "same",
+   "t": 4.61,
+   "e": 4.86
+  },
+  {
+   "w": "interval.",
+   "t": 4.91,
+   "e": 5.43
+  }
+ ]
+}

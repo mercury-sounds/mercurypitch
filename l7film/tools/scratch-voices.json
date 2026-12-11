@@ -1,0 +1,11 @@
+{
+ "note": "The scratch Kokoro voice of each host, read by tools/tts.py and tools/cues.py in place of script.json's `voices`. Carried from Lesson 5's film as it stood on 20 November 2026: Tavi's speed is 0.78 (Lesson 5 DECISIONS 126), so the scratch clock sits near the pace of the final voices. Since draft 2 script.json's `voices` give the same two speeds (the director's call 11), so the two files agree.",
+ "blue": {
+  "voice": "am_michael",
+  "speed": 0.84
+ },
+ "orange": {
+  "voice": "af_heart",
+  "speed": 0.78
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.191,
+ "words": [
+  {
+   "w": "A",
+   "t": 0.02,
+   "e": 0.095
+  },
+  {
+   "w": "leap?",
+   "t": 0.17,
+   "e": 0.645
+  }
+ ]
+}

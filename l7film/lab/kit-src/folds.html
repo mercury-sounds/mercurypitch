@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: Lesson 3's vocal folds with the stretch (folds.js L.folds; KIT-HYGIENE 14; HANDOFFS § The recall,
+         § The chart at P1; STORYBOARD 4b, 4d, 5a, 5b). F0. Lab seconds; the board's times in brackets:
+           0.0 to 0.9    the folds grow out of a small chrome ring at (1380, 440) (65.47 to 66.37), nearly closed
+                         (`slit`) and shimmering; 1.2 their label                         still 2.0 = 4c
+           2.4 to 3.7    THE STRETCH (69.31 to 70.61, power2.inOut): a quarter longer front to back, strokes from 8
+                         to 6 px; 3.9 the outline lights once with the note; 4.6 the shimmer half as fast again   still 5.0 = 4d
+           5.4 to 6.6    they ease back to their own length as the chart opens (73.59 to 74.79)
+           6.8 to 8.4    they stretch and ease back once (0.8 s each way, sine.inOut) while the note glides nine
+                         lines and back (74.99 to 76.59); 8.5 to 8.8 they fade
+           9.0 (a lab cut)  the three states side by side, for the record: closed (`pressed`), nearly closed and
+                         shimmering (`slit`), stretched                                   still 10.0 -->
+    <div id="kit-folds" data-composition-id="kit-folds" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-folds-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-folds', D = 11
+          const C = L.C, P = L.prog, FO = L.FOLDS, CO = L.COLUMN
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const co = L.column(world)
+          const fo = L.folds(world), fa = L.folds(world), fb = L.folds(world)
+          const bead = L.noteBead(world, { r: 12 })
+          const lab = L.label(world, FO.LABEL.text, { x: FO.LABEL.x, y: FO.LABEL.y, size: FO.LABEL.size, fill: C.ink2, anchor: 'middle' })
+          const names = ['closed', 'nearly closed, shimmering', 'stretched'].map((tx, i) => L.label(world, tx, { x: 760 + 400 * i, y: 720, size: 30, fill: C.ink2, anchor: 'middle' }))
+          const note = L.labNote(hud)
+          L.B(co.el.sides, 'column outline'); L.B(fo.el.outline, 'the folds'); L.B(lab.el, 'vocal folds, from above', 'type'); L.B(bead.bead.core, 'the note', 'c')
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-folds  ${t.toFixed(2)} s`
+            const strip = t >= 9
+            const again = P(t, 6.8, 0.8, 'sine.inOut') - P(t, 7.6, 0.8, 'sine.inOut')
+            const st = P(t, 2.4, 1.3, 'power2.inOut') - P(t, 5.4, 1.2, 'power2.inOut') + again
+            co.draw({ place: 'C0', a: strip ? 0 : 1, look: 1, band: 0, hatch: 0, words: 0 })
+            bead.draw(strip ? null : { x: 480 - 10 * P(t, 5.4, 1.2, 'power2.inOut'), y: CO.y('C0', 14) + (t < 5.4 ? 0 : 24 * P(t, 5.4, 1.2, 'power2.inOut') - 198 * again), r: 12, a: 1, scale: L.pulse(t, [3.9], 'bead') })
+            fo.draw({ a: strip ? 1 : 1 - P(t, 8.5, 0.3, 'none'), cx: strip ? 760 : FO.PLACE.cx, cy: FO.PLACE.cy, s: strip ? 0.8 : 1, state: strip ? 'pressed' : 'slit', vib: strip ? 0 : 1, T: t, grow: strip ? 1 : P(t, 0, 0.9, 'none'),
+              stretch: strip ? 0 : st, outlineLit: L.lit(t, 3.9, { long: true }), fastFrom: 4.6 })
+            fa.draw({ a: strip ? 1 : 0, cx: 1160, cy: FO.PLACE.cy, s: 0.8, state: 'slit', vib: 1, T: t })
+            fb.draw({ a: strip ? 1 : 0, cx: 1560, cy: FO.PLACE.cy, s: 0.8, state: 'slit', vib: 1, T: t, stretch: 1, fastFrom: 0 })
+            lab.draw({ a: strip ? 0 : P(t, 1.2, 0.2, 'none') * (1 - P(t, 8.5, 0.2, 'none')) })
+            names.forEach((l) => l.draw({ a: strip ? 1 : 0 }))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 9], [9, 11]] }
+          const RC = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.4 }, { t: 2.0, board: '4c 68.0' }, { t: 3.0 }, { t: 5.0, board: '4d 72.0' }, { t: 7.6 }, { t: 10.0 }],
+            seek: [[2.0, 0.4, 1.0], [5.0, 2.0, 3.0], [7.6, 3.0, 5.0], [10.0, 5.0, 8.6]],
+            clip: [{ from: 0, len: 1.4 }, { from: 2.2, len: 3.2 }], contrast: [2.0, 5.0, 10.0],
+            times: [0.15, 0.45, 0.75, 2.0, 5.0, 6.7],
+            check(t) {
+              const sw = Number(fo.el.left.getAttribute('stroke-width')), o = RC(fo.el.outline)
+              if (t < 1) {
+                // fix round 01 (LEAD-ANSWERS 115): the strokes scale with the ring as it grows; none pokes through it. The
+                // strokes' ink (their path's box and half their width, round caps) against the ring's inner edge
+                const ink = [fo.el.left, fo.el.right].map((p) => { const r = RC(p), h = sw / 2; return [r.x - h, r.y - h, r.right + h, r.bottom + h] })
+                const ring = Number(fo.el.outline.getAttribute('stroke-width')) / 2, i0 = [o.x + ring, o.y + ring, o.right - ring, o.bottom - ring]
+                const out = Math.max(...ink.map((b) => Math.max(i0[0] - b[0], i0[1] - b[1], b[2] - i0[2], b[3] - i0[3])))
+                return [{ name: `growing (${t} s): the most a stroke's ink passes the ring's inner edge (px; under 0 is inside)`, got: Math.max(0, out), want: 0, tol: 0 },
+                  { name: 'its strokes in proportion: their width over 8 against the ring\'s size over its grown 340', got: sw / 8 - o.width / 340, want: 0, tol: 0.01 }]
+              }
+              if (t === 2.0) return [{ name: 'nearly closed: the folds\' strokes 8 px', got: sw, want: 8, tol: 0.01 }, { name: 'the shimmer runs at 18 a second of drawn time (the fold\'s end moves within its 3 px either way)', got: Math.abs(Number(fo.el.left.getAttribute('d').split('L')[1].split(' ')[0]) - 378) <= 3.001, want: true }]
+              if (t === 5.0) return [{ name: 'stretched: 1.25 times as long front to back (the box y 227.5 to 652.5: 425 px)', got: o.height, want: 425, tol: 0.05 }, { name: 'its width unchanged (340 px)', got: o.width, want: 340, tol: 0.05 }, { name: 'the strokes from 8 to 6 px', got: sw, want: 6, tol: 0.01 },
+                { name: 'the shimmer half as fast again from 4.6: turns counted by 5.0 (18 x 5.0 + 9 x 0.4)', got: 18 * 5.0 + 9 * (5.0 - 4.6), want: 93.6, tol: 0.001 }]
+              return [{ name: 'eased back as the chart opens: their own length again (340 px)', got: o.height, want: 340, tol: 0.05 }, { name: 'and their 8 px strokes', got: sw, want: 8, tol: 0.01 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

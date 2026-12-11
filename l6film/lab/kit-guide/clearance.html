@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/guide.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the guide (guide.js L.guide, L.GUIDE.counterAt; frames.js L.typeLayer at 1.2x and the push to F-turn;
+         HANDOFFS § The guide and the turn; STORYBOARD 10b to 11j). World px, screen px at each framing:
+           0.0 to 1.0  F0: the rows, the hosts' amber path from D, the names (lit), the two voices' lines, "an octave
+                       up", "Nothing listens"; the sweep parked at x 1000 with its counter "1"
+           1.0 to 2.0  the sweep running at 133.3 px a second, the counter switching on each onset (0.6 s), the bar
+                       under it filling
+           2.0 to 3.2  the push to F-turn (1.2 s, power2.inOut): the type in its own layer, rastered at 1.2x
+           3.2 to 4.5  F-turn: the viewer's turn (rows plain, the path a dashed chrome outline from F, j0 3), the lines
+                       switched to F3 and F4, "+3 semitones", "transpose", "one tune · two starting notes"
+           4.5 to 5.5  F0 again: the glide from the chart's P5c rows (x 380 to 1660, y 110 to 500) into the guide
+                       (4.6 to 5.4, power2.inOut), the names landing at ink-2
+           5.5 to 10.0 F0: the sweep at its film length, on the viewer's turn (11c): parked to 5.7, then running 4.2 s
+                       at 133.3 px a second, the counter switching on each onset (0.6 s), on the plain dashed path:
+                       no amber, no bar fills, nothing listens (FACTS 60, 91; LEAD-ANSWERS 87; clipped at 60 fps,
+                       5.5 to 9.5: lab/kit-guide/clip-5.50.mp4)
+          10.0 to 11.0 the amber back at rest (11c's end); the path slides D to F (S11's quick lift, +3: off 10.2 to
+                       10.4, travel to 11.0... as the board's 418.31 to 419.31), the names riding it; the lift's light
+                       on the path (LEAD-ANSWERS 69) -->
+    <div id="kit-guide" data-composition-id="kit-guide" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-guide-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-guide', D = 11
+          const C = L.C, G = L.GUIDE
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const tlay = L.typeLayer(room, { max: 1.2 })
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const gd = L.guide(world, { typeLayer: tlay })
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(2.0, 1.2, 'F-turn', 'power2.inOut').to(4.5, 0.001, 'F0', 'none')
+          const FROM = { x0: 380, x1: 1660, y0: 110, y1: 500 }, TO = { x0: 1000, x1: 1640, y0: 200, y1: 512 }
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); tlay.draw(t, cam)
+            if (t >= 5.5) {
+              // the sweep at its film length, then S11's slide with the lift's light
+              const slide = t >= 10
+              note.textContent = 'kit-guide: ' + (slide ? 'the path slides D to F (a quick lift, +3), the names riding it, the lift\'s light' : 'F0: the viewer\'s turn: the sweep at its film length on the plain dashed path, the counter on each onset; nothing fills')
+              const t0 = 5.7, sx = 1000 + G.SPEED * Math.max(0, t - t0)
+              const lf = L.TUNE.lift(t, { at: 10.2, n: 3, travel: 0.6, off: 0.2, settle: 0.2, quick: true })
+              // the viewer's sweep runs on the plain dashed path: no amber, nothing fills (11c; LEAD-ANSWERS 87)
+              gd.draw({ path: { a: 1, amber: slide ? 1 : 0, dy: lf.dy, glow: lf.glow }, names: { a: 1, lit: () => 1, dy: lf.dy },
+                sweep: slide ? null : { a: 1, x: Math.min(sx, 1000 + G.SPEED * 4.2) }, counter: slide ? null : { a: 1, text: t >= t0 ? G.counterAt(t, t0) : '1', x: Math.min(sx, G.COUNTER.stop) },
+                lines: { a: 1, mercA: 1, taviA: 1, octaveA: 1, plusA: 0, swap: { u: 0 }, nothing: { a: 1 }, one: { a: 0 } }, chip: { a: 0 } })
+              return
+            }
+            const seg = t < 1 ? 0 : t < 2 ? 1 : t < 3.2 ? 2 : t < 4.5 ? 3 : 4
+            note.textContent = 'kit-guide: ' + ['F0: the hosts\' amber path from D; the sweep parked, "1"', 'the sweep running; the counter; a bar filling', 'the push to F-turn (1.2x, the type rastered at 1.2x)', 'F-turn: the viewer\'s turn from F; the lines switched; transpose', 'F0: the glide from P5c\'s rows into the guide'][seg]
+            const turn = seg === 3
+            const sx = seg === 1 ? 1000 + G.SPEED * (t - 1) : 1000
+            const u = seg === 4 ? L.prog(t, 4.6, 0.8, 'power2.inOut') : 1
+            const rect = seg === 4 ? { x0: L.lerp(FROM.x0, TO.x0, u), x1: L.lerp(FROM.x1, TO.x1, u), y0: L.lerp(FROM.y0, TO.y0, u), y1: L.lerp(FROM.y1, TO.y1, u) } : null
+            const onset = (b) => (seg === 1 ? L.clamp((t - 1 - G.ONSET * b) / 0.05) * (t - 1 < G.ONSET * (b + 1) ? 1 : 0) : 0)
+            gd.draw({ rect, keys: seg === 4 ? 1 - u : 0,
+              path: seg === 4 ? { a: 0 } : { a: 1, j0: turn ? 3 : 0, amber: turn ? 0 : 1, fill: onset },
+              names: { a: seg === 4 ? L.prog(t, 5.4, 0.1, 'none') : 1, j0: turn ? 3 : 0, lit: () => (seg === 4 ? 0 : 1) },
+              sweep: seg <= 1 ? { a: 1, x: sx } : null, counter: seg <= 1 ? { a: 1, text: seg === 1 ? G.counterAt(t, 1) : '1', x: Math.min(sx, G.COUNTER.stop) } : null,
+              lines: seg === 4 ? { a: 0 } : { a: 1, mercA: 1, taviA: 1, octaveA: 1, plusA: turn ? 1 : 0, swap: { u: turn ? 1 : 0 }, nothing: { a: turn ? 0 : 1 }, one: { a: turn ? 1 : 0 } },
+              chip: turn ? { a: 1, lit: 1 } : { a: 0 } })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1], [1, 2], [2, 3.2], [3.2, 4.5], [4.5, 5.5], [5.5, 10], [10, 11]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f, cx: r.x + r.width / 2 } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const fmt = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          const rowsBox = () => { const rs = gd.rows.map((r) => BR(r.fill)); return { x0: Math.min(...rs.map((r) => r.x)), x1: Math.max(...rs.map((r) => r.right)), y0: Math.min(...rs.map((r) => r.y)), y1: Math.max(...rs.map((r) => r.bottom)) } }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 1.95, 3.5, 5.0, 5.45, 7.0],
+            check(t) {
+              const out = []
+              if (t === 0.5) {
+                const rb = rowsBox()
+                out.push({ name: 'F0: the rows x 1000 to 1640, y 200 to 512', got: fmt(rb.x0, rb.x1, rb.y0, rb.y1), want: '1000, 1640, 200, 512', pass: near(rb.x0, 1000) && near(rb.x1, 1640) && near(rb.y0, 200) && near(rb.y1, 512) })
+                gd.path.bars.forEach((B, b) => {
+                  const r = BR(B.fill), j = G.PATH.rows[b]
+                  out.push({ name: `bar ${b + 1}: x ${1004 + 80 * b}, ${G.PATH.len(b)} long, 16 high on row ${j} (centre ${500 - 24 * j})`, got: fmt(r.x, r.width, r.height, r.y + r.height / 2), want: fmt(1004 + 80 * b, G.PATH.len(b), 16, 500 - 24 * j), pass: near(r.x, 1004 + 80 * b, 0.5) && near(r.width, G.PATH.len(b), 0.5) && near(r.height, 16, 0.5) && near(r.y + r.height / 2, 500 - 24 * j, 0.5) })
+                })
+                gd.names.forEach((el, i) => {
+                  const b = tb(el), x = G.NAMES.x[i], y = 500 - 24 * G.NAMES.rows[i] + 16.9
+                  out.push({ name: `name "${G.NAMES.text[i]}" right-aligned x ${x}, baseline ${y.toFixed(1)}`, got: fmt(b.x1, b.base), want: fmt(x, y), pass: near(b.x1, x) && near(b.base, y, 0.6) })
+                })
+                const m = tb(gd.lines.mercA), tv = tb(gd.lines.taviA), oc = tb(gd.lines.octave), no = tb(gd.nothing), dm = BR(gd.lines.dotM), sw = BR(gd.sweep), cn = tb(gd.counter)
+                out.push({ name: 'Merc\'s dot r 6 at (1008, 542)', got: fmt(dm.x + 6, dm.y + 6), want: '1008, 542', pass: near(dm.x + 6, 1008, 0.5) && near(dm.y + 6, 542, 0.5) },
+                  { name: '"do = D3 · Merc" x 1030 to 1331, baseline 559', got: fmt(m.x0, m.x1, m.base), want: '1030, 1331, 559', pass: near(m.x0, 1030) && near(m.x1, 1331) && near(m.base, 559, 1) },
+                  { name: '"do = D4 · Tavi" x 1030, baseline 607', got: fmt(tv.x0, tv.base), want: '1030, 607', pass: near(tv.x0, 1030) && near(tv.base, 607, 1) },
+                  { name: '"an octave up" x 1347 to 1519 (16 px after "do = D3 · Merc"), baseline 607', got: fmt(oc.x0, oc.x1, oc.base), want: '1347, 1519, 607', pass: near(oc.x0, 1347) && near(oc.x1, 1519) && near(oc.base, 607, 1) },
+                  { name: '"Nothing listens" x 1000, baseline 645', got: fmt(no.x0, no.base), want: '1000, 645', pass: near(no.x0, 1000) && near(no.base, 645, 1) },
+                  { name: 'the sweep parked at x 1000 (3 px), the rows\' height (200 to 512)', got: fmt(sw.x + sw.width / 2, sw.width, sw.y, sw.bottom), want: '1000, 3, 200, 512', pass: near(sw.x + sw.width / 2, 1000, 0.5) && near(sw.width, 3, 0.1) && near(sw.y, 200) && near(sw.bottom, 512) },
+                  { name: 'the counter "1" centred on it, baseline 186', got: `${cn.cx.toFixed(1)}, ${cn.base.toFixed(1)}`, want: '1000, 186', pass: near(cn.cx, 1000) && near(cn.base, 186, 1) })
+                return out
+              }
+              if (t === 1.95) {
+                const sw = BR(gd.sweep), cn = tb(gd.counter)
+                return [{ name: 'the sweep at 1000 + 133.3 x 0.95', got: sw.x + sw.width / 2, want: 1000 + G.SPEED * 0.95, tol: 0.5 }, { name: 'the counter on the second note ("2")', got: gd.counter.textContent, want: '2' }, { name: 'centred on the sweep', got: cn.cx, want: 1000 + G.SPEED * 0.95 }]
+              }
+              if (t === 3.5) {
+                const rb = rowsBox(), nm = gd.names.map(tb), m = tb(gd.lines.mercB), oc = tb(gd.lines.octave), one = tb(gd.one), ch = gd.chip.box.getBoundingClientRect()
+                const k = Number(tlay.div.style.transform.match(/matrix\(([\d.]+)/)[1])
+                return [{ name: 'F-turn: the guide x 1032 to 1800, y 150 to 524.4', got: fmt(rb.x0, rb.x1, rb.y0, rb.y1), want: '1032, 1800, 150, 524.4', pass: near(rb.x0, 1032) && near(rb.x1, 1800) && near(rb.y0, 150) && near(rb.y1, 524.4) },
+                  { name: 'the type layer at its full raster (CSS scale 1.2 / 1.2)', got: k, want: 1, tol: 1e-4 },
+                  { name: 'the names start at x 879 (the leftmost, from j0 3)', got: Math.min(...nm.map((b) => b.x0)), want: 879 },
+                  { name: '"do = F3 · Merc" baseline 581, from x 1068', got: fmt(m.x0, m.base), want: '1068, 581', pass: near(m.x0, 1068) && near(m.base, 581, 1) },
+                  { name: '"an octave up" ends x 1655 (25 px left of Tavi\'s arcs, x 1680)', got: oc.x1, want: 1655 },
+                  { name: '"one tune · two starting notes" x 1032 to 1487, baseline 686.4', got: fmt(one.x0, one.x1, one.base), want: '1032, 1487, 686.4', pass: near(one.x0, 1032) && near(one.x1, 1487) && near(one.base, 686.4, 1) },
+                  { name: '"transpose" x 1248 to 1445, y 406 to 470 (geometry: its 1.5 px stroke\'s centre line, 1.2x)', got: fmt(ch.x, ch.right, ch.y, ch.bottom), want: '1247.1, 1445.9, 405.1, 470.9', pass: near(ch.x, 1248, 1.5) && near(ch.right, 1445, 1.5) && near(ch.y, 406, 1.5) && near(ch.bottom, 470, 1.5) },
+                  { name: 'the path a dashed chrome outline, no amber', got: `${gd.path.dashed.getAttribute('opacity')} / ${gd.path.edge.getAttribute('opacity')}`, want: '1.000 / 0.000' }]
+              }
+              if (t === 5.0) {
+                const rb = rowsBox(), u = L.ease('power2.inOut')(0.5)
+                return [{ name: 'mid-glide: the rows between P5c\'s place and the guide\'s', got: fmt(rb.x0, rb.x1, rb.y0, rb.y1), want: fmt(L.lerp(380, 1000, u), L.lerp(1660, 1640, u), L.lerp(110, 200, u), L.lerp(500, 512, u)), pass: near(rb.x0, L.lerp(380, 1000, u)) && near(rb.x1, L.lerp(1660, 1640, u)) && near(rb.y0, L.lerp(110, 200, u)) && near(rb.y1, L.lerp(500, 512, u)) }]
+              }
+              if (t === 7.0) {
+                // the viewer's sweep, every 1/60 s of 5.70 to 9.90: the plain dashed path, no amber, no bar filled or lit
+                let am = 0, lit = 0, dash = 1, n = 0
+                for (let i = 0; 5.7 + i / 60 <= 9.9 + 1e-9; i++) {
+                  tl.seek(5.7 + i / 60, false)
+                  am = Math.max(am, +gd.path.edge.getAttribute('opacity'), ...gd.path.bars.map((B) => +B.fill.getAttribute('opacity')))
+                  lit = Math.max(lit, ...gd.path.bars.map((B) => +B.lit.getAttribute('opacity')))
+                  dash = Math.min(dash, +gd.path.dashed.getAttribute('opacity'))
+                  n++
+                }
+                tl.seek(7.0, false)
+                return [{ name: `the viewer's sweep (11c) on the plain dashed path over ${n} frames: least dashed alpha, most amber (edge or bar), most bar lit`, got: `${dash.toFixed(3)} / ${am.toFixed(3)} / ${lit.toFixed(3)}`, want: '1.000 / 0.000 / 0.000', pass: dash === 1 && am === 0 && lit === 0 },
+                  { name: 'the sweep runs: at 1000 + 133.3 x 1.3', got: BR(gd.sweep).x + BR(gd.sweep).width / 2, want: 1000 + G.SPEED * 1.3, tol: 0.5 }]
+              }
+              const rb = rowsBox()
+              return [{ name: 'the glide landed: the guide\'s own rows', got: fmt(rb.x0, rb.x1, rb.y0, rb.y1), want: '1000, 1640, 200, 512', pass: near(rb.x0, 1000) && near(rb.x1, 1640) && near(rb.y0, 200) && near(rb.y1, 512) }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

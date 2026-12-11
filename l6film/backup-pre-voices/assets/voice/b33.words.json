@@ -1,0 +1,61 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.084,
+ "words": [
+  {
+   "w": "Your",
+   "t": 0.02,
+   "e": 0.225
+  },
+  {
+   "w": "turn:",
+   "t": 0.28,
+   "e": 0.805
+  },
+  {
+   "w": "one",
+   "t": 1.265,
+   "e": 1.475
+  },
+  {
+   "w": "line",
+   "t": 1.525,
+   "e": 1.8
+  },
+  {
+   "w": "of",
+   "t": 1.825,
+   "e": 1.965
+  },
+  {
+   "w": "\"Twinkle,",
+   "t": 2.03,
+   "e": 2.475
+  },
+  {
+   "w": "Twinkle\",",
+   "t": 2.575,
+   "e": 3.125
+  },
+  {
+   "w": "from",
+   "t": 3.225,
+   "e": 3.375
+  },
+  {
+   "w": "two",
+   "t": 3.475,
+   "e": 3.675
+  },
+  {
+   "w": "different",
+   "t": 3.725,
+   "e": 4.025
+  },
+  {
+   "w": "notes.",
+   "t": 4.075,
+   "e": 4.42
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+s08-swap: contrast 106 of 106 pass at 0.05,15.3,30.85,31.75,33.1; 0 findings; runtime 0 errors; layout 0
+s08-swap: contrast 85 of 85 pass at 36.74,37.8,42.4,45.0,53.0; 0 findings; runtime 0 errors; layout 0
+s08-swap: contrast 22 of 22 pass at 61.5,67.8; 0 findings; runtime 0 errors; layout 0

@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s10-sing/probe.mjs s10-sing
+s10-sing: 43/43 pass; 0 console messages; lab/s10-sing/PROBE.md

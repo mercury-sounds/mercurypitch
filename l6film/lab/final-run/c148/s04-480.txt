@@ -1,0 +1,12 @@
+[heavy] slot 1: node tools/clearance.mjs s04-recall --windows=15.6-16.4 --fps=480
+s04-recall: 385 frames over 0.80 of 23.52 s; 2 failures; 0 still pairs under 12 px; 8 pairs 12 to 13 px; lab/s04-recall/CLEARANCE.md
+  FAIL motion "mi = F♯" #14 | rect in stairs #18 11.3 px at 16.116 (first -, last -)
+  FAIL motion "mi = F♯" #14 | rect in stairs #19 11.3 px at 16.116 (first -, last -)
+  12-13 "do" #1 | rect in stairs #2 12.0 px at 15.600
+  12-13 "re" #3 | rect in stairs #16 12.0 px at 15.600
+  12-13 "fa" #5 | rect in stairs #18 12.0 px at 15.600
+  12-13 "so" #6 | rect in stairs #19 12.0 px at 15.600
+  12-13 "la" #7 | rect in stairs #20 12.0 px at 15.600
+  12-13 "do" #9 | rect in stairs #22 12.0 px at 15.600
+  12-13 "D" #12 | rect in stairs #2 12.0 px at 15.600
+  12-13 "D" #12 | line in stairs #25 12.5 px at 15.600

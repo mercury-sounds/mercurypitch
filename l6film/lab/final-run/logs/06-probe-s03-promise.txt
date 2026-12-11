@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s01-cold-open/probe.mjs s03-promise
+s03-promise: 42/42 pass; 0 console messages; lab/s03-promise/PROBE.md

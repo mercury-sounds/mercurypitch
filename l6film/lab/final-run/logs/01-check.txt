@@ -1,0 +1,130 @@
+[heavy] slot 1: npx --yes hyperframes@0.8.97 check
+◆  Checking l6film
+[hyperframes] media proxy pre-resolve: 25/25 ready, 0 failed (8ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s01-cold-open.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-orange"> has data-start="8.083" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-orange t=0s
+    Fix: Keep data-start="8.083" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-orange-refl"> has data-start="8.083" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-orange-refl t=0s
+    Fix: Keep data-start="8.083" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-blue-lead"> has data-start="8.083" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-blue-lead t=0s
+    Fix: Keep data-start="8.083" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-blue-lead-refl"> has data-start="8.083" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-blue-lead-refl t=0s
+    Fix: Keep data-start="8.083" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-blue-stand"> has data-start="9.183" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-blue-stand t=0s
+    Fix: Keep data-start="9.183" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s03-promise-m-blue-stand-refl"> has data-start="9.183" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html #s03-promise-m-blue-stand-refl t=0s
+    Fix: Keep data-start="9.183" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s03-promise.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s04-recall-m-blue-stand2"> has data-start="4.380" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s04-recall.html #s04-recall-m-blue-stand2 t=0s
+    Fix: Keep data-start="4.380" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s04-recall-m-blue-stand2-refl"> has data-start="4.380" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s04-recall.html #s04-recall-m-blue-stand2-refl t=0s
+    Fix: Keep data-start="4.380" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s04-recall-m-blue"> has data-start="5.913" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s04-recall.html #s04-recall-m-blue t=0s
+    Fix: Keep data-start="5.913" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s04-recall-m-blue-refl"> has data-start="5.913" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s04-recall.html #s04-recall-m-blue-refl t=0s
+    Fix: Keep data-start="5.913" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s04-recall.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s05-shape.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s06-far.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 330 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s06-far.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s07-slide.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 408 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s07-slide.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s08-swap.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 596 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s08-swap.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s09-names.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 586 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s09-names.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s10-sing.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 397 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s10-sing.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 475 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s12-recap.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 572 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s12-recap.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s13-next-m-orange-hold"> has data-start="9.348" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s13-next.html #s13-next-m-orange-hold t=0s
+    Fix: Keep data-start="9.348" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s13-next-m-orange-hold-refl"> has data-start="9.348" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s13-next.html #s13-next-m-orange-hold-refl t=0s
+    Fix: Keep data-start="9.348" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s13-next-m-blue-hold"> has data-start="9.348" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s13-next.html #s13-next-m-blue-hold t=0s
+    Fix: Keep data-start="9.348" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ nested_media_start_basis_ambiguous: <video id="s13-next-m-blue-hold-refl"> has data-start="9.348" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s13-next.html #s13-next-m-blue-hold-refl t=0s
+    Fix: Keep data-start="9.348" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis="global"; otherwise convert it to local time by subtracting the host start.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s13-next.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/compositions/s14-end.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  0 error(s), 34 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 101/101 text checks pass WCAG AA
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+
+  This project pins hyperframes@0.8.97 (latest 0.9.102).
+  Bump it: npx hyperframes@latest upgrade --project
+

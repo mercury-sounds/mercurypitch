@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s12-recap/probe.mjs s13-next
+s13-next: 18/18 pass; 0 console messages; lab/s13-next/PROBE.md

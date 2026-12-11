@@ -1,0 +1,2 @@
+s07-slide: contrast 82 of 82 pass at 19.48,25.0,33.0,35.6,38.5; 0 findings; runtime 0 errors; layout 0
+s07-slide: contrast 45 of 45 pass at 50.0,55.0; 0 findings; runtime 0 errors; layout 0

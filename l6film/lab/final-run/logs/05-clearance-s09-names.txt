@@ -1,0 +1,2 @@
+[heavy] slot 2: node tools/clearance.mjs s09-names
+s09-names: 4087 frames over 68.09 of 68.09 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; lab/s09-names/CLEARANCE.md

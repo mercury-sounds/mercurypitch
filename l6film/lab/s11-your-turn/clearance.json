@@ -1,0 +1,167 @@
+{
+ "D": 61.32,
+ "windows": [
+  [
+   0,
+   61.32
+  ]
+ ],
+ "frames": 3680,
+ "rows": [
+  {
+   "a": "\"Get ready\" #13",
+   "b": "\"Sing with the line\" #14",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"rest before you sing again\" #31",
+   "b": "rect in pill #32",
+   "min": 12.049,
+   "at": 15.950867083446589,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"enough singing for today\" #40",
+   "b": "rect in pill #41",
+   "min": 12,
+   "at": 19.73440608861104,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"either way: just listen to the next one\" #42",
+   "b": "rect in pill #41",
+   "min": 12,
+   "at": 22.901244903506388,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Resting? Just listen\" #44",
+   "b": "\"Sing with the line\" #14",
+   "min": 12,
+   "at": 33.818505028540365,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"Get ready\" #13",
+   "b": "\"Sing with the line\" #14",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"enough singing for today\" #40",
+   "b": "rect in pill #41",
+   "min": 12,
+   "at": 19.73440608861104,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"either way: just listen to the next one\" #42",
+   "b": "rect in pill #41",
+   "min": 12,
+   "at": 22.901244903506388,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Resting? Just listen\" #44",
+   "b": "\"Sing with the line\" #14",
+   "min": 12,
+   "at": 33.818505028540365,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"rest before you sing again\" #31",
+   "b": "rect in pill #32",
+   "min": 12.049,
+   "at": 15.950867083446589,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    61.32
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

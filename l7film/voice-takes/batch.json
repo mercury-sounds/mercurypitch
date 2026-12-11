@@ -1,0 +1,713 @@
+[
+{
+"id": "o1",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 56,
+"text": "If I could reach more notes, would I be a better singer?"
+},
+{
+"id": "b1",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 44,
+"text": "Let's see how many notes \"Twinkle\" asks for."
+},
+{
+"id": "b2",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 139,
+"text": "Books often give a voice type, such as tenor or alto, two octaves, twenty-four semitones. Will \"Twinkle\" use most of it, or less than half?"
+},
+{
+"id": "o1a",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 11,
+"text": "Most of it?"
+},
+{
+"id": "b3",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 74,
+"text": "Less than half: the whole tune stays inside nine semitones of twenty-four."
+},
+{
+"id": "b4",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 139,
+"text": "This song asks for a slice of your voice, and you choose where the slice sits. Put it where singing feels easiest: your comfortable middle."
+},
+{
+"id": "o2",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 44,
+"text": "Why is that worth more than my highest note?"
+},
+{
+"id": "b5",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 137,
+"text": "By the end, you'll warm up with a gentle siren, start to find your comfortable middle, and know what a voice type can and can't tell you."
+},
+{
+"id": "b6",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 76,
+"text": "From Lesson 3: when you sing a higher note, what are your vocal folds doing?"
+},
+{
+"id": "b7",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 50,
+"text": "Stretched longer and tighter, they vibrate faster."
+},
+{
+"id": "o3",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 21,
+"text": "What does a siren do?"
+},
+{
+"id": "b8",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 72,
+"text": "It stretches them smoothly: one glide, up from a low note and back down."
+},
+{
+"id": "o4",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 86,
+"text": "One smooth hill, with no steps. And it turned round inside the lit middle: on purpose?"
+},
+{
+"id": "b11",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 147,
+"text": "On purpose: a siren never asks for your whole range. When it's your turn, keep it gentle, at about speaking volume, and go only as high as is easy."
+},
+{
+"id": "o5",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 39,
+"text": "Why lip trills, and why the \"ng\" sound?"
+},
+{
+"id": "b12",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 56,
+"text": "A lip trill sends the siren through loose, buzzing lips."
+},
+{
+"id": "b12a",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 21,
+"text": "Will the line change?"
+},
+{
+"id": "b12b",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 14,
+"text": "The same line."
+},
+{
+"id": "b13",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 127,
+"text": "\"Ng\" is the sound at the end of \"sing\": the back of your tongue touches the soft palate, so the sound leaves through your nose."
+},
+{
+"id": "o6",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 54,
+"text": "So the siren is the shape, and the sound is my choice?"
+},
+{
+"id": "b13a",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 4,
+"text": "Yes."
+},
+{
+"id": "o6a",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 19,
+"text": "Then why those two?"
+},
+{
+"id": "b14",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 126,
+"text": "Both the lip trill and the \"ng\" sound partly close the sound's way out, and voice teachers and therapists have long used them."
+},
+{
+"id": "o7",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 21,
+"text": "Do they help singers?"
+},
+{
+"id": "b15",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 87,
+"text": "That's still open. Studies that test singers are few, and most had no comparison group."
+},
+{
+"id": "o8",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 34,
+"text": "How many notes can my voice reach?"
+},
+{
+"id": "b16",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 105,
+"text": "Your range runs from your lowest note to your highest. Two octaves is a guide, not a rule: voices differ."
+},
+{
+"id": "b17",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 143,
+"text": "And a range can move. Across recordings in one study, the average adult's lowest note, highest note and range each varied by several semitones."
+},
+{
+"id": "o10",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 74,
+"text": "Why is the middle worth more? Doesn't a good singer have the widest range?"
+},
+{
+"id": "b19",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 194,
+"text": "In one small study, adults with untrained voices sang their quietest note at pitches across their range. Where did a note seem to need the least push of breath: at the very bottom, or higher up?"
+},
+{
+"id": "o10a",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 14,
+"text": "At the bottom?"
+},
+{
+"id": "b20",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 94,
+"text": "Higher up: near a comfortable pitch. The push seemed least there, and greater towards the top."
+},
+{
+"id": "b21",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 120,
+"text": "That's why your comfortable middle is worth more: a note there may need the least push. Singers call it your tessitoora."
+},
+{
+"id": "o11",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 51,
+"text": "Then the widest range doesn't make the best singer?"
+},
+{
+"id": "b22",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 178,
+"text": "Right. \"A good singer has the widest range\" is a common mix-up. The better idea: a song like \"Twinkle\" asks for a slice of your voice, sung with ease, in your comfortable middle."
+},
+{
+"id": "o12",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 28,
+"text": "So am I a tenor, or an alto?"
+},
+{
+"id": "b24",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 94,
+"text": "Voice types are names for kinds of voice: bass, baritone, tenor, alto, metso-soprano, soprano."
+},
+{
+"id": "b25",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 49,
+"text": "Two singers have the same range. Same voice type?"
+},
+{
+"id": "b26",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 94,
+"text": "Not always. Teachers also listen for where a voice is most comfortable, and for how it sounds."
+},
+{
+"id": "b27",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 105,
+"text": "One is most comfortable up high, and could be a soprano. The other, lower down, could be a metso-soprano."
+},
+{
+"id": "o13",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 47,
+"text": "One range, two comfortable middles, two labels?"
+},
+{
+"id": "b28",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 91,
+"text": "Yes. A voice type is a label, not a box: the spans overlap. A range alone can't name yours."
+},
+{
+"id": "b29",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 53,
+"text": "Next, a warm-up: one gentle siren, on the \"ng\" sound."
+},
+{
+"id": "b30",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 48,
+"text": "Sore, hoarse or unwell today? Just listen along."
+},
+{
+"id": "b31",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 231,
+"text": "Choose listening if anything hurts or singing has felt uncomfortable, if your voice feels unusually hoarse or tired, if notes you usually reach have suddenly gone, if you're ill, or if talking or singing feels like hard work today."
+},
+{
+"id": "b32",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 52,
+"text": "Listening along? Rest your voice and watch the line."
+},
+{
+"id": "b34",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 150,
+"text": "Otherwise, hum the \"ng\" sound, as in \"sing\". Start on an easy low note, glide up only as far as is easy, and come back down, at about speaking volume."
+},
+{
+"id": "o13a",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 28,
+"text": "Do I have to hit your notes?"
+},
+{
+"id": "b33",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 54,
+"text": "No. Copy the way my voice slides, not the exact notes."
+},
+{
+"id": "o13b",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 37,
+"text": "What if my voice flips on the way up?"
+},
+{
+"id": "b35",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 96,
+"text": "Let it: that's a change of register, a switch between your voice's gears, which every voice has."
+},
+{
+"id": "b36",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 49,
+"text": "Stop immediately if anything feels uncomfortable."
+},
+{
+"id": "b37",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 13,
+"text": "Listen first."
+},
+{
+"id": "o13c",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 27,
+"text": "Can I try it, an octave up?"
+},
+{
+"id": "b38",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 51,
+"text": "Now you. Notice where it feels easiest. Breathe in."
+},
+{
+"id": "b38a",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 10,
+"text": "And glide."
+},
+{
+"id": "b39",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 63,
+"text": "How did that feel? Easy, workable, effortful, or uncomfortable?"
+},
+{
+"id": "b42",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 64,
+"text": "Uncomfortable? That's enough singing for today: rest your voice."
+},
+{
+"id": "b42a",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 203,
+"text": "If hoarseness or discomfort lasts more than a couple of weeks, see a doctor (a GP or an ear, nose and throat specialist). If it's very painful, or breathing or swallowing is hard, get help straight away."
+},
+{
+"id": "o13d",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 26,
+"text": "What if it felt effortful?"
+},
+{
+"id": "b41",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 43,
+"text": "Keep it gentle: rest before you sing again."
+},
+{
+"id": "b40",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 52,
+"text": "Easy or workable? That's it: one gentle siren, done."
+},
+{
+"id": "b40a",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 33,
+"text": "Where did the glide feel easiest?"
+},
+{
+"id": "b40b",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 36,
+"text": "That's near your comfortable middle."
+},
+{
+"id": "b43",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 12,
+"text": "Quick check."
+},
+{
+"id": "b44",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 41,
+"text": "What does a siren look like on the chart?"
+},
+{
+"id": "b45",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 47,
+"text": "A smooth hill, up and back down, with no steps."
+},
+{
+"id": "b46",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 84,
+"text": "A friend says the best singers have the widest range. What does this lesson suggest?"
+},
+{
+"id": "b47",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 63,
+"text": "Not really: a song like \"Twinkle\" uses only a slice of a voice."
+},
+{
+"id": "b48",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 70,
+"text": "Two singers have exactly the same range. Are they the same voice type?"
+},
+{
+"id": "o14",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 11,
+"text": "Not always?"
+},
+{
+"id": "b49",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 74,
+"text": "Not always: where each voice is comfortable, and how it sounds, count too."
+},
+{
+"id": "b53",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 138,
+"text": "Felt effortful or uncomfortable, or listened along today? Rest today. The Vocal Range Test will be here when your voice feels comfortable."
+},
+{
+"id": "b50",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 172,
+"text": "Felt easy or workable? Practise it. The Vocal Range Test has you glide up and back down, hold one comfortable note, then sing back five notes from the middle of your range."
+},
+{
+"id": "b51",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 95,
+"text": "It shows your span in semitones: today's measurement, not a score. Keep the glides comfortable."
+},
+{
+"id": "b52",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 67,
+"text": "Free, in your browser: mercurypitch dot com slash vocal range test."
+},
+{
+"id": "b54",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 10,
+"text": "Next time."
+},
+{
+"id": "b55",
+"who": "blue",
+"host": "Merc",
+"voice": "Merc V1 Gentle Whimsical D2",
+"voice_id": "Ivp5Jej5rXt8Jl5NLW1B",
+"chars": 43,
+"text": "Same song, same speed. Only the claps move."
+},
+{
+"id": "o15",
+"who": "orange",
+"host": "Tavi",
+"voice": "Tavi - Orange Merc (recreated)",
+"voice_id": "XYny48LKIm88HHO5LW6u",
+"chars": 82,
+"text": "Why does the same song feel different when you clap on 2 and 4 instead of 1 and 3?"
+}
+]

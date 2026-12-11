@@ -1,0 +1,65 @@
+'higher': lines 1, picture notes 2
+    line b48 | Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back.
+    picture 11: ...do = F3 · do = F4", "+3 semitones" (the readout's only: no line says "higher"), and the whole path lifts and slides up three rows, its shape...
+    picture 12: ...eats. First, Interval Trainer alone: its name, "two notes, the second higher · sing them back", and the address large, "mercurypitch.com/pit...
+'listens': lines 0, picture notes 2
+    picture 10: ...out speaking volume"; the stop line added to the care block. "Nothing listens" beside the guide....
+    picture 11: ...one only, Merc and Tavi still, no violet line and no reading: nothing listens. "How did that feel?" and the four answers, "Easy · Workable ·...
+'checks': lines 0, picture notes 3
+    picture 1: ...each pair lit gold in turn, "every gap the same", and the second pill checks. The hook stays in type to the cut....
+    picture 7: ...sings it from E, the beads lighting. On "The letters" the second pill checks. Then down seven rows to A, below the ghost: the numbers glow g...
+    picture 8: ...apped version, its dashed beads lighting. The reveal: the second pill checks, and under the first lands the page's kind line, "a fair guess:...
+--- Tavi lines end with ?
+  o1 True | If every note changes, isn't it a different tune?
+  o2 True | So why can you start "Twinkle, Twinkle" on any note and it is still the same tune?
+  o4 True | What shape is a tune?
+  o5 True | So the contour is the ups, the downs and the repeats: a shape I could draw with a finger?
+  o6 True | Then how far apart are the notes?
+  o7 True | That was six up. Does it hold anywhere: up four, or down?
+  o8 True | The letters changed every time. Do the doh ray mee names change too?
+  o9 True | So is it the ups and downs I remember: the contour?
+  o10 True | So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes?
+  o11 True | Do the distances have names?
+  o12 True | How would I remember what a perfect fifth sounds like?
+  o12a True | Narrower?
+  o13a True | A leap?
+  o14 True | Why is your comfortable middle worth more than your highest note?
+--- lines tagged [coach] in script.json facts
+  b33      line  Your turn: one line of "Twinkle, Twinkle", from two different notes.
+  b34      line  Sore, hoarse or unwell today? Just listen along.
+  b35      line  Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on ooh.
+  b36      line  Sing at about speaking volume.
+  b37      line  Stop immediately if anything feels uncomfortable.
+  b38      line  We sing it first. Then one note to start you, and the line is yours.
+  sing-d   sound sing-d
+  count-d  sound count-d
+  turn-d   pause 
+  b39      line  How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice, and just listen to the next one.
+  rest     pause 
+  b40      line  Easy or workable? That's one starting note. Now the other version, from a new note.
+  sing-f   sound sing-f
+  count-f  sound count-f
+  turn-f   pause 
+  b40a     line  How did that feel? Effortful or uncomfortable? Rest your voice.
+  feel     pause 
+  b41      line  One tune, two starting notes: that's transposing.
+  b48      line  Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back.
+  b49      line  Free: mercurypitch dot com slash pitch training.
+  b50      line  Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer will be here when your voice feels comfortable.
+  b51      line  For your ear, Ear Lab's Leap plays two notes, going up or down, and you name the interval. It needs no singing.
+lines of script.json not found verbatim in SCRIPT.md: []
+lines with empty facts: []
+picture 1: 277 words of notes; quoted on-screen strings 13, 34 words
+picture 2: 14 words of notes; quoted on-screen strings 1, 12 words
+picture 3: 26 words of notes; quoted on-screen strings 3, 14 words
+picture 4: 108 words of notes; quoted on-screen strings 6, 23 words
+picture 5: 93 words of notes; quoted on-screen strings 10, 22 words
+picture 6: 232 words of notes; quoted on-screen strings 18, 64 words
+picture 7: 253 words of notes; quoted on-screen strings 12, 42 words
+picture 8: 330 words of notes; quoted on-screen strings 25, 125 words
+picture 9: 251 words of notes; quoted on-screen strings 18, 140 words
+picture 10: 165 words of notes; quoted on-screen strings 8, 63 words
+picture 11: 264 words of notes; quoted on-screen strings 15, 59 words
+picture 12: 265 words of notes; quoted on-screen strings 18, 91 words
+picture 13: 78 words of notes; quoted on-screen strings 4, 13 words
+picture 14: 45 words of notes; quoted on-screen strings 3, 16 words

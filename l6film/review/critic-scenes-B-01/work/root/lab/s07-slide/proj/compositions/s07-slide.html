@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s07-slide" data-composition-id="s07-slide" data-start="0" data-duration="59.715" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s07-slide -->
+      <video id="s07-slide-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="59.755" data-media-start="0.050"></video>
+      <video id="s07-slide-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s07-merc.webm" data-start="0.000" data-duration="59.755" data-media-start="0.050"></video>
+      <video id="s07-slide-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="59.755" data-media-start="0.050"></video>
+      <video id="s07-slide-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s07-merc.webm" data-start="0.000" data-duration="59.755" data-media-start="0.050"></video>
+      <div class="scene" id="s07-slide-scene"></div>
+      <script>
+        ;(function () {
+          // S7, chapter 3, "Slide the whole tune" (STORYBOARD 7a to 7l, signature 2; HANDOFFS § Chapter 3, § The tune
+          // chart, the lift, § The cuts S6 to S7 and S7 to S8). F0 throughout, the camera still: the line is the only
+          // thing that slides. From the cut chapter 2's two bands and specimen stand as S6 left them; they dim under
+          // the card; band 1 grows into the tall chart on seventeen rows (an object move) with its six numbers under
+          // it; the letters; her what-if; the predict on two strips; the line lifts and slides up four and down seven
+          // (L.TUNE.lift), the letters turning over and the numbers lighting gold, unchanged; "transpose"; the names
+          // switch and the two visits home. Every time is a cue, a word or a duration.
+          const SID = 's07-slide'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, T = L.TUNE, P = L.prog, SP = L.SPECIMEN, lerp = L.lerp, f2 = L.f2
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const types = L.typeLayer(room, { max: 1.06 })              // the syllables as S6 draws them, until they hide
+
+          /* ---------------------------------------------------------------- anchors */
+          const DIMMED = 0.25
+          // 7a: the card over the dimmed bands
+          const ACT = at('act3'), HIDE_D = 0.2
+          const CARD_IN = ACT + 0.22, CARD_OUT = at('o7') - 0.48
+          // 7b: o7: band 1 grows into the tall chart; the rest leaves from hidden; the six numbers come back as it lands
+          const O7 = at('o7'), RISE_D = 1.0, LEAVE_D = 0.3, NUMS_D = 0.4
+          const DOES = word('o7', 'Does'), UP = word('o7', 'up four'), OR = word('o7', 'or')
+          const KICK_OUT = at('b16', 'end')
+          // 7c: b16
+          const WHATIF_OUT = word('b16', "Let's"), WHATIF_OUT_D = 0.3
+          const WHICH = word('b16', 'Which'), NOTES = word('b16', 'notes')
+          const PILL_N = word('b16', 'the numbers'), PILL_L = word('b16', 'the letters')
+          // 7d: the pause
+          const QS = at('q-slide'), QS_END = at('q-slide', 'end')
+          // the lift's own lengths (L.TUNE.lift: off 0.25 and settle 0.35; a quick slide 0.15 and 0.15)
+          const OFF = 0.25, SETTLE = 0.35, QUICK = 0.15
+          // 7e: b16a, signature 2: up four, with the hover
+          const LIFT = word('b16a', 'lift'), SLIDE = word('b16a', 'slide'), UP_D = 1.0
+          const LAND1 = SLIDE + UP_D + SETTLE
+          const E_SAID = word('b16a', 'E')
+          // 7f: the line sung from E
+          const LINE_E = at('line-e')
+          // 7g: b17 to "the same."
+          const CHECK = word('b17', 'letters'), EVERY = word('b17', 'Every'), PLUS4 = word('b17', 'four')
+          const EVERY_INT = word('b17', 'every interval')
+          const NOW = word('b17', 'Now')
+          const OUT_D = 0.4, OUT = Math.min(word('b17', 'same#2', 'end', -0.16), NOW - 0.5)   // the predict, the arrows and "+4" leave
+          // 7h: b17 from "Now", signature 2: down seven
+          const DOWN = Math.max(word('b17', 'down'), NOW + OFF), DOWN_D = 1.1
+          const LAND2 = DOWN + DOWN_D + SETTLE
+          const A_SAID = word('b17', 'A')
+          // 7i: the line sung from A
+          const LINE_A = at('line-a')
+          // 7j: b18
+          const TRANSPOSE = word('b18', 'transposing'), MOVING = word('b18', 'moving')
+          // 7k: o8
+          const LETTERS_K = word('o8', 'letters'), SWITCH = word('o8', 'doh')
+          // 7l: b19: the switch flips as "No." ends; the two visits, quick and silent, home before "doh"
+          const VISIT_D = 0.3, REST = 0.5
+          const VISIT1 = Math.min(word('b19', 'No', 'end'), word('b19', 'doh') - 2 * (2 * QUICK + VISIT_D) - REST - 0.35)
+          const FLIP = VISIT1 - 0.3, FLIP_D = 0.25
+          const LAND3 = VISIT1 + 2 * QUICK + VISIT_D, VISIT2 = LAND3 + REST, LAND4 = VISIT2 + 2 * QUICK + VISIT_D
+          const SAID = [8, 9, 10, 11, 12, 13, 14].map((i) => word('b19', i))   // "doh doh soh soh lah lah soh."
+          const ONLY = word('b19', 'Only'), LETTERS_L = word('b19', 'letters')
+
+          const LIFTS = [
+            { at: LIFT, n: 4, travel: UP_D, travelAt: SLIDE, off: OFF, settle: SETTLE, breathe: true, count: 0.7 },
+            { at: NOW, n: -7, travel: DOWN_D, travelAt: DOWN, off: OFF, settle: SETTLE, count: 0.7 },
+            { at: VISIT1, n: 7, travel: VISIT_D, quick: true, off: QUICK, settle: QUICK, count: 0.7 },
+            { at: VISIT2, n: -4, travel: VISIT_D, quick: true, off: QUICK, settle: QUICK, count: 0.7 },
+          ]
+          // the letters turn over as each slide lands: left to right, 0.05 s apart, in the two signature slides; all
+          // seven together at the two visits (each a flip of 0.2 s)
+          const TURNS = [
+            { at: LAND1, from: 'C', to: 'E', gap: 0.05 },
+            { at: LAND2, from: 'E', to: 'A', gap: 0.05 },
+            { at: LAND3, from: 'A', to: 'E', gap: 0 },
+            { at: LAND4, from: 'E', to: 'C', gap: 0 },
+          ]
+
+          /* ---------------------------------------------------------------- the hosts at Small */
+          const Hs = L.HOSTS.small
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hs.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hs.tavi })
+
+          /* ---------------------------------------------------------------- the strips' lights (under the strips) */
+          const S7 = T.STRIPS.P7, SB = T.STRIPS.BANDS
+          const X0 = T.P.P7.s * 340 + T.P.P7.dx, X1 = T.P.P7.s * 1500 + T.P.P7.dx     // the rows' ends at P7
+          const stripLight = (base) => L.svg('rect', { x: X0, width: X1 - X0, y: f2(L.mid(base, 48) - 27), height: 54, fill: C.chrome, 'fill-opacity': 0.12, opacity: 0 }, world)
+          const lightL = stripLight(S7.letters), lightN = stripLight(S7.gaps)
+
+          /* ---------------------------------------------------------------- the chart: band 1, then the tall chart at P7 */
+          const ch = L.tuneChart(world, {
+            place: T.P.BAND1, rows: [-3, 13],
+            lines: { ghost: { rows: 'C', style: 'ghost' }, line: { rows: 'C' } },
+            arrows: T.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 4 })),
+          })
+          const N1 = [...T.GAPS(T.LINES.C).map(T.gapText), T.gapText(T.LINES.l2[0] - T.LINES.C[6])], N2 = T.GAPS(T.LINES.l2).map(T.gapText)
+          const syl1 = ch.strip('syl', { base: SB.syl1, size: 30, weight: 500, fill: C.ink2, texts: T.SYL1 })
+          const letters = ch.strip('letters', { base: S7.letters, texts: T.LETTERS.C })
+          const names = ch.strip('names', { base: S7.names, texts: T.NAMES })
+          const nums = ch.strip('gaps', { at: 'gaps', base: S7.gaps, texts: N1 })     // the six, and the 13th gap's until it hides
+
+          // chapter 2's other places, as S6 leaves them: hidden or dimmed under the card, and they leave from there
+          const b2 = L.tuneChart(world, { place: T.P.BAND2, rows: [0, 9], lines: { l2: { rows: 'l2' } } })
+          const link = L.bandLink(world)
+          const syl2 = b2.strip('syl', { base: SB.syl2, size: 30, weight: 500, fill: C.ink2, texts: T.SYL2 })
+          const g2 = b2.strip('gaps', { at: 'gaps', base: SB.gaps2, texts: N2 })
+          types.g.appendChild(syl1.g); types.g.appendChild(syl2.g)
+          const sp = L.specimen(world)
+          const WD = SP.WORDS
+          const step = L.chip(world, WD.step.text, { x: WD.step.x, y: WD.step.y }), leap = L.chip(world, WD.leap.text, { x: WD.leap.x, y: WD.leap.y })
+          const same = L.label(world, WD.same.text, { x: WD.same.x, y: WD.same.y, size: 30, anchor: 'middle' })
+          const tally = L.label(world, SP.TALLY.text, { x: SP.TALLY.x, y: SP.TALLY.y, size: SP.TALLY.size })
+
+          // 7b: her what-if, two dashed arrows in bead 1's column and their "?"
+          const whatUp = L.guess(world, { points: [[360, 526], [360, 440]], head: 12 })
+          const whatDown = L.guess(world, { points: [[360, 574], [360, 620]], head: 12, q: { x: 394, y: 500, size: 48 } })
+          // 7g: "+4" beside the last arrow; 7j: the word, beside the chart that has moved twice; 7l: what the names do
+          const plus4 = L.label(world, '+4', { x: 1356, y: 297, size: 48 })
+          const transpose = L.chip(world, 'transpose', { x: 1456, y: 250 })
+          const transDef = L.para(world, ['every note moved', 'by the same interval'], { x: 1456, y: 318, pitch: 40, size: 30 })
+          const namesMove = L.para(world, ['the names move', 'with home (Lesson 4)'], { x: 1456, y: 430, pitch: 40, size: 30 })
+
+          /* ---------------------------------------------------------------- frame-fixed: the predict, the names switch, the kicker, the card */
+          const whichQ = L.label(hud, 'Which changes?', { x: 1456, y: 646, size: 36 })
+          const ring = L.ringTimer(hud, { after: whichQ })
+          const pillL = L.pill(hud, 'The letters', { x: 1456, y: L.mid(S7.letters, 48), size: 30, h: 54 })
+          const pillN = L.pill(hud, 'The numbers', { x: 1456, y: L.mid(S7.gaps, 48), size: 30, h: 54 })
+
+          // The names switch (HANDOFFS § Chapter 3; not in the kit): one capsule of two parts sharing an edge, built
+          // as a chip is (30 px type, 54 high a part, 14 px a side, a 1.5 px outline stroked outside its box, corners
+          // 8): "Letters" level with the letters' strip and "Do-re-mi" level with the names'. The lit part is ink over
+          // a 12 % chrome fill; the other ink-2. The shared edge is one 1.5 px line, outside the capsule's own group,
+          // so the clearance probe measures each word against it.
+          const SWX = 1456, SWP = 14, SWH = 54, SWS = 1.5, SWR = 8
+          const swY = [L.mid(S7.letters, 48), L.mid(S7.names, 48)]
+          const swG = L.svg('g', { class: 'names-switch', opacity: 0 }, hud)
+          const swOwn = L.svg('g', { 'data-own': 'switch' }, swG)
+          const swClipId = L.uid('switch')
+          const swClip = L.svg('rect', { x: SWX, y: f2(swY[0] - SWH / 2), height: f2(swY[1] - swY[0] + SWH), rx: SWR }, L.svg('clipPath', { id: swClipId }, L.svg('defs', {}, swOwn)))
+          const swFills = swY.map((y) => L.svg('rect', { x: SWX, y: f2(y - SWH / 2), height: SWH, fill: C.chrome, 'fill-opacity': 0.12, opacity: 0, 'clip-path': `url(#${swClipId})` }, swOwn))
+          const swBox = L.svg('rect', { fill: 'none', stroke: C.chrome, 'stroke-width': SWS, 'stroke-opacity': 0.6 }, swOwn)
+          // "Do-re-mi" stands 0.3 px under its part's middle: the probe's ink model reads its top 0.6 px higher than the
+          // board's, and so reads 12.2 px to the shared edge (the board: 12.8)
+          const swText = ['Letters', 'Do-re-mi'].map((s, i) => L.text(swOwn, s, { x: SWX + SWP, y: L.capBase(swY[i], 30) + 0.3 * i, size: 30, fill: C.ink2, opacity: 1 }))
+          const swEdge = L.svg('line', { x1: SWX, y1: f2((swY[0] + swY[1]) / 2), y2: f2((swY[0] + swY[1]) / 2), stroke: C.chrome, 'stroke-width': SWS, 'stroke-opacity': 0.6 }, swG)
+          L.afterFonts(() => {
+            const w = Math.max(...swText.map((el) => el.getComputedTextLength())) + 2 * SWP
+            L.outlineRect(swBox, SWX, swY[0] - SWH / 2, w, swY[1] - swY[0] + SWH, SWS, SWR)
+            swClip.setAttribute('width', f2(w))
+            swFills.forEach((r) => r.setAttribute('width', f2(w)))
+            swEdge.setAttribute('x2', f2(SWX + w))
+          })
+          const drawSwitch = (a, u) => {
+            // u 0: "Letters" lit; u 1: "Do-re-mi" lit
+            swG.setAttribute('opacity', L.clamp(a).toFixed(3))
+            const lit = [1 - u, u]
+            swFills.forEach((r, i) => r.setAttribute('opacity', L.clamp(lit[i]).toFixed(3)))
+            swText.forEach((el, i) => el.setAttribute('fill', L.mixHex(C.ink2, C.ink, L.clamp(lit[i]))))
+          }
+
+          const kicker = L.kicker(hud, '03 · SLIDE THE WHOLE TUNE')
+          const card = L.chapterCard(hud, { num: 3, title: 'Slide the whole tune', baseline: 480, tIn: CARD_IN, tOut: CARD_OUT })
+
+          // For tools/clearance.mjs. Three things here are not marks against type by the board's own rules, and are
+          // marked so that what the probe fails is the scene's alone (the unmarked run is lab/s07-slide/CLEARANCE-unmarked.md):
+          //   the chapter card: full-frame type over the drawing dimmed to 25 % (STORYBOARD § Type, Chapter cards);
+          //   a lit bead's halo: it ends 12 px past the bead's edge, and the bead itself stays measured (§ Codes);
+          //   a paragraph's lines: one text with its own leading (§ Type, Clearances; LEAD-ANSWERS 96).
+          card.g.setAttribute('data-clear-skip', '')
+          ch.lines.line.beads.forEach((b) => b.halo.setAttribute('data-clear-skip', ''))
+          transDef.g.setAttribute('data-own', 'para'); namesMove.g.setAttribute('data-own', 'para')
+
+          const onE = T.onsets(LINE_E), onA = T.onsets(LINE_A)
+          const once = (t, t0) => P(t, t0, 0.2, 'none') * (1 - P(t, t0 + 0.4, 0.2, 'none'))      // a gold light, 0.6 s
+          const WHITE = '#ffffff'
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T0 + t)
+            merc(t); tavi(t)
+
+            // 7a: chapter 2 dims to 25 % under the card and its labels hide; 7b: band 1 grows into the tall chart, its
+            // line back from dim as it moves; the rest leaves from hidden
+            const hide = P(t, ACT, HIDE_D, 'none')
+            const dimA = lerp(1, DIMMED, hide)
+            const grown = P(t, O7, RISE_D, 'none'), rise = P(t, O7, RISE_D, 'power2.inOut')
+            const gone = P(t, O7, LEAVE_D, 'none')
+            const lf = T.lifts(t, LIFTS)
+            const out = P(t, OUT, OUT_D, 'none')
+            ch.draw({
+              place: T.lerp(T.P.BAND1, T.P.P7, rise),
+              rows: { rowA: (k) => (k < 0 || k > 9 ? grown : 1) },
+              lines: {
+                ghost: { a: lf.ghostA * (1 - P(t, LAND4 - QUICK, 0.2, 'none')) },
+                line: {
+                  a: lerp(dimA, 1, grown),
+                  lift: lf,
+                  beads: (i) => ({ lit: Math.max(T.litAt(t, ...onE[i]), T.litAt(t, ...onA[i])), scale: L.pulse(t, [MOVING + 0.06 * i], 'bead') }),
+                },
+              },
+              // 7g: seven thin arrows from the ghost's beads up to the line's
+              arrows: (j) => ({ p: P(t, EVERY + 0.05 * j, 0.3, 'power2.out'), a: 1 - out }),
+            })
+            b2.draw({ a: 1 - gone, lines: { l2: { a: dimA } } })
+            link.draw({ a: dimA * (1 - gone), draw: 1 })
+            sp.draw({
+              a: 1 - gone, rowsA: lerp(1, SP.DIM, hide), pair: 'leap', grow: 1,
+              beads: () => ({ a: dimA }), measure: { a: dimA, draw: 1, rows: () => 0 },
+              ladder: { a: 1 - hide, item: (i) => ({ lit: i >= 1 && i <= 3 ? 0 : 1 }) },
+            })
+            syl1.draw({ a: 1 - hide }); syl2.draw({ a: 1 - hide }); g2.draw({ a: 1 - hide })
+            step.draw({ alpha: 1 - hide, lit: 1 }); leap.draw({ alpha: 1 - hide, lit: 1 })
+            same.draw({ a: 1 - hide }); tally.draw({ a: 1 - hide })
+            card.draw(t)
+            kicker.draw(t, O7, KICK_OUT)
+
+            // the strips under the tall chart. The six numbers ride the move, hidden, and come back as it lands; they
+            // light gold, unchanged, at each landing and one by one on "every interval"
+            const numsBack = P(t, O7 + RISE_D - NUMS_D, NUMS_D, 'none')
+            const strips = L.light(t, [NOTES], 0.3, 0.4)
+            const lettersLit = Math.max(strips, L.light(t, [LETTERS_K, LETTERS_L], 0.3, 0.4))
+            lightL.setAttribute('opacity', lettersLit.toFixed(3)); lightN.setAttribute('opacity', strips.toFixed(3))
+            nums.draw({
+              dy: (1 - rise) * (SB.gaps1 - S7.gaps),
+              item: (i) => ({
+                a: i === 6 ? 1 - hide : 1 - hide + numsBack,
+                gold: i < 6 ? Math.max(once(t, LAND1), once(t, LAND2), once(t, EVERY_INT + 0.08 * i)) : 0,
+                fill: strips > 0 ? L.mixHex(C.ink, WHITE, strips) : undefined,
+              }),
+            })
+            let turn = null
+            for (const x of TURNS) if (t >= x.at) turn = x
+            letters.draw({
+              a: P(t, DOES, 0.2, 'none'),
+              from: turn ? T.LETTERS[turn.from] : null,
+              texts: turn ? T.LETTERS[turn.to] : T.LETTERS.C,
+              item: (i) => ({
+                u: turn ? P(t, turn.at + turn.gap * i, 0.2, 'none') : 1,
+                scale: i === 0 ? L.pulse(t, [E_SAID, A_SAID], 'label') : 1,       // the letter alone: its bead does not pulse
+                fill: lettersLit > 0 ? L.mixHex(C.ink, WHITE, lettersLit) : undefined,
+              }),
+            })
+            // 7l: the names land in their row as the switch flips, and each lights as he says it
+            names.draw({ a: P(t, FLIP, 0.2, 'none'), item: (i) => ({ lit: P(t, SAID[i], 0.3, 'none') }) })
+
+            // 7b: her what-if; it leaves on "Let's"
+            const whatA = 1 - P(t, WHATIF_OUT, WHATIF_OUT_D, 'none')
+            whatUp.draw(P(t, UP, 0.4, 'power2.out'), t >= UP ? whatA : 0)
+            whatDown.draw(P(t, OR, 0.3, 'power2.out'), t >= OR ? whatA : 0, P(t, OR, 0.2, 'none'))
+            // 7c, 7d, 7g: the predict, each pill on its strip's own line; the check on "letters."; they leave together
+            whichQ.draw({ a: P(t, WHICH, 0.2, 'none') * (1 - out) })
+            ring.draw(t, QS, QS_END - QS)
+            pillN.draw({ alpha: P(t, PILL_N, 0.2, 'none') * (1 - out), dim: P(t, CHECK, 0.3, 'none') })
+            pillL.draw({ alpha: P(t, PILL_L, 0.2, 'none') * (1 - out), check: P(t, CHECK, 0.3, 'power2.out') })
+            plus4.draw({ a: P(t, PLUS4, 0.2, 'none') * (1 - out) })
+            // 7j: the word and its definition
+            const wordA = P(t, TRANSPOSE, 0.2, 'none')
+            transpose.draw({ alpha: wordA, lit: 1 }); transDef.draw({ a: wordA })
+            // 7k, 7l: the names switch where the pills stood: "Letters" lit, then "Do-re-mi"
+            drawSwitch(P(t, SWITCH, 0.2, 'none'), P(t, FLIP, FLIP_D, 'none'))
+            namesMove.draw({ a: P(t, ONLY, 0.2, 'none') })
+          }
+          L.clock(tl, D, draw)
+          // the first draw runs before the fonts are in, and a seek to the time the timeline already stands at draws
+          // nothing: draw again once they are (the strips and marks measure their type as they draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          // for the lab's probe (lab/s05-shape/probe.mjs): the scene's objects and anchors
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = {
+            ch, b2, link, syl1, syl2, g2, sp, step, leap, same, tally, letters, names, nums, whatUp, whatDown, plus4, transpose, transDef, namesMove, whichQ, ring, pillL, pillN,
+            sw: { g: swG, box: swBox, text: swText, edge: swEdge, fills: swFills }, lights: [lightL, lightN], kicker, card,
+            at: { ACT, O7, RISE_D, DOES, UP, OR, WHATIF_OUT, WHICH, NOTES, PILL_N, PILL_L, QS, QS_END, LIFT, SLIDE, UP_D, LAND1, E_SAID, LINE_E, CHECK, EVERY, PLUS4, EVERY_INT, NOW, OUT, OUT_D, DOWN, DOWN_D, LAND2, A_SAID, LINE_A, TRANSPOSE, MOVING, LETTERS_K, SWITCH, VISIT1, FLIP, FLIP_D, LAND3, VISIT2, LAND4, SAID, ONLY, LETTERS_L, OFF, SETTLE, QUICK, VISIT_D, D },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s11-your-turn/clip.mp4: 1105 samples, masked holds total 17.6 s of 110.4 s
+   54.30- 55.10 (film  395.19- 395.99)  0.8 s pause : 
+   62.70- 63.90 (film  403.59- 404.79)  1.2 s pause : 
+   92.40- 93.30 (film  433.29- 434.19)  0.9 s pause : 
+  runs >=0.4 s inside a line: 0.0 s

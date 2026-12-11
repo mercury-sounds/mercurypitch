@@ -1,0 +1,26 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.102,
+ "words": [
+  {
+   "w": "Listen.",
+   "t": 0.02,
+   "e": 0.535
+  },
+  {
+   "w": "Is",
+   "t": 0.635,
+   "e": 0.76
+  },
+  {
+   "w": "this",
+   "t": 0.81,
+   "e": 1.07
+  },
+  {
+   "w": "\"Twinkle\"?",
+   "t": 1.15,
+   "e": 1.84
+  }
+ ]
+}

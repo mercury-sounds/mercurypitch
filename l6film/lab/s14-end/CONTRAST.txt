@@ -1,0 +1,1 @@
+s14-end: contrast 12 of 12 pass at 1.3,3.0,6.1; 0 findings; lint 0 errors, 1 warnings; layout 0 errors, 0 issues; runtime 0 errors

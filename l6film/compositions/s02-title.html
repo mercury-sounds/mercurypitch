@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s02-title" data-composition-id="s02-title" data-start="0" data-duration="3.600" data-width="1920" data-height="1080">
+      <div class="scene" id="s02-title-scene"></div>
+      <script>
+        ;(function () {
+          // S2, the title (STORYBOARD 2; HANDOFFS § Carried, Title; § The cuts S1 to S2 and S2 to S3). The sphere the
+          // camera passed into in S1, by now the full-frame field, shrinks back onto the title's bead on the staff's
+          // middle line; five quarter notes hop in on the sting's chimes; "Intervals" and its three lines; from
+          // title + 2.42 the type leaves up while the chart's rows come up under it at F-start, full from
+          // title + 2.72; then the staff and its five notes fade together and the bead lifts off and flies to the
+          // tune's first place, across the cut. The staff, the notes, the type and the bead's flight are the kit's
+          // L.TITLE.build, drawn from film time; the scene keeps the room, the dust and the rows, and three things
+          // of its own (LEAD-ANSWERS 104 and 107): the opening's sphere, the notes' exit and the rows' left edge.
+          // No hosts.
+          const SID = 's02-title'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const TT = L.TITLE, P = L.prog
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: false })
+          const world = L.stage(room.mid)
+          const dust = L.filmDust(room.near)
+          // the room stands at F-start under the title, so the rows that come up are S3's first frame
+          const cam = L.frameRig(room, { from: 'F-start' })
+          // the chart at P0, rows only (S3 draws the line from the bead)
+          const ch = L.tuneChart(world, { place: L.TUNE.P.P0, rows: L.TUNE.ROWSETS.sixteen, lines: {} })
+          // LEAD-ANSWERS 107: while the framing is tighter than 1.3x the rows' left edge is feathered over 120 px on
+          // screen (80 chart units at F-start's 1.5), so the panel does not start on a hard edge at x 210
+          const rowsG = ch.units.querySelector('.rows')
+          const fid = L.uid('feather')
+          const fdefs = L.svg('defs', {}, world)
+          const fgrad = L.svg('linearGradient', { id: fid + '-g', gradientUnits: 'userSpaceOnUse', x1: 340, x2: 420, y1: 0, y2: 0 }, fdefs)
+          const fedge = L.svg('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': 0 }, fgrad)
+          L.svg('stop', { offset: 1, 'stop-color': '#fff', 'stop-opacity': 1 }, fgrad)
+          const fmask = L.svg('mask', { id: fid, maskUnits: 'userSpaceOnUse', x: -4000, y: -4000, width: 10000, height: 10000 }, fdefs)
+          L.svg('rect', { x: -4000, y: -4000, width: 10000, height: 10000, fill: `url(#${fid}-g)` }, fmask)
+          const feather = (s) => {
+            const f = L.smooth(1.3, 1.5, s)
+            fedge.setAttribute('stop-opacity', (1 - f).toFixed(4))
+            if (f > 0.001) rowsG.setAttribute('mask', `url(#${fid})`)
+            else rowsG.removeAttribute('mask')
+          }
+          // the staff, the notes, the type, the field and the bead, from film time
+          const title = TT.build(room)
+          // LEAD-ANSWERS 104: the title opens by shrinking the pass's own sphere (L.approach.sphere, the body S1 grew
+          // into the field) back onto the title's bead, on the kit's own curves for its field: 0.46 s, the radius on
+          // power2.out, the place on power3.out. Over the title's own layers in room.top
+          const sphere = L.approach.sphere(room.top, { hand: [30, 250] })
+          const SHRINK = 0.46
+
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { cam, ch, title, sphere, rowsG, A: { D, SHRINK } }
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            ch.draw({ rows: { a: TT.rowsA(T) } })
+            feather(cam.scale(t))
+            title.draw(T)
+
+            /* the opening: the sphere, not the kit's flat field disc */
+            if (t < SHRINK) {
+              title.field.draw({ a: 0 })
+              L.bead4.place(title.bead, null)                           // the sphere carries the bead until it has landed
+              const z = TT.zoom(T), rest = TT.zmap(TT.REST[0], TT.REST[1] + TT.disp(TT.REST[0], T), T)
+              const u = P(t, 0, SHRINK, 'power2.out'), uc = P(t, 0, SHRINK, 'power3.out')
+              sphere.draw({ x: L.lerp(960, rest[0], uc), y: L.lerp(540, rest[1], uc), r: L.lerp(L.approach.K.R_FIELD, 22 * z, u), T })
+            } else sphere.draw(null)
+
+            /* the exit: the five notes stay on the staff and fade with it (LEAD-ANSWERS 107); only the type leaves up */
+            const EXIT = L.cue('title', 'start', TT.EXIT)
+            if (T >= EXIT) {
+              const back = 60 * P(T, EXIT, TT.OUT, 'power3.in')         // the rise the kit gives them with the type, taken out
+              title.notes.forEach((n, k) => {
+                const p = title.noteAt(T, k)
+                n.outer.setAttribute('opacity', TT.staffA(T).toFixed(3))
+                n.outer.setAttribute('transform', `translate(${L.f2(p.dx)} ${L.f2(p.dy + back)})`)
+              })
+            }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

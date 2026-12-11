@@ -1,0 +1,107 @@
+{
+ "D": 62.505,
+ "windows": [
+  [
+   0,
+   62.505
+  ]
+ ],
+ "frames": 3751,
+ "rows": [
+  {
+   "a": "\"C\" #39",
+   "b": "circle in bead < line < lines #60",
+   "min": 12.932,
+   "at": 37.069632,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"C\" #39",
+   "b": "circle in bead < line < lines #61",
+   "min": 12.932,
+   "at": 37.069632,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Do-re-mi\" #68",
+   "b": "line in names-switch #69",
+   "min": 12.2,
+   "at": 51.50412,
+   "first": null,
+   "last": 12.2,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"Do-re-mi\" #68",
+   "b": "line in names-switch #69",
+   "min": 12.2,
+   "at": 51.50412,
+   "first": null,
+   "last": 12.2,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"C\" #39",
+   "b": "circle in bead < line < lines #60",
+   "min": 12.932,
+   "at": 37.069632,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"C\" #39",
+   "b": "circle in bead < line < lines #61",
+   "min": 12.932,
+   "at": 37.069632,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    62.505
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,15 @@
+{
+"01": "Holds: the same full-frame field on both sides, no hosts, no type. S2's sphere shrink shows from 40.767 (an event: the centre brightens and the title bead streaks in, 7.4 % of pixels).",
+"02": "Holds: the bead in flight, decelerating smoothly through the cut (centre steps -12.5/+10.5, -10.4/+9.0, cut -8.0/+7.4, then -6.0/+5.6 px; at 342, 688 in the first frame after), rows at P0, title type gone, no hosts.",
+"03": "Holds: F0, the chart at P0 with the line on C, Tavi landed at (1800, 840), Merc not in. At the cut S4's kicker starts in (top left, faint) and the top beads' shading steps (luma up to 61 at their highlights, x 880-1380, y 320-420: crops/cut-03-top-beads-f1612-1615.png).",
+"04": "Holds: staircase on D, three stairs lit, the house, names and letters, heading and four chips; Corners.",
+"05": "Holds: the chart at P1 with the line on C, six contour marks and every label the row names; Corners.",
+"06": "Holds: two bands, chips, the specimen and its ladder, the tally (1 leap, 6 steps, 6 repeats); Small.",
+"07": "Holds outside the hosts (P7, strips, Do-re-mi lit, transpose and its definition; Small). Tavi's pass changes its eyes at the cut (crops/cut-07-tavi-f6725-6728.png); the hosts are draft passes, not judged.",
+"08": "Holds: the mix-up card complete (five rows, two miniatures, the keys); Small.",
+"09": "Holds: P5c, the octave's pair (A3 Merc, A4 Tavi) with its measure, the board's three rows; Corners. Merc's box steps at the cut (1.17), as his pass does two frames earlier (1.78): the pass's own motion.",
+"10": "Holds: nothing changes but the scene. The stop and doctor lines shimmer at the cut as they do the step before (cut-10.png).",
+"11": "Holds, matched: the guide's empty rows carry on the same pixels ((0, 0), centroid +0.02/-0.01 px, luma 0.02); the doctor lines' fade ends on the cut (a trace in S11's last frame).",
+"12": "Holds: the two glyph beads in flight over the column's incoming rows, no cards, Merc right and Tavi at (1800, 840).",
+"13": "Holds: the column in flight; the hook out as the scene times it (full to 525.13, fading in place to about 4 % in S13's last frame, gone in S14's first: crops/cut-13-hook-f15745-15755-15759-15760-15761.png); hosts at (1290, 840) and (1800, 840)."
+}

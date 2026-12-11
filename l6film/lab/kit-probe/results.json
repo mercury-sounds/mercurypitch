@@ -1,0 +1,8952 @@
+{
+ "rows": [
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "the ruler at x 308 from the C row (557.75) to the G row (316.25)",
+   "got": "308.0, 557.8, 316.3",
+   "want": "308.0, 557.8, 316.3",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "a tick at each of the seven row lines it crosses (C row centre to G row centre)",
+   "got": "7: 540.5 506.0 471.5 437.0 402.5 368.0 333.5",
+   "want": "7: 540.5 to 333.5",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "hairline from its foot to bead 2's left edge (511)",
+   "got": "308.0, 511.0",
+   "want": "308.0, 511.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "hairline from its top to bead 3's left edge (695)",
+   "got": "308.0, 695.0",
+   "want": "308.0, 695.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "ladder \"C\" centred x 271, baseline 574.6 (row + 16.9); its count \"1\" centred x 225",
+   "got": "271.0, 574.7; 225.0",
+   "want": "271, 574.6; 225",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "ladder \"D\" centred x 182, baseline 505.6 (row + 16.9); its count \"2\" centred x 136",
+   "got": "182.0, 505.7; 136.0",
+   "want": "182, 505.6; 136",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "ladder \"E\" centred x 271, baseline 436.6 (row + 16.9); its count \"3\" centred x 225",
+   "got": "271.0, 436.7; 225.0",
+   "want": "271, 436.6; 225",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "ladder \"F\" centred x 182, baseline 402.1 (row + 16.9); its count \"4\" centred x 136",
+   "got": "182.0, 402.2; 136.0",
+   "want": "182, 402.1; 136",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "ladder \"G\" centred x 271, baseline 333.1 (row + 16.9); its count \"5\" centred x 225",
+   "got": "271.0, 333.2; 225.0",
+   "want": "271, 333.1; 225",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "the outermost count starts at x 122; the right column ends at x 290 (\"G\")",
+   "got": "121.8, 289.7",
+   "want": "122, 290",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "\"P5 · 7\" right-aligned x 282, baseline 283",
+   "got": "282.0, 283.3",
+   "want": "282, 283",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 0.5,
+   "name": "\"5 letters: a fifth\" x 980 baseline 410; \"7 semitones: perfect\" 470",
+   "got": "980.0, 410.0, 980.0, 470.0",
+   "want": "980, 410, 980, 470",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "the panel x 270 to 1650, y 535 to 787 (its 2 px stroke outside: geometry 269 to 1651, 534 to 788)",
+   "got": "269.0, 1651.0, 534.0, 788.0",
+   "want": "269.0, 1651.0, 534.0, 788.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "heading x 300 to 829, baseline 571",
+   "got": "300.0, 829.1, 571.0",
+   "want": "300, 829, 571",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 1: name x 410, label x 800, tune x 980 to 1405, baseline 631",
+   "got": "410.0, 800.0, 980.0, 1406.6, 631.0",
+   "want": "410, 800, 980, 1405, 631",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 1's figure (its five rows) x 300 to 380, y 591 to 639",
+   "got": "300.0, 380.0, 591.0, 639.0",
+   "want": "300, 380, 591, 639",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 1's figure: both beads' ink inside its rows (LEAD-ANSWERS 93), px to the rows' top and foot",
+   "got": "13.8, 3.0",
+   "want": ">= 3 each",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 2's figure: both beads' ink inside its rows (LEAD-ANSWERS 93), px to the rows' top and foot",
+   "got": "18.2, 3.0",
+   "want": ">= 3 each",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 3's figure: both beads' ink inside its rows (LEAD-ANSWERS 93), px to the rows' top and foot",
+   "got": "3.0, 3.0",
+   "want": ">= 3 each",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "the waiting row's lower bead inside its rows (3 px to the foot)",
+   "got": 3,
+   "want": 3,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "row 2 waits: its \"?\" at x 410, baseline 695",
+   "got": "410.0, 695.0",
+   "want": "410, 695",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "the stem: x 308 from the ruler's foot (477.75 at P5b) to the board's top edge (535)",
+   "got": "308.0, 477.8, 535.0",
+   "want": "308, 477.8, 535",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 1.5,
+   "name": "the ruler's foot at P5b (the C row, 477.75)",
+   "got": 477.7499694824219,
+   "want": 477.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "board",
+   "t": 2.9,
+   "name": "\"narrower?\" x 410, baseline 695, ink-2 to ink as it is checked",
+   "got": "410.0, 695.0",
+   "want": "410, 695",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 2.9,
+   "name": "its underline 12 px under its baseline (707)",
+   "got": 707,
+   "want": 707,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "board",
+   "t": 3.5,
+   "name": "A3 (940, 485) and A4 (1100, 125), r 20",
+   "got": "940.0, 485.0, 1100.0, 125.0",
+   "want": "940, 485, 1100, 125",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 3.5,
+   "name": "the measure at x 940 from y 465 to 125, twelve rows",
+   "got": "940.0, 465.0, 125.0; 12 rows",
+   "want": "940, 465, 125; 12 rows",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 3.5,
+   "name": "\"A3 · Merc\" right-aligned x 896, baseline 498; \"A4 · Tavi\" x 1144, baseline 138",
+   "got": "896.3, 498.0, 1144.0, 138.0",
+   "want": "896, 498, 1144, 138",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "board",
+   "t": 3.5,
+   "name": "the board's three rows",
+   "got": "1.000 1.000 1.000",
+   "want": "1.000 1.000 1.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 0.2,
+   "name": "\"+6 semitones\" at F-lift: x 1525 to 1781, baseline 442 (43 px)",
+   "got": "1524.8, 1781.0, 442.0",
+   "want": "1525, 1781, 442",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 0.2,
+   "name": "\"+6 semitones\" right of arrow 7 and under the copy's \"?\" (both on screen)",
+   "got": "48.2, 96.0",
+   "want": "> 24, > 54",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 0.2,
+   "name": "the seven \"≠\" on their plates, \"no note the same\" in, \"every gap the same\" not yet",
+   "got": "7 1.000 0.000",
+   "want": "7 1 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 0.2,
+   "name": "the hosts at Corners from segment 0's passes (Merc talking at 30.40)",
+   "got": "Merc Tavi",
+   "want": "Merc Tavi",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 0.45,
+   "name": "\"+6 semitones\" leaving up fast at 30.65 (0.15 of 0.3 s): alpha linear, its own layer",
+   "got": 0.5,
+   "want": 0.5,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 0.45,
+   "name": "... its rise on power3.in (GSAP's, u to the 4th: 16 px x 0.0625 = 1 px)",
+   "got": -1,
+   "want": -1,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "line A \"no note the same\" at F-lift: x 238, baseline 310, 43 px",
+   "got": "238.4, 310.0",
+   "want": "238.4, 310.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "line B \"every gap the same\": baseline 370, ending x 618 (31 px from the moved line's leap)",
+   "got": "238.4, 370.0, 618.1",
+   "want": "238.4, 370.0, 618",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "the seven \"≠\" each on its arrow's middle (on screen), on a plate",
+   "got": "on, plates 7",
+   "want": "on, plates 7",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "pill 1 x 680 to 986, centred y 646; pill 2 x 680 to 1131, centred y 716",
+   "got": "680.0, 986.4, 680.0, 1131.0",
+   "want": "680.0, 986.0, 680.0, 1131.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "pill 2's check 12 px or more from its outline (ink 2 px past the geometry; outline outer edge x 678: LEAD-ANSWERS 93)",
+   "got": "12.0",
+   "want": ">= 12",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "the ring timer at (1020, 646), drawn round",
+   "got": "1020.4, 646.0",
+   "want": "1020.0, 646.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 1.7,
+   "name": "the hook: line 1 x 424 to 1497, baseline 130; line 2 x 661 to 1260, baseline 200",
+   "got": "426.4, 1494.7, 130.0, 661.4, 1261.1, 200.0",
+   "want": "424, 1497, 130, 661, 1260, 200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 2.95,
+   "name": "at 39.75 the statements and the pills half gone (39.60 to 39.90, linear: LEAD-ANSWERS 84)",
+   "got": "0.50 0.50 0.50",
+   "want": "0.50 0.50 0.50",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 2.95,
+   "name": "... the hook leaving up fast from 39.65 (its own layer): alpha linear, 1/3 of its 0.3 s",
+   "got": 0.667,
+   "want": 0.6666666666666666,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 2.95,
+   "name": "... the \"≠\" and the chart still whole (under the light from 39.90)",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 3.25,
+   "name": "the answer half under the light at 40.05 (linear, 39.90 to 40.20)",
+   "got": 0.5,
+   "want": 0.5,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 3.25,
+   "name": "the statements, the pills and the hook gone by 39.95",
+   "got": "0.00 0.00 0.00",
+   "want": "0.00 0.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "coldopen",
+   "t": 3.25,
+   "name": "the hosts out of frame (slid 360 px out by 39.95): Merc's box right of x 0? Tavi's left of x 1920?",
+   "got": "-170.5, 2080.5",
+   "want": "< 0, > 1920",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "coldopen",
+   "t": 3.4,
+   "name": "the pass at r 317: the chrome sphere (LEAD-ANSWERS 77)",
+   "got": "sphere",
+   "want": "sphere",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "column",
+   "t": 1,
+   "name": "the carry at 515.00 (from card + 1.62): bead 1 on its cubic, x on the chord's, y bowed under it, r between 8 and 14",
+   "got": "781.5, 680.0, 10.9",
+   "want": "x 781.5, y below the chord 640.0, r 10.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 1.95,
+   "name": "landed: the carried beads at (480, 778) and (480, 514), r 14",
+   "got": "480.0, 778.0, 14.0, 480.0, 514.0, 14.0",
+   "want": "480, 778, 14, 480, 514, 14",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 1.95,
+   "name": "the first octave's rows x 300 to 660, y 514 to 778",
+   "got": "300.0, 660.0, 514.0, 778.0",
+   "want": "300, 660, 514, 778",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 1.95,
+   "name": "the bracket at x 684 from y 778 to 514",
+   "got": "674.0, 684.0, 514.0, 778.0",
+   "want": "x 674 to 685 (tick 10), 514, 778",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 1.95,
+   "name": "\"an octave · 12\" x 704, baseline 658",
+   "got": "704.0, 658.0",
+   "want": "704, 658",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 1.95,
+   "name": "the tease line x 780 to 1610, baseline 330",
+   "got": "780.0, 1610.4, 330.0",
+   "want": "780, 1610, 330",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 3.45,
+   "name": "the second octave risen: rows y 250 to 514",
+   "got": "300.0, 660.0, 250.0, 514.0",
+   "want": "300, 660, 250, 514",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 3.45,
+   "name": "its top bead at (480, 250)",
+   "got": "480.0, 250.0",
+   "want": "480, 250",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 3.45,
+   "name": "the bracket grown to y 250",
+   "got": 250,
+   "want": 250,
+   "tol": 1.5,
+   "pass": true
+  },
+  {
+   "page": "column",
+   "t": 3.45,
+   "name": "\"2 octaves\" x 704, baseline 526",
+   "got": "704.0, 526.0",
+   "want": "704, 526",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 4.2,
+   "name": "the middle half lit: rows 6 to 17 at full, the six at each end at 40 %",
+   "got": "0.40 1.00 1.00",
+   "want": "0.40 1.00 1.00",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 4.2,
+   "name": "Lesson 7's hook x 780, baselines 330 and 410, to x 1463 and 1546",
+   "got": "780.0, 330.0, 1463.9, 410.0, 1547.0",
+   "want": "780, 330, 1463, 410, 1546",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 6.45,
+   "name": "the column in the end card's box: x 1560 to 1722, y 150 to 388",
+   "got": "1560.0, 1722.0, 150.0, 387.6",
+   "want": "1560, 1722, 150, 388",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 6.45,
+   "name": "its bracket and labels gone",
+   "got": "0.0, 0.0, 0.0",
+   "want": "0.0, 0.0, 0.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "column",
+   "t": 6.45,
+   "name": "the lockup x 120 to 574, y 80 to 180",
+   "got": "124.6, 497.4, 84.6, 175.4",
+   "want": "within 120, 574, 80, 180",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 6.45,
+   "name": "the address x 120 to 1191, baseline 320",
+   "got": "120.0, 1190.9, 320.0",
+   "want": "120, 1191, 320",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "column",
+   "t": 6.45,
+   "name": "\"Interval Trainer and Leap are free\" x 120 to 777, baseline 395",
+   "got": "120.0, 776.8, 395.0",
+   "want": "120, 777, 395",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "frame0",
+   "t": 0,
+   "name": "the seven beads on L.TEASE.BEADS (x 420 + 160 i, Lesson 5's), worst centre error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "frame0",
+   "t": 0,
+   "name": "their radius 20",
+   "got": 20,
+   "want": 20,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "frame0",
+   "t": 0,
+   "name": "the rows x 340 to 1500, y 280 to 760",
+   "got": "340.0 to 1500.0, 280.0 to 760.5",
+   "want": "340.0 to 1500.0, 280.0 to 760.5",
+   "note": "the foot row's 1 px line is centred on 760",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "frame0",
+   "t": 0,
+   "name": "the kicker reads",
+   "got": "FIND YOUR PITCH · LESSON 06",
+   "want": "FIND YOUR PITCH · LESSON 06",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 0.25,
+   "name": "growing: the ticks shown are those the vertical has passed",
+   "got": 3,
+   "want": "3 (654, 618, 582; the line at y 552: power2.out is cubic)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "the measure at x 552",
+   "got": 552,
+   "want": 552,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "from bead 2's top, y 684",
+   "got": 684.0000610351562,
+   "want": 684,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "to row 7's centre, y 456",
+   "got": 456.0000305175781,
+   "want": 456,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "its 2 px on screen (2 / 1.2 units at P1)",
+   "got": 2,
+   "want": 2,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "ticks at the row lines it crosses (y, screen)",
+   "got": "654.0 618.0 582.0 546.0 510.0 474.0",
+   "want": "654.0 618.0 582.0 546.0 510.0 474.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "each tick 10 px",
+   "got": 10.00006103515625,
+   "want": 10,
+   "tol": 0.1,
+   "pass": true
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "the hairline from the measure to bead 3's left edge (x 720), at y 456",
+   "got": "552.0 to 720.0 at 456.0",
+   "want": "552.0 to 720.0 at 456.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 1,
+   "name": "\"how far?\": x 352 to 528, baseline 580; 24 px to the measure",
+   "got": "352.0 to 528.3, 580.0; 22.8",
+   "want": "352 to 528, 580; 23 (to the line's left edge)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 2.4,
+   "name": "the seven rows counted, all lit",
+   "got": "1.00 1.00 1.00 1.00 1.00 1.00 1.00",
+   "want": "1.00 x 7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 2.4,
+   "name": "counted rows: row 1 (C sharp) to row 7 (G), y 690 to 438 on screen",
+   "got": "690.0 to 438.0",
+   "want": "690.0 to 438.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 3.2,
+   "name": "\"higher\" x 319 to 407, baseline 186 (13.2 px from the arrowhead)",
+   "got": "319.0 to 406.8, 186.0",
+   "want": "319 to 407, 186",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 3.2,
+   "name": "its arrow up x 300, y 700 to 172",
+   "got": "300.0, 700.0 to 172.0",
+   "want": "300, 701 to 171 (round caps)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 3.2,
+   "name": "\"one row = one semitone\" x 360 to 719, baseline 360",
+   "got": "360.0 to 719.0, 360.0",
+   "want": "360 to 719, 360",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 3.2,
+   "name": "its bracket at x 344 spanning y 330 to 366",
+   "got": "336.0 to 344.0, 330.0 to 366.0",
+   "want": "x near 344, y 330 to 366",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "gap",
+   "t": 3.2,
+   "name": "\"contour: which way\" x 360 to 819, baseline 262",
+   "got": "360.0 to 819.6, 262.0",
+   "want": "360 to 819, 262",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "F0: the rows x 1000 to 1640, y 200 to 512",
+   "got": "1000.0, 1640.0, 200.0, 512.0",
+   "want": "1000, 1640, 200, 512",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 1: x 1004, 72 long, 16 high on row 0 (centre 500)",
+   "got": "1004.0, 72.0, 16.0, 500.0",
+   "want": "1004.0, 72.0, 16.0, 500.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 2: x 1084, 72 long, 16 high on row 0 (centre 500)",
+   "got": "1084.0, 72.0, 16.0, 500.0",
+   "want": "1084.0, 72.0, 16.0, 500.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 3: x 1164, 72 long, 16 high on row 7 (centre 332)",
+   "got": "1164.0, 72.0, 16.0, 332.0",
+   "want": "1164.0, 72.0, 16.0, 332.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 4: x 1244, 72 long, 16 high on row 7 (centre 332)",
+   "got": "1244.0, 72.0, 16.0, 332.0",
+   "want": "1244.0, 72.0, 16.0, 332.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 5: x 1324, 72 long, 16 high on row 9 (centre 284)",
+   "got": "1324.0, 72.0, 16.0, 284.0",
+   "want": "1324.0, 72.0, 16.0, 284.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 6: x 1404, 72 long, 16 high on row 9 (centre 284)",
+   "got": "1404.0, 72.0, 16.0, 284.0",
+   "want": "1404.0, 72.0, 16.0, 284.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "bar 7: x 1484, 152 long, 16 high on row 7 (centre 332)",
+   "got": "1484.0, 152.0, 16.0, 332.0",
+   "want": "1484.0, 152.0, 16.0, 332.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"do\" right-aligned x 986, baseline 516.9",
+   "got": "986.0, 516.9",
+   "want": "986.0, 516.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"re\" right-aligned x 920, baseline 468.9",
+   "got": "920.0, 468.9",
+   "want": "920.0, 468.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"mi\" right-aligned x 986, baseline 420.9",
+   "got": "986.0, 420.9",
+   "want": "986.0, 420.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"fa\" right-aligned x 920, baseline 396.9",
+   "got": "920.0, 396.9",
+   "want": "920.0, 396.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"so\" right-aligned x 986, baseline 348.9",
+   "got": "986.0, 348.9",
+   "want": "986.0, 348.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "name \"la\" right-aligned x 920, baseline 300.9",
+   "got": "920.0, 300.9",
+   "want": "920.0, 300.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "Merc's dot r 6 at (1008, 542)",
+   "got": "1008.0, 542.0",
+   "want": "1008, 542",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "\"do = D3 · Merc\" x 1030 to 1331, baseline 559",
+   "got": "1030.0, 1331.3, 559.0",
+   "want": "1030, 1331, 559",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "\"do = D4 · Tavi\" x 1030, baseline 607",
+   "got": "1030.0, 607.0",
+   "want": "1030, 607",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "\"an octave up\" x 1347 to 1519 (16 px after \"do = D3 · Merc\"), baseline 607",
+   "got": "1347.4, 1519.0, 607.0",
+   "want": "1347, 1519, 607",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "\"Nothing listens\" x 1000, baseline 645",
+   "got": "1000.0, 645.0",
+   "want": "1000, 645",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "the sweep parked at x 1000 (3 px), the rows' height (200 to 512)",
+   "got": "1000.0, 3.0, 200.0, 512.0",
+   "want": "1000, 3, 200, 512",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 0.5,
+   "name": "the counter \"1\" centred on it, baseline 186",
+   "got": "1000.0, 186.0",
+   "want": "1000, 186",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 1.95,
+   "name": "the sweep at 1000 + 133.3 x 0.95",
+   "got": 1126.6700439453125,
+   "want": 1126.66635,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 1.95,
+   "name": "the counter on the second note (\"2\")",
+   "got": "2",
+   "want": "2",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 1.95,
+   "name": "centred on the sweep",
+   "got": 1126.669677734375,
+   "want": 1126.66635,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "F-turn: the guide x 1032 to 1800, y 150 to 524.4",
+   "got": "1032.0, 1800.0, 150.0, 524.4",
+   "want": "1032, 1800, 150, 524.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "the type layer at its full raster (CSS scale 1.2 / 1.2)",
+   "got": 1,
+   "want": 1,
+   "tol": 0.0001,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "the names start at x 879 (the leftmost, from j0 3)",
+   "got": 879.296875,
+   "want": 879,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "\"do = F3 · Merc\" baseline 581, from x 1068",
+   "got": "1068.0, 580.8",
+   "want": "1068, 581",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "\"an octave up\" ends x 1655 (25 px left of Tavi's arcs, x 1680)",
+   "got": 1654.8062744140625,
+   "want": 1655,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "\"one tune · two starting notes\" x 1032 to 1487, baseline 686.4",
+   "got": "1032.0, 1486.9, 686.4",
+   "want": "1032, 1487, 686.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "\"transpose\" x 1248 to 1445, y 406 to 470 (geometry: its 1.5 px stroke's centre line, 1.2x)",
+   "got": "1247.1, 1445.4, 404.7, 471.3",
+   "want": "1247.1, 1445.9, 405.1, 470.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 3.5,
+   "name": "the path a dashed chrome outline, no amber",
+   "got": "1.000 / 0.000",
+   "want": "1.000 / 0.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "guide",
+   "t": 5,
+   "name": "mid-glide: the rows between P5c's place and the guide's",
+   "got": "690.0, 1650.0, 155.0, 506.0",
+   "want": "690.0, 1650.0, 155.0, 506.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 5.45,
+   "name": "the glide landed: the guide's own rows",
+   "got": "1000.0, 1640.0, 200.0, 512.0",
+   "want": "1000, 1640, 200, 512",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 7,
+   "name": "the viewer's sweep (11c) on the plain dashed path over 253 frames: least dashed alpha, most amber (edge or bar), most bar lit",
+   "got": "1.000 / 0.000 / 0.000",
+   "want": "1.000 / 0.000 / 0.000",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "guide",
+   "t": 7,
+   "name": "the sweep runs: at 1000 + 133.3 x 1.3",
+   "got": 1173.3299560546875,
+   "want": 1173.3328999999999,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Merc at Corners: centre x 110",
+   "got": 110,
+   "want": 110,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Merc at Corners: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Merc at Corners: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Merc at Corners: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Merc at Corners: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Tavi at Corners: centre x 1800",
+   "got": 1800,
+   "want": 1800,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Tavi at Corners: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Tavi at Corners: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Tavi at Corners: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "S1 Tavi at Corners: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "Tavi mirrored (scaleX(-1))",
+   "got": "scaleX(-1)",
+   "want": "scaleX(-1)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 0.3,
+   "name": "Merc not mirrored",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.1,
+   "name": "slid out: Merc's body box right edge (x - 360 + 0.265 S)",
+   "got": -170.5,
+   "want": -170.5,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.1,
+   "name": "off frame (body box right edge < 0)",
+   "got": "yes",
+   "want": "yes",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.1,
+   "name": "slid out: Tavi's body box left edge",
+   "got": 2080.5,
+   "want": 2080.5,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.1,
+   "name": "off frame (left edge > 1920)",
+   "got": "yes",
+   "want": "yes",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.765,
+   "name": "Tavi's leap, half way through the air at a constant speed: x 1800 + 300 (1 - 0.215 / 0.48)",
+   "got": 1965.6299438476562,
+   "want": 1965.625,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 1.765,
+   "name": "lifted 70 px of arc",
+   "got": 70.01250000000005,
+   "want": 70,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 2.3,
+   "name": "Tavi landed: centre x 1800",
+   "got": 1800,
+   "want": 1800,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 2.3,
+   "name": "Tavi landed: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 2.3,
+   "name": "Tavi landed: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 2.3,
+   "name": "Tavi landed: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 2.3,
+   "name": "Tavi landed: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 4.2,
+   "name": "Merc landed: centre x 110",
+   "got": 110,
+   "want": 110,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 4.2,
+   "name": "Merc landed: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 4.2,
+   "name": "Merc landed: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 4.2,
+   "name": "Merc landed: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 4.2,
+   "name": "Merc landed: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Merc at Small: centre x 100",
+   "got": 100,
+   "want": 100,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Merc at Small: drawn at 240",
+   "got": 240,
+   "want": 240,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Merc at Small: feet on 840",
+   "got": 839.9875341796875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Merc at Small: box top 840 - 0.836 x 240",
+   "got": 639.3475341796875,
+   "want": 639.36,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Merc at Small: reflection's sole row on 840",
+   "got": 839.98255859375,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Tavi at Small: centre x 1820",
+   "got": 1820,
+   "want": 1820,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Tavi at Small: drawn at 240",
+   "got": 240,
+   "want": 240,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Tavi at Small: feet on 840",
+   "got": 839.9875341796875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Tavi at Small: box top 840 - 0.836 x 240",
+   "got": 639.3475341796875,
+   "want": 639.36,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 5.9,
+   "name": "S6 Tavi at Small: reflection's sole row on 840",
+   "got": 839.98255859375,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Merc back at Corners: centre x 110",
+   "got": 110,
+   "want": 110,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Merc back at Corners: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Merc back at Corners: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Merc back at Corners: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Merc back at Corners: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Tavi back at Corners: centre x 1800",
+   "got": 1800,
+   "want": 1800,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Tavi back at Corners: drawn at 300",
+   "got": 300,
+   "want": 300,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Tavi back at Corners: feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Tavi back at Corners: box top 840 - 0.836 x 300",
+   "got": 589.1875,
+   "want": 589.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 7.7,
+   "name": "S9 Tavi back at Corners: reflection's sole row on 840",
+   "got": 839.98125,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 8.5,
+   "name": "hop 1 through the air: px per 1/60 s frame, least and most",
+   "got": "21.38 to 21.38",
+   "want": "constant (590 / 0.46 s: 21.38)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 8.5,
+   "name": "hop 1 landing: its frames after touchdown (no dead stop)",
+   "got": "19.6 16.0 12.5 8.9 5.3 1.8 0.0",
+   "want": "easing to 0 over 0.1 s",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 8.5,
+   "name": "Tavi's end hop through the air: px a frame",
+   "got": "6.60 to 6.60",
+   "want": "constant (190 / 0.48 s: 6.60)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 8.5,
+   "name": "her landing",
+   "got": "6.0 4.9 3.8 2.7 1.6 0.5 0.0",
+   "want": "easing to 0 over 0.1 s",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 8.95,
+   "name": "S12 hop 1 landed: the renderer's root (px) the box cancels",
+   "got": 49.6242,
+   "want": "> 0 (cancelled)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 8.95,
+   "name": "the body (box centre + root) at 700",
+   "got": 700.0042048828125,
+   "want": 700,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 8.95,
+   "name": "feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 9.7,
+   "name": "S12 hop 2 landed: the renderer's root (px) the box cancels",
+   "got": 27.4239,
+   "want": "> 0 (cancelled)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "hosts",
+   "t": 9.7,
+   "name": "the body (box centre + root) at 1290",
+   "got": 1290.0038560546875,
+   "want": 1290,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 9.7,
+   "name": "feet on 840",
+   "got": 839.9875,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Merc at End: centre x 1290",
+   "got": 1290,
+   "want": 1290,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Merc at End: drawn at 400",
+   "got": 400,
+   "want": 400,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Merc at End: feet on 840",
+   "got": 839.99375,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Merc at End: box top 840 - 0.836 x 400",
+   "got": 505.59375,
+   "want": 505.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Merc at End: reflection's sole row on 840",
+   "got": 839.990625,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Tavi at End: centre x 1610",
+   "got": 1610,
+   "want": 1610,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Tavi at End: drawn at 400",
+   "got": 400,
+   "want": 400,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Tavi at End: feet on 840",
+   "got": 839.99375,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Tavi at End: box top 840 - 0.836 x 400",
+   "got": 505.59375,
+   "want": 505.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "hosts",
+   "t": 11.4,
+   "name": "S14 Tavi at End: reflection's sole row on 840",
+   "got": 839.990625,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.5,
+   "name": "lift 1: the seven centres keep their offsets over 85 frames (worst, px)",
+   "got": 0.00006103515625,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.5,
+   "name": "no bead lit during the slide",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.5,
+   "name": "no bead scaled during the slide",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.5,
+   "name": "at rest: bead 1 at F-lift (320, 790)",
+   "got": 790,
+   "want": 790,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.85,
+   "name": "off ends: the line up 10 units off its rows (12 px at 1.2x): bead 1 at y 778",
+   "got": 778,
+   "want": 778,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.85,
+   "name": "the line and its beads brightened 15 % (the light's sRGB gain)",
+   "got": 1.15,
+   "want": 1.15,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.85,
+   "name": "the rows dimmed to 40 %",
+   "got": 0.4,
+   "want": 0.4,
+   "tol": 0.005,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.85,
+   "name": "the ghost in, under the lifted line",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 0.85,
+   "name": "no shadow drawn (the lift is light)",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 1.25,
+   "name": "mid-travel: bead 1 half way, held 12 px off (790 - 108 - 12)",
+   "got": 670,
+   "want": 670,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 1.25,
+   "name": "still 15 % brighter",
+   "got": 1.15,
+   "want": 1.15,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "set down exactly into the dashed copy (worst bead centre, px)",
+   "got": 0.00000762939453125,
+   "want": 0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "bead 1 at F-lift (320, 574)",
+   "got": 574320,
+   "want": 574320,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "216 px on screen",
+   "got": 216,
+   "want": 216,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "the light gone (no filter)",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "the rows back to 100 %",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "the copy gone under the beads",
+   "got": 0,
+   "want": 0,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 2.1,
+   "name": "the \"?\" stays",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "S7 rows: 40 % at the off's end (3.65), 70 % from 3.90 through the hover and the travel (3.90, 5.00, 6.20)",
+   "got": "0.400 0.700 0.700 0.700",
+   "want": "0.400 0.700 0.700 0.700",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "lift 2 (P7, up four): offsets kept over 215 frames (worst, px)",
+   "got": 0.00006823937919616058,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "no bead lit",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "no bead scaled",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "hovering 10 units off its rows, bobbing: bead 1 y least and most (5-unit sine)",
+   "got": "535.00 to 545.00",
+   "want": "535 to 545",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "the hover never holds: its longest run of 1/60 s steps under 0.05 px (of 118 steps)",
+   "got": 2,
+   "want": "under 6 (0.1 s)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "... the sway across: bead 1 x least and most (3 units, 1.5 each way of x 360)",
+   "got": "358.50 to 361.50",
+   "want": "358.50 to 361.50",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "lift",
+   "t": 4,
+   "name": "... and the least it moves over any 0.1 s of the bob and its hand-over to the travel, 3.95 to 5.95 (px at 1920 wide; measure.py compares frames 0.1 s apart at 320 wide)",
+   "got": 0.767,
+   "want": ">= 0.7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "lift",
+   "t": 7.5,
+   "name": "landed on E: bead 1 (360, 430)",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 7.5,
+   "name": "bead 5 (1000, 160)",
+   "got": 160,
+   "want": 160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 7.5,
+   "name": "the letters turned over: 5 is C♯",
+   "got": "C♯",
+   "want": "C♯",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "lift",
+   "t": 7.5,
+   "name": "one face each (the flip)",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "the question x 800 to 1101, baseline 208",
+   "got": "800.0 to 1101.8, 208.0",
+   "want": "800 to 1101, 208",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "pill 1 x 800 to 1264",
+   "got": "800.0 to 1263.7",
+   "want": "800 to 1264",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "pill 2 x 1312 to 1564, 48 px after the first",
+   "got": "1311.7 to 1563.6",
+   "want": "1312 to 1564",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "the pills 56 high, centred y 255 (box 227 to 283, 2 px stroke outside)",
+   "got": "226.0 to 284.0",
+   "want": "226.0 to 284.0 (geometry: the stroke's centre line)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "the ring timer centred (1598, 255)",
+   "got": "1597.6, 255.0",
+   "want": "1598, 255",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "the check centred between the pills (its ink 8.5 px from each outline): geometry x 1276.5 to 1299.5",
+   "got": "1276.2 to 1299.2",
+   "want": "1276.5 to 1299.5",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 0.9,
+   "name": "\"a fair guess\" x 824, baseline 319",
+   "got": "824.0, 319.0",
+   "want": "824, 319",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row1a \"Change every note, keep the intervals:\" x 300, baseline 230",
+   "got": "300.0, 230.0 (to x 919.2)",
+   "want": "300, 230",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row1b \"still “Twinkle”\" x 300, baseline 289",
+   "got": "299.0, 289.0 (to x 545.5)",
+   "want": "300, 289",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row2a \"Keep five notes, swap two intervals:\" x 300, baseline 410",
+   "got": "300.0, 410.0 (to x 876.3)",
+   "want": "300, 410",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row2b \"not “Twinkle”\" x 300, baseline 469",
+   "got": "300.0, 469.0 (to x 539.0)",
+   "want": "300, 469",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row3 \"not a list of notes\" x 300, baseline 539",
+   "got": "300.0, 539.0 (to x 606.5)",
+   "want": "300, 539",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row4a \"COMMON MIX-UP\" x 300, baseline 587",
+   "got": "300.0, 587.0 (to x 604.2)",
+   "want": "300, 587",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row4b \"a tune is a list of notes\" x 300, baseline 630",
+   "got": "300.0, 630.0 (to x 654.4)",
+   "want": "300, 630",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row4c \"on a piano: a row of keys to press\" x 300, baseline 683",
+   "got": "300.0, 683.0 (to x 772.5)",
+   "want": "300, 683",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row5a \"THE BETTER IDEA\" x 300, baseline 737",
+   "got": "300.0, 737.0 (to x 651.0)",
+   "want": "300, 737",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row5b \"a tune is a pattern of intervals\" x 300, baseline 804",
+   "got": "300.0, 804.0 (to x 1078.9)",
+   "want": "300, 804",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row 3 to x 606",
+   "got": 606.453125,
+   "want": 606,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "row 4's dashed underline at y 642, to x 654",
+   "got": "642.0, to 654.4",
+   "want": "642, to 654",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "miniature 1: x 1180 to 1640, y 150 to 340 (its rows)",
+   "got": "1179.6 to 1639.0, 149.9 to 340.2",
+   "want": "1180 to 1640, 150 to 340",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "miniature 2: y 366 to 485",
+   "got": "366.2 to 485.2",
+   "want": "366 to 485",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.5,
+   "name": "the keys x 1180 to 1500, y 620 to 690",
+   "got": "1181.0 to 1499.0, 621.0 to 689.0",
+   "want": "1180 to 1500, 620 to 690",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.9,
+   "name": "row 3's check x 622 to 646 (16 px after its end)",
+   "got": "622.4 to 647.5",
+   "want": "622 to 646",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "mixup",
+   "t": 2.9,
+   "name": "row 3 lit to ink (#e6edf3)",
+   "got": "rgb(230,237,243)",
+   "want": "rgb(230,237,243)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "mixup",
+   "t": 3.5,
+   "name": "the keys pressed so far: the tune's order (0 0 4 4 5 5 4)",
+   "got": "0.97 0.00 0.00 0.00 1.00 0.00 0.00 0.00",
+   "want": "keys 0, 4, 5 lit; the rest dark",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 0.1,
+   "name": "the matched cut: the rows on F-turn's guide rows, x 1032 to 1800, y 150 to 524 (each row's line 1 px)",
+   "got": "1032.0, 1800.0, 150.0, 524.5",
+   "want": "1032.0, 1800.0, 150.0, 524.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 0.7,
+   "name": "mid-glide: rows on L.RECAP.rowsAt (their top edge held at 150)",
+   "got": "671.0, 1704.5, 150.0, 555.9",
+   "want": "671.0, 1704.5, 150.0, 555.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "\"What stayed the same?\" x 737 to 1184, baseline 116",
+   "got": "737.2, 1184.7, 116.0",
+   "want": "737, 1184, 116",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "its ring timer 16 px after its end, on its middle (y 96)",
+   "got": "1218.7, 95.8",
+   "want": "1218.7, 96.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"0\" (gold): centred x 489, baseline 587",
+   "got": "489.0, 587.0",
+   "want": "489.0, 587.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"+7\" (gold): centred x 668, baseline 469",
+   "got": "668.0, 469.0",
+   "want": "668.0, 469.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"0\" (gold): centred x 848, baseline 352",
+   "got": "848.0, 352.0",
+   "want": "848.0, 352.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"+2\" (gold): centred x 1027, baseline 318",
+   "got": "1027.0, 318.0",
+   "want": "1027.0, 318.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"0\" (gold): centred x 1206, baseline 285",
+   "got": "1206.0, 285.0",
+   "want": "1206.0, 285.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "card 1's \"−2\" (gold): centred x 1385, baseline 318",
+   "got": "1385.0, 318.0",
+   "want": "1385.0, 318.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "\"the intervals\": centred x 960, baseline 772",
+   "got": "960.3, 772.0",
+   "want": "960.0, 772.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 1.6,
+   "name": "PR: bead 1 (399.6, 670.8), bead 7 (1474.8, 435.6)",
+   "got": "399.6, 670.8, 1474.8, 435.6",
+   "want": "399.6, 670.8, 1474.8, 435.6",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "\"a leap?\": x 979, baseline 517",
+   "got": "979.0, 517.0",
+   "want": "979.0, 517.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "\"a leap?\" to x 1109",
+   "got": 1109,
+   "want": 1109,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "its check x 1125 to 1149",
+   "got": "1125.0, 1150.1",
+   "want": "1125, 1149",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "\"P4 · 5\": right-aligned x 740, baseline 577",
+   "got": "740.0, 577.0",
+   "want": "740.0, 577.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "\"like “Should auld”\": right-aligned x 740, baseline 623",
+   "got": "740.0, 623.0",
+   "want": "740.0, 623.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "the measure at x 758 from the C bead's top (648.4) to y 502.8; its hairline to the F bead (914.8)",
+   "got": "758.0, 648.4, 502.8, 914.8",
+   "want": "758, 648.4, 502.8, 914.8",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "no ticks in card 2 (LEAD-ANSWERS 93): RECAP.CARD2 holds none and no line stands at y 706",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "recap",
+   "t": 2.7,
+   "name": "no tune line in card 2 (12c; LEAD-ANSWERS 70)",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "\"2 intervals changed\": x 340, baseline 250",
+   "got": "340.0, 250.0",
+   "want": "340.0, 250.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "\"the sizes count too\": x 340, baseline 316",
+   "got": "340.0, 316.0",
+   "want": "340.0, 316.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "the tune's \"+7\": centred x 668, baseline 748",
+   "got": "668.0, 748.0",
+   "want": "668.0, 748.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "the tune's \"+2\": centred x 1027, baseline 748",
+   "got": "1027.0, 748.0",
+   "want": "1027.0, 748.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "the swap's \"+2\": centred x 668, baseline 800",
+   "got": "668.0, 800.0",
+   "want": "668.0, 800.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "the swap's \"+7\": centred x 1027, baseline 800",
+   "got": "1027.0, 800.0",
+   "want": "1027.0, 800.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "its L.GUESS underline at y 810",
+   "got": 810,
+   "want": 810,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "recap",
+   "t": 3.5,
+   "name": "the swapped beads 3 and 4 at (758, 603.6) and (937.2, 603.6)",
+   "got": "758.0, 603.6, 937.2, 603.6",
+   "want": "758, 603.6, 937.2, 603.6",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"Practise it.\": x 170, baseline 150",
+   "got": "170.0, 150.0",
+   "want": "170.0, 150.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"Interval Trainer\": x 170, baseline 250",
+   "got": "170.0, 250.0",
+   "want": "170.0, 250.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the sentence: x 226, baseline 338",
+   "got": "226.0, 338.0",
+   "want": "226.0, 338.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"FREE\": x 170, baseline 398",
+   "got": "170.0, 398.0",
+   "want": "170.0, 398.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the address: x 170, baseline 458",
+   "got": "170.0, 458.0",
+   "want": "170.0, 458.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"then tap Interval Trainer\": x 170, baseline 594",
+   "got": "170.0, 594.0",
+   "want": "170.0, 594.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the address to x 943; underlined at y 474 from \"pitch\" (x 616 to 943)",
+   "got": "943.4, 616.0, 943.0, 474.0",
+   "want": "943, 616, 943, 474",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the rule at y 272, x 170 to 970",
+   "got": "170.0, 970.0, 272.0",
+   "want": "170, 970, 272",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "its glyph x 170 to 210, y 318 to 346 (two beads r 8, the second 24 right and 12 higher)",
+   "got": "170.0, 210.0, 318.0, 346.0",
+   "want": "170, 210, 318, 346",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the care lines: baselines 652 686 720, to x 870",
+   "got": "652.0 686.0 720.0; 870.8",
+   "want": "652.0 686.0 720.0; <= 870",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the rest card's \"Rest today\": x 1064, baseline 244",
+   "got": "1064.0, 244.0",
+   "want": "1064.0, 244.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the Leap card's eyebrow: x 1064, baseline 408",
+   "got": "1064.0, 408.0",
+   "want": "1064.0, 408.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"Ear Lab’s Leap\": x 1064, baseline 475",
+   "got": "1064.0, 475.0",
+   "want": "1064.0, 475.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "\"two notes: name the interval\": x 1112, baseline 530",
+   "got": "1112.0, 530.0",
+   "want": "1112.0, 530.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "panels (geometry, the 2 px stroke centred 1 px out): IT 129 to 1011 from 95; rest 1033 to 1691, 95 to 351; Leap 373 to 621",
+   "got": "129.0, 1011.0, 95.0, 1033.0, 1691.0, 95.0, 351.0, 373.0, 621.0",
+   "want": "129, 1011, 95, 1033, 1691, 95, 351, 373, 621",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 4.3,
+   "name": "the Leap card's glyph beads r 8 at (1072, 521) and (1090, 509)",
+   "got": "1072.0, 521.0, 1090.0, 509.0",
+   "want": "1072, 521, 1090, 509",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "recap",
+   "t": 5.9,
+   "name": "the drift landed: the cards up 14 px (the Leap glyph at (1072, 507) and (1090, 495), where L.COLUMN.carry starts)",
+   "got": "1072.0, 507.0, 1090.0, 495.0",
+   "want": "1072, 507, 1090, 495",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "F0: world (420,745) x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "F0: world (420,745) y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "F0, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.00048828125,
+   "want": 1000,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957275390625,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.666667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 0.2,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "F-lift: world (420,745) x",
+   "got": 320,
+   "want": 320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "F-lift: world (420,745) y",
+   "got": 790,
+   "want": 790,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "F-lift: world (960,540) x",
+   "got": 968,
+   "want": 968,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "F-lift: world (960,540) y",
+   "got": 544,
+   "want": 544,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "F-lift, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1016,
+   "want": 1016,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.8,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 2.8,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "F-bead: world (420,565) x",
+   "got": 960,
+   "want": 960,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "F-bead: world (420,565) y",
+   "got": 540,
+   "want": 540,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "F-bead: world (420,745) x",
+   "got": 960,
+   "want": 960,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "F-bead: world (420,745) y",
+   "got": 972,
+   "want": 972,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 2352,
+   "want": 2352,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "type layer at F-bead (2.4x, beyond its 1.5x: no world type shows here in the film): CSS scale",
+   "got": 1.6,
+   "want": 1.6,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.2,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "F-start: world (420,610) x",
+   "got": 330,
+   "want": 330,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "F-start: world (420,610) y",
+   "got": 700,
+   "want": 700,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "F-start: world (420,745) x",
+   "got": 330,
+   "want": 330,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "F-start: world (420,745) y",
+   "got": 902.5,
+   "want": 902.5,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1200,
+   "want": 1200,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 1,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 3.6,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "F0: world (420,745) x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "F0: world (420,745) y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "F0, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.00048828125,
+   "want": 1000,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957275390625,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.666667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 8,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "F-two: world (713,477) x",
+   "got": 712.97998046875,
+   "want": 713,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "F-two: world (713,477) y",
+   "got": 477.02000427246094,
+   "want": 477,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "F-two: world (420,745) x",
+   "got": 402.40000915527344,
+   "want": 402.4,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "F-two: world (420,745) y",
+   "got": 761.1000061035156,
+   "want": 761.1,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "the push on L.steady(8): least movement in any 0.5 s window (px)",
+   "got": 3.679348217522391,
+   "want": ">= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "F-two, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1017.2005004882812,
+   "want": 1017.2000122070312,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99963148584905,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.706667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 16.4,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "F0: world (420,745) x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "F0: world (420,745) y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "F0, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.00048828125,
+   "want": 1000,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957275390625,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.666667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 18,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "F-swap: world (860,820) x",
+   "got": 860,
+   "want": 860,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "F-swap: world (860,820) y",
+   "got": 820,
+   "want": 820,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "F-swap: world (420,745) x",
+   "got": 393.59999084472656,
+   "want": 393.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "F-swap: world (420,745) y",
+   "got": 740.5,
+   "want": 740.5,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "the push on L.steady(8.6): least movement in any 0.5 s window (px)",
+   "got": 3.390739054673528,
+   "want": ">= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "F-swap, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1008.4005126953125,
+   "want": 1008.4000244140625,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957390551297,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.706667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 26.82,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "F0: world (420,745) x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "F0: world (420,745) y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "F0, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.00048828125,
+   "want": 1000,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957275390625,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.666667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.8,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (840,450) x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (840,450) y",
+   "got": 450,
+   "want": 450,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (1000,200) x",
+   "got": 1032,
+   "want": 1032,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (1000,200) y",
+   "got": 150,
+   "want": 150,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (1640,512) x",
+   "got": 1800,
+   "want": 1800,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn: world (1640,512) y",
+   "got": 524.3999938964844,
+   "want": 524.4,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "F-turn, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1032,
+   "want": 1032,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.8,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.4,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "F0 (after the matched cut): world (420,745) x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "F0 (after the matched cut): world (420,745) y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "F0 (after the matched cut), at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "after the matched cut: near scale back to 1",
+   "got": 1,
+   "want": 1,
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.00048828125,
+   "want": 1000,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957275390625,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.666667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 29.7,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "F-end: world (960,540) x",
+   "got": 960,
+   "want": 960,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "F-end: world (960,540) y",
+   "got": 540,
+   "want": 540,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "F-end: world (420,745) x",
+   "got": 403.8000030517578,
+   "want": 403.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "F-end: world (420,745) y",
+   "got": 751.1500244140625,
+   "want": 751.15,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "F-end, at rest: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1001.2005004882812,
+   "want": 1001.2000122070312,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957334648058,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.686667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 36.5,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "mid-move, push to F-lift: the layers part (far < mid < near, all above 1)",
+   "got": "1.0250 / 1.1000 / 1.1600",
+   "want": "far < mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "push to F-lift: the near layer's path against the chart over the move (px; speed mid-move 144.8 px/s)",
+   "got": 108.89588655928776,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1007.99951171875,
+   "want": 1008,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60.000388405539766,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.733333,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 1.5,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "mid-move, pull to F0 from F-start: the layers part (far < mid < near, all above 1)",
+   "got": "1.0625 / 1.2500 / 1.4000",
+   "want": "far < mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "pull to F0 from F-start: the near layer's path against the chart over the move (px; speed mid-move 99.0 px/s)",
+   "got": 268.95372896428927,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1099.99951171875,
+   "want": 1100,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60.000341796875,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.833333,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 5.8,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "mid-move, push to F-two (a slow push): the far layer still (scale, x, y), near > mid > 1",
+   "got": "1.0000 0.00 0.00 / 1.0300 / 1.0750",
+   "want": "1.0000 0.00 0.00 / mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "push to F-two: the near layer's path against the chart over the move (px; speed mid-move 14.2 px/s)",
+   "got": 109.91842647214374,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "push to F-two (a slow push): no change of light: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.201",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1008.6005249023438,
+   "want": 1008.5999755859375,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957334648058,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.686667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 12.2,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "mid-move, pull to F0 (the return from a slow push): far still at 1, near > mid > 1, near 2.5 times the chart",
+   "got": "1.0000 / 1.0300 / 1.0750",
+   "want": "1.0000 / mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "pull to F0: the near layer's path against the chart over the move (px; speed mid-move 266.6 px/s)",
+   "got": 110.2141645099811,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1008.6005249023438,
+   "want": 1008.5999755859375,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99957334648057,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.686667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 17.2,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "mid-move, push to F-swap (a slow push): the far layer still (scale, x, y), near > mid > 1",
+   "got": "1.0000 0.00 0.00 / 1.0300 / 1.0750",
+   "want": "1.0000 0.00 0.00 / mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "push to F-swap: the near layer's path against the chart over the move (px; speed mid-move 13.1 px/s)",
+   "got": 109.19127969219576,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "push to F-swap (a slow push): no change of light: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1004.2005004882812,
+   "want": 1004.2000122070312,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99963260391383,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.686667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 22.5,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "mid-move, pull to F0 (the return from a slow push): far still at 1, near > mid > 1, near 2.5 times the chart",
+   "got": "1.0000 / 1.0300 / 1.0750",
+   "want": "1.0000 / mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "pull to F0: the near layer's path against the chart over the move (px; speed mid-move 391.7 px/s)",
+   "got": 109.61877652435123,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1004.2005004882812,
+   "want": 1004.2000122070312,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.999632603913824,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.686667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 27.24,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "mid-move, push to F-turn: the layers part (far < mid < near, all above 1)",
+   "got": "1.0250 / 1.1000 / 1.1600",
+   "want": "far < mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "push to F-turn: the near layer's path against the chart over the move (px; speed mid-move 285.9 px/s)",
+   "got": 118.486715525876,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1015.99951171875,
+   "want": 1016,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 60.00038840553973,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.733333,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 28.6,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "mid-move, push to F-end (a slow push): the far layer still (scale, x, y), near > mid > 1",
+   "got": "1.0000 0.00 0.00 / 1.0150 / 1.0375",
+   "want": "1.0000 0.00 0.00 / mid < near",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "push to F-end: the near layer's path against the chart over the move (px; speed mid-move 11.9 px/s)",
+   "got": 47.092246132511974,
+   "want": ">= 15",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "push to F-end (a slow push): no change of light: staves and bokeh at their rest alpha (1 / 4, 1 / 5)",
+   "got": "0.250 / 0.200",
+   "want": "0.250 / 0.200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "type layer: its label's left edge on the mid layer twin's",
+   "got": 1000.6005249023438,
+   "want": 1000.5999755859375,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "type layer: its label 60 world px above its twin",
+   "got": 59.99960312115147,
+   "want": 60,
+   "tol": 0.75,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "type layer: its CSS scale (camera s / 1.5) never above 1",
+   "got": 0.676667,
+   "want": "<= 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "frame-fixed label: same box (x, y, w, h) as at the first probe",
+   "got": "1440.00 84.00 279.09 45.00",
+   "want": "1440.00 84.00 279.09 45.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "host boxes at the corners: same boxes as at the first probe",
+   "got": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "want": "30.5,648.0,159.0 1720.5,648.0,159.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "room",
+   "t": 33.1,
+   "name": "floor line stays at y 840 (screen space)",
+   "got": 840,
+   "want": 840,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 0.5,
+   "name": "growing out of band 1: bead copy 1 on its route (half its time, power2.inOut)",
+   "got": "1120.8, 96.0 r 19.5",
+   "want": "1120.8, 96.0 r 19.5",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 0.5,
+   "name": "band 1's routes (the leap's, the tone's) cross above y 130: their highest points",
+   "got": "(771, 96) (892, 96) (1251, 96) (1370, 96)",
+   "want": "y under 130",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 0.5,
+   "name": "band 2's routes (the semitone's) go out past x 1120 first: y where they pass x 1120",
+   "got": "1120, 593 / 1120, 616",
+   "want": "still on band 2's level (y > 560)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 1.2,
+   "name": "chip \"interval\" x 1180 to 1312, centred y 112",
+   "got": "1180.0 to 1312.3",
+   "want": "1180 to 1312",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 1.2,
+   "name": "\"the distance between two notes\" x 1328 to 1755, on the chip's baseline (120)",
+   "got": "1328.0 to 1754.2, 119.7",
+   "want": "1328 to 1755, 120",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 1.5,
+   "name": "the question x 1180 to 1610, baseline 122",
+   "got": "1180.0 to 1610.2, 122.0",
+   "want": "1180 to 1610, 122",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 1.5,
+   "name": "its ring timer centred (1644, 106)",
+   "got": "1644.2, 106.5",
+   "want": "1644, 106",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 1.5,
+   "name": "the 13th gap's link: from \"star\" (1010, 196.25) to How's pitch a column on (1130, 241.25), under its \"−2\" (x 1070)",
+   "got": "1010.00, 196.25 to 1130.00, 241.25",
+   "want": "1010.00, 196.25 to 1130.00, 241.25",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 1.5,
+   "name": "... at the line's weight (3 px at 0.75) and 40 %, ending at its dashed ring's outer edge (r 14.25, 2.25 px): line end; ring r, width, dash; line width; alphas; ring shown",
+   "got": "1115.60, 235.85; 14.25 2.25 5.25 4.50; 3.00; 0.4/0.4; 1.000",
+   "want": "1115.60, 235.85; 14.25 2.25 5.25 4.50; 3.00; 0.4/0.4; 1.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: first bead (1440,606)",
+   "got": "1440.0, 606.0 r 24.0",
+   "want": "1440, 606 r 24",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: second bead (1570,270)",
+   "got": "1570.0, 270.0",
+   "want": "1570, 270",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: measure x 1352, y 606 to 270",
+   "got": "1352.0, 606.0 to 270.0",
+   "want": "1352, 606 to 270",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: number \"+7\" right-aligned x 1330, baseline 460",
+   "got": "1330.0, 460.0",
+   "want": "1330, 460",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: its baseline 22 px under the measure's middle",
+   "got": 22,
+   "want": 22,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "leap: label \"C up to G: 7 semitones\" x 1180, baseline 678",
+   "got": "1180.0, 678.0",
+   "want": "1180, 678",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "its seven rows counted (C sharp to G)",
+   "got": "1.0 1.0 1.0 1.0 1.0 1.0 1.0",
+   "want": "1.0 x 7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.3,
+   "name": "the ticks at its six row lines between",
+   "got": 7,
+   "want": 6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 3.7,
+   "name": "\"+7\" travelling, half way: seen (alpha 1), on its route, shrinking to 48",
+   "got": "1.00, x 852.0, baseline 466.0, size 48.0",
+   "want": "1.00, x 852.1, baseline 466.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 3.7,
+   "name": "its route ends centred on gap 2 of strip 1 (x 470), baseline 466",
+   "got": "470.00, 466.00",
+   "want": "470.00, 466.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: first bead (1440,174)",
+   "got": "1440.0, 174.0 r 24.0",
+   "want": "1440, 174 r 24",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: second bead (1570,270)",
+   "got": "1570.0, 270.0",
+   "want": "1570, 270",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: measure x 1352, y 270 to 174",
+   "got": "1352.0, 270.0 to 174.0",
+   "want": "1352, 270 to 174",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: number \"−2\" right-aligned x 1330, baseline 244",
+   "got": "1330.0, 244.0",
+   "want": "1330, 244",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: its baseline 22 px under the measure's middle",
+   "got": 22,
+   "want": 22,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 4.85,
+   "name": "tone: label \"a tone\" x 1610, baseline 235 (beside its pair, LEAD-ANSWERS 77)",
+   "got": "1610.0, 235.0",
+   "want": "1610, 235",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: first bead (1440,366)",
+   "got": "1440.0, 366.0 r 24.0",
+   "want": "1440, 366 r 24",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: second bead (1570,414)",
+   "got": "1570.0, 414.0",
+   "want": "1570, 414",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: measure x 1352, y 414 to 366",
+   "got": "1352.0, 414.0 to 366.0",
+   "want": "1352, 414 to 366",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: number \"−1\" right-aligned x 1330, baseline 412",
+   "got": "1330.0, 412.0",
+   "want": "1330, 412",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: its baseline 22 px under the measure's middle",
+   "got": 22,
+   "want": 22,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 6.35,
+   "name": "semitone: label \"a semitone\" x 1610, baseline 403 (beside its pair, LEAD-ANSWERS 77)",
+   "got": "1610.0, 403.0",
+   "want": "1610, 403",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 7,
+   "name": "\"−1\" travelling (0.4 of 0.6 s): seen, on its route down the specimen's left and along strip 2",
+   "got": "1.00, x 620.2, baseline 820.0",
+   "want": "1.00, x 620.2, baseline 820.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 7.5,
+   "name": "\"−1\" arrived in strip 2 gap 2: centred x 470, baseline 820",
+   "got": "470.0, 820.0",
+   "want": "470, 820",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 7.5,
+   "name": "the 13th gap's \"−2\" at x 1070, baseline 466, under its link",
+   "got": "1070.0, 466.0",
+   "want": "1070, 466",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 7.95,
+   "name": "the ladder: \"F\" centred x 1222 on its row (366: baseline half a capital under)",
+   "got": "1222.0, 382.9",
+   "want": "1222, 382.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 7.95,
+   "name": "\"E\" on its row (414)",
+   "got": 430.9200134277344,
+   "want": 430.92,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "specimen",
+   "t": 7.95,
+   "name": "chip \"step\" x 426 to 513",
+   "got": "426.0 to 512.5",
+   "want": "426 to 513",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 9.5,
+   "name": "chip \"leap\" x 500 to 587",
+   "got": "500.0 to 586.9",
+   "want": "500 to 587",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 9.5,
+   "name": "\"same\" centred x 350, baseline 326",
+   "got": "350.0, 326.0",
+   "want": "350, 326",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 9.5,
+   "name": "the leap's ladder C D E F G, the three between at ink-2",
+   "got": "rgb(230,237,243) rgb(168,179,191) rgb(168,179,191) rgb(168,179,191) rgb(230,237,243)",
+   "want": "ends one colour, the three between another",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "specimen",
+   "t": 9.5,
+   "name": "the tally x 1180 to 1587, baseline 678",
+   "got": "1180.0 to 1587.0, 678.0",
+   "want": "1180 to 1587, 678",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 0.6,
+   "name": "rising: stair 1 (from 0.20, 0.4 s, power2.out) height of 76 at 0.60",
+   "got": 76,
+   "want": 76,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 0.6,
+   "name": "stair 6 not yet risen (starts 0.60)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 1: tread y 535",
+   "got": 535,
+   "want": 535,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 1: x 444 to 556",
+   "got": "444.0 to 556.0",
+   "want": "444.0 to 556.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 1: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"do\": centred x 500",
+   "got": 500,
+   "want": 500,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"do\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 2: tread y 475",
+   "got": 475,
+   "want": 475,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 2: x 564 to 676",
+   "got": "564.0 to 676.0",
+   "want": "564.0 to 676.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 2: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"re\": centred x 620",
+   "got": 620,
+   "want": 620,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"re\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 3: tread y 415",
+   "got": 415,
+   "want": 415,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 3: x 684 to 796",
+   "got": "684.0 to 796.0",
+   "want": "684.0 to 796.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 3: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"mi\": centred x 740",
+   "got": 740,
+   "want": 740,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"mi\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 4: tread y 385",
+   "got": 385,
+   "want": 385,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 4: x 804 to 916",
+   "got": "804.0 to 916.0",
+   "want": "804.0 to 916.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 4: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"fa\": centred x 860",
+   "got": 860,
+   "want": 860,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"fa\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 5: tread y 325",
+   "got": 325,
+   "want": 325,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 5: x 924 to 1036",
+   "got": "924.0 to 1036.0",
+   "want": "924.0 to 1036.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 5: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"so\": centred x 980",
+   "got": 980,
+   "want": 980,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"so\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 6: tread y 265",
+   "got": 265,
+   "want": 265,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 6: x 1044 to 1156",
+   "got": "1044.0 to 1156.0",
+   "want": "1044.0 to 1156.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 6: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"la\": centred x 1100",
+   "got": 1100,
+   "want": 1100,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"la\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 7: tread y 205",
+   "got": 205,
+   "want": 205,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 7: x 1164 to 1276",
+   "got": "1164.0 to 1276.0",
+   "want": "1164.0 to 1276.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 7: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"ti\": centred x 1220",
+   "got": 1220,
+   "want": 1220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"ti\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 8: tread y 175",
+   "got": 175,
+   "want": 175,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 8: x 1284 to 1396",
+   "got": "1284.0 to 1396.0",
+   "want": "1284.0 to 1396.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "stair 8: foot 611",
+   "got": 611,
+   "want": 611,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"do\": centred x 1340",
+   "got": 1340,
+   "want": 1340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "name \"do\": baseline 598",
+   "got": 598,
+   "want": 598,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "the rim outside the block: its 2 px stroke centred 1 px out (geometry x 443), so its ink runs 442 to 444, the box's edge 444 its inner edge",
+   "got": 443,
+   "want": 443,
+   "tol": 0.25,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "\"E\" centred over stair 2 (620), baseline 459",
+   "got": "620.0, 459.0",
+   "want": "620.0, 459.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "\"?\" centred over stair 3 (740), baseline 399",
+   "got": "740.0, 399.0",
+   "want": "740.0, 399.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "\"D\" right-aligned x 448, baseline 521",
+   "got": "448.0, 521.0",
+   "want": "448.0, 521.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "the house: x 472 to 528, y 469 to 521 (its outline centred on the path, 3 px)",
+   "got": "473.5 to 526.5, 470.5 to 519.5",
+   "want": "472 to 528, 469 to 521",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "the question: x 642 to 1198, baseline 690",
+   "got": "641.6 to 1198.4, 690.0",
+   "want": "641.6 to 1198.4, 690",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 1.5,
+   "name": "its ring timer centred (1232, 675)",
+   "got": "1232.4, 674.5",
+   "want": "1232, 675",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 3,
+   "name": "\"D\" at the peak of its pulse (1.2 about its left baseline): its right edge to the house's left wall (472)",
+   "got": 16.82794189453125,
+   "want": 16.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 3.5,
+   "name": "\"F♯\" centred over stair 3, baseline 399",
+   "got": "740.0, 399.0",
+   "want": "740, 399",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 3.5,
+   "name": "\"mi = F♯\" centred x 920, baseline 690",
+   "got": "920.0, 690.0",
+   "want": "920, 690",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 3.5,
+   "name": "\"the names move with home\" centred, baseline 752",
+   "got": "920.6, 752.0",
+   "want": "920, 752",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 3.5,
+   "name": "the house lit (its ink fill)",
+   "got": "1.000",
+   "want": "1.000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "chip \"interval\": x 566 to 747",
+   "got": "565.8 to 746.8",
+   "want": "566 to 747",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "chip \"step\": x 771 to 885",
+   "got": "770.8 to 884.6",
+   "want": "771 to 885",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "chip \"leap\": x 909 to 1023",
+   "got": "908.6 to 1023.0",
+   "want": "909 to 1023",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "chip \"transpose\": x 1047 to 1274",
+   "got": "1047.0 to 1274.2",
+   "want": "1047 to 1274",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "the chips 66 high, y 693 to 759 inside, the 1.5 px stroke outside: geometry 692.25 to 759.75 (ink 691.5 to 760.5)",
+   "got": "692.25 to 759.75",
+   "want": "692.25 to 759.75",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "the chip's word on L.capBase (cy 726, 44 px)",
+   "got": 737.219970703125,
+   "want": 737.22,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 5,
+   "name": "the kicker centred x 920, baseline 676",
+   "got": "920.0, 676.0",
+   "want": "920, 676",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "stairs",
+   "t": 6.5,
+   "name": "S5: the blocks at 25 %",
+   "got": 0.25,
+   "want": 0.25,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "stairs",
+   "t": 6.5,
+   "name": "their names hidden",
+   "got": 0,
+   "want": 0,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.4,
+   "name": "never both drawn: frames of 37 (0.40 to 1.00, every 1/60 s) with both alphas over 0",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.4,
+   "name": "... the alphas linear: old 1 to 0 over 0.50 to 0.62, new 0 to 1 over 0.62 to 0.75 (worst difference)",
+   "got": 0.0004,
+   "want": 0,
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.4,
+   "name": "\"Your turn.\" at rest: baseline 200",
+   "got": 200,
+   "want": 200,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.56,
+   "name": "mid-switch, the old half out: alpha 0.5",
+   "got": 0.5,
+   "want": 0.5,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.56,
+   "name": "... risen (power2.in, GSAP's cubic, over 0.12 s: 12 x 0.125 = 1.5 px): baseline 198.5",
+   "got": 198.5,
+   "want": 198.5,
+   "tol": 0.3,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.56,
+   "name": "... the new not yet drawn",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.69,
+   "name": "mid-switch, the old gone",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.69,
+   "name": "... the new half in: alpha 0.538 (0.07 of 0.13 s)",
+   "got": 0.538,
+   "want": 0.5384615384615385,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 0.69,
+   "name": "... rising from 12 px below (power2.out, cubic): baseline 200 + 12 (1 - 0.538) cubed = 201.2",
+   "got": 201.1800000667572,
+   "want": 201.17979062357762,
+   "tol": 0.3,
+   "pass": true
+  },
+  {
+   "page": "swap",
+   "t": 1,
+   "name": "\"How did that feel?\" in place: baseline 200, x 260",
+   "got": "200.0, 257",
+   "want": "200.0, 260 (its italic overhang aside)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "swap",
+   "t": 1,
+   "name": "... at full alpha, the old gone",
+   "got": "1 0",
+   "want": "1 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 1 x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 1 y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 2 x",
+   "got": 580,
+   "want": 580,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 2 y",
+   "got": 745,
+   "want": 745,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 3 x",
+   "got": 740,
+   "want": 740,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 3 y",
+   "got": 535,
+   "want": 535,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 4 x",
+   "got": 900,
+   "want": 900,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 4 y",
+   "got": 535,
+   "want": 535,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 5 x",
+   "got": 1060,
+   "want": 1060,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 5 y",
+   "got": 475,
+   "want": 475,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 6 x",
+   "got": 1220,
+   "want": 1220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 6 y",
+   "got": 475,
+   "want": 475,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 7 x",
+   "got": 1380,
+   "want": 1380,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead 7 y",
+   "got": 535,
+   "want": 535,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: bead r",
+   "got": 20,
+   "want": 20,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "frame 0: rows x 340 to 1500 (left)",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "rows right",
+   "got": 1500,
+   "want": 1500,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "rows top 280",
+   "got": 280,
+   "want": 280,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "rows foot 760",
+   "got": 760,
+   "want": 760,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 1 centre",
+   "got": 565420,
+   "want": 565420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 2 centre",
+   "got": 565580,
+   "want": 565580,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 3 centre",
+   "got": 355740,
+   "want": 355740,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 4 centre",
+   "got": 355900,
+   "want": 355900,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 5 centre",
+   "got": 296060,
+   "want": 296060,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 6 centre",
+   "got": 296220,
+   "want": 296220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "copy 7 centre",
+   "got": 356380,
+   "want": 356380,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "no joining line at frame 0 (segment 1 has no path)",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "\"?\" x 1430",
+   "got": 1430,
+   "want": 1430,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 0.5,
+   "name": "\"?\" baseline 375",
+   "got": 375,
+   "want": 375,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "lit bead 1 on F♯ at (420, 565)",
+   "got": 565,
+   "want": 565,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "lit halo reaches 12 px past the bead (r 32)",
+   "got": 32,
+   "want": 32,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "lit blue",
+   "got": "#58a6ff",
+   "want": "#58a6ff",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "bead 4 lit orange",
+   "got": "#ff7448",
+   "want": "#ff7448",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "gold segment 2: 5 units, glow 10 at 30 %",
+   "got": "5/10/0.3",
+   "want": "5/10/0.3",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "ghost bead: 2-unit chrome ring at 35 %",
+   "got": "2/0.35",
+   "want": "2/0.35",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 1.5,
+   "name": "arrow 1 from (420, 721) to (420, 591)",
+   "got": "M420.00 721.00L420.00 591.00",
+   "want": "M420.00 721.00L420.00 591.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 1 x",
+   "got": 420,
+   "want": 420,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 1 y",
+   "got": 610,
+   "want": 610,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 2 x",
+   "got": 580,
+   "want": 580,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 2 y",
+   "got": 610,
+   "want": 610,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 3 x",
+   "got": 740,
+   "want": 740,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 3 y",
+   "got": 400,
+   "want": 400,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 4 x",
+   "got": 900,
+   "want": 900,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 4 y",
+   "got": 400,
+   "want": 400,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 5 x",
+   "got": 1060,
+   "want": 1060,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 5 y",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 6 x",
+   "got": 1220,
+   "want": 1220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 6 y",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 7 x",
+   "got": 1380,
+   "want": 1380,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead 7 y",
+   "got": 400,
+   "want": 400,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 2.5,
+   "name": "P0: bead r",
+   "got": 20,
+   "want": 20,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 1 x",
+   "got": 360.0000305175781,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 1 y",
+   "got": 708.0000610351562,
+   "want": 708,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 2 x",
+   "got": 552,
+   "want": 552,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 2 y",
+   "got": 708.0000610351562,
+   "want": 708,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 3 x",
+   "got": 744.0000610351562,
+   "want": 744,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 3 y",
+   "got": 456.0000305175781,
+   "want": 456,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 4 x",
+   "got": 936.0000610351562,
+   "want": 936,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 4 y",
+   "got": 456.0000305175781,
+   "want": 456,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 5 x",
+   "got": 1128,
+   "want": 1128,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 5 y",
+   "got": 384.0000305175781,
+   "want": 384,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 6 x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 6 y",
+   "got": 384.0000305175781,
+   "want": 384,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 7 x",
+   "got": 1512.0001220703125,
+   "want": 1512,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead 7 y",
+   "got": 456.0000305175781,
+   "want": 456,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1: bead r",
+   "got": 24,
+   "want": 24,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1 rows x 264",
+   "got": 264.0000305175781,
+   "want": 264,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1 rows to x 1656",
+   "got": 1656.0001525878906,
+   "want": 1656,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1 rows y 150",
+   "got": 150.00001525878906,
+   "want": 150,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "P1 rows to y 726",
+   "got": 726.0000610351562,
+   "want": 726,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 1 \"same\": centre x",
+   "got": 456,
+   "want": 456,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 1: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 2 \"up\": centre x",
+   "got": 648,
+   "want": 648,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 2: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 3 \"same\": centre x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 3: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 4 \"up\": centre x",
+   "got": 1032,
+   "want": 1032,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 4: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 5 \"same\": centre x",
+   "got": 1224,
+   "want": 1224,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 5: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 6 \"down\": centre x",
+   "got": 1416,
+   "want": 1416,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 3.5,
+   "name": "mark 6: baseline",
+   "got": 772,
+   "want": 772,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 1 x",
+   "got": 290,
+   "want": 290,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 1 y",
+   "got": 353.75,
+   "want": 353.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 2 x",
+   "got": 410,
+   "want": 410,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 2 y",
+   "got": 353.75,
+   "want": 353.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 3 x",
+   "got": 530,
+   "want": 530,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 3 y",
+   "got": 196.25,
+   "want": 196.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 4 x",
+   "got": 650,
+   "want": 650,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 4 y",
+   "got": 196.25,
+   "want": 196.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 5 x",
+   "got": 770,
+   "want": 770,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 5 y",
+   "got": 151.25,
+   "want": 151.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 6 x",
+   "got": 890,
+   "want": 890,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 6 y",
+   "got": 151.25,
+   "want": 151.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 7 x",
+   "got": 1010,
+   "want": 1010,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead 7 y",
+   "got": 196.25,
+   "want": 196.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1: bead r",
+   "got": 15,
+   "want": 15,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 1 x",
+   "got": 290,
+   "want": 290,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 1 y",
+   "got": 595.25,
+   "want": 595.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 2 x",
+   "got": 410,
+   "want": 410,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 2 y",
+   "got": 595.25,
+   "want": 595.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 3 x",
+   "got": 530,
+   "want": 530,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 3 y",
+   "got": 617.75,
+   "want": 617.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 4 x",
+   "got": 650,
+   "want": 650,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 4 y",
+   "got": 617.75,
+   "want": 617.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 5 x",
+   "got": 770,
+   "want": 770,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 5 y",
+   "got": 662.75,
+   "want": 662.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 6 x",
+   "got": 890,
+   "want": 890,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 6 y",
+   "got": 662.75,
+   "want": 662.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 7 x",
+   "got": 1010,
+   "want": 1010,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2: bead 7 y",
+   "got": 707.75,
+   "want": 707.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 1 rows x 230",
+   "got": 230,
+   "want": 230,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "to 1100",
+   "got": 1100,
+   "want": 1100,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "y 140",
+   "got": 140,
+   "want": 140,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "to 365",
+   "got": 365,
+   "want": 365,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "band 2 rows y 494",
+   "got": 494,
+   "want": 494,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "to 719",
+   "got": 719,
+   "want": 719,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 1 \"Twin-\": centre x",
+   "got": 290,
+   "want": 290,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 1: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 2 \"kle,\": centre x",
+   "got": 410,
+   "want": 410,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 2: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 3 \"twin-\": centre x",
+   "got": 530,
+   "want": 530,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 3: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 4 \"kle,\": centre x",
+   "got": 650,
+   "want": 650,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 4: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 5 \"lit-\": centre x",
+   "got": 770,
+   "want": 770,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 5: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 6 \"tle\": centre x",
+   "got": 890,
+   "want": 890,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 6: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 7 \"star\": centre x",
+   "got": 1010.1177978515625,
+   "want": 1010,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "syllable 1 7: baseline",
+   "got": 414,
+   "want": 414,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 1 \"0\": centre x",
+   "got": 350,
+   "want": 350,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 1: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 2 \"+7\": centre x",
+   "got": 470,
+   "want": 470,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 2: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 3 \"0\": centre x",
+   "got": 590,
+   "want": 590,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 3: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 4 \"+2\": centre x",
+   "got": 710,
+   "want": 710,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 4: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 5 \"0\": centre x",
+   "got": 830,
+   "want": 830,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 5: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 6 \"−2\": centre x",
+   "got": 950,
+   "want": 950,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 6: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 7 \"−2\": centre x",
+   "got": 1070,
+   "want": 1070,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 1 7: baseline",
+   "got": 466,
+   "want": 466,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 1 \"0\": centre x",
+   "got": 350,
+   "want": 350,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 1: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 2 \"−1\": centre x",
+   "got": 470,
+   "want": 470,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 2: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 3 \"0\": centre x",
+   "got": 590,
+   "want": 590,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 3: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 4 \"−2\": centre x",
+   "got": 710,
+   "want": 710,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 4: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 5 \"0\": centre x",
+   "got": 830,
+   "want": 830,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 5: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 6 \"−2\": centre x",
+   "got": 950,
+   "want": 950,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "number 2 6: baseline",
+   "got": 820,
+   "want": 820,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 4.5,
+   "name": "a fall is a true minus (U+2212)",
+   "got": 8722,
+   "want": 8722,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 1 x",
+   "got": 360,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 1 y",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 2 x",
+   "got": 520,
+   "want": 520,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 2 y",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 3 x",
+   "got": 680,
+   "want": 680,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 3 y",
+   "got": 220,
+   "want": 220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 4 x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 4 y",
+   "got": 220,
+   "want": 220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 5 x",
+   "got": 1000,
+   "want": 1000,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 5 y",
+   "got": 160,
+   "want": 160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 6 x",
+   "got": 1160,
+   "want": 1160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 6 y",
+   "got": 160,
+   "want": 160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 7 x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead 7 y",
+   "got": 220,
+   "want": 220,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 on E (C + 120 up): bead r",
+   "got": 20,
+   "want": 20,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 1 x",
+   "got": 360,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 1 y",
+   "got": 550,
+   "want": 550,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 2 x",
+   "got": 520,
+   "want": 520,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 2 y",
+   "got": 550,
+   "want": 550,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 3 x",
+   "got": 680,
+   "want": 680,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 3 y",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 4 x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 4 y",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 5 x",
+   "got": 1000,
+   "want": 1000,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 5 y",
+   "got": 280,
+   "want": 280,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 6 x",
+   "got": 1160,
+   "want": 1160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 6 y",
+   "got": 280,
+   "want": 280,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 7 x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 ghost on C: bead 7 y",
+   "got": 340,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "P7 rows x 280",
+   "got": 280,
+   "want": 280,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "to 1440",
+   "got": 1440,
+   "want": 1440,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "y 145",
+   "got": 145,
+   "want": 145,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "to 655",
+   "got": 655,
+   "want": 655,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 1 \"E\": centre x",
+   "got": 360,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 1: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 2 \"E\": centre x",
+   "got": 520,
+   "want": 520,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 2: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 3 \"B\": centre x",
+   "got": 680,
+   "want": 680,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 3: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 4 \"B\": centre x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 4: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 5 \"C♯\": centre x",
+   "got": 1000,
+   "want": 1000,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 5: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 6 \"C♯\": centre x",
+   "got": 1160,
+   "want": 1160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 6: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 7 \"B\": centre x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "letter 7: baseline",
+   "got": 713,
+   "want": 713,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 1 \"do\": centre x",
+   "got": 360,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 1: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 2 \"do\": centre x",
+   "got": 520,
+   "want": 520,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 2: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 3 \"so\": centre x",
+   "got": 680,
+   "want": 680,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 3: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 4 \"so\": centre x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 4: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 5 \"la\": centre x",
+   "got": 1000,
+   "want": 1000,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 5: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 6 \"la\": centre x",
+   "got": 1160,
+   "want": 1160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 6: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 7 \"so\": centre x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "name 7: baseline",
+   "got": 767,
+   "want": 767,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 1 \"0\": centre x",
+   "got": 440,
+   "want": 440,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 1: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 2 \"+7\": centre x",
+   "got": 600,
+   "want": 600,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 2: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 3 \"0\": centre x",
+   "got": 760,
+   "want": 760,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 3: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 4 \"+2\": centre x",
+   "got": 920,
+   "want": 920,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 4: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 5 \"0\": centre x",
+   "got": 1080,
+   "want": 1080,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 5: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 6 \"−2\": centre x",
+   "got": 1240,
+   "want": 1240,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "number 6: baseline",
+   "got": 814,
+   "want": 814,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 5.5,
+   "name": "the numbers gold",
+   "got": "rgb(255,216,77)",
+   "want": "rgb(255,216,77)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 1 x",
+   "got": 360,
+   "want": 360,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 1 y",
+   "got": 640,
+   "want": 640,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 2 x",
+   "got": 520,
+   "want": 520,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 2 y",
+   "got": 640,
+   "want": 640,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 3 x",
+   "got": 680,
+   "want": 680,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 3 y",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 4 x",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 4 y",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 5 x",
+   "got": 1000,
+   "want": 1000,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 5 y",
+   "got": 370,
+   "want": 370,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 6 x",
+   "got": 1160,
+   "want": 1160,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 6 y",
+   "got": 370,
+   "want": 370,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 7 x",
+   "got": 1320,
+   "want": 1320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead 7 y",
+   "got": 430,
+   "want": 430,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 on C: bead r",
+   "got": 20,
+   "want": 20,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap: dashed bead 3 at (680, 580)",
+   "got": 580,
+   "want": 580,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "dashed bead 4 x 840",
+   "got": 840,
+   "want": 840,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap: ring 1 r 30",
+   "got": 30,
+   "want": 30,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "P8 rows y 175",
+   "got": 175,
+   "want": 175,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "to 655",
+   "got": 655,
+   "want": 655,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 1 \"same\": centre x",
+   "got": 440,
+   "want": 440,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 1: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 2 \"up\": centre x",
+   "got": 600,
+   "want": 600,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 2: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 3 \"same\": centre x",
+   "got": 760,
+   "want": 760,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 3: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 4 \"up\": centre x",
+   "got": 920,
+   "want": 920,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 4: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 5 \"same\": centre x",
+   "got": 1080,
+   "want": 1080,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 5: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 6 \"down\": centre x",
+   "got": 1240,
+   "want": 1240,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "mark 6: baseline",
+   "got": 702,
+   "want": 702,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 1 \"0\": centre x",
+   "got": 440,
+   "want": 440,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 1: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 2 \"+7\": centre x",
+   "got": 600,
+   "want": 600,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 2: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 3 \"0\": centre x",
+   "got": 760,
+   "want": 760,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 3: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 4 \"+2\": centre x",
+   "got": 920,
+   "want": 920,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 4: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 5 \"0\": centre x",
+   "got": 1080,
+   "want": 1080,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 5: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 6 \"−2\": centre x",
+   "got": 1240,
+   "want": 1240,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "number 6: baseline",
+   "got": 758,
+   "want": 758,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap 1 \"+2\": centre x",
+   "got": 600,
+   "want": 600,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap 1: baseline",
+   "got": 808,
+   "want": 808,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap 2 \"+7\": centre x",
+   "got": 920,
+   "want": 920,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "swap 2: baseline",
+   "got": 808,
+   "want": 808,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 6.5,
+   "name": "\"?\" at x 1366, baseline 452 (world)",
+   "got": 1366,
+   "want": 1366,
+   "tol": 3,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 1 x",
+   "got": 350,
+   "want": 350,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 1 y",
+   "got": 557.75,
+   "want": 557.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 2 x",
+   "got": 534,
+   "want": 534,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 2 y",
+   "got": 557.75,
+   "want": 557.75,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 3 x",
+   "got": 718,
+   "want": 718,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 3 y",
+   "got": 316.25,
+   "want": 316.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 4 x",
+   "got": 902,
+   "want": 902,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 4 y",
+   "got": 316.25,
+   "want": 316.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 5 x",
+   "got": 1086,
+   "want": 1086,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 5 y",
+   "got": 247.24999237060547,
+   "want": 247.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 6 x",
+   "got": 1270,
+   "want": 1270,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 6 y",
+   "got": 247.24999237060547,
+   "want": 247.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 7 x",
+   "got": 1454,
+   "want": 1454,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead 7 y",
+   "got": 316.25,
+   "want": 316.25,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a: bead r",
+   "got": 23,
+   "want": 23,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "P5a rows x 120",
+   "got": 119.99999237060547,
+   "want": 120,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "to 1730",
+   "got": 1729.9999923706055,
+   "want": 1730,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "y 230",
+   "got": 229.99998474121094,
+   "want": 230,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 7.5,
+   "name": "to 575",
+   "got": 575,
+   "want": 575,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 8.5,
+   "name": "P5c rows x 380",
+   "got": 380,
+   "want": 380,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 8.5,
+   "name": "to 1660",
+   "got": 1660,
+   "want": 1660,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 8.5,
+   "name": "y 110",
+   "got": 110,
+   "want": 110,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 8.5,
+   "name": "to 500",
+   "got": 500,
+   "want": 500,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 1 x",
+   "got": 399.6000061035156,
+   "want": 399.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 1 y",
+   "got": 670.8000183105469,
+   "want": 670.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 2 x",
+   "got": 578.8000183105469,
+   "want": 578.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 2 y",
+   "got": 670.8000183105469,
+   "want": 670.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 3 x",
+   "got": 758,
+   "want": 758,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 3 y",
+   "got": 435.59999084472656,
+   "want": 435.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 4 x",
+   "got": 937.1999816894531,
+   "want": 937.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 4 y",
+   "got": 435.59999084472656,
+   "want": 435.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 5 x",
+   "got": 1116.4000244140625,
+   "want": 1116.4,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 5 y",
+   "got": 368.3999938964844,
+   "want": 368.4,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 6 x",
+   "got": 1295.5999755859375,
+   "want": 1295.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 6 y",
+   "got": 368.3999938964844,
+   "want": 368.4,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 7 x",
+   "got": 1474.7999877929688,
+   "want": 1474.8,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead 7 y",
+   "got": 435.59999084472656,
+   "want": 435.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR on C: bead r",
+   "got": 22.399993896484375,
+   "want": 22.4,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR: F♯ 201.6 higher",
+   "got": 469.1999969482422,
+   "want": 469.19999999999993,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "PR rows x 310",
+   "got": 310,
+   "want": 310,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "to 1609",
+   "got": 1609.199951171875,
+   "want": 1609.2,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "y 150",
+   "got": 150,
+   "want": 150,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 9.5,
+   "name": "to 687.6",
+   "got": 687.5999755859375,
+   "want": 687.6,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "MINI1 x 1180",
+   "got": 1179.6400146484375,
+   "want": 1180,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "to 1640",
+   "got": 1639,
+   "want": 1640,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "y 150",
+   "got": 149.8800048828125,
+   "want": 150,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "to 340",
+   "got": 339.96002197265625,
+   "want": 340,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "MINI2 y 366",
+   "got": 366.1600036621094,
+   "want": 366,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 10.5,
+   "name": "to 485",
+   "got": 484.96002197265625,
+   "want": 485,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 11.5,
+   "name": "the turnover: letters with both faces drawn",
+   "got": 0,
+   "want": 0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "page": "tune",
+   "t": 11.5,
+   "name": "each letter's shown face and its scaleY (u 1, 0.75, 0.5, 0.35, 0.25, 0.15, 0.05)",
+   "got": "1.00E 0.50E 0 0.30G 0.50A 0.70A 0.90G",
+   "want": "1.00E 0.50E 0 0.30G 0.50A 0.70A 0.90G",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "\"Your turn.\" x 260 to 674, baseline 200",
+   "got": "260.0, 673.8, 200.0",
+   "want": "260, 674, 200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the leaf icon in x 260 to 296, y 236 to 272",
+   "got": "267.5, 288.5, 240.5, 267.5",
+   "want": "within 260, 296, 236, 272",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the comfort line: x 310, baselines 264 306",
+   "got": "310.0; 264.0 306.0",
+   "want": "310; 264.0 306.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the comfort line to x 796",
+   "got": 795.609375,
+   "want": 796,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the conditions: x 260, baselines 348 382 416 450",
+   "got": "260.0; 348.0 382.0 416.0 450.0",
+   "want": "260; 348.0 382.0 416.0 450.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the ways, baseline 491; the level, 526",
+   "got": "491.0, 526.0",
+   "want": "491, 526",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the stop line: x 260, baselines 572 614",
+   "got": "260.0; 572.0 614.0",
+   "want": "260; 572.0 614.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the small doctor lines: x 260, baselines 649 683 717 751 785 819",
+   "got": "260.0; 649.0 683.0 717.0 751.0 785.0 819.0",
+   "want": "260; 649.0 683.0 717.0 751.0 785.0 819.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 0.5,
+   "name": "the small doctor lines within x 260 to 761",
+   "got": 761.015625,
+   "want": "<= 761",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 1.95,
+   "name": "closed: the status list: x 260, baselines 270 313 356",
+   "got": "260.0; 270.0 313.0 356.0",
+   "want": "260; 270.0 313.0 356.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 1.95,
+   "name": "closed: the stop line (risen 110): x 260, baselines 462 504",
+   "got": "260.0; 462.0 504.0",
+   "want": "260; 462.0 504.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 1.95,
+   "name": "closed: the small doctor lines (risen 87): x 260, baselines 562 596 630 664 698 732",
+   "got": "260.0; 562.0 596.0 630.0 664.0 698.0 732.0",
+   "want": "260; 562.0 596.0 630.0 664.0 698.0 732.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 1.95,
+   "name": "the comfort line and its icon gone",
+   "got": "0.0, 0.0",
+   "want": "0.0, 0.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "turn",
+   "t": 1.95,
+   "name": "\"Get ready\" the current one (ink)",
+   "got": "rgb(230,237,243)",
+   "want": "rgb(230,237,243)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "turn",
+   "t": 2.5,
+   "name": "\"Resting? Just listen\" x 260, baseline 399",
+   "got": "260.0, 399.0",
+   "want": "260, 399",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "capsule \"Easy\" x 260 to 373, centred y 262",
+   "got": "260.0, 372.6, 262.0",
+   "want": "260.0, 373.0, 262.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "capsule \"Workable\" x 389 to 568, centred y 262",
+   "got": "388.6, 568.0, 262.0",
+   "want": "389.0, 568.0, 262.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "capsule \"Effortful\" x 260 to 424, centred y 326",
+   "got": "260.0, 423.7, 326.0",
+   "want": "260.0, 424.0, 326.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "capsule \"Uncomfortable\" x 260 to 515, centred y 390",
+   "got": "260.0, 514.9, 390.0",
+   "want": "260.0, 515.0, 390.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "\"How did that feel?\" x 260, baseline 200",
+   "got": "260.0, 200.0",
+   "want": "260, 200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "\"rest before you sing again\" from x 440, baseline 334",
+   "got": "439.7, 333.6",
+   "want": "440, 334",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "\"enough singing for today\" from x 531 to 861, baseline 398",
+   "got": "530.9, 861.7, 397.6",
+   "want": "531, 861, 398",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 3.5,
+   "name": "feel: the stop line under the answers: x 260, baselines 462 504",
+   "got": "260.0; 462.0 504.0",
+   "want": "260; 462.0 504.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 4.2,
+   "name": "the full-size doctor lines: x 260, baselines 502 552 602 652 702 752 802",
+   "got": "260.0; 502.0 552.0 602.0 652.0 702.0 752.0 802.0",
+   "want": "260; 502.0 552.0 602.0 652.0 702.0 752.0 802.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 4.2,
+   "name": "the reading mark at the first line: x 238 to 244, y 474 to 514",
+   "got": "238.0, 244.0, 474.0, 514.0",
+   "want": "238, 244, 474, 514",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 5.5,
+   "name": "\"either way\" x 260, baseline 454",
+   "got": "260.0, 454.0",
+   "want": "260, 454",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 5.5,
+   "name": "its bracket at x 246 from y 300 to 416",
+   "got": "246.0, 254.0, 300.0, 416.0",
+   "want": "x about 246, 300, 416",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 5.5,
+   "name": "the reading mark at 88 px a second (1.3 s in: y 474 + 114.4)",
+   "got": 588.4000244140625,
+   "want": 588.4,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "turn",
+   "t": 5.5,
+   "name": "\"see a doctor\" underlined, 12 px under line 3 (baseline 602), from x 260",
+   "got": "260.0, 614.0",
+   "want": "260, 614",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 8.45,
+   "name": "the mark resting on the last line: y 774 to 814",
+   "got": "774.0, 814.0",
+   "want": "774, 814",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 8.45,
+   "name": "both underlines drawn, to the phrases' measured ends",
+   "got": "215.1, 387.7",
+   "want": "215.1, 387.7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "turn",
+   "t": 8.45,
+   "name": "\"get help straight away.\" underlined at 814 (802 + 12)",
+   "got": 814,
+   "want": 814,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 0.45,
+   "name": "before the pass: the first bead at F-lift (320, 574) x",
+   "got": 320,
+   "want": 320,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 0.45,
+   "name": "y",
+   "got": 574,
+   "want": 574,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 0.45,
+   "name": "its radius (20 x 1.2)",
+   "got": 24,
+   "want": 24,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 0.45,
+   "name": "the approach: radius on screen per 1/30 s frame, least and largest ratio",
+   "got": "1.080 to 1.442",
+   "want": "every frame grows",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 0.45,
+   "name": "the approach: radius at 20, 35 and 50 % of its 0.7 s",
+   "got": "82.1 / 223.7 / 400.2",
+   "want": "log scale: 24 to 1200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 0.9,
+   "name": "the approach at r 478: the chrome sphere shown, the chart's bead gone (LEAD-ANSWERS 77)",
+   "got": "sphere 0.22",
+   "want": "sphere 0.22 (dimmed to 20 % from r 250 to 500: LEAD-ANSWERS 92)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "F-bead reached (s)",
+   "got": 2.4,
+   "want": 2.4,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "F-bead (ox)",
+   "got": -48,
+   "want": -48,
+   "tol": 0.1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "F-bead (oy)",
+   "got": -816,
+   "want": -816,
+   "tol": 0.1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "the bead's radius on screen at the end (L.approach r)",
+   "got": 1200,
+   "want": 1200,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "the field full over the frame (its opacity)",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.2,
+   "name": "the vignette hidden under it",
+   "got": 0,
+   "want": 0,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.8,
+   "name": "S2 + 0.50: the field closed into the title bead on its rest (x)",
+   "got": 1062.969970703125,
+   "want": 1062.9660493827162,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.8,
+   "name": "y",
+   "got": 644.3200073242188,
+   "want": 644.3170830961762,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 1.8,
+   "name": "its radius (22 x zoom)",
+   "got": 22.6534423828125,
+   "want": 22.652530864197537,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 3,
+   "name": "note 3 bobs on a 1.2 s cycle: its least and most dy over 42.0 to 43.1 (staff ride taken out)",
+   "got": "-4.00 to 4.00",
+   "want": "-4 to 4 (8 px)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 3.9,
+   "name": "the exit, 0.18 s in: the type's alpha linear (LEAD-ANSWERS 72)",
+   "got": 0.471,
+   "want": 0.4705882352941394,
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 3.9,
+   "name": "a note's alpha the same",
+   "got": 0.4705882352941394,
+   "want": 0.4705882352941394,
+   "tol": 0.002,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 3.9,
+   "name": "the type in its own composited layer (a CSS move, not an SVG transform)",
+   "got": "css",
+   "want": "css",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 4.05,
+   "name": "S2's rows: 0 at 43.12, 0.5 at 43.27, full at 43.42, 43.45 and 44.00",
+   "got": "0.000 0.500 1.000 1.000 1.000",
+   "want": "0.000 0.500 1.000 1.000 1.000",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 4.05,
+   "name": "the field's chrome mix at its centre and at the corners (Lesson 2's 0.75 and 0.35 at L.FIELD.level 0.23)",
+   "got": "0.1725 0.0805",
+   "want": "0.1725 0.0805",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 4.89,
+   "name": "the flight rising out of the staff (its rest is the middle line): frames on a line, and the staff's alpha then",
+   "got": "4 frames at 60 fps, 43.420 to 43.470, alpha 0.99 or more",
+   "want": "leaves through the top two lines",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 4.89,
+   "name": "the flight's descent to (330, 700), after its apex: the staff's alpha wherever the bead crosses a staff line (largest)",
+   "got": "0.006 at 43.99",
+   "want": "<= 0.25",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 4.89,
+   "name": "the flight: the type's alpha wherever the bead crosses a line of the title's type (largest)",
+   "got": "0.000",
+   "want": "<= 0.25",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "page": "open",
+   "t": 4.89,
+   "name": "S2's last frame: the rows at P0 under F-start, faded up",
+   "got": 1,
+   "want": 1,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "landed: the flight's end (330, 700) x",
+   "got": 330,
+   "want": 330,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "y",
+   "got": 700,
+   "want": 700,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "its radius",
+   "got": 29.999999999999776,
+   "want": 30,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "the chart's first bead under it, x",
+   "got": 330,
+   "want": 330,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "y",
+   "got": 700,
+   "want": 700,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "r (20 x 1.5)",
+   "got": 30,
+   "want": 30,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.036666666666666,
+   "name": "the flying bead handed over (hidden)",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "page": "open",
+   "t": 5.6,
+   "name": "S3, 0.40 s into the pull: s between F-start and F0",
+   "got": 1.4967625656594783,
+   "want": "1 < s < 1.5",
+   "pass": true,
+   "tol": 2
+  }
+ ],
+ "errors": []
+}

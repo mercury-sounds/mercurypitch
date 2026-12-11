@@ -1,0 +1,1762 @@
+{
+ "origin": {
+  "note": 60,
+  "where": "assets/lib/tune.js:7"
+ },
+ "sounds": {
+  "line-c": {
+   "sound": "line-c",
+   "scene": "s01-cold-open",
+   "start": 0.6,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "ON_C",
+     "line": "line",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s01-cold-open.html:23",
+       "compositions/s01-cold-open.html:26",
+       "compositions/s01-cold-open.html:28",
+       "compositions/s01-cold-open.html:39",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s01-cold-open.html:127",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7",
+       "compositions/s01-cold-open.html:23",
+       "compositions/s01-cold-open.html:26",
+       "compositions/s01-cold-open.html:28",
+       "compositions/s01-cold-open.html:59",
+       "compositions/s01-cold-open.html:60"
+      ]
+     }
+    }
+   ]
+  },
+  "line-fs": {
+   "sound": "line-fs",
+   "scene": "s01-cold-open",
+   "start": 24.215,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 66,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 66,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 73,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 73,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 75,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 75,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 73,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "ON_FS",
+     "line": "line",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s01-cold-open.html:23",
+       "compositions/s01-cold-open.html:26",
+       "compositions/s01-cold-open.html:28",
+       "compositions/s01-cold-open.html:63",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s01-cold-open.html:127",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7",
+       "compositions/s01-cold-open.html:23",
+       "compositions/s01-cold-open.html:26",
+       "compositions/s01-cold-open.html:28",
+       "compositions/s01-cold-open.html:59",
+       "compositions/s01-cold-open.html:60"
+      ]
+     }
+    }
+   ]
+  },
+  "shape": {
+   "sound": "line-c",
+   "scene": "s05-shape",
+   "start": 86.865,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "T.onsets(SHAPE)",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s05-shape.html:20",
+       "compositions/s05-shape.html:23",
+       "compositions/s05-shape.html:25",
+       "compositions/s05-shape.html:58",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s05-shape.html:114",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "lines-c": {
+   "sound": "lines-c",
+   "scene": "s06-far",
+   "start": 127.555,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 4,
+     "off": 4.5,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 4.5,
+     "off": 5,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 5,
+     "off": 5.5,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 5.5,
+     "off": 6,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 6,
+     "off": 6.5,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 6.5,
+     "off": 7,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 7,
+     "off": 8,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "on1",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s06-far.html:21",
+       "compositions/s06-far.html:24",
+       "compositions/s06-far.html:26",
+       "compositions/s06-far.html:40",
+       "compositions/s06-far.html:61",
+       "compositions/s06-far.html:215",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s06-far.html:134",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    },
+    {
+     "expr": "on2",
+     "line": "l2",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s06-far.html:21",
+       "compositions/s06-far.html:24",
+       "compositions/s06-far.html:26",
+       "compositions/s06-far.html:40",
+       "compositions/s06-far.html:61",
+       "compositions/s06-far.html:215",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s06-far.html:137",
+       "assets/lib/tune.js:107",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "fifth": {
+   "sound": "fifth",
+   "scene": "s06-far",
+   "start": 144.49,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "fifth",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s06-far.html:21",
+       "compositions/s06-far.html:24",
+       "compositions/s06-far.html:38",
+       "compositions/s06-far.html:39",
+       "compositions/s06-far.html:69",
+       "compositions/s06-far.html:73",
+       "compositions/s06-far.html:78",
+       "compositions/s06-far.html:216"
+      ],
+      "rows": [
+       "compositions/s06-far.html:134",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "tone": {
+   "sound": "tone",
+   "scene": "s06-far",
+   "start": 149.75,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "tone",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s06-far.html:21",
+       "compositions/s06-far.html:24",
+       "compositions/s06-far.html:38",
+       "compositions/s06-far.html:39",
+       "compositions/s06-far.html:69",
+       "compositions/s06-far.html:73",
+       "compositions/s06-far.html:78",
+       "compositions/s06-far.html:216"
+      ],
+      "rows": [
+       "compositions/s06-far.html:134",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "semitone": {
+   "sound": "semitone",
+   "scene": "s06-far",
+   "start": 154.62,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "semit",
+     "line": "l2",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s06-far.html:21",
+       "compositions/s06-far.html:24",
+       "compositions/s06-far.html:38",
+       "compositions/s06-far.html:39",
+       "compositions/s06-far.html:69",
+       "compositions/s06-far.html:73",
+       "compositions/s06-far.html:78",
+       "compositions/s06-far.html:216"
+      ],
+      "rows": [
+       "compositions/s06-far.html:137",
+       "assets/lib/tune.js:107",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "line-e": {
+   "sound": "line-e",
+   "scene": "s07-slide",
+   "start": 186.165,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 71,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 71,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 73,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 73,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 71,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "onE",
+     "line": "line",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s07-slide.html:22",
+       "compositions/s07-slide.html:25",
+       "compositions/s07-slide.html:27",
+       "compositions/s07-slide.html:65",
+       "compositions/s07-slide.html:84",
+       "compositions/s07-slide.html:286",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s07-slide.html:199",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7",
+       "compositions/s07-slide.html:22",
+       "compositions/s07-slide.html:26",
+       "compositions/s07-slide.html:27",
+       "compositions/s07-slide.html:59",
+       "compositions/s07-slide.html:61",
+       "compositions/s07-slide.html:77",
+       "compositions/s07-slide.html:80",
+       "compositions/s07-slide.html:92",
+       "compositions/s07-slide.html:93",
+       "compositions/s07-slide.html:95",
+       "compositions/s07-slide.html:99"
+      ]
+     }
+    }
+   ]
+  },
+  "line-a": {
+   "sound": "line-a",
+   "scene": "s07-slide",
+   "start": 201.005,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 66,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 66,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 64,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "onA",
+     "line": "line",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s07-slide.html:22",
+       "compositions/s07-slide.html:25",
+       "compositions/s07-slide.html:27",
+       "compositions/s07-slide.html:65",
+       "compositions/s07-slide.html:84",
+       "compositions/s07-slide.html:286",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s07-slide.html:199",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7",
+       "compositions/s07-slide.html:22",
+       "compositions/s07-slide.html:26",
+       "compositions/s07-slide.html:27",
+       "compositions/s07-slide.html:59",
+       "compositions/s07-slide.html:61",
+       "compositions/s07-slide.html:77",
+       "compositions/s07-slide.html:80",
+       "compositions/s07-slide.html:92",
+       "compositions/s07-slide.html:93",
+       "compositions/s07-slide.html:95",
+       "compositions/s07-slide.html:99"
+      ]
+     }
+    }
+   ]
+  },
+  "compare": {
+   "sound": "compare",
+   "scene": "s08-swap",
+   "start": 246.505,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 4.6,
+     "off": 5.1,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 5.1,
+     "off": 5.6,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 5.6,
+     "off": 6.1,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 6.1,
+     "off": 6.6,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 6.6,
+     "off": 7.1,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 7.1,
+     "off": 7.6,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 7.6,
+     "off": 8.6,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "onTune",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s08-swap.html:22",
+       "compositions/s08-swap.html:25",
+       "compositions/s08-swap.html:27",
+       "compositions/s08-swap.html:136",
+       "compositions/s08-swap.html:137",
+       "compositions/s08-swap.html:147",
+       "compositions/s08-swap.html:393",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s08-swap.html:236",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    },
+    {
+     "expr": "onSwap",
+     "line": "sw",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s08-swap.html:22",
+       "compositions/s08-swap.html:25",
+       "compositions/s08-swap.html:27",
+       "compositions/s08-swap.html:136",
+       "compositions/s08-swap.html:137",
+       "compositions/s08-swap.html:147",
+       "compositions/s08-swap.html:393",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s08-swap.html:236",
+       "assets/lib/tune.js:107",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "swapped": {
+   "sound": "swapped",
+   "scene": "s08-swap",
+   "start": 264.625,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "onAlone",
+     "line": "sw",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s08-swap.html:22",
+       "compositions/s08-swap.html:25",
+       "compositions/s08-swap.html:27",
+       "compositions/s08-swap.html:136",
+       "compositions/s08-swap.html:137",
+       "compositions/s08-swap.html:147",
+       "compositions/s08-swap.html:393",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s08-swap.html:236",
+       "assets/lib/tune.js:107",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "fifth-2": {
+   "sound": "fifth",
+   "scene": "s09-names",
+   "start": 320.31,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "fifth2",
+     "line": "C",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s09-names.html:22",
+       "compositions/s09-names.html:25",
+       "compositions/s09-names.html:143",
+       "compositions/s09-names.html:144",
+       "compositions/s09-names.html:177",
+       "compositions/s09-names.html:196",
+       "compositions/s09-names.html:197",
+       "compositions/s09-names.html:210"
+      ],
+      "rows": [
+       "compositions/s09-names.html:231",
+       "assets/lib/tune.js:106",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "auld": {
+   "sound": "auld",
+   "scene": "s09-names",
+   "start": 328.14,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 0.5,
+     "off": 1.25,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 1.25,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 2.5,
+     "off": 3.25,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 3.25,
+     "off": 3.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3.5,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "auldOn",
+     "line": "auld",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s09-names.html:22",
+       "compositions/s09-names.html:25",
+       "compositions/s09-names.html:27",
+       "compositions/s09-names.html:184",
+       "compositions/s09-names.html:214",
+       "compositions/s09-names.html:215"
+      ],
+      "rows": [
+       "compositions/s09-names.html:231",
+       "compositions/s09-names.html:27",
+       "compositions/s09-names.html:214",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "fourth-fifth": {
+   "sound": "fourth-fifth",
+   "scene": "s09-names",
+   "start": 342.595,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 2.15,
+     "off": 2.75,
+     "part": 1
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 2.9,
+     "off": 3.7,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "fourth",
+     "line": "auld",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s09-names.html:22",
+       "compositions/s09-names.html:25",
+       "compositions/s09-names.html:143",
+       "compositions/s09-names.html:144",
+       "compositions/s09-names.html:177",
+       "compositions/s09-names.html:196",
+       "compositions/s09-names.html:197",
+       "compositions/s09-names.html:210"
+      ],
+      "rows": [
+       "compositions/s09-names.html:231",
+       "compositions/s09-names.html:27",
+       "compositions/s09-names.html:214",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    },
+    {
+     "expr": "fifth",
+     "line": "fifth",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s09-names.html:22",
+       "compositions/s09-names.html:25",
+       "compositions/s09-names.html:143",
+       "compositions/s09-names.html:144",
+       "compositions/s09-names.html:177",
+       "compositions/s09-names.html:196",
+       "compositions/s09-names.html:197",
+       "compositions/s09-names.html:210"
+      ],
+      "rows": [
+       "compositions/s09-names.html:231",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "octave": {
+   "sound": "octave",
+   "scene": "s09-names",
+   "start": 351.335,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 0,
+     "off": 0.8,
+     "part": 0
+    },
+    {
+     "voice": "tavi",
+     "midi": 69,
+     "on": 0.95,
+     "off": 1.75,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "octOn",
+     "line": "oct",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s09-names.html:22",
+       "compositions/s09-names.html:25",
+       "compositions/s09-names.html:208",
+       "compositions/s09-names.html:213"
+      ],
+      "rows": [
+       "compositions/s09-names.html:231",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "sing-d": {
+   "sound": "sing-d",
+   "scene": "s11-your-turn",
+   "start": 384.225,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 50,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 50,
+     "on": 0.6,
+     "off": 1.2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 1.2,
+     "off": 1.8,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 1.8,
+     "off": 2.4,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 59,
+     "on": 2.4,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 59,
+     "on": 3,
+     "off": 3.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 57,
+     "on": 3.6,
+     "off": 4.8,
+     "part": 0
+    },
+    {
+     "voice": "tavi",
+     "midi": 62,
+     "on": 0,
+     "off": 0.6,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 62,
+     "on": 0.6,
+     "off": 1.2,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 69,
+     "on": 1.2,
+     "off": 1.8,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 69,
+     "on": 1.8,
+     "off": 2.4,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 71,
+     "on": 2.4,
+     "off": 3,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 71,
+     "on": 3,
+     "off": 3.6,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 69,
+     "on": 3.6,
+     "off": 4.8,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "singD",
+     "line": null,
+     "guide": 0,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:36",
+       "compositions/s11-your-turn.html:41",
+       "compositions/s11-your-turn.html:79",
+       "compositions/s11-your-turn.html:303",
+       "compositions/s11-your-turn.html:304"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:121"
+      ]
+     }
+    },
+    {
+     "expr": "singD",
+     "line": null,
+     "guide": 0,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:36",
+       "compositions/s11-your-turn.html:41",
+       "compositions/s11-your-turn.html:79",
+       "compositions/s11-your-turn.html:303",
+       "compositions/s11-your-turn.html:304"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:122"
+      ]
+     }
+    }
+   ]
+  },
+  "count-d": {
+   "sound": "count-d",
+   "scene": "s11-your-turn",
+   "start": 389.325,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 50,
+     "on": 0,
+     "off": 0.8,
+     "part": 0
+    },
+    {
+     "voice": "tavi",
+     "midi": 62,
+     "on": 0,
+     "off": 0.8,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "[[COUNT_D, COUNT_D + DO_LEN]]",
+     "line": null,
+     "guide": 0,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:42",
+       "compositions/s11-your-turn.html:44"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:121"
+      ]
+     }
+    },
+    {
+     "expr": "[[COUNT_D, COUNT_D + DO_LEN]]",
+     "line": null,
+     "guide": 0,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:42",
+       "compositions/s11-your-turn.html:44"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:122"
+      ]
+     }
+    }
+   ]
+  },
+  "sing-f": {
+   "sound": "sing-f",
+   "scene": "s11-your-turn",
+   "start": 419.835,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 53,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 53,
+     "on": 0.6,
+     "off": 1.2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 1.2,
+     "off": 1.8,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 1.8,
+     "off": 2.4,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 2.4,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 3,
+     "off": 3.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 3.6,
+     "off": 4.8,
+     "part": 0
+    },
+    {
+     "voice": "tavi",
+     "midi": 65,
+     "on": 0,
+     "off": 0.6,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 65,
+     "on": 0.6,
+     "off": 1.2,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 72,
+     "on": 1.2,
+     "off": 1.8,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 72,
+     "on": 1.8,
+     "off": 2.4,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 74,
+     "on": 2.4,
+     "off": 3,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 74,
+     "on": 3,
+     "off": 3.6,
+     "part": 1
+    },
+    {
+     "voice": "tavi",
+     "midi": 72,
+     "on": 3.6,
+     "off": 4.8,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "singF",
+     "line": null,
+     "guide": 1,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:36",
+       "compositions/s11-your-turn.html:41",
+       "compositions/s11-your-turn.html:79",
+       "compositions/s11-your-turn.html:303",
+       "compositions/s11-your-turn.html:304"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:121"
+      ]
+     }
+    },
+    {
+     "expr": "singF",
+     "line": null,
+     "guide": 1,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:36",
+       "compositions/s11-your-turn.html:41",
+       "compositions/s11-your-turn.html:79",
+       "compositions/s11-your-turn.html:303",
+       "compositions/s11-your-turn.html:304"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:122"
+      ]
+     }
+    }
+   ]
+  },
+  "count-f": {
+   "sound": "count-f",
+   "scene": "s11-your-turn",
+   "start": 424.935,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 53,
+     "on": 0,
+     "off": 0.8,
+     "part": 0
+    },
+    {
+     "voice": "tavi",
+     "midi": 65,
+     "on": 0,
+     "off": 0.8,
+     "part": 1
+    }
+   ],
+   "parts": [
+    {
+     "expr": "[[COUNT_F, COUNT_F + DO_LEN]]",
+     "line": null,
+     "guide": 1,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:44",
+       "compositions/s11-your-turn.html:80"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:121"
+      ]
+     }
+    },
+    {
+     "expr": "[[COUNT_F, COUNT_F + DO_LEN]]",
+     "line": null,
+     "guide": 1,
+     "where": {
+      "on": [
+       "compositions/s11-your-turn.html:31",
+       "compositions/s11-your-turn.html:34",
+       "compositions/s11-your-turn.html:44",
+       "compositions/s11-your-turn.html:80"
+      ],
+      "rows": [
+       "assets/lib/guide.js:50",
+       "assets/lib/guide.js:122"
+      ]
+     }
+    }
+   ]
+  },
+  "fourth-q": {
+   "sound": "fourth",
+   "scene": "s12-recap",
+   "start": 460.095,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.6,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 65,
+     "on": 0.75,
+     "off": 1.55,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "pairOn",
+     "line": "p2",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s12-recap.html:20",
+       "compositions/s12-recap.html:23",
+       "compositions/s12-recap.html:51",
+       "compositions/s12-recap.html:52",
+       "compositions/s12-recap.html:53"
+      ],
+      "rows": [
+       "compositions/s12-recap.html:205",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  },
+  "swapped-q": {
+   "sound": "swapped",
+   "scene": "s12-recap",
+   "start": 471.795,
+   "notes": [
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0,
+     "off": 0.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 60,
+     "on": 0.5,
+     "off": 1,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 1,
+     "off": 1.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 62,
+     "on": 1.5,
+     "off": 2,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2,
+     "off": 2.5,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 69,
+     "on": 2.5,
+     "off": 3,
+     "part": 0
+    },
+    {
+     "voice": "merc",
+     "midi": 67,
+     "on": 3,
+     "off": 4,
+     "part": 0
+    }
+   ],
+   "parts": [
+    {
+     "expr": "swOn",
+     "line": "sw",
+     "guide": null,
+     "where": {
+      "on": [
+       "compositions/s12-recap.html:20",
+       "compositions/s12-recap.html:23",
+       "compositions/s12-recap.html:25",
+       "compositions/s12-recap.html:79",
+       "compositions/s12-recap.html:80",
+       "assets/lib/tune.js:157"
+      ],
+      "rows": [
+       "compositions/s12-recap.html:205",
+       "assets/lib/tune.js:107",
+       "assets/lib/tune.js:7"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "title": {
+  "chime": [
+   0.05,
+   0.14,
+   0.23,
+   0.32,
+   0.41
+  ],
+  "where": "assets/lib/lesson.js:567"
+ },
+ "sources": {
+  "assets/vendor/gsap-3.14.2.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+  "assets/cues.js": "fe817b0d6bad74601b0bd29a199fd4496bc95021c9495ff45f5950a3ec381814",
+  "assets/scenes.js": "4b33c6d22725d1d9cfa1f7ea42c1bf39f2586562f9fd833c78754f609e5d5d51",
+  "assets/lib/lesson.js": "c71a747836cfe9873ea93d3f1950be05a49da07dc17d72db4c271558b591e117",
+  "assets/lib/motion.js": "52f736945c99b939689874c32ed5fbbae330759a801658b7e6e2096ce46dc4e2",
+  "assets/lib/marks.js": "14f480dcc999fc86b99185200caf44d1b6cc320248c4b34fb15273128cad95be",
+  "assets/lib/frames.js": "79e0d39837e9e107e347dfdb8eb7b58b5ee67f6b42a029b750d1057f317844a9",
+  "assets/lib/tune.js": "8d5da42cf187f677b7631714bf1001a02ede6243146d10fb1593cc14cf76b3d4",
+  "assets/lib/gap.js": "53037d22822e1b313e6d71ba3e54e3e8e0762f2b3288f1598021c370d4979a2b",
+  "assets/lib/stairs.js": "594eaa1ca44a48fb53409276a079ed57b8ce6a201f36a7da251d99eb3b237d0b",
+  "assets/lib/specimen.js": "d116691111f8907f2f5db16ced7d8f58b7b5c31084cf7a959a9ad975daf87756",
+  "assets/lib/mixup.js": "dbe280192dc02fd2309e3e2e2c84586c3180e4b38ab1087c2ff168b914c52c24",
+  "assets/lib/guide.js": "c59080648734303c31115c706810b2052258900fbd2b0021bb07c93c0151c3e8",
+  "assets/lib/turn.js": "ff6b38e07ca485235d3c3abdcf2761628b2628436826b478be03d336f5ae6d69",
+  "assets/lib/recap.js": "35337cc06eb82598f7c32b3e85ba67bf9367c01bc597795189fccfacce30259e",
+  "assets/lib/board.js": "bfa1999bb6e0e2ea66b883820b16b6ab54b4a00f15aa985186ea0d1d40614feb",
+  "assets/lib/tease.js": "f06da417e43d82e8daf3b05295ced47d18d82bc994dedfa557ed23135cce8481",
+  "assets/lib/column.js": "6b57e1ee8ee80e70f03f17d4fffd355a139a6fce0a44e4355792e3826d7469ac",
+  "assets/lib/hosts.js": "20ad7cdcc5b05e0adffb0dea5ba29473d2c3002b10c1c86f171ff92713625bf7",
+  "compositions/s01-cold-open.html": "91504c150bb88c1745fbf4f9e91c4fa66dfa43d465f25f5fbad135bf487fe263",
+  "compositions/s05-shape.html": "07c26938f5433556f2661e6247765d5b958f8ac0f75afd38774e594f2dc287be",
+  "compositions/s06-far.html": "5dad25502b97af940d82fd35e63d6437516b37361a6fb937ce0d5f69cf7fee8b",
+  "compositions/s07-slide.html": "a4e927753bc71219783f9f98912f8c1f871a01125c315cc3954bd3ef2eef630b",
+  "compositions/s08-swap.html": "359e9c1e7e43136b37e101bb166fcd8830021c321452c2936e5961469f99dbaa",
+  "compositions/s09-names.html": "840cc69065f787a6c485bceb690855703d73c0d3cde41a3240cc52bccd6ac862",
+  "compositions/s11-your-turn.html": "887748cb0e328759e128936e906158fe979c12ebd29a0abf681be022b1e762cd",
+  "compositions/s12-recap.html": "5fc68fc0805dd51488b988368676072d21a80fe8ca0260dbdaa3e3d2937f53eb"
+ }
+}

@@ -1,0 +1,561 @@
+{
+ "D": 61.33,
+ "windows": [
+  [
+   0,
+   1.7500000000000142
+  ],
+  [
+   1.7500000000000142,
+   9.170000000000002
+  ],
+  [
+   9.170000000000002,
+   20.88500000000001
+  ],
+  [
+   20.88500000000001,
+   29.43000000000002
+  ],
+  [
+   29.43000000000002,
+   36.41000000000001
+  ],
+  [
+   36.41000000000001,
+   43.13000000000001
+  ],
+  [
+   43.13000000000001,
+   53.070000000000014
+  ],
+  [
+   53.070000000000014,
+   61.33
+  ]
+ ],
+ "frames": 3688,
+ "rows": [],
+ "own": [
+  {
+   "a": "\"Sore, hoarse or unwell today? Just listen along.\" #1",
+   "b": "its own outline (rect #2)",
+   "min": 22.5,
+   "at": 0,
+   "w": [
+    0,
+    1.7500000000000142
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Lesson 3’s care lines still apply: stop if your voice feels scratchy or hoarse.\" #3",
+   "b": "its own outline (rect #2)",
+   "min": 22,
+   "at": 0,
+   "w": [
+    0,
+    1.7500000000000142
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #4",
+   "b": "its own outline (rect #2)",
+   "min": 25.787,
+   "at": 0,
+   "w": [
+    0,
+    1.7500000000000142
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path #5",
+   "b": "its own outline (rect #2)",
+   "min": 32.65,
+   "at": 0,
+   "w": [
+    0,
+    1.7500000000000142
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"brrr\" #16",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 63.733,
+   "at": 20.850674253200577,
+   "w": [
+    9.170000000000002,
+    20.88500000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #18",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 42.5,
+   "at": 7.135026966292141,
+   "w": [
+    1.7500000000000142,
+    9.170000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #19",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 50.5,
+   "at": 7.50180898876405,
+   "w": [
+    1.7500000000000142,
+    9.170000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #20",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 50.5,
+   "at": 7.50180898876405,
+   "w": [
+    1.7500000000000142,
+    9.170000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #21",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 67.95,
+   "at": 7.8852629213483185,
+   "w": [
+    1.7500000000000142,
+    9.170000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #22",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 67.95,
+   "at": 7.8852629213483185,
+   "w": [
+    1.7500000000000142,
+    9.170000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"The line changes\" #23",
+   "b": "its own outline (rect in pill #24)",
+   "min": 12.392,
+   "at": 9.9198293029872,
+   "w": [
+    9.170000000000002,
+    20.88500000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"The same line\" #25",
+   "b": "its own outline (rect in pill #26)",
+   "min": 12.392,
+   "at": 10.619669985775252,
+   "w": [
+    9.170000000000002,
+    20.88500000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #27",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 15.5,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #28",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 15.5,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #29",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 71.497,
+   "at": 30.07959665871124,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #30",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 15.5,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #31",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 81.5,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #32",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 65.5,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"as in “sing”\" #33",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 71.678,
+   "at": 29.61321957040575,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #34",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 41.539,
+   "at": 30.096252983293578,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"soft palate:\" #35",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 191.678,
+   "at": 29.61321957040575,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"the back of the roof\" #36",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 174.404,
+   "at": 26.04804093567253,
+   "w": [
+    20.88500000000001,
+    29.43000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"of your mouth\" #37",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 124.688,
+   "at": 26.04804093567253,
+   "w": [
+    20.88500000000001,
+    29.43000000000002
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #38",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 20.9,
+   "at": 30.296128878281642,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #39",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 69.9,
+   "at": 30.296128878281642,
+   "w": [
+    29.43000000000002,
+    36.41000000000001
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #44",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 125.392,
+   "at": 43.680313758389275,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #45",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 139.662,
+   "at": 43.680313758389275,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #46",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 139.662,
+   "at": 43.680313758389275,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #47",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 192.935,
+   "at": 43.7303422818792,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #48",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 194.841,
+   "at": 43.74701845637585,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #49",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 202.912,
+   "at": 50.7676879194631,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #50",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 190.955,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #51",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 182.512,
+   "at": 50.7676879194631,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in side-view < workbench-drawings < workbench #52",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 170.555,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #53",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 116.875,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #54",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 103.315,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #55",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 116.875,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "path in lips < workbench-drawings < workbench #56",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 103.315,
+   "at": 46.6653489932886,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"partly closed\" #57",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 29.147,
+   "at": 51.5181157718121,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"?\" #58",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 157.742,
+   "at": 53.75278225806453,
+   "w": [
+    53.070000000000014,
+    61.33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"do they help singers?\" #59",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 89.505,
+   "at": 53.00229530201344,
+   "w": [
+    43.13000000000001,
+    53.070000000000014
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "circle in workbench #60",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 81.18,
+   "at": 53.75278225806453,
+   "w": [
+    53.070000000000014,
+    61.33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"studies that test singers: still few\" #61",
+   "b": "its own outline (rect in workbench #17)",
+   "min": 121.843,
+   "at": 58.93193548387097,
+   "w": [
+    53.070000000000014,
+    61.33
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [],
+ "errors": []
+}

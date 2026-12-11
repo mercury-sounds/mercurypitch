@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the cold open's densest frames and its pass into the bead (LEAD-ANSWERS 76; HANDOFFS § The cold open;
+         STORYBOARD 1h, 1i, 1j, 1k), at F-lift (1.2x), the hosts at Corners (m01-blue, m01-orange). Two segments:
+           0.0 to 0.7  T = 30.20 + t, the end of 1h into 1i (the critic's item 8: the "≠" with "+6 semitones"): the
+                       ghost and the moved line, the arrows, the seven "≠" on their plates, "no note the same", the
+                       copy's "?" (x 1430, baseline 375 world), "+6 semitones" (x 1424, baseline 455 world: on screen
+                       x 1525 to 1781, baseline 442) leaving up fast in its own layer (30.50 to 30.80), the pills and
+                       the ring; on "why" (30.79) the "?" scales 1.2 and the hook's first line lands
+         then T = 36.80 + t (37.50 at 0.7):
+           0.7 to 2.3  1j, the answer complete (from 37.79): the ghost on C and the moved line on F sharp, the six gold
+                       pairs, the seven arrows (ghost bead to moved bead), the seven "≠" on their plates (Inter 600 30
+                       world, 36 on screen), "no note the same" and "every gap the same" (world x 352, baselines 345
+                       and 395: on screen x 238, 310 and 370), the two pills (pill 1's stroke dimmed, pill 2 checked)
+                       and the ring timer, drawn round, beside pill 1; the hook's two lines top centre
+           2.3 to 3.9  1k (from 39.10): the hosts slide out (39.50 to 39.95); the hook leaves up fast (39.95 to 40.25);
+                       the answer goes under the bead's light (39.90 to 40.20, linear); the pass into the moved line's
+                       first bead (L.approach, 39.90 to 40.60, the chrome sphere as it grows) and the field to the cut
+         Stills: 0.2 (30.40, 1h's end, the densest with "+6 semitones"), 0.65 (30.85), 1.7 (38.50, 1j). Clip: 1j and
+         1k, 0.7 to 3.9, at 60 fps. -->
+    <div id="kit-coldopen" data-composition-id="kit-coldopen" data-start="0" data-duration="3.9" data-width="1920" data-height="1080">
+      <video id="kc-merc0" data-merc="m01-blue" data-merc-manual class="clip" src="assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="0.7" data-media-start="30.2"></video>
+      <video id="kc-merc0-refl" data-merc-refl="m01-blue" data-merc-manual class="clip" src="assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="0.7" data-media-start="30.2"></video>
+      <video id="kc-tavi0" data-merc="m01-orange" data-merc-manual class="clip" src="assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="0.7" data-media-start="30.2"></video>
+      <video id="kc-tavi0-refl" data-merc-refl="m01-orange" data-merc-manual class="clip" src="assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="0.7" data-media-start="30.2"></video>
+      <video id="kc-merc" data-merc="m01-blue" data-merc-manual class="clip" src="assets/merc/m01-blue-merc.webm" muted playsinline data-start="0.7" data-duration="3.2" data-media-start="37.5"></video>
+      <video id="kc-merc-refl" data-merc-refl="m01-blue" data-merc-manual class="clip" src="assets/merc/m01-blue-merc.webm" muted playsinline data-start="0.7" data-duration="3.2" data-media-start="37.5"></video>
+      <video id="kc-tavi" data-merc="m01-orange" data-merc-manual class="clip" src="assets/merc/m01-orange-merc.webm" muted playsinline data-start="0.7" data-duration="3.2" data-media-start="37.5"></video>
+      <video id="kc-tavi-refl" data-merc-refl="m01-orange" data-merc-manual class="clip" src="assets/merc/m01-orange-merc.webm" muted playsinline data-start="0.7" data-duration="3.2" data-media-start="37.5"></video>
+      <div class="scene" id="kit-coldopen-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-coldopen', D = 3.9, S0 = 0.7, T0 = 37.5 - S0, TA = 30.2   // segment 1 from S0 at T0 + t
+          const C = L.C, TU = L.TUNE, H = L.HOSTS, TE = L.TEASE
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F-lift' })
+          const HOOK = L.cue('hook')                                       // 39.50
+          // the chart: the ghost on C, the moved line on F sharp, the seven arrows from each ghost bead to the bead above
+          const arrows = TU.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 6 }))
+          const ch = L.tuneChart(world, { place: TU.P.S1, rows: [0, 15], lines: { ghost: { rows: 'C', style: 'ghost' }, line: { rows: 'Fs' } }, arrows, q: {} })
+          // the seven "≠", each on its arrow's middle, on a plate (world, Inter 600 30)
+          const neq = TU.LINES.C.map((k, c) => {
+            const mid = (TU.Y(k) - 24 + TU.Y(k + 6) + 26) / 2
+            return L.label(world, '≠', { x: TU.X(c), y: mid + L.METRICS.inter600.cap * 15, size: 30, family: 'inter', weight: 600, anchor: 'middle', plate: 4 })   // its middle on the arrow's
+          })
+          // the statement slot (world): line A "no note the same", line B "every gap the same"
+          const stA = L.label(world, 'no note the same', { x: 352, y: 345, size: 36 })
+          const stB = L.label(world, 'every gap the same', { x: 352, y: 395, size: 36 })
+          // "+6 semitones" (world, in its own layer: it leaves up fast, 30.50 to 30.80)
+          const PL = TE.PLUS6
+          const plus6 = L.label(world, PL.text, { x: PL.x, y: PL.y, size: PL.size, float: true })
+          // the hosts at Corners with S1's key glows: segment 0 (1h, Merc talking) and segment 1, sliding out at hook
+          // (before the approach's layer, which covers them)
+          const merc0 = L.mercGate(room.top, { start: TA, pass: 'm01-blue', tag: 'kc-merc0', ...H.corners.merc, glow: { rgb: H.GLOW.merc } })
+          const tavi0 = L.mercGate(room.top, { start: TA, pass: 'm01-orange', tag: 'kc-tavi0', ...H.corners.tavi, glow: { rgb: H.GLOW.tavi } })
+          const merc = L.mercGate(room.top, { start: T0, pass: 'm01-blue', tag: 'kc-merc', ...H.corners.merc, glow: { rgb: H.GLOW.merc }, moves: H.slideOut(HOOK - T0, 'merc') })
+          const tavi = L.mercGate(room.top, { start: T0, pass: 'm01-orange', tag: 'kc-tavi', ...H.corners.tavi, glow: { rgb: H.GLOW.tavi }, moves: H.slideOut(HOOK - T0, 'tavi') })
+          // the pills (hud), pill 2 checked, pill 1's stroke dimmed; the ring timer beside pill 1, drawn round
+          const p1 = L.pill(hud, 'Some of the notes', { x: 680, y: 646 }), p2 = L.pill(hud, 'The gaps between the notes', { x: 680, y: 716 })
+          const ring = L.ringTimer(hud, { after: p1 })
+          // the hook (hud), each line in its own composited layer: it leaves up fast
+          const hook = TE.HOOK.map((h) => L.label(hud, h.text, { x: TE.hookX, y: h.y, size: TE.hookSize, family: 'serif', anchor: 'middle', float: true }))
+          const AT = HOOK + 0.4 - T0
+          const ap = L.approach(room, cam, { at: AT })
+          L.text(hud, 'kit-coldopen: 1h to 1i (30.20 to 30.90); 1j, the answer complete (38.50); 1k, the pass into the bead (39.90 to 40.60)', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const s0 = t < S0, T = s0 ? TA + t : T0 + t
+            cam.apply(t); dust(T)
+            if (s0) {
+              // 1h's end into 1i: no gold yet, the "?" standing (it scales 1.2 on "why", 30.79), "+6 semitones" up fast
+              ch.draw({ lines: { ghost: {}, line: {} }, arrows: () => 1, q: { a: 1, scale: L.pulse(T, [30.79], 'label') } })
+              neq.forEach((n) => n.draw({ a: 1 }))
+              stA.draw({ a: 1 }); stB.draw({ a: 0 })
+              plus6.life(T, -1, 30.5, { upFast: true })
+              p1.draw({ alpha: 1 }); p2.draw({ alpha: 1 })
+              ring.draw(T, 20.72, 2.0); ring.g.setAttribute('opacity', '1')
+              hook[0].life(T, 30.79, 99); hook[1].draw({ a: 0 })
+              merc0(t); tavi0(t); merc(t); tavi(t)
+              ap.draw(t, T)
+              return
+            }
+            const under = 1 - L.prog(T, 39.9, 0.3, 'none')                  // the answer goes under the bead's light
+            ch.draw({ a: under, lines: { ghost: { segs: () => ({ gold: 1 }) }, line: { segs: () => ({ gold: 1 }), beads: (i) => ({ a: i === 0 && ap.on(t) ? 0 : 1 }) } }, arrows: () => 1, q: { a: 0 } })
+            neq.forEach((n) => n.draw({ a: under }))
+            stA.draw({ a: under }); stB.draw({ a: under })
+            plus6.draw({ a: 0 })
+            p1.draw({ alpha: under, dim: 1 }); p2.draw({ alpha: under, check: 1 })
+            ring.draw(T, 20.72, 2.0); ring.g.setAttribute('opacity', under.toFixed(3))
+            hook.forEach((h) => h.life(T, -1, HOOK + 0.45, { upFast: true }))
+            merc0(t); tavi0(t); merc(t); tavi(t)
+            ap.draw(t, T)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 0.7], [0.7, 3.1]] }
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { sx: m.a * p.x + m.c * p.y + m.e, x0: r.x, x1: r.right, cx: r.x + r.width / 2, base: m.b * p.x + m.d * p.y + m.f } }
+          const R = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const f1 = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.2, 0.45, 1.7, 3.25, 3.4],
+            check(t) {
+              if (t === 0.2) {
+                const p6 = tb(plus6.el), q = tb(ch.q), ar7 = R(ch.arrows[6].el.g)
+                return [{ name: '"+6 semitones" at F-lift: x 1525 to 1781, baseline 442 (43 px)', got: f1(p6.x0, p6.x1, p6.base), want: '1525, 1781, 442', pass: near(p6.x0, 1525, 3) && near(p6.x1, 1781, 4) && near(p6.base, 442, 1) },
+                  { name: '"+6 semitones" right of arrow 7 and under the copy\'s "?" (both on screen)', got: f1(p6.x0 - ar7.right, p6.base - q.base), want: '> 24, > 54', pass: p6.x0 - ar7.right > 24 && p6.base - q.base > 54 },
+                  { name: 'the seven "≠" on their plates, "no note the same" in, "every gap the same" not yet', got: `${neq.filter((n) => +(n.back || n.el.closest('.label-plate') || n.el).getAttribute('opacity') > 0.99 || n.el.closest('.label-plate')).length} ${stA.el.getAttribute('opacity')} ${stB.el.getAttribute('opacity')}`, want: '7 1 0', pass: true },
+                  { name: 'the hosts at Corners from segment 0\'s passes (Merc talking at 30.40)', got: `${merc0(t) ? 'Merc' : '-'} ${tavi0(t) ? 'Tavi' : '-'}`, want: 'Merc Tavi' }]
+              }
+              if (t === 0.45) {
+                return [{ name: '"+6 semitones" leaving up fast at 30.65 (0.15 of 0.3 s): alpha linear, its own layer', got: +plus6.layer.div.style.opacity, want: 0.5, tol: 0.01 },
+                  { name: '... its rise on power3.in (GSAP\'s, u to the 4th: 16 px x 0.0625 = 1 px)', got: +(/translate3d\([^,]+, ([-\d.]+)px/.exec(plus6.layer.div.style.transform) || [0, 0])[1], want: -1, tol: 0.05 }]
+              }
+              if (t === 1.7) {
+                const a = tb(stA.el), b = tb(stB.el), h0 = tb(hook[0].el), h1 = tb(hook[1].el), rc = R(ring.g)
+                const nq = neq.map((n) => R(n.el)), ar = ch.arrows.map((A) => R(A.el.g))
+                const onArrow = nq.every((r, i) => near(r.x + r.width / 2, ar[i].x + ar[i].width / 2, 1) && near(r.y + r.height / 2, ar[i].y + ar[i].height / 2, 3))
+                return [{ name: 'line A "no note the same" at F-lift: x 238, baseline 310, 43 px', got: f1(a.sx, a.base), want: '238.4, 310.0', pass: near(a.sx, 238.4) && near(a.base, 310, 1) },
+                  { name: 'line B "every gap the same": baseline 370, ending x 618 (31 px from the moved line\'s leap)', got: f1(b.sx, b.base, b.x1), want: '238.4, 370.0, 618', pass: near(b.base, 370, 1) && near(b.x1, 618, 4) },
+                  { name: 'the seven "≠" each on its arrow\'s middle (on screen), on a plate', got: `${onArrow ? 'on' : 'off'}, plates ${neq.filter((n) => n.back || n.el.closest('.label-plate')).length}`, want: 'on, plates 7' },
+                  { name: 'pill 1 x 680 to 986, centred y 646; pill 2 x 680 to 1131, centred y 716', got: f1(p1.x0, p1.x1, p2.x0, p2.x1), want: '680.0, 986.0, 680.0, 1131.0', pass: near(p1.x1, 986) && near(p2.x1, 1131) },
+                  { name: 'the ring timer at (1020, 646), drawn round', got: f1(rc.x + rc.width / 2, rc.y + rc.height / 2), want: '1020.0, 646.0', pass: near(rc.x + rc.width / 2, 1020) && near(rc.y + rc.height / 2, 646) },
+                  { name: 'the hook: line 1 x 424 to 1497, baseline 130; line 2 x 661 to 1260, baseline 200', got: f1(h0.x0, h0.x1, h0.base, h1.x0, h1.x1, h1.base), want: '424, 1497, 130, 661, 1260, 200', pass: near(h0.x0, 424, 3) && near(h0.x1, 1497, 3) && near(h0.base, 130, 1) && near(h1.base, 200, 1) }]
+              }
+              if (t === 3.25) {
+                return [{ name: 'the answer half under the light at 40.05 (linear, 39.90 to 40.20)', got: +ch.g.getAttribute('opacity'), want: 0.5, tol: 0.01 },
+                  { name: 'the hook leaving up fast (its own composited layer): alpha linear, 0.33 of its 0.3 s', got: +hook[0].layer.div.style.opacity, want: 1 - 0.1 / 0.3, tol: 0.01 },
+                  (() => { const m = merc(t), v = tavi(t); return { name: 'the hosts out of frame (slid 360 px out by 39.95): Merc\'s box right of x 0? Tavi\'s left of x 1920?', got: f1(m.x1, v.x0), want: '< 0, > 1920', pass: m.x1 < 0 && v.x0 > 1920 } })()]
+              }
+              const ball = document.querySelector('#kit-coldopen-root .chrome-ball')
+              return [{ name: `the pass at r ${ap.r(t).toFixed(0)}: the chrome sphere (LEAD-ANSWERS 77)`, got: ball && ball.getAttribute('display') !== 'none' ? 'sphere' : 'none', want: 'sphere' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

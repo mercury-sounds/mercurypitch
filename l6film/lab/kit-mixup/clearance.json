@@ -1,0 +1,123 @@
+{
+ "D": 8.6,
+ "windows": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   8.6
+  ]
+ ],
+ "frames": 521,
+ "rows": [
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "circle in line < lines < tune-units #7",
+   "min": 12.5,
+   "at": 0,
+   "first": 12.5,
+   "last": 12.5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "circle in line < lines < tune-units #8",
+   "min": 12.5,
+   "at": 0,
+   "first": 12.5,
+   "last": 12.5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "rect in pill #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "rect in pill #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "circle in line < lines < tune-units #7",
+   "min": 12.5,
+   "at": 0,
+   "first": 12.5,
+   "last": 12.5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"a fair guess: most notes did match\" #6",
+   "b": "circle in line < lines < tune-units #8",
+   "min": 12.5,
+   "at": 0,
+   "first": 12.5,
+   "last": 12.5,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

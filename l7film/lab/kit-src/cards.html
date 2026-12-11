@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the mix-up card, the recap, the two cards and the tease's grid (mixup.js L.mixupCard; slice.js
+         L.nineOf24; recap.js L.RECAP, L.restCard, L.practiseCard, L.glyph 'three'; grid.js L.grid, L.GRID.carry,
+         .shrink, L.lockup; bands.js L.singers at 's12'; chart.js at PR; HANDOFFS § Chapter 4 "The mix-up card",
+         § The recap and the cards, § The tease and the end card; STORYBOARD 8j, 12a to 12k, 13a, 13b, 14). F0
+         throughout. Lab seconds, in six parts with a lab cut between them; the board's stills in brackets:
+           0.0 to 4.0    the mix-up card: its panel, its first row and the dashes, the figure at the card's size, the
+                         tune's label with its gold rule, its second row lit part by part       still 3.8 (8j)
+           4.0 to 10.0   the recap: the kicker, question 1 and its ring timer over the empty chart at PR (still 4.9,
+                         12a); the hill draws and the answer lands in two parts                still 8.6 (12b)
+           10.0 to 14.0  question 2, her belief, dashed; the slice at PR with its label        still 11.6 (12d)
+           14.0 to 19.0  question 3 over one bar (still 15.4, 12e); the bar parts (15.8 to 16.6), the brackets,
+                         her guess and its check                                               still 18.2 (12f)
+           19.0 to 29.3  the rest card (still 21.0, 12h), the practise card (still 27.8, 12k); the drift (28.0 to
+                         29.2: 14 px up); both leave up, the rest card first
+           29.3 to 39.5  THE CARRY (29.3 to 30.65): four of the glyph's five dots fly to the grid's claps as its lines
+                         come in; the numbers, the tease line, the dashed row and its "?" (still 33.4, 13a); Lesson
+                         8's hook (still 35.4, 13b); THE SHRINK to the end card (36.0 to 37.2), the lockup's wipe,
+                         the address and the free line                                         still 38.8 (14) -->
+    <div id="kit-cards" data-composition-id="kit-cards" data-start="0" data-duration="39.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-cards-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-cards', D = 39.5
+          const C = L.C, P = L.prog, CO = L.COLUMN, R = L.RECAP, GR = L.GRID, MX = L.MIXUP
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const mc = L.mixupCard(world, hud)
+          const ch = L.rangeChart(world), sl = L.slice(world), pg = L.pushGauge(world), sg = L.singers(world), gr = L.grid(world)
+          const lab8 = L.nineOf24(hud, 'card'), lab12 = L.nineOf24(hud, 'recap')
+          const k1 = L.kicker(hud, 'QUICK CHECK'), k2 = L.kicker(hud, GR.WORDS.kicker)
+          const Q = R.QUESTION
+          const q1 = L.label(hud, Q.TEXTS[0].text, { x: Q.x, y: Q.y, size: 56, family: 'serif', anchor: 'middle' })
+          const ring = L.ringTimer(hud, { after: q1 })
+          const q2 = L.beliefRow(hud, { text: Q.TEXTS[1].text, x: Q.x, y: Q.y, size: 52, family: 'serif', anchor: 'middle', underline: 14, q: false, check: false })
+          const q3 = L.label(hud, Q.TEXTS[2].text, { x: Q.x, y: Q.y, size: 56, family: 'serif', anchor: 'middle' })
+          const ans = L.label(hud, R.ANSWER.parts.join(''), { x: R.ANSWER.x, y: R.ANSWER.y, size: R.ANSWER.size, family: 'serif', anchor: 'middle' })
+          const ansSp = L.parts(ans.el, R.ANSWER.parts, { from: C.ink, to: C.ink }).spans
+          const guess = L.beliefRow(hud, { text: R.GUESS.text, x: R.GUESS.x, y: R.GUESS.y, size: R.GUESS.size, anchor: 'middle', underline: R.GUESS.underline, q: false, check: true })
+          const rc = L.restCard(hud), pc = L.practiseCard(hud)
+          const tease = L.para(hud, GR.WORDS.line.lines, { x: GR.WORDS.x, y: GR.WORDS.line.y, pitch: GR.WORDS.line.pitch, size: GR.WORDS.line.size })
+          const hook = L.para(hud, GR.WORDS.hook.lines, { x: GR.WORDS.x, y: GR.WORDS.hook.y, pitch: GR.WORDS.hook.pitch, size: GR.WORDS.hook.size, family: 'serif' })
+          const lock = L.lockup(hud, GR.END.lockup)
+          const addr = L.label(hud, GR.END.address.text, { x: GR.END.address.x, y: GR.END.address.y, size: GR.END.address.size })
+          const free = L.label(hud, GR.END.free.text, { x: GR.END.free.x, y: GR.END.free.y, size: GR.END.free.size, weight: 500 })
+          const note = L.labNote(hud)
+          const co = ch.column
+          L.B(mc.el.panel, 'mix-up card', 'outer'); L.B(mc.el.k1, 'COMMON MIX-UP', 'type'); L.B(mc.el.belief, 'the belief', 'type'); L.B(mc.el.k2, 'BETTER', 'type'); L.B(mc.el.idea, 'the better idea', 'type')
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge'); L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)')
+          L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(ch.el.fieldEdges[0], 'band edge (field) foot'); L.B(ch.el.fieldEdges[1], 'band edge (field) top'); L.B(ch.el.fieldHatch[0], 'hatch (field, top end)'); L.B(ch.el.fieldHatch[1], 'hatch (field, foot end)')
+          sl.el.beads.forEach((el, i) => L.B(el, 'tune bead ' + (i + 1), 'c')); L.B(sl.el.frame, 'gold frame', 'outer')
+          pg.el.segs.forEach((el, n) => L.B(el, 'small trace ' + n)); L.B(pg.el.least, 'least', 'type')
+          L.B(q1.el, 'question 1', 'type'); L.B(ring.g.children[0], 'ring timer', 'c'); L.B(q2.label.el, 'question 2', 'type'); L.B(q3.el, 'question 3', 'type')
+          L.B(ansSp[0], 'a smooth hill', 'type'); L.B(ch.el.plain, 'hill *')
+          L.B(guess.label.el, 'not always?', 'type'); L.B(guess.check.path, 'her check')
+          sg.el.brackets.forEach((el, i) => L.B(el, 'bracket ' + 'AB'[i]))
+          L.B(rc.el.panel, 'rest card', 'outer'); L.B(rc.el.eyebrow, 'rest eyebrow', 'type'); L.B(rc.el.title, 'Rest today', 'type'); L.B(rc.el.rule, 'the rule under "Rest today"'); L.B(rc.el.body, 'rest lines', 'type')
+          L.B(pc.el.panel, 'practise card', 'outer'); L.B(pc.el.felt, 'Felt easy or workable?', 'type'); L.B(pc.el.practise, 'Practise it.', 'type'); L.B(pc.el.title, 'Vocal Range Test', 'type'); L.B(pc.el.rule, 'card rule')
+          L.B(pc.el.tasks, 'glide · hold · sing back five notes', 'type'); L.B(pc.el.free, 'free, in your browser', 'type'); L.B(pc.el.notes, "the card's notes", 'type'); L.B(pc.el.care, "the card's comfort line", 'type')
+          L.B(tease.els, 'the tease line', 'type'); L.B(hook.els, "Lesson 8's hook", 'type')
+          gr.el.nums.forEach((el, k) => L.B(el, 'beat ' + (k + 1), 'type')); gr.el.claps.forEach((el, i) => L.B(el, 'clap ' + (2 * i + 1), 'c')); gr.el.rings.forEach((el, i) => L.B(el, 'dashed clap ' + (2 * i + 2), 'c')); L.B(gr.el.q, 'the row\'s "?"', 'type')
+          L.B(free.el, 'The Vocal Range Test is free, in your browser', 'type')
+          const CARRY0 = 29.3, SHRINK0 = 36.0
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-cards  ${t.toFixed(2)} s`
+            const seg = t < 4 ? 'A' : t < 10 ? 'B' : t < 14 ? 'C' : t < 19 ? 'D' : t < 29.3 ? 'E' : 'F'
+            // names that two things share on the board
+            L.B(k1.el, seg === 'F' ? '' : 'kicker', 'type'); L.B(k2.el, seg === 'F' ? 'kicker' : '', 'type')
+            L.B(lab8.els, seg === 'A' ? '9 of 24' : '', 'type'); L.B(lab12.els, seg === 'C' ? '9 of 24' : '', 'type'); L.B(lab8.rule, seg === 'A' ? 'the gold rule' : ''); L.B(lab12.rule, seg === 'C' ? 'the gold rule' : '')
+            L.B(mc.el.dashes, seg === 'A' ? 'its dashes' : ''); L.B(q2.line, seg === 'C' ? 'its dashes' : ''); L.B(guess.line, seg === 'D' ? 'her dashes' : '')
+            L.B(sg.el.bars[0], t < 15.8 ? 'the range bar' : 'bar A'); L.B(sg.el.bars[1], t < 15.8 ? 'the range bar' : 'bar B')
+            L.B(pc.el.address, seg === 'E' ? 'the address' : '', 'type'); L.B(addr.el, seg === 'F' ? 'the address' : '', 'type')
+            L.B(gr.el.outline, t < SHRINK0 + 1.2 ? 'the grid' : 'the grid, small'); L.B(ansSp[2], '· no steps', 'type')
+            /* A: the mix-up card */
+            const A = seg === 'A'
+            mc.draw({ a: A ? P(t, 0.2, 0.3, 'none') : 0, row1: { a: P(t, 0.6, 0.2, 'none'), line: P(t, 1.0, 0.7, 'none') }, row2: { a: P(t, 2.6, 0.2, 'none'), parts: (j) => P(t, 2.8 + 0.3 * j, 0.3, 'none') } })
+            lab8.draw({ a: A ? P(t, 2.2, 0.2, 'none') : 0, rule: P(t, 2.3, 0.4, 'power2.out') })
+            pg.draw({ a: A ? P(t, 0.5, 0.2, 'none') : 0, bar: 0, words: 0, print: 0, trace: { a: 1, k: 24, x0: MX.FIGURE.trace.x0, len: MX.FIGURE.trace.len, place: 'card', r: 3.5, least: 1 } })
+            /* B, C: the recap's chart at PR; D: the bar */
+            const chartOn = seg === 'B' || seg === 'C'
+            ch.draw({ place: A ? 'card' : 'PR', a: A ? P(t, 0.5, 0.2, 'none') : chartOn ? 1 : 0, column: { look: 1, band: 1, hatch: 1, words: A ? 0 : 1 }, field: A ? null : {}, zones: A ? 0 : 1,
+              siren: { plain: seg === 'B' ? { a: t >= 6.8 ? 1 : 0, upto: (t - 6.8) * 6, lit: 0 } : null } })
+            sl.draw({ place: A ? 'card' : 'PR', a: A ? P(t, 0.5, 0.2, 'none') : seg === 'C' ? P(t, 10.8, 0.3, 'none') : 0, beads: () => ({ a: 1 }), thread: () => 1, frame: { a: 1 } })
+            lab12.draw({ a: seg === 'C' ? P(t, 11.0, 0.2, 'none') : 0, rule: P(t, 11.1, 0.4, 'power2.out') })
+            k1.draw(t, 4.1, 19.0)
+            q1.draw({ a: seg === 'B' ? P(t, 4.3, 0.2, 'none') : 0 }); ring.draw(seg === 'B' ? t : -9, 4.8, 1.6)
+            ans.draw({ a: seg === 'B' ? 1 : 0 }); ansSp.forEach((sp, i) => sp.setAttribute('opacity', P(t, i === 2 ? 8.0 : 7.2, 0.2, 'none').toFixed(3)))
+            q2.draw({ a: seg === 'C' ? P(t, 10.2, 0.2, 'none') : 0, line: P(t, 10.2, 0.5, 'none') })
+            q3.draw({ a: seg === 'D' ? P(t, 14.2, 0.2, 'none') : 0 })
+            sg.draw({ a: seg === 'D' ? 1 : 0, up: P(t, 14.4, 0.6, 'power2.out'), part: P(t, 15.8, 0.8, 'power2.inOut'), ends: 's12', brackets: (i) => ({ a: 1, draw: P(t, 16.8 + 0.3 * i, 0.4, 'power2.out') }) })
+            guess.draw({ a: seg === 'D' ? P(t, 17.0, 0.2, 'none') : 0, line: P(t, 17.0, 0.3, 'none'), check: P(t, 17.4, 0.3, 'none'), dashes: 1, litBy: 0 })
+            /* E: the two cards */
+            const E = seg === 'E', dr = R.drift(t, 28.0), lv0 = R.leave(t, 29.25, 0), lv1 = R.leave(t, 29.25, 1)
+            const on = (t0, d = 0.2) => P(t, t0, d, 'none')
+            rc.draw({ a: E ? on(19.2) * lv0.a : 0, dy: dr + lv0.dy, lit: L.lit(t, 20.2, { long: true }),
+              items: (k) => ({ eyebrow: { a: on(19.4), lit: 1 }, title: { a: on(19.8) }, rule: { a: 1, u: P(t, 20.0, 0.4, 'power2.out') }, body: { a: on(20.6), lit: on(20.8, 0.3) } })[k] })
+            const pt = { felt: 22.1, practise: 22.5, title: 22.9, address: 25.4, free: 25.8, care: 26.6 }
+            pc.draw({ a: E && t >= 21.4 ? lv1.a : 0, dy: dr + lv1.dy, panel: P(t, 21.4, 0.6, 'power2.out'), lit: L.lit(t, 23.9, { long: true }),
+              items: (k) => (k in pt ? { a: on(pt[k]), lit: 1 } : { rule: { a: 1, u: P(t, 23.2, 0.6, 'power2.out') }, glyph: { a: on(24.0), dots: (i) => (i < 4 && t >= CARRY0 ? 0 : 1) },
+                tasks: { a: on(24.0), parts: (j) => on(24.2 + 0.4 * j, 0.3) }, underline: { a: 1, u: P(t, 26.8, 0.8, 'none') }, notes: { a: 1, lineA: (i) => on(26.0 + 0.2 * i) } }[k]) })
+            /* F: the grid */
+            const F = seg === 'F', car = F ? GR.carry(t, CARRY0) : null, landed = car && car[0].landed
+            const sh = GR.shrink(t, SHRINK0), gone = 1 - P(t, SHRINK0, 0.4, 'none')
+            gr.draw({ a: F ? 1 : 0, lines: GR.linesIn(t, CARRY0), place: sh > 0 ? GR.place(sh) : null, numbers: on(30.65) * gone, claps: (i) => ({ a: landed ? 1 : 0, scale: L.pulse(t, [31.4 + 0.25 * i], 'bead') }), carried: landed ? null : car,
+              row: { a: gone, draw: P(t, 32.0, 0.8, 'none') }, q: { a: on(32.8) * gone } })
+            k2.draw(t, 30.2, 35.9, { upFast: true })
+            tease.draw({ a: F ? on(31.0) * (1 - on(33.6, 0.3)) : 0 })
+            const hk = L.fade(t, 0, SHRINK0, { upFast: true })
+            hook.draw({ a: F ? hk.a : 0, dy: hk.dy, lineA: (i) => on(33.9 + 0.4 * i) })
+            lock.draw({ wipe: P(t, 37.3, 0.4, 'power2.inOut'), a: t >= 37.3 ? 1 : 0 }); addr.draw({ a: on(37.7, 0.3) }); free.draw({ a: on(38.1, 0.3) })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 4], [4, 10], [10, 14], [14, 19], [19, 29.3], [29.3, 39.5]] }
+          const RC = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 3.8, board: '8j 257.5' }, { t: 4.9, board: '12a 456.7' }, { t: 8.6, board: '12b 461.0' }, { t: 11.6, board: '12d 474.5' }, { t: 15.4, board: '12e 481.5', absent: ['ring timer'] }, { t: 18.2, board: '12f 488.5', tols: { 'her check': 2.5 } },
+              { t: 21.0, board: '12h 500.0' }, { t: 27.8, board: '12k 528.5' }, { t: 28.7 }, { t: 30.0 }, { t: 33.4, board: '13a 535.6' }, { t: 35.4, board: '13b 542.5' }, { t: 36.6 }, { t: 38.8, board: '14 the end card' }],
+            seek: [[8.6, 3.8, 4.9], [18.2, 11.6, 15.4], [27.8, 18.2, 21.0], [33.4, 27.8, 30.0], [38.8, 33.4, 36.6]],
+            clip: [{ from: 28.9, len: 3.6 }, { from: 35.8, len: 3.2 }], contrast: [3.8, 8.6, 18.2, 27.8, 35.4],
+            times: [27.8, 29.2, 30.0, 30.65, 36.6, 38.8],
+            check(t) {
+              const d = pc.glyph.dots.map(RC)
+              if (t === 27.8) { const g = RC(pc.el.glyph); return [{ name: 'the practise card\'s glyph inside x 162 to 302, y 360 to 400 (its last dot\'s edge is 4 px past the board\'s x 298, which is its centre)', got: Math.max(162 - g.x, g.right - 302, 360 - g.y, g.bottom - 400, 0), want: 0, tol: 0.6 },
+                { name: 'its five dots r 4 at x 262 + 9 i on y 380', got: d.map((r) => (r.x + 4).toFixed(0)).join(' ') + ' y ' + (d[0].y + 4).toFixed(0), want: '262 271 280 289 298 y 380' }] }
+              if (t === 29.2) return [{ name: 'the drift done: both cards 14 px up (the glyph\'s dots on y 366, where the carry takes them)', got: d[0].y + 4, want: 366, tol: 0.05 }]
+              const car = GR.carry(t, CARRY0)
+              if (t === 30.0) { const gaps = [0, 1, 2].map((i) => Math.hypot(car[i + 1].x - car[i].x, car[i + 1].y - car[i].y) - car[i].r - car[i + 1].r); return [{ name: 'the carry mid-flight: the four dots never touch (the least gap between two, edge to edge, px)', got: Math.min(...gaps), want: 4, tol: 400, pass: Math.min(...gaps) >= 3.99 },
+                { name: 'each bowed under its chord (dot 1 below the straight line from (262, 366) to (235, 450))', got: car[0].y > L.lerp(366, 450, car[0].u), want: true }, { name: 'the grid\'s lines coming in under them (their alpha)', got: GR.linesIn(t, CARRY0), want: 0.95, tol: 0.01 }] }
+              if (t === 30.65) return [{ name: 'the carry lands on the claps: dot 4 at (655, 450), r 14', got: `${car[3].x.toFixed(1)} ${car[3].y.toFixed(1)} ${car[3].r.toFixed(1)}`, want: '655.0 450.0 14.0' }]
+              if (t === 38.8) { const b = lock.g.getBBox(); return [{ name: 'the lockup\'s ink inside its box, x 120 to 574, y 80 to 180 (its art is narrower than the file\'s frame): the most it passes an edge', got: Math.max(120 - b.x, b.x + b.width - 574, 80 - b.y, b.y + b.height - 180, 0), want: 0, tol: 0.01 },
+                { name: 'its left edge 4.6 px in (the orb\'s ring at 0.385 of its 12 px inset)', got: b.x, want: 124.6, tol: 0.5 }] }
+              const o = RC(gr.el.outline), u = GR.shrink(t, SHRINK0), pl = GR.place(u)
+              return [{ name: 'the shrink, half-way (power2.inOut): the grid\'s left edge on x\' = dx + s 200', got: o.x, want: pl.dx + pl.s * 200, tol: 0.5 }, { name: 'its lines 1 px on screen through the shrink (the outline\'s stroke times its scale)', got: Number(gr.el.outline.getAttribute('stroke-width')) * pl.s, want: 1, tol: 0.001 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

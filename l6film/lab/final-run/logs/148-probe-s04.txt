@@ -1,0 +1,2 @@
+[heavy] slot 1: node lab/s01-cold-open/probe.mjs s04-recall
+s04-recall: 35/35 pass; 0 console messages; lab/s04-recall/PROBE.md

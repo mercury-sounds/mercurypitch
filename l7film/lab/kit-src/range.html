@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the range's bracket and its drift (range.js L.rangeBracket, L.RANGE.drift; column.js at P3; HANDOFFS
+         § The column alone; STORYBOARD 7b to 7d). F0 throughout. Lab seconds; the board's times in brackets:
+           0.0 to 1.2    the column grows from P1 to P3 (169.25 to 170.45), its two words following at 48 px
+           1.4           "range: lowest note to highest" (171.85), its two parts lit at 2.0 and 2.6
+           2.6 to 3.8    the bracket draws up with a bead at each end (174.20 to 175.40); 3.9 the second label   still 4.4 = 7c
+           4.6           both labels leave up fast; 5.0 the chip "range", 5.2 the chip "illustration"
+           5.2 to 14.8   THE DRIFT (181.19 to 190.79): each end visits four places besides its own, 0.95 s of travel
+                         and 0.25 s of rest a visit, the foot's visits 0.5 s after the top's (LEAD-ANSWERS 151,
+                         item 1: the range slides two lines down and home, then up, shrinks and grows; both ends move
+                         the same way in five visits); each place it leaves keeps a ghost tick; the study's label at
+                         6.8, "varied by several semitones" at 13.4                       still 14.9 = 7d
+           14.8 to 15.9  the ghost ticks settle to 25 % -->
+    <div id="kit-range" data-composition-id="kit-range" data-start="0" data-duration="16.2" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-range-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-range', D = 16.2
+          const C = L.C, CO = L.COLUMN, R = L.RANGE, P = L.prog, W = R.WORDS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const co = L.column(world)
+          const rb = L.rangeBracket(world)
+          const r1 = L.label(hud, W.range.parts.join(''), { x: W.range.x, y: W.range.y, size: W.range.size, float: true })
+          const r1lit = r1.parts(W.range.parts)
+          const r2 = L.label(hud, W.guide.text, { x: W.guide.x, y: W.guide.y, size: W.guide.size, float: true })
+          const chipR = L.chip(hud, W.chipRange.text, { x: W.chipRange.x, y: W.chipRange.y }), chipI = L.chip(hud, W.chipIll.text, { x: W.chipIll.x, y: W.chipIll.y })
+          const study = L.label(hud, W.study.text, { x: W.study.x, y: W.study.y, size: W.study.size })
+          const varied = L.label(hud, W.varied.text, { x: W.varied.x, y: W.varied.y, size: W.varied.size })
+          const note = L.labNote(hud)
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)'); L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(rb.el.line, "the range's bracket"); L.B(rb.el.beads[1], 'end bead, top', 'c'); L.B(rb.el.beads[0], 'end bead, foot', 'c')
+          for (const end of ['top', 'foot']) for (const d of [-50.6, -25.3, 25.3, 50.6]) L.B(rb.tick(end, d), `ghost tick, ${end} ${d > 0 ? '+' : '-'}${Math.abs(d).toFixed(0)}`)
+          L.B(r1.el, 'range: lowest note to highest', 'type'); L.B(r2.el, '2 octaves: a guide, not a rule', 'type')
+          L.B(chipR.box, 'capsule range', 'outer'); L.B(chipR.el, 'range', 'type'); L.B(chipI.box, 'capsule illustration', 'outer'); L.B(chipI.el, 'illustration', 'type')
+          L.B(study.el, 'one study · repeated recordings', 'type'); L.B(varied.el, 'varied by several semitones', 'type')
+          const T0 = 5.2
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-range  ${t.toFixed(2)} s`
+            co.draw({ place: CO.mix('P1', 'P3', P(t, 0, 1.2, 'power2.inOut')), look: 1, band: 1, hatch: 1, words: 1 })
+            rb.draw({ a: 1, draw: P(t, 2.6, 1.2, 'power2.inOut'), drift: R.drift(t, T0) })
+            r1.draw(L.fade(t, 1.4, 4.6, { upFast: true })); r1lit((i) => (i === 0 ? 1 : P(t, i === 1 ? 2.0 : 2.6, 0.3, 'none')))
+            r2.draw(L.fade(t, 3.9, 4.6, { upFast: true }))
+            chipR.draw({ alpha: P(t, 5.0, 0.2, 'none'), lit: 1 }); chipI.draw({ alpha: P(t, 5.2, 0.2, 'none'), lit: 1 })
+            study.draw({ a: P(t, 6.8, 0.2, 'none') }); varied.draw({ a: P(t, 13.4, 0.2, 'none') })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const cy = (el) => { const r = el.getBoundingClientRect(); return r.y + r.height / 2 }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.6 }, { t: 4.4, board: '7c 179.5' }, { t: 6.0 }, { t: 9.4 }, { t: 12.0 }, { t: 14.9, board: '7d 190.9' }, { t: 16.0 }],
+            seek: [[4.4, 0.6, 3.0], [9.4, 4.4, 6.0], [16.0, 9.4, 14.9]],
+            clip: { from: 5.2, len: 3.6 }, contrast: [4.4, 9.4, 14.9],
+            times: [T0 + 0.5, T0 + 0.95, T0 + 1.0, T0 + 1.19, T0 + 1.45, T0 + 3.55, T0 + 5.9, T0 + 6.0, T0 + 6.3, 14.8, 16.0],
+            check(t) {
+              const top = cy(rb.el.beads[1]), foot = cy(rb.el.beads[0])
+              if (Math.abs(t - (T0 + 0.5)) < 1e-6) return [{ name: 'the foot still home (y 727): its visits start 0.5 s after the top\'s', got: foot, want: 727, tol: 0.05 }, { name: 'while the top is on its way down (y over 125)', got: top > 125 ? 1 : 0, want: 1, tol: 0 }]
+              if (Math.abs(t - (T0 + 0.95)) < 1e-6) return [{ name: 'the first visit reached after 0.95 s of travel: the top one line down (y 145.3)', got: top, want: 145.3, tol: 0.05 }]
+              if (Math.abs(t - (T0 + 1.0)) < 1e-6 || Math.abs(t - (T0 + 1.19)) < 1e-6) return [{ name: `at rest in the visit's last 0.25 s (${(t - T0).toFixed(2)} s in): the top`, got: top, want: 145.3, tol: 0.05 }]
+              if (Math.abs(t - (T0 + 1.45)) < 1e-6) return [{ name: 'and the foot one line down too, 0.5 s later (y 752.3): the range has moved, not stretched', got: foot, want: 752.3, tol: 0.05 }]
+              if (Math.abs(t - (T0 + 3.55)) < 1e-6) return [{ name: 'the third visit: the top back to one line down (y 145.3)', got: top, want: 145.3, tol: 0.05 },
+                { name: 'a ghost tick where the top stood a visit ago (two lines down, y 170.6), at 35 %', got: Number(rb.tick('top', 50.6).getAttribute('opacity')), want: 0.35, tol: 0.005 },
+                { name: 'and none above it yet (the ladder builds on one side first)', got: Number(rb.tick('top', -25.3).getAttribute('opacity')) + Number(rb.tick('top', -50.6).getAttribute('opacity')), want: 0, tol: 0.0005 }]
+              if (Math.abs(t - (T0 + 5.9)) < 1e-6) return [{ name: 'the fifth visit: the top two lines up (y 69.4)', got: top, want: 69.4, tol: 0.05 }]
+              if (Math.abs(t - (T0 + 6.3)) < 1e-6) return [{ name: 'and the foot one line up, 0.5 s later (y 701.7): both moved up, the range a line longer', got: foot, want: 701.7, tol: 0.05 }]
+              if (Math.abs(t - (T0 + 6.0)) < 1e-6) return [{ name: 'the bracket stretches with its ends: its line from the foot bead to the top bead', got: Number(rb.el.line.getAttribute('y2')), want: top, tol: 0.05 }]
+              if (t === 14.8) return [{ name: 'both ends home by the drift\'s end (the top y 120)', got: top, want: 120, tol: 0.05 }, { name: 'the foot y 727', got: foot, want: 727, tol: 0.05 }]
+              return [{ name: 'the eight ghost ticks settled to 25 %', got: Math.max(...rb.el.ticks.map((el) => Math.abs(Number(el.getAttribute('opacity')) - 0.25))), want: 0, tol: 0.005 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

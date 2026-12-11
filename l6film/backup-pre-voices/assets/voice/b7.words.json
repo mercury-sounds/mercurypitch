@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.092,
+ "words": [
+  {
+   "w": "Listen",
+   "t": 0.02,
+   "e": 0.42
+  },
+  {
+   "w": "again,",
+   "t": 0.47,
+   "e": 0.965
+  },
+  {
+   "w": "and",
+   "t": 1.245,
+   "e": 1.32
+  },
+  {
+   "w": "watch",
+   "t": 1.395,
+   "e": 1.745
+  },
+  {
+   "w": "which",
+   "t": 1.795,
+   "e": 1.995
+  },
+  {
+   "w": "way",
+   "t": 2.045,
+   "e": 2.22
+  },
+  {
+   "w": "it",
+   "t": 2.27,
+   "e": 2.37
+  },
+  {
+   "w": "goes.",
+   "t": 2.445,
+   "e": 3.11
+  }
+ ]
+}

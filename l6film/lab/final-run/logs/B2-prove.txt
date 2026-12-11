@@ -1,0 +1,5 @@
+m-blue: 24927 S1 to S11 frames (to shot time 415.033), 112 cues, 161 voice entries; SAME; light same; duration 505.533333 -> 507.966667; late chunks [('m-blue-s12', 24900, 29503, 300), ('m-blue-s13', 29501, 30102, 400), ('m-blue-s14', 30100, 30474, 400)]
+m-orange: 24927 S1 to S11 frames (to shot time 415.033), 128 cues, 32 voice entries; SAME; light None -> {'stops': [0, 0, 0]}; duration 505.533333 -> 507.966667; late chunks [('m-orange-s12', 24900, 29503, 300), ('m-orange-s13', 29501, 30102, 400), ('m-orange-s14', 30100, 30474, 400)]
+m01-blue: 2499 S1 to S11 frames (to shot time 41.633), 18 cues, 20 voice entries; SAME; light same; duration 41.633333 -> 41.633333; late chunks []
+m01-orange: 2499 S1 to S11 frames (to shot time 41.633), 12 cues, 2 voice entries; SAME; light same; duration 41.633333 -> 41.633333; late chunks []
+every S1 to S11 frame proved the same

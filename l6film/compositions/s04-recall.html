@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s04-recall" data-composition-id="s04-recall" data-start="0" data-duration="23.515" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s04-recall -->
+      <video id="s04-recall-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="23.537" data-media-start="0.025"></video>
+      <video id="s04-recall-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s04-merc.webm" data-start="0.000" data-duration="23.537" data-media-start="0.025"></video>
+      <!-- LEAD-ANSWERS 141 item 6, 142: Merc is on screen through b4a: S3 leaps him in with Tavi, and his final pass
+           runs on from there, talking b4a (merc-shots.py --final, MERC_IN), timed by tools/merc-tags.py like hers -->
+      <video id="s04-recall-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="23.537" data-media-start="0.025"></video>
+      <video id="s04-recall-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s04-merc.webm" data-start="0.000" data-duration="23.537" data-media-start="0.025"></video>
+      <div class="scene" id="s04-recall-scene"></div>
+      <script>
+        ;(function () {
+          // S4, the recall (STORYBOARD 4a to 4d; HANDOFFS § The recall, § The cuts S3 to S4 and S4 to S5). F0, the
+          // camera still. Merc asks at his corner (LEAD-ANSWERS 141: S3 leaps him in with Tavi; here his final pass
+          // talks b4a); Lesson 4's staircase rises out of the chart's rows on D as the tune's line fades, with its names;
+          // "D" and the home mark, the question, the "?" over the third stair; the ring timer through `q0`;
+          // the answer on the stairs and in type; "the names move with home"; then the four words, as chips, each
+          // on its word. Every time is a cue, a word or a duration.
+          const SID = 's04-recall'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, P = L.prog, TU = L.TUNE, ST = L.STAIRS, lerp = L.lerp
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+
+          /* ---------------------------------------------------------------- anchors */
+          // 4a: b4a, Merc on screen (LEAD-ANSWERS 141 item 6)
+          // LEAD-ANSWERS 141 item 4 (53.9): the staircase grows from the line's place as the line goes. The stairs rise as
+          // he says "Lesson 4:", 0.4 s or more after the kicker, and the line fades as they rise (0.4 s, linear), so the
+          // chart never stands empty (the line used to fade on "From", 0.4 s before the rise)
+          const RISE = word('b4a', 'Lesson', 'start', 0.18)
+          const LINE_OUT = RISE, LINE_OUT_D = 0.4                        // the tune's line fades, its rows staying
+          const HOME_IN = word('b4a', 'D')                              // the home mark and "D"
+          const WHICH = word('b4a', 'which')                            // the question
+          const MEE_Q = word('b4a', 'mee')                              // the "?" over the third stair
+          // 4b: the pause
+          const Q0 = at('q0'), Q0_D = at('q0', 'end') - at('q0')
+          // 4c: b5, the answer
+          const F = word('b5', 'F')                                     // "?" to "F♯"; the third stair lights
+          const ANSWER = Math.max(word('b5', 'sharp', 'start', 0.05), F + 0.4)   // the question to "mi = F♯", 0.40 s on
+          const DOH = word('b5', 'Doh')                                 // the first stair lights, "D" scales once
+          const RAY = word('b5', 'ray')                                 // the second lights, "E" lands
+          const MEE = word('b5', 'mee')                                 // the third brightens once more
+          const NAMES = word('b5', 'names')                             // "the names move with home"
+          const HOME = word('b5', 'home')                               // the home mark lights
+          const KICK_OUT = at('b5', 'end')                              // the kicker leaves at the end of its second line
+          const ANS_OUT = at('b5', 'end', 0.12)                         // the answer's two lines leave up fast
+          // 4d: b5a, the four words
+          const FOUR = word('b5a', 'Four')
+          const CHIP = ST.WORDS.chips.map((w) => word('b5a', w))
+          const CHIP_LIT = 0.5, CHIP_DIM = 0.4                          // a chip stands lit while it is named, then parks dim
+          // a chip's pulse as it lands: 1.06, not the kit's 1.08, which lifts its outline to 11.7 px under the heading
+          // by tools/clearance.mjs (the board: 12.4); at 1.06, 12.4
+          const CHIP_PULSE = 0.06
+
+          /* ---------------------------------------------------------------- the hosts (screen space) */
+          const Hs = L.HOSTS.corners
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hs.tavi })
+          // LEAD-ANSWERS 141 item 6, 142: Merc stands at his corner from the cut (S3 leapt him in with Tavi), his final
+          // pass talking b4a
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hs.merc, root: window.MERC_ROOTS && window.MERC_ROOTS['m-blue-s04'] })
+
+          /* ---------------------------------------------------------------- the chart's rows, the line S3 left, the staircase (world) */
+          const ch = L.tuneChart(world, { place: TU.P.P0, rows: TU.ROWSETS.sixteen, lines: { line: { rows: 'C' } } })
+          const st = L.stairs(world)
+          const third = st.stairs[2]                                    // "mi"
+          st.house.setAttribute('pathLength', '1')                      // the home mark is drawn on (below)
+
+          /* ---------------------------------------------------------------- frame-fixed type */
+          const kicker = L.kicker(hud, 'From Lesson 4')
+          const Q = ST.QUESTION, A = ST.ANSWER, M = ST.MOVE, W = ST.WORDS
+          // the question in its own composited layer: it rises 12 px into place as it lands (0.4 s)
+          const question = L.label(hud, Q.text, { x: Q.x, y: Q.y, size: Q.size, anchor: 'middle', float: true })
+          const ring = L.ringTimer(hud, { after: question })
+          // the answer stands over the stairs' names: clear ink to ink, the em boxes meet (BUILD-GUIDE, layered type)
+          const answer = L.label(hud, A.text, { x: A.x, y: A.y, size: A.size, family: 'serif', anchor: 'middle', overlap: true, float: true })
+          const move = L.label(hud, M.text, { x: M.x, y: M.y, size: M.size, family: 'serif', anchor: 'middle', float: true })
+          const heading = L.label(hud, W.kicker.text, { x: W.kicker.x, y: W.kicker.y, size: 30, family: 'mono', weight: 500, fill: C.ink2, tracking: 0.18, anchor: 'middle' })
+          const chips = L.chipRow(hud, W.chips, { centre: W.centre, y: W.y, gap: W.gap, size: W.size, h: W.h })
+
+          const probe = { cam, ch, st, kicker, question, ring, answer, move, heading, chips, A: { LINE_OUT, LINE_OUT_D, RISE, HOME_IN, WHICH, MEE_Q, Q0, Q0_D, F, ANSWER, DOH, RAY, MEE, NAMES, HOME, KICK_OUT, ANS_OUT, FOUR, CHIP, D }, boxes: {} }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t)
+            dust(T0 + t)
+            probe.boxes = { tavi: tavi(t), merc: merc(t) }
+
+            /* 4a: the line S3 left fades; the stairs rise out of the rows, stair after stair */
+            ch.draw({ lines: { line: { a: 1 - P(t, LINE_OUT, LINE_OUT_D, 'none') } } })
+            const toFs = L.swap(t, F, 0, '?', 'F♯')                     // 4c: the "?" over the third stair becomes "F♯"
+            const qIn = P(t, MEE_Q, 0.2, 'none')
+            const lit = (t0) => P(t, t0, 0.3, 'none')
+            st.draw({
+              rise: ST.riseAt(t, RISE),
+              // the stairs' names wait for the fading line to be gone (0.1 s, linear, from its end): "do" and "re" stand
+              // where it runs (y 610), 9 px from it as they came in (tools/clearance.mjs); from "mi" on they are later
+              names: () => P(t, LINE_OUT + LINE_OUT_D, 0.1, 'none'),
+              lit: (n) => (n === 0 ? lit(DOH) : n === 1 ? lit(RAY) : n === 2 ? lit(F) : 0),
+              // "F♯" comes in at its place, with no slide: from 12 px below it would stand 2 px over the stair's rim
+              letters: { E: P(t, RAY, 0.2, 'none'), Q: qIn * toFs[0].a, Qdy: toFs[0].dy, Fs: toFs[1].a },
+              D: P(t, HOME_IN, 0.2, 'none'), letterScale: { D: L.pulse(t, [DOH], 'label') },
+              house: { a: P(t, HOME_IN, 0.1, 'none'), lit: lit(HOME) },
+            })
+            // local, so that 4a does not hold while its speaker is off screen (BUILD-NOTES): the home mark's outline
+            // is drawn on over 0.5 s as it lands with "D"
+            const drawn = P(t, HOME_IN, 0.5, 'power2.out')
+            st.house.setAttribute('stroke-dasharray', drawn >= 1 ? 'none' : `${drawn.toFixed(4)} 1`)
+            // 4a, 4b: the "?" breathes from its landing through the pause, until it is answered (an accent: 4 %
+            // about its left baseline)
+            const ASKED = MEE_Q + 0.2
+            const breathe = 1 + 0.04 * Math.sin((2 * Math.PI * (t - ASKED)) / 1.2) * L.env(t, ASKED, 0.3, F - ASKED - 0.6, 0.3)
+            st.Q.draw({ a: qIn * toFs[0].a, dy: toFs[0].dy, scale: breathe })
+            // 4c, local: on "mee" the third stair brightens once more, its rim and tread to ink and back (a light on
+            // its strokes: its fill, under the name "mi", stays at the kit's 40 % mix)
+            const again = L.light(t, [MEE])
+            third.rim.setAttribute('stroke', L.mixHex(C.chrome, C.ink, again)); third.rim.setAttribute('stroke-opacity', lerp(ST.RIM.a, 1, again).toFixed(3))
+            third.tread.setAttribute('stroke', L.mixHex(C.chrome, C.ink, again)); third.tread.setAttribute('stroke-opacity', lerp(ST.TREAD.a, 1, again).toFixed(3))
+
+            /* frame-fixed: the kicker; the question and its ring; the answer; the four words */
+            kicker.draw(t, 0, KICK_OUT)
+            const toAnswer = L.swap(t, ANSWER, 0, Q.text, A.text)       // the question switches to the answer
+            const asked = L.fade(t, WHICH, null, { rise: 12 })           // in over 0.2 s, linear; the rise eased over 0.4 s
+            question.draw({ a: asked.a * toAnswer[0].a, dy: asked.dy + toAnswer[0].dy })
+            ring.draw(t, Q0, Q0_D)
+            const out = L.fade(t, null, ANS_OUT, { upFast: true })      // both lines leave up fast
+            // LEAD-ANSWERS 148: the answer leaves up fast 12 px (the kit's 16, nudged 4 px) so that, as it fades, it never
+            // comes within 12 px of the stairs over it (at 16 px its last visible frames came 11.3 px from them)
+            answer.draw({ a: toAnswer[1].a * out.a, dy: toAnswer[1].dy + out.dy * 0.75 })
+            move.life(t, NAMES, ANS_OUT, { upFast: true })
+            heading.life(t, FOUR, null)
+            chips.draw((i) => ({ alpha: P(t, CHIP[i], 0.2, 'none'), scale: L.pulse(t, [CHIP[i]], 'chip', { amp: CHIP_PULSE }), lit: 1 - P(t, CHIP[i] + CHIP_LIT, CHIP_DIM, 'none') }))
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

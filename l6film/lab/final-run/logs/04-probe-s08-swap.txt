@@ -1,0 +1,4 @@
+[heavy] slot 2: node lab/s08-swap/probe.mjs s08-swap
+s08-swap: 101/103 pass; 0 console messages; lab/s08-swap/PROBE.md
+FAIL 32.49 8g: on b22 the camera goes on in from F-swap, no pull: it lands on F-gap (s, ox, oy); it starts on b22 (s after the sound) and runs 1.8 s, landed before "rise" (s) | got 1.3, -216.0, -213.3; 0.4, 1.8, -0.3 | want 1.3, -216.0, -213.3; 0.4, 1.8, >= 0
+FAIL 38.46 ... on "so" a light runs along the copy ("and so did the tune"); gone before the predict leaves (s) | got 1 -0.13 | want 1 >= 0

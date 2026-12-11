@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.072,
+ "words": [
+  {
+   "w": "Two",
+   "t": 0.02,
+   "e": 0.175
+  },
+  {
+   "w": "intervals",
+   "t": 0.225,
+   "e": 0.625
+  },
+  {
+   "w": "changed,",
+   "t": 0.7,
+   "e": 1.39
+  },
+  {
+   "w": "and",
+   "t": 1.695,
+   "e": 1.775
+  },
+  {
+   "w": "so",
+   "t": 1.875,
+   "e": 2.075
+  },
+  {
+   "w": "did",
+   "t": 2.125,
+   "e": 2.3
+  },
+  {
+   "w": "the",
+   "t": 2.3,
+   "e": 2.375
+  },
+  {
+   "w": "tune.",
+   "t": 2.475,
+   "e": 3.02
+  }
+ ]
+}

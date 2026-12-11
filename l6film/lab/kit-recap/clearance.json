@@ -1,0 +1,304 @@
+{
+ "D": 7,
+ "windows": [
+  [
+   0,
+   1.2
+  ],
+  [
+   1.2,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "frames": 425,
+ "rows": [
+  {
+   "a": "\"First set your voice range:\" #30",
+   "b": "\"Settings › Singing Voice Range\" #31",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Sing at about speaking volume, and stop immediately\" #33",
+   "b": "\"Sore, hoarse or unwell today? Just listen along.\" #32",
+   "min": 4,
+   "at": 4,
+   "first": 4,
+   "last": 4,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Sing at about speaking volume, and stop immediately\" #33",
+   "b": "\"if anything feels uncomfortable.\" #34",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"after “Effortful”, “Uncomfortable”\" #35",
+   "b": "\"or listening along\" #36",
+   "min": 7,
+   "at": 4,
+   "first": 7,
+   "last": 7,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Interval Trainer will be here when\" #38",
+   "b": "\"your voice feels comfortable\" #39",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #41",
+   "b": "circle in glyph #47",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #41",
+   "b": "\"For your ear · no singing\" #40",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"mercurypitch.com/ear-lab,\" #43",
+   "b": "\"then tap Shape, then Leap\" #44",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"then tap Shape, then Leap\" #44",
+   "b": "rect #46",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [
+  {
+   "a": "\"Sing at about speaking volume, and stop immediately\" #33",
+   "b": "\"Sore, hoarse or unwell today? Just listen along.\" #32",
+   "min": 4,
+   "at": 4,
+   "first": 4,
+   "last": 4,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"First set your voice range:\" #30",
+   "b": "\"Settings › Singing Voice Range\" #31",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Sing at about speaking volume, and stop immediately\" #33",
+   "b": "\"if anything feels uncomfortable.\" #34",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"mercurypitch.com/ear-lab,\" #43",
+   "b": "\"then tap Shape, then Leap\" #44",
+   "min": 5,
+   "at": 4,
+   "first": 5,
+   "last": 5,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"after “Effortful”, “Uncomfortable”\" #35",
+   "b": "\"or listening along\" #36",
+   "min": 7,
+   "at": 4,
+   "first": 7,
+   "last": 7,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Interval Trainer will be here when\" #38",
+   "b": "\"your voice feels comfortable\" #39",
+   "min": 11,
+   "at": 4,
+   "first": 11,
+   "last": 11,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "close": [
+  {
+   "a": "\"Ear Lab’s Leap\" #41",
+   "b": "circle in glyph #47",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #41",
+   "b": "\"For your ear · no singing\" #40",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"then tap Shape, then Leap\" #44",
+   "b": "rect #46",
+   "min": 12,
+   "at": 4,
+   "first": 12,
+   "last": 12,
+   "w": [
+    4,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

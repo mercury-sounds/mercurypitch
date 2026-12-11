@@ -1,0 +1,8 @@
+#!/bin/bash
+cd /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/root
+set -x
+node tools/lab.mjs s08-swap 33.00,41.57,47.00 && mkdir -p /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detA8 && mv lab/s08-swap/still-*.png /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detA8/
+node tools/lab.mjs s08-swap 47.00,41.57,33.00 && mkdir -p /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detB8 && mv lab/s08-swap/still-*.png /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detB8/
+node tools/lab.mjs s09-names 23.40,52.90,56.00 && mkdir -p /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detA9 && mv lab/s09-names/still-*.png /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detA9/
+node tools/lab.mjs s09-names 56.00,52.90,23.40 && mkdir -p /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detB9 && mv lab/s09-names/still-*.png /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/review/critic-scenes-C-01/work/detB9/
+rm -rf lab/s08-swap/proj lab/s09-names/proj lab/*/snap

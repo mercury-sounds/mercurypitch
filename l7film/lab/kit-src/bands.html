@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: chapter 5's six bands and two singers (bands.js L.bands, L.BANDS.stepOut, L.singers; column.js at
+         `bare`; mixup.js L.beliefRow for her two tags; HANDOFFS § Chapter 5; STORYBOARD 9a to 9j). F0 throughout.
+         Lab seconds; the board's times in brackets:
+           0.0 to 0.2    the column's outline comes up where the card held it (260.02 to 260.20)
+           0.2 to 1.5    SIX OUTLINES STEP OUT of it, low to high (260.20 to 261.50: 0.4 s each, 0.18 s apart); the
+                         column fades 1.4 to 1.7; her "tenor?" and "alto?" land at 1.71            still 2.4 = 9b
+           3.0 to 3.6    a light crosses the six; from 3.8 each band's name lands (0.6 s apart) as its sides light;
+                         her two tags give way to "Tenor" and "Alto"; 7.0 the chip's words
+           7.3           the six middle beads land                                           still 7.9 = 9c
+           8.2 to 11.2   each bead lights on its note with one echo ring (271.19, 0.5 s apart)
+           11.5 to 11.9  the bands leave with their names (274.25 to 274.65)
+           12.0 to 12.6  ONE BAR, 520 px wide, drawn up (274.81 to 275.41), its semitone rows coming up with it
+                         (LEAD-ANSWERS 132); 12.8, 13.2 its two tags                                still 13.8 = 9g
+           14.2 to 15.0  THE BAR PARTS down its middle (288.30 to 289.10), each tag riding its half
+           15.2 to 16.0  the two brackets draw, the two labels land; 16.2, 16.6 each bar lights by its outline   still 17.2 = 9i
+           17.6 to 17.9  the singers leave; 18.0 to 19.0 the bands come back, their names at 19.0
+           19.6          the soft ends stretch 8 px and ease back, 0.1 s apart; 20.3 the five overlaps shade in,
+                         0.32 s apart                                                        still 22.3 = 9j -->
+    <div id="kit-bands" data-composition-id="kit-bands" data-start="0" data-duration="23" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-bands-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-bands', D = 23
+          const C = L.C, P = L.prog, B = L.BANDS, S = L.SINGERS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const co = L.column(world)
+          const bd = L.bands(world)
+          const sg = L.singers(world)
+          const tags = B.TAGS.map((tg) => L.beliefRow(world, { text: tg.text, x: B.cx(tg.i), y: B.top(tg.i) + B.NAME.dy, size: B.TAG_SIZE, anchor: 'middle', q: false, check: false, underline: 14 }))
+          const chip = L.label(hud, B.WORDS.chip.text, { x: B.WORDS.chip.x, y: B.WORDS.chip.y, size: B.WORDS.chip.size })
+          const note = L.labNote(hud)
+          B.NAMES.forEach((nm, i) => { L.B(bd.el.sides[i], 'band ' + nm); L.B(bd.el.names[i], nm, 'type'); L.B(bd.el.beads[i], 'middle bead ' + nm, 'c') })
+          tags.forEach((tg, k) => L.B(tg.label.el, B.TAGS[k].text, 'type'))
+          L.B(chip.el, 'voice type: a name for a kind of voice', 'type')
+          sg.el.tags.forEach((el, i) => L.B(el, 'Singer ' + 'AB'[i], 'type')); sg.el.brackets.forEach((el, i) => L.B(el, 'bracket ' + 'AB'[i])); sg.el.labels.forEach((el, i) => L.B(el, S.LABELS.texts[i], 'type'))
+          const NAME_T = (i) => 3.8 + 0.6 * i
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-bands  ${t.toFixed(2)} s`
+            L.B(sg.el.bars[0], t < 14.2 ? 'the range bar' : 'bar A'); L.B(sg.el.bars[1], t < 14.2 ? 'the range bar' : 'bar B')
+            co.draw({ place: 'bare', a: P(t, 0, 0.2, 'none') * (1 - P(t, 1.4, 0.3, 'none')), linesA: 0, bare: 1, band: 0, hatch: 0, words: 0 })
+            const back = t >= 17.9
+            const bandsA = back ? P(t, 18.0, 1.0, 'power2.out') : 1 - P(t, 11.5, 0.4, 'none')
+            const nameA = (i) => (back ? P(t, 19.0, 0.3, 'none') : P(t, NAME_T(i), 0.2, 'none') * (1 - P(t, 11.5, 0.4, 'none')))
+            bd.draw({ a: bandsA, out: back ? null : B.stepOut(t, 0.2),
+              bands: (i) => ({ lit: Math.max(L.lit(t, 3.0 + 0.1 * i), L.light(t, NAME_T(i), 0.15, 0.6)), stretch: 24 * L.env(t, 19.6 + 0.1 * i, 0.25, 0, 0.45) }),
+              names: nameA, beads: (i) => ({ a: back ? 0 : P(t, 7.3, 0.3, 'none'), lit: L.lit(t, 8.2 + 0.5 * i) }),
+              overlaps: (k) => P(t, 20.3 + 0.32 * k, 0.2, 'none'), t, rings: B.NAMES.map((_, i) => ({ t: 8.2 + 0.5 * i, i })) })
+            tags.forEach((tg, k) => tg.draw({ a: P(t, 1.71, 0.2, 'none') * (1 - P(t, NAME_T(B.TAGS[k].i) - 0.2, 0.2, 'none')), line: 1 }))
+            chip.draw({ a: P(t, 7.0, 0.2, 'none') * (1 - P(t, 11.5, 0.4, 'none')) })
+            const part = P(t, 14.2, S.PART.dur, S.PART.ease)
+            sg.draw({ a: P(t, 12.0, 0.01, 'none') * (1 - P(t, 17.6, 0.3, 'none')), up: P(t, 12.0, 0.6, 'power2.out'), part, ends: 's9',
+              tags: (i) => P(t, 12.8 + 0.4 * i, 0.2, 'none'), lit: (i) => L.lit(t, 16.2 + 0.4 * i, { long: true }),
+              brackets: (i) => ({ a: 1, draw: P(t, 15.2 + 0.4 * i, 0.4, 'power2.out') }), labels: (i) => P(t, 15.4 + 0.4 * i, 0.2, 'none') })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const R = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.15 }, { t: 0.8 }, { t: 2.4, board: '9b 262.3' }, { t: 5.2 }, { t: 7.9, board: '9c 270.9' }, { t: 9.3 }, { t: 12.3 }, { t: 13.8, board: '9g 287.5' }, { t: 14.6 }, { t: 17.2, board: '9i 299.0' }, { t: 19.85 }, { t: 22.3, board: '9j 307.5' }],
+            seek: [[7.9, 0.8, 2.4], [17.2, 7.9, 14.6], [22.3, 9.3, 17.2]],
+            clip: [{ from: 0.0, len: 3.6 }, { from: 13.8, len: 3.2 }], contrast: [2.4, 7.9, 13.8, 17.2, 22.3],
+            times: [0.1, 0.8, 13.8, 14.6, 17.2, 22.3],
+            check(t) {
+              if (t === 0.1) return [{ name: 'the bare column at the card\'s place: its outline x 760 to 934', got: R(co.el.sides[0]).x + R(co.el.sides[0]).width / 2, want: 760, tol: 0.5 }, { name: 'and y 268 to 604', got: R(co.el.sides[0]).y, want: 268, tol: 0.6 }]
+              if (t === 0.8) { const u = B.stepOut(0.8, 0.2), r = R(bd.el.sides[0][0]); return [{ name: 'outline 1 on its way (its left side between x 760 and x 222)', got: r.x + r.width / 2, want: L.lerp(760, 222, u(0)), tol: 0.5 }, { name: 'outline 6 still on the column\'s box (it leaves at 1.1)', got: R(bd.el.sides[5][0]).x + R(bd.el.sides[5][0]).width / 2, want: 760, tol: 0.5 }] }
+              const rowsShown = (i) => sg.el.rows[i].filter((el) => el.getAttribute('visibility') !== 'hidden')
+              if (t === 13.8) return [{ name: 'one bar with no seam: the two inner sides not drawn', got: sg.el.bars.map((b) => b[1].getAttribute('visibility')).join(' '), want: 'hidden hidden' },
+                { name: 'its semitone rows: 27 a half, both halves (LEAD-ANSWERS 132)', got: rowsShown(0).length + rowsShown(1).length, want: 54, tol: 0 },
+                { name: 'a row 14 px tall on the 18 px pitch: the lowest row y 620 to 634, the next from 602 (4 px apart)', got: [R(sg.el.rows[0][0]).y, R(sg.el.rows[0][0]).bottom, R(sg.el.rows[0][1]).y].join(' '), want: '620 634 602' },
+                { name: 'the rows chrome at the bar\'s 10 %', got: Number(sg.el.rows[0][5].getAttribute('fill-opacity')), want: 0.1, tol: 0 },
+                { name: 'the two halves meet at x 960', got: R(sg.el.bars[0][0]).right, want: 960, tol: 0.05 }, { name: 'and start there', got: R(sg.el.bars[1][0]).x, want: 960, tol: 0.05 }]
+              if (t === 14.6) { const u = P(14.6, 14.2, 0.8, 'power2.inOut'); return [{ name: 'parting: bar A\'s left edge on its way from x 700 to x 440', got: R(sg.el.bars[0][0]).x, want: L.lerp(700, 440, u), tol: 0.1 }, { name: '"Singer A" rides its half (centred on it)', got: (R(sg.el.tags[0]).x + R(sg.el.tags[0]).right) / 2, want: L.lerp(830, 570, u), tol: 1 }] }
+              if (t === 17.2) return [{ name: 'bracket A 14 px right of its bar (x 714)', got: R(sg.el.brackets[0]).x + R(sg.el.brackets[0]).width / 2, want: 714, tol: 0.05 },
+                { name: 'each half keeps its 27 rows after the split', got: rowsShown(0).length + rowsShown(1).length, want: 54, tol: 0 },
+                { name: 'span A fills its own rows 7 to 18: its rows\' top and foot (y 296 to 508)', got: [R(sg.el.spanRows[0][sg.el.spanRows[0].length - 1]).y, R(sg.el.spanRows[0][0]).bottom, sg.el.spanRows[0].length].join(' '), want: '296 508 12' },
+                { name: 'span B its rows 3 to 14 (y 368 to 580), at 50 %', got: [R(sg.el.spanRows[1][sg.el.spanRows[1].length - 1]).y, R(sg.el.spanRows[1][0]).bottom, Number(sg.el.spanRows[1][0].getAttribute('fill-opacity'))].join(' '), want: '368 580 0.5' },
+                { name: 'bar A\'s rows on bar A (its left x 440)', got: R(sg.el.rows[0][0]).x, want: 440, tol: 0.05 }]
+              const g = document.querySelector('#' + bd.el.sides[0][0].getAttribute('stroke').slice(5, -1))
+              return [{ name: 'a band\'s ends are soft: its sides\' alpha at the very top and foot', got: Number(g.children[0].getAttribute('stop-opacity')) + Number(g.children[3].getAttribute('stop-opacity')), want: 0, tol: 0.001 },
+                { name: 'full 12 px in (the gradient\'s second stop, as a share of the band\'s 288 px)', got: Number(g.children[1].getAttribute('offset')) * 288, want: 12, tol: 0.01 },
+                { name: 'the first overlap (157 item 3): inside Bass and Baritone\'s own columns, x 222 to 690 with the gap unshaded, y 370 to 622', got: [R(bd.el.overlaps[0]).x, R(bd.el.overlaps[0]).right, R(bd.el.overlaps[0]).y, R(bd.el.overlaps[0]).bottom, bd.el.overlaps[0].children.length].join(' '), want: '222 690 370 622 2' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

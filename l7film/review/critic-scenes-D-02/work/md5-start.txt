@@ -1,0 +1,3 @@
+010a93297cbf8e9564adf570925e83b9  /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/compositions/s10-sing.html
+85aa4de12af50ab5181114ea6d7bc7e6  /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/compositions/s11-your-turn.html
+12afb34d616718dfef40ce9aa92b0b41  /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/assets/lib/bands.js

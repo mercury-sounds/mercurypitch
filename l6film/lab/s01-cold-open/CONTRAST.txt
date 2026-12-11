@@ -1,0 +1,2 @@
+s01-cold-open: contrast 19 of 19 pass at 3.0,7.5,11.7,20.0,22.0; 0 findings; lint 0 errors, 1 warnings; layout 0 errors, 0 issues; runtime 0 errors
+s01-cold-open: contrast 61 of 61 pass at 29.9,31.2,35.5,38.9,39.5; 0 findings; lint 0 errors, 1 warnings; layout 0 errors, 0 issues; runtime 0 errors

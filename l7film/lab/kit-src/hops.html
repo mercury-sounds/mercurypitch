@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab (fix rounds 01 and 02, LEAD-ANSWERS 111, 128, 129, 135): Merc's two hops in `break` (hosts.js
+         L.HOSTS.hops, L.HOSTS.hopLift, L.mercGate's move arcs and its floor light; HANDOFFS § Entrances and moves;
+         STORYBOARD 12, S12's host row), on his rendered S12 chunk (assets/merc/m-blue-s12-merc.webm, without the
+         renderer's dotted arc, and without its floor light on the frames the arcs lift), its root and floor table from
+         assets/merc/roots.js. F0, the room only. Lab seconds from film 488.90; the board's times in brackets:
+           0.35          hop 1 starts (489.25, `b49`'s end + 0.185): crouch 0.12 s, in the air 0.47 to 0.88, carried
+                         (110, 840) to (700, 840) at a constant speed that ends at touchdown (LEAD-ANSWERS 129); the
+                         arc: 93.7 px over the renderer's own 26.3 px, its apex 120 px at 0.675; the floor light stays
+                         on y 840 and dims as he rises (LEAD-ANSWERS 128)          stills 0.483 (take-off), 0.675, 0.867
+           0.88          landed at (700, 840), settling in place                                     still 1.05
+           1.0           hop 2 (489.90): on to (1290, 840), in the air 1.12 to 1.53         stills 1.133, 1.325, 1.517; 1.8
+         The page draws again once the fonts are in, so frame 0 is drawn (LEAD-ANSWERS 135). The clip is the whole page
+         at 60 fps. -->
+    <div id="kit-hops" data-composition-id="kit-hops" data-start="0" data-duration="2.0" data-width="1920" data-height="1080">
+      <video id="kit-hops-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="2.000" data-media-start="37.567"></video>
+      <video id="kit-hops-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s12-merc.webm" data-start="0.000" data-duration="2.000" data-media-start="37.567"></video>
+      <div class="scene" id="kit-hops-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-hops', D = 2.0, FILM0 = 488.9
+          const H = L.HOSTS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const note = L.labNote(hud)
+          const HOP1 = 489.25 - FILM0, HOP2 = 489.9 - FILM0
+          const ROOT = (window.MERC_ROOTS || {})['m-blue-s12']
+          const merc = L.mercGate(room.top, { start: FILM0, pass: 'm-blue', tag: ID + '-m-blue', ...H.corners.merc, moves: H.hops(HOP1, HOP2), root: ROOT })
+          let box = null
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-hops  ${t.toFixed(3)} s  (film ${(FILM0 + t).toFixed(3)})`
+            box = merc(t)
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          // where his feet are drawn: the box's feet point plus the renderer's own root x inside the pass (L.mercGate
+          // moves the box by minus it), and the renderer's own lift (its root y)
+          const vid = () => document.getElementById(ID + '-m-blue')
+          const frameAt = (t) => L.passFrame(t, 0, parseFloat(vid().getAttribute('data-media-start')), 30)
+          const rootAt = (t) => ROOT.frames[frameAt(t)]
+          const feetX = (t) => (box.x0 + box.x1) / 2 + rootAt(t)[0] * L.ROOT_PX * 300
+          // the floor light's canvas (the first canvas in the gate's box): shown, its top on screen, its brightest alpha
+          const pool = () => {
+            const c = document.querySelector('#kit-hops-m-blue-box > div > canvas')
+            const r = c.getBoundingClientRect(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+            let amax = 0, sum = 0
+            for (let i = 3; i < d.length; i += 4) { amax = Math.max(amax, d[i]); sum += d[i] }
+            return { shown: c.style.visibility !== 'hidden', top: r.top, bottom: r.bottom, amax, sum }
+          }
+          const air = L.HOP.air, a1 = HOP1 + L.HOP.crouch, a2 = HOP2 + L.HOP.crouch
+          // the first and last 60 fps frames the arc lifts (lab time 0 is film 488.90, on the film's 60 fps grid), touchdown's
+          // first frame (the pass still on its last frame drawn without its light, at lift 0), and the pass's own light back
+          const T_OFF = Math.ceil(a1 * 60 + 1e-6) / 60, T_TOP = 0.675, T_LAND = Math.floor((a1 + air) * 60 - 1e-6) / 60
+          const T_DOWN = T_LAND + 1 / 60, T_LIT = T_LAND + 2 / 60
+          const near = (a, b) => Math.abs(a - b) < 1e-6
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0 }, { t: 0.2 }, { t: 0.4833 }, { t: 0.675 }, { t: 0.8667 }, { t: 1.05 }, { t: 1.1333 }, { t: 1.325 }, { t: 1.5167 }, { t: 1.8 }],
+            seek: [[1.8, 0.675, 1.325], [0.675, 1.325, 0.4833]],
+            clip: { from: 0, len: 2.0 }, contrast: [],
+            times: [0, 0.2, T_OFF, T_TOP, a1 + air / 4, a1 + (3 * air) / 4, T_LAND, T_DOWN, T_LIT, 1.05, 1.8],
+            check(t) {
+              if (t === 0) return [{ name: 'frame 0 drawn: Merc on the floor at (110, 840) (the box\'s feet x)', got: box ? (box.x0 + box.x1) / 2 : NaN, want: 110, tol: 0.5 },
+                { name: 'frame 0 drawn: the lab note', got: note.textContent.startsWith('kit-hops  0.000') ? 1 : 0, want: 1, tol: 0 }]
+              if (t === 0.2) return [{ name: 'standing: the floor light is the pass\'s own (the kit\'s canvas hidden)', got: pool().shown ? 1 : 0, want: 0, tol: 0 }]
+              if (near(t, T_OFF)) { window.__pOff = pool(); return [{ name: 'take-off (the first 60 fps frame lifted): the kit\'s floor light shown', got: window.__pOff.shown ? 1 : 0, want: 1, tol: 0 },
+                { name: 'its canvas held on the floor: top on screen at 840 - 0.836 x 300 (px)', got: window.__pOff.top, want: 840 - 0.836 * 300, tol: 0.05 }] }
+              if (near(t, T_TOP)) {
+                const lift = 840 - box.y1, own = rootAt(t)[1] * L.ROOT_PX * 300, p = pool()
+                return [{ name: 'hop 1 at the top of its air: the scene\'s arc (px)', got: lift, want: H.hopLift(300), tol: 0.05 },
+                  { name: 'with the renderer\'s own lift (its root y) on that frame: the apex, about 120 px (px)', got: lift + own, want: 120, tol: 1.5 },
+                  { name: 'the renderer\'s own root lift on that frame (px; 0.2016 units at the top, 26.3 px)', got: own, want: 26.3, tol: 1.5 },
+                  { name: 'the floor light at the top: shown, its canvas still on the floor (top px)', got: p.shown ? p.top : NaN, want: 840 - 0.836 * 300, tol: 0.05 },
+                  { name: 'it dims as he rises: its brightest alpha at the top over at take-off (the renderer\'s pool, peak 1 / (1 + 2.5 h) in linear light: 88 / 126 in the stored alpha)', got: p.amax / window.__pOff.amax, want: 88 / 126, tol: 0.03 }]
+              }
+              if (Math.abs(t - (a1 + air / 4)) < 1e-6) { window.__x1 = feetX(t); return [{ name: 'a quarter into hop 1\'s air: the feet (x; a constant speed, 590 px in 0.41 s)', got: feetX(t), want: 110 + 590 / 4, tol: 0.5 }] }
+              if (Math.abs(t - (a1 + (3 * air) / 4)) < 1e-6) return [{ name: 'three quarters in: the speed between the two (px a second, constant: 590 / 0.41)', got: (feetX(t) - window.__x1) / (air / 2), want: 590 / air, tol: 3 }]
+              if (near(t, T_LAND)) return [{ name: 'the last lifted 60 fps frame before touchdown: the kit\'s floor light shown, on the floor (top px)', got: pool().shown ? pool().top : NaN, want: 840 - 0.836 * 300, tol: 0.05 }]
+              if (near(t, T_DOWN)) return [{ name: 'touchdown\'s first frame: the feet at x 700 (the carry ended at touchdown)', got: feetX(t), want: 700, tol: 0.5 },
+                { name: 'the pass still on a frame drawn without its light: the kit\'s on the floor, at lift 0 (canvas top px)', got: pool().shown ? pool().top : NaN, want: 840 - 0.836 * 300, tol: 0.05 }]
+              if (near(t, T_LIT)) return [{ name: 'the next frame: the pass\'s own floor light back (the kit\'s canvas hidden)', got: pool().shown ? 1 : 0, want: 0, tol: 0 },
+                { name: 'and the feet still at x 700', got: feetX(t), want: 700, tol: 0.5 }]
+              if (t === 1.05) return [{ name: 'landed from hop 1: the feet still at x 700 (no slide along the floor)', got: feetX(t), want: 700, tol: 0.5 }, { name: 'on the floor (the box\'s feet at y 840)', got: box.y1, want: 840, tol: 0.01 }]
+              return [{ name: 'landed from hop 2: the feet at x 1290', got: feetX(t), want: 1290, tol: 0.5 }, { name: 'on the floor', got: box.y1, want: 840, tol: 0.01 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

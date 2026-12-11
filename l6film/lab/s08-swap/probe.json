@@ -1,0 +1,829 @@
+{
+ "rows": [
+  {
+   "at": 0,
+   "name": "frame 0: the chart at P7, the line on C (360, 550) to (1320, 340): worst centre error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... its radius 20; the rows x 280 to 1440, y 145 to 655 (seventeen)",
+   "got": "20.0; 280.0, 1440.0, 145.0, 655.0",
+   "want": "20.0; 280.0, 1440.0, 145.0, 655.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the three strips at 48 px: letters baseline 713, names 767, numbers 814; under each bead (x 360 + 160 i), each gap half a column on",
+   "got": "713.0, 767.0, 814.0, 48.0; 360.0, 1320.0, 440.0, 1240.0",
+   "want": "713.0, 767.0, 814.0, 48.0; 360.0, 1320.0, 440.0, 1240.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the letters C C G G A A G, the names do do so so la la so, the numbers 0 +7 0 +2 0 −2, all ink",
+   "got": "C C G G A A G | do do so so la la so | 0 +7 0 +2 0 −2 | #e6edf3",
+   "want": "C C G G A A G | do do so so la la so | 0 +7 0 +2 0 −2 0 | #e6edf3",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the names switch x 1456 to 1614 (outline 1.5 px outside), y 669 to 777, its shared edge on y 723; \"Do-re-mi\" lit",
+   "got": "1456.0, 1614.1, 669.1, 777.1, 723.1 #a8b3bf #e6edf3",
+   "want": "1456.0, 1614.0, 669.0, 777.0, 723.0 #a8b3bf #e6edf3",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the chip \"transpose\" x 1456 to 1620, centred y 250; its definition baselines 318 and 358; \"the names move\" 430 and 470",
+   "got": "1456.0, 1619.8, 318.0, 358.0, 430.0, 470.0",
+   "want": "1456, 1620, 318, 358, 430, 470",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the hosts at Small: Merc x 36 to 164, Tavi x 1756 to 1884, y 686 to 840",
+   "got": "36.4, 163.6, 1756.4, 1883.6, 686.4, 840.0",
+   "want": "36.4, 163.6, 1756.4, 1883.6, 686.4, 840.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... no kicker, no ghost, no copy, no bead lit, the card not in",
+   "got": "0 0 0 0 0",
+   "want": "0.000 0 0 0 0.000",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "cut s07-slide to s08-swap (act4, group B to C; s07-slide as it stands): marks on screen in s07-slide's last state and s08-swap's first, the same on both sides",
+   "got": "89 of 89 and 89; only before 0, only after 0",
+   "want": "89 of 89 and 89; only before 0, only after 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the room's layers (far, under, mid, near transforms)",
+   "got": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "want": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0.4000000000000057,
+   "name": "8a: by act4 + 0.2 the line and its beads at 10 % and the rows at 25 % (LEAD-ANSWERS 114); chapter 3's strips and labels hidden (alpha)",
+   "got": "0.1 0.25 0 0 0 0 0",
+   "want": "0.1 0.25 0 0 0 0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 1.3700000000000057,
+   "name": "... the card \"04 Is it the ups and downs?\" in, no wider than 1680 px",
+   "got": "04 Is it the ups and downs? 1 1478",
+   "want": "04 Is it the ups and downs? 1 <= 1680",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 1.2,
+   "name": "... LEAD-ANSWERS 121: what the card's swept ink box cuts to 0 under the card (stretches numbered from 1, beads from 1)",
+   "got": "C: stretches 2 3 4 6, beads 2 3 4 7",
+   "want": "C: stretches 2 3 4 6, beads 2 3 4 7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0.4,
+   "name": "... at 0.4 s, LEAD-ANSWERS 121: the strokes under the card's ink (number and title), and their highest level over the ground; the strokes elsewhere still painted, and theirs",
+   "got": "17 at 0.0; 8 at 18.6",
+   "want": "under: 0.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 1.2,
+   "name": "... at 1.2 s, LEAD-ANSWERS 121: the strokes under the card's ink (number and title), and their highest level over the ground; the strokes elsewhere still painted, and theirs",
+   "got": "12 at 0.0; 8 at 18.6",
+   "want": "under: 0.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2,
+   "name": "... at 2.0 s, LEAD-ANSWERS 121: the strokes under the card's ink (number and title), and their highest level over the ground; the strokes elsewhere still painted, and theirs",
+   "got": "18 at 0.0; 8 at 33.0",
+   "want": "under: 0.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 3.3899999999999864,
+   "name": "8b: settled at P8: the line on C (360, 640) to (1320, 430): worst centre error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 3.3899999999999864,
+   "name": "... sixteen rows x 280 to 1440, y 175 to 655; the line at full; the card out",
+   "got": "280.0, 1440.0, 175.0, 655.0 1 0",
+   "want": "280.0, 1440.0, 175.0, 655.0 1 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 3.3899999999999864,
+   "name": "... the six numbers back at baseline 758, 48 px, under each gap (x 440 to 1240), their layer at rest",
+   "got": "758.0, 48.0, 440.0, 1240.0 1",
+   "want": "758.0, 48.0, 440.0, 1240.0 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 2.8899999999999864,
+   "name": "... mid-move they ride half of the 56 px (baseline 786), hidden until the last 0.4 s",
+   "got": "786.0 0",
+   "want": "786.0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 4.0550000000000015,
+   "name": "... on \"downs\" the six marks at baseline 702, 36 px: same up same up same down; mark 1 from x 381 (its glyph) to 499",
+   "got": "same up same up same down; 702.0, 36.0, 382.5, 499.0",
+   "want": "same up same up same down; 702.0, 36.0, 381.0, 499.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 4.534999999999985,
+   "name": "... on \"remember\" a light runs along the line (the run's alpha, its place along the line)",
+   "got": "1 0.4100",
+   "want": "1, mid-line",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 5.649999999999983,
+   "name": "... on \"contour?\" the trace runs along the line (its dash share of the length at half way)",
+   "got": "0.5000 2",
+   "want": "0.5000 2",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 7.265000000000003,
+   "name": "8c: on \"that.\" the marks' strip brightens once: a band the rows' width (x 280 to 1440) round the marks (y 672 to 712), under the beads' feet (660); gone before the copy draws",
+   "got": "1 280.0, 1440.0, 672.3, 712.3 0.10",
+   "want": "1 280.0, 1440.0, 672.3, 712.3 >= 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 13.755,
+   "name": "8c (call 126): as they cross, the \"+2\" copy runs 20 px under the \"+7\" (their baselines), its ink 12 px or more over the floor (840)",
+   "got": "808.0, 827.9, 12.1",
+   "want": "808.0, 828.0, >= 12",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 14.505,
+   "name": "8c: the copy's two dashed beads at (680, 580) and (840, 580), r 19 centre line (20 with its 3 px stroke)",
+   "got": "680.0, 580.0, 840.0, 580.0, 19.0",
+   "want": "680.0, 580.0, 840.0, 580.0, 20.5",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 14.505,
+   "name": "... dashed rings r 30 round beads 1, 2, 5, 6 and 7 (worst centre error against the tune's beads; their radius)",
+   "got": "0.00 30.0",
+   "want": "0.00 30.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.505,
+   "name": "... its \"?\" x 1366, baseline 452, 64 px, ink-2",
+   "got": "1366.0, 452.0, 64.0 #a8b3bf",
+   "want": "1366.0, 452.0, 64.0 #a8b3bf",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.505,
+   "name": "... \"every up and down the same\" x 300 to 759, baseline 240; \"5 of 7 notes the same\" to x 644, baseline 295 (36 px)",
+   "got": "300.0, 759.3, 240.0, 643.6, 295.0, 36.0",
+   "want": "300, 759, 240, 644, 295, 36",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 14.505,
+   "name": "... the swap's \"+2\" under the tune's +7 (x 600) and \"+7\" under its +2 (x 920), baseline 808, 48 px, ink-2, each over a dashed underline at y 818, 56 px wide",
+   "got": "+2 +7 600.0, 920.0, 808.0, 48.0, 818.0, 55.0 rgb(168,179,191)",
+   "want": "+2 +7 600.0, 920.0, 808.0, 48.0, 818.0, 56 #a8b3bf",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 9.159999999999991,
+   "name": "... on \"every\" the six marks pulse in a run, 0.08 s apart: each at its own peak (1.06 about its centre: local, LEAD-ANSWERS 99's fix; the board has 1.08)",
+   "got": "1.0600 1.0600 1.0600 1.0600 1.0600 1.0600",
+   "want": "1.0600 1.0600 1.0600 1.0600 1.0600 1.0600",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 10.985000000000003,
+   "name": "... on \"five\" the five rings light one after another, 0.1 s apart: each at ink and 4.5 px at its own peak, none scaled; the two dashed beads as they were",
+   "got": "ink/4.50/1 ink/4.50/1 ink/4.50/1 ink/4.50/1 ink/4.50/1 | #a8b3bf #a8b3bf",
+   "want": "ink/4.50/1 ink/4.50/1 ink/4.50/1 ink/4.50/1 ink/4.50/1 | #a8b3bf #a8b3bf",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 11.865000000000004,
+   "name": "... on \"seven\" a light runs along the copy's seven notes (the run's alpha)",
+   "got": 1,
+   "want": 1,
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 13.194999999999983,
+   "name": "... on \"two\" the copy's two rises (stretches 2 and 4) at ink and 6 px, still dashed; the other four as they were",
+   "got": "ink-2/3.00/10 8 ink/6.00/10 8 ink-2/3.00/10 8 ink/6.00/10 8 ink-2/3.00/10 8 ink-2/3.00/10 8",
+   "want": "ink-2/3.00/10 8 ink/6.00/10 8 ink-2/3.00/10 8 ink/6.00/10 8 ink-2/3.00/10 8 ink-2/3.00/10 8",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 16.230000000000008,
+   "name": "8d: on \"tune,\" the tune's line glows and a light runs along it; the copy not",
+   "got": "true 1 0",
+   "want": "true 1 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 17.20999999999997,
+   "name": "... on \"swap.\" the copy glows (its dashes at ink) and a light runs along it; the tune's line not",
+   "got": "rgb(230,237,243) 1 0",
+   "want": "rgb(230,237,243) 1 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 20.389999999999986,
+   "name": "8d: the question x 960 to 1261, baseline 84 (36 px; LEAD-ANSWERS 141: 124 px higher and 100 px right of call 126's, for F-gap)",
+   "got": "960.0, 1261.8, 84.0, 36.0",
+   "want": "960, 1261, 84, 36",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 20.389999999999986,
+   "name": "... pill \"Yes\" x 960 to 1424, pill \"No\" x 1479 to 1770 (55 px after it; 39 px wider than its words, the tick's room: 141), both centred y 131, 56 high; the ring timer (r 24) at (1810, 131)",
+   "got": "960.0, 1423.7, 1478.7, 1769.6, 131.0, 56.0, 1809.6, 131.0",
+   "want": "960, 1424, 1479, 1770, 131, 56, 1810, 131",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 20.389999999999986,
+   "name": "... in the pause: no bead lit, the ring half round, nothing moving but the ring",
+   "got": "0 0.5000 1",
+   "want": "0 0.5000 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 20.389999999999986,
+   "name": "... the landings: the question, pill 1, pill 2 (s apart)",
+   "got": "0.46 0.45",
+   "want": "0.46 0.45",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "8f: the push lands as the sound ends on F-swap, 1.08 about world (860, 820) (LEAD-ANSWERS 115): s, ox, oy",
+   "got": "1.08 -68.8 -65.6",
+   "want": "1.08 -68.8 -65.6",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... there the rows stand x 233.6 to 1486.4, y 123.4 to 641.8",
+   "got": "233.6, 1486.4, 123.4, 641.8",
+   "want": "233.6, 1486.4, 123.4, 641.8",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... the frame's four corners travel, over the push (px a second: top left, top right, bottom left, bottom right)",
+   "got": "11.1 12.5 8.4 10.2",
+   "want": "each over 8",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... the strips' foot holds: the swap's underline at y 818 at F0 stands at (within 1 px)",
+   "got": 817.8402709960938,
+   "want": 818,
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... world type enlarged 1.08: the numbers 51.8 px, the marks 38.9 px; their layers rastered at 1.27, for the push in 8h (calls 124, 126), so scaled 1.08 / 1.27",
+   "got": "51.8, 38.9 x 0.8504 0.8504",
+   "want": "51.8, 38.9 x 0.8504 0.8504",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... bead 5's ring top has risen from y 340 to 301.6: its stroke's outer edge (4.5 units while lit, 4.9 px) px under the kind line's place (its lowest ink, y 202; LEAD-ANSWERS 141)",
+   "got": "301.6 97.2",
+   "want": "301.6 97.2",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... call 126: the two evidence labels at 60 %; the swap's \"+2\" and \"+7\", what is compared, at full and ink-2 (alphas; fills)",
+   "got": "0.6, 0.6, 1.0, 1.0 rgb(168,179,191) rgb(168,179,191)",
+   "want": "0.6, 0.6, 1.0, 1.0 rgb(168,179,191) rgb(168,179,191)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... call 126: \"every up and down the same\" ends this far (px) left of the Yes pill's outline (v2.1: 40)",
+   "got": "207.8",
+   "want": ">= 90",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... the predict, frame-fixed, has not moved: the question, the pills",
+   "got": "960.0, 84.0, 960.0, 1769.6 translate3d(0px, 0px, 0px) translate3d(0px, 0px, 0px) translate3d(0px, 0px, 0px)",
+   "want": "960.0, 84.0, 960.0, 1769.6 and three layers at translate3d(0px, 0px, 0px)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... the hosts, screen space, have not moved",
+   "got": "36.4, 163.6, 1756.4, 1883.6, 686.4, 840.0",
+   "want": "36.4, 163.6, 1756.4, 1883.6, 686.4, 840.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 30.339999999999975,
+   "name": "... the layers part: a mark at the frame's top left corner travels (px) on the far, mid and near layers (slow push: far 0, near 2.5 times the chart)",
+   "got": "0.0, 95.1, 237.7",
+   "want": "0.0, 95.1, 237.7",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 21.74000000000001,
+   "name": "... it never stands still: the least travel of the chart's corner in any 0.5 s of the push (px; the kit's 6 % pushes, 3.4: BUILD-GUIDE § Motion)",
+   "got": 4.0086421375456815,
+   "want": "> 3.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 21.74000000000001,
+   "name": "... the room's light does not change through it (bokeh 0.2, staves 0.25 mid-push)",
+   "got": "0.20 0.25",
+   "want": "0.20 0.25",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 22.99000000000001,
+   "name": "... the tune sung: its bead 3 lit blue, full; the copy at 40 %; the tune's strokes at full",
+   "got": "1 0.4 1",
+   "want": "1 0.4 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 27.59000000000001,
+   "name": "... the swap sung: its own bead 3 fills blue inside its dashes; the tune's line and its two unshared beads at 40 %; the copy at full; the five shared beads at full",
+   "got": "1 0.4 0.4 1 1",
+   "want": "1 0.4 0.4 1 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 28.59000000000001,
+   "name": "... a shared note sounding (bead 5): the tune's bead lit blue, its dashed ring at ink",
+   "got": "1 rgb(230,237,243)",
+   "want": "1 rgb(230,237,243)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 25.890000000000008,
+   "name": "... the two lines trade places in the sound's 0.6 s of quiet (s after the tune ends; s before the swap starts)",
+   "got": "0.1, 0.2",
+   "want": "0.1, 0.1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 32.135000000000005,
+   "name": "8g: on b22 the camera goes on in from F-swap, no pull: it lands on F-gap (s, ox, oy); it starts on b22 (s after the sound) and runs at most 1.8 s, landed 0.05 s before \"rise\" (148; s)",
+   "got": "1.3, -216.0, -213.3; 0.4, 1.445, 0.050",
+   "want": "1.3, -216.0, -213.3; 0.4, <= 1.8, 0.050",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 30.679999999999996,
+   "name": "... it starts where the slow zoom left the frame (s, ox, oy at b22, F-swap)",
+   "got": "1.1, -68.8, -65.6",
+   "want": "1.1, -68.8, -65.6",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 32.135000000000005,
+   "name": "... the layers part at the turn's rates (132): at F-gap the glows 1.04, the staves 1.135, the bokeh and dust 1.432, the floor 1.405 about its horizon (y 840 holds), the chart 1.27",
+   "got": "1.0, 1.1, 1.4, 1.4, 1.4 840.0",
+   "want": "1.0, 1.1, 1.4, 1.4, 1.4 840.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 32.135000000000005,
+   "name": "... the frame's corners at their fastest through the push (px a second, the world under each corner, in screen px: top left, top right, bottom left, bottom right)",
+   "got": "360 458 273 394",
+   "want": "each over 8",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 35.88000000000001,
+   "name": "... the answer (141, item 1): the tick inside the No pill, its ink at x 1503 to 1530 (geometry 1505 to 1528, 4 px stroke): 25 px inside the outline, 12 px or more from the words; obsidian",
+   "got": "1502.7, 1529.7, 25.0, 12.0 #0d1117",
+   "want": "1503, 1530, 25, >= 12 #0d1117",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 35.88000000000001,
+   "name": "... the No pill filled: its box ink at full, its words obsidian; the Yes pill at 50 % (its layer)",
+   "got": "rgb(230,237,243) 1.000 rgb(13,17,23) 0.50",
+   "want": "rgb(230,237,243) 1.000 rgb(13,17,23) 0.50",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 35.88000000000001,
+   "name": "... the kind line x 984 to 1436, baseline 195, Outfit 500 30, ink-2, under the Yes pill",
+   "got": "984.0, 1435.6, 195.0, 30.0 500 #a8b3bf",
+   "want": "984, 1436, 195, 30 500 #a8b3bf",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 35.88000000000001,
+   "name": "... at F-gap, the dashed rings round beads 5 and 6 (their stroke's outer edge, 1.9 px) under the kind line's lowest ink: px",
+   "got": "14.6, 14.6",
+   "want": ">= 12",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 35.88000000000001,
+   "name": "... the swap's two numbers lit to ink as each was said",
+   "got": "rgb(230,237,243) rgb(230,237,243)",
+   "want": "rgb(230,237,243) rgb(230,237,243)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 38.459999999999965,
+   "name": "... on \"so\" a light runs along the copy (\"and so did the tune\"); gone 0.05 s or more before the predict leaves, its run 0.4 s or more (148; its run, s to spare)",
+   "got": "1 0.62 0.05",
+   "want": "1 >= 0.40 >= 0.05",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 36.68000000000001,
+   "name": "... \"2 intervals changed\" at world x 300 to 688, baseline 360, 44 px: at F-gap (141) x 165 to 658, baseline 244, 55.9 px",
+   "got": "165.0, 657.5, 243.9, 55.9",
+   "want": "165, 658, 244, 55.9",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 38.97499999999999,
+   "name": "... the predict leaves up fast in turn: the rise (px) of the question, pill 1, pill 2 and the kind line 0.15 s in, each in its own composited layer",
+   "got": "1.0, 0.4, 0.1, 0.0",
+   "want": "falling, top first",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 39.27499999999999,
+   "name": "... gone 0.4 s after it starts (alphas)",
+   "got": "0 0 0 0",
+   "want": "0 0 0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 39.44499999999999,
+   "name": "8h: before the sound the tune's own strokes are its ghost (chrome line 0, ghost 1; beads 3 and 4 rings) and its numbers ink-2; the five shared beads chrome, at full",
+   "got": "0 1 0 1 0 rgb(168,179,191) 1",
+   "want": "0 1 0 1 0 rgb(168,179,191) 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 40.59499999999999,
+   "name": "... as its first rise sounds \"+2\" at the peak of its pulse (1.08 about its left baseline), the tune's \"+7\" over it 12 px or more away",
+   "got": "1.0800 15.5",
+   "want": "1.0800 >= 12",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 40.59499999999999,
+   "name": "... and that stretch at ink, dashed; its own bead 3 filling blue",
+   "got": "rgb(215,223,230) true",
+   "want": "rgb(230,237,243) true",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.59499999999999,
+   "name": "... as its second sounds, \"+7\" at 1.08",
+   "got": "1.0800",
+   "want": "1.0800",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 43.44499999999999,
+   "name": "8h at F-gap (call 126): 1.27 about world (800, 790); \"every up and down the same\" from x 165, its ink top inside the 54 px action-safe margin",
+   "got": "1.3, 165.0, 57.2",
+   "want": "1.3, 165.0, >= 54",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 44.045,
+   "name": "8i: by o10 + 0.3 the copy, its numbers, the six numbers, the marks, the three labels and the \"?\" are gone, and the line is back at full",
+   "got": "0 0 0 0 0 0 0 0 | 1 1",
+   "want": "0 0 0 0 0 0 0 0 | 1 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 44.065,
+   "name": "... the replay, C to F sharp: rigid over every 1/60 s (worst change of a bead's offset from bead 1, px), no bead lit",
+   "got": "0.000 0",
+   "want": "0.000 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 44.864999999999995,
+   "name": "... landed six rows up (180 px): worst centre error against the line on F sharp at P8; the ghost left on C",
+   "got": "0.00 0.00 1",
+   "want": "0.00 0.00 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 44.864999999999995,
+   "name": "... quick and silent: 0.8 s from \"changing\", landed before \"kept\" (s)",
+   "got": "0.8, 0.4",
+   "want": "0.8, >= 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 46.19000000000002,
+   "name": "... the chart shrunk once into miniature 1: its sixteen rows at 0.33 (call 124), x 1180 to 1562.8, y 138.5 to 296.9",
+   "got": "1180.0, 1562.8, 138.5, 296.9",
+   "want": "1180.0, 1562.8, 138.5, 296.9",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 46.19000000000002,
+   "name": "... row 1 lands as it arrives: \"Change every note, keep the intervals:\" x 300, baseline 226 (36 px); \"still “Twinkle”\" baseline 285 (serif italic 48; call 124)",
+   "got": "300.0, 226.0, 36.0, 300.0, 285.0, 48.0",
+   "want": "300, 226, 36, 300, 285, 48",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 46.504999999999995,
+   "name": "... miniature 2 is built in place: at the drop's start its line on C lies on miniature 1's ghost (worst centre error, px)",
+   "got": 0.00006103515625,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 47.684999999999995,
+   "name": "... dropped 125.05 px: its ten rows y 323 to 422, x 1180 to 1562.8 (call 124); the dashed copy drawn over it",
+   "got": "1180.0, 1562.8, 323.0, 422.0 1",
+   "want": "1180, 1562.8, 323, 422 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 50.929999999999986,
+   "name": "... row 2: baselines 356 and 415; row 3 \"not a list of notes\" Outfit 600 40, baseline 489, to x 606, ink-2, dashed under at y 501, with its \"?\" (call 124)",
+   "got": "356.0, 415.0, 489.0, 606.4, 40.0, 501.0 rgb(168,179,191) 1",
+   "want": "356, 415, 489, 606, 40, 501 rgb(168,179,191) 1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 50.329999999999984,
+   "name": "... rows 1, 2 and 3 land this far apart (s)",
+   "got": "2.3, 2.1",
+   "want": ">= 0.4 each",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 52.764999999999986,
+   "name": "8j: on \"Right.\" her line is ink, its underline gone, its \"?\" a check at x 622 to 646",
+   "got": "rgb(230,237,243) 0 0 622.4, 647.5",
+   "want": "rgb(230,237,243) 0 0 622, 646",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 54.63499999999997,
+   "name": "... row 4 follows his words: the belief \"a tune is a list of notes\" in on \"list\", its name not yet, its underline not yet (alphas; the underline's drawn share)",
+   "got": "1 0 0.00",
+   "want": "1 0 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 54.65499999999997,
+   "name": "... the belief, \"COMMON MIX-UP\", \"on a piano\" land this far apart (s); the underline draws from \"mix-up:\" over 1.0 s",
+   "got": "0.66 1.78; 0.46 1",
+   "want": ">= 0.40 each",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 58.06000000000002,
+   "name": "... \"on a piano:\" at ink, \"a row of keys to press\" at ink-2 until said; no key lit",
+   "got": "#e6edf3 rgb(168,179,191) 0",
+   "want": "#e6edf3 rgb(168,179,191) 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 58.41000000000001,
+   "name": "... on \"row\" a light runs along the row of keys (a key's light at 0.45 of a press, 0.06 s apart) and the words light",
+   "got": "0.44 0.45 0.45 0.36 0.18 0.00 0.00 0.00 rgb(230,237,243)",
+   "want": "falling left to right; rgb(230,237,243)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 59.33499999999997,
+   "name": "... row 4: \"COMMON MIX-UP\" baseline 555 (mono 30); \"a tune is a list of notes\" 598, ink-2, dashed under at y 610 to x 654; \"on a piano: ...\" 651 (32 px; calls 124, 126: 14 px higher)",
+   "got": "555.0, 30.0, 598.0, 610.0, 654.4, 651.0, 32.0 rgb(168,179,191)",
+   "want": "555, 30, 598, 610, 654, 651, 32 rgb(168,179,191)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 59.33499999999997,
+   "name": "... call 126: row 3's ink to row 4's caps (px; 43 once its underline has gone, 277.31); its underline (y 501, 3 px) to row 4's caps",
+   "got": "42.0, 29.5",
+   "want": "43.4 within 2 (the DOM ink reads 1.4 under the board model), 30.3",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 59.33499999999997,
+   "name": "... the keys as a piano (calls 124, 126): eight white keys butted, ink x 1180 to 1500, y 588 to 658 (their 2 px strokes centred 1 px inside: 1181 to 1499, 589 to 657), five black keys, no names; the light along the row gone before the presses",
+   "got": "1181.0, 1499.0, 589.0, 657.0 8 5 0.00 0",
+   "want": "1181, 1499, 589, 657 8 5 0.00 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 59.69499999999997,
+   "name": "... on \"keys\" the presses run in the tune's order (keys 0 0 4 4 5 5 4, 0.1 s apart): 0.35 s in, keys 0 and 4 lit, 5 not yet",
+   "got": "10001000",
+   "want": "10001000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 62.77999999999997,
+   "name": "8k: \"THE BETTER IDEA\" baseline 723; \"a tune is a pattern of intervals\" serif italic 72, baseline 790, to x 1078; its descenders 12 px or more over the floor (828)",
+   "got": "723.0, 790.0, 72.0, 1078.9, 805.0",
+   "want": "723, 790, 72, 1078, <= 828",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 63.054999999999986,
+   "name": "... the sentence lands at ink-2 and lights part by part as it is said: before \"pattern\" (\"a tune\", \"is a pattern\", \"of intervals\")",
+   "got": "ink ink-2 ink-2",
+   "want": "ink ink-2 ink-2",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 63.985000000000014,
+   "name": "... after \"intervals,\"",
+   "got": "ink ink ink",
+   "want": "ink ink ink",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 65.21499999999999,
+   "name": "... on \"start\" a light runs along the line on C in miniature 1 (its stretches at ink, left first), the line on F sharp not yet",
+   "got": "111100 000000",
+   "want": "111100 000000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 65.51499999999999,
+   "name": "... 0.3 s later along the line on F sharp",
+   "got": "000011 111100",
+   "want": "000011 111100",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 66.94,
+   "name": "last frame: every row of the card at full, the keys dark, no stretch lit",
+   "got": "1 1 1 1 1 1 1 1 1 1 | 0 | 000000 000000",
+   "want": "1 1 1 1 1 1 1 1 1 1 | 0 | 000000 000000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 66.94,
+   "name": "cut s08-swap to s09-names (act5: the mix-up card, complete): marks on screen in S8's last state and S9's first, the same on both sides",
+   "got": "146 of 146 and 146; only before 0, only after 0",
+   "want": "146 of 146 and 146; only before 0, only after 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 66.94,
+   "name": "... the hosts' boxes on the two sides, to the hundredth (px apart)",
+   "got": 0.0118408203125,
+   "want": 0,
+   "tol": 0.1,
+   "pass": true
+  },
+  {
+   "at": 66.94,
+   "name": "... the room's layers (far, under, mid, near transforms)",
+   "got": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "want": "matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0) | matrix(1, 0, 0, 1, 0, 0)",
+   "tol": 2,
+   "pass": true
+  }
+ ],
+ "errors": []
+}

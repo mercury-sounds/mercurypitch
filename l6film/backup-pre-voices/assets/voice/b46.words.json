@@ -1,0 +1,56 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.065,
+ "words": [
+  {
+   "w": "Yes:",
+   "t": 0.02,
+   "e": 0.492
+  },
+  {
+   "w": "five",
+   "t": 0.617,
+   "e": 0.918
+  },
+  {
+   "w": "semitones",
+   "t": 0.993,
+   "e": 1.568
+  },
+  {
+   "w": "up,",
+   "t": 1.618,
+   "e": 1.81
+  },
+  {
+   "w": "a",
+   "t": 2.175,
+   "e": 2.217
+  },
+  {
+   "w": "perfect",
+   "t": 2.315,
+   "e": 2.743
+  },
+  {
+   "w": "fourth,",
+   "t": 2.842,
+   "e": 3.217
+  },
+  {
+   "w": "like",
+   "t": 3.267,
+   "e": 3.467
+  },
+  {
+   "w": "\"Should",
+   "t": 3.567,
+   "e": 3.775
+  },
+  {
+   "w": "auld\".",
+   "t": 3.835,
+   "e": 4.385
+  }
+ ]
+}

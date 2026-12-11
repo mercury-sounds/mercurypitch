@@ -1,0 +1,692 @@
+{
+ "total": 531.54,
+ "sounds": {
+  "line-c": {
+   "sound": "line-c",
+   "start": 0.6,
+   "end": 4.6,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "line-fs": {
+   "sound": "line-fs",
+   "start": 24.215,
+   "end": 28.215,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "shape": {
+   "sound": "line-c",
+   "start": 86.865,
+   "end": 90.865,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "lines-c": {
+   "sound": "lines-c",
+   "start": 127.555,
+   "end": 135.555,
+   "notes": 14,
+   "picture": "same notes and onsets"
+  },
+  "fifth": {
+   "sound": "fifth",
+   "start": 144.49,
+   "end": 146.04,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "tone": {
+   "sound": "tone",
+   "start": 149.75,
+   "end": 151.3,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "semitone": {
+   "sound": "semitone",
+   "start": 154.62,
+   "end": 156.17,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "line-e": {
+   "sound": "line-e",
+   "start": 186.165,
+   "end": 190.165,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "line-a": {
+   "sound": "line-a",
+   "start": 201.005,
+   "end": 205.005,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "compare": {
+   "sound": "compare",
+   "start": 246.505,
+   "end": 255.105,
+   "notes": 14,
+   "picture": "same notes and onsets"
+  },
+  "swapped": {
+   "sound": "swapped",
+   "start": 264.625,
+   "end": 268.625,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  },
+  "fifth-2": {
+   "sound": "fifth",
+   "start": 320.31,
+   "end": 321.86,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "auld": {
+   "sound": "auld",
+   "start": 328.14,
+   "end": 332.14,
+   "notes": 8,
+   "picture": "same notes and onsets"
+  },
+  "fourth-fifth": {
+   "sound": "fourth-fifth",
+   "start": 342.595,
+   "end": 346.295,
+   "notes": 4,
+   "picture": "same notes and onsets"
+  },
+  "octave": {
+   "sound": "octave",
+   "start": 351.335,
+   "end": 353.085,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "sing-d": {
+   "sound": "sing-d",
+   "start": 384.225,
+   "end": 389.025,
+   "notes": 14,
+   "picture": "same notes and onsets"
+  },
+  "count-d": {
+   "sound": "count-d",
+   "start": 389.325,
+   "end": 390.325,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "sing-f": {
+   "sound": "sing-f",
+   "start": 419.835,
+   "end": 424.635,
+   "notes": 14,
+   "picture": "same notes and onsets"
+  },
+  "count-f": {
+   "sound": "count-f",
+   "start": 424.935,
+   "end": 425.935,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "fourth-q": {
+   "sound": "fourth",
+   "start": 460.095,
+   "end": 461.645,
+   "notes": 2,
+   "picture": "same notes and onsets"
+  },
+  "swapped-q": {
+   "sound": "swapped",
+   "start": 471.795,
+   "end": 475.795,
+   "notes": 7,
+   "picture": "same notes and onsets"
+  }
+ },
+ "whooshes": {
+  "act1": {
+   "from": 70.68,
+   "to": 71.38,
+   "mark": 71.13,
+   "next_line": 73.33
+  },
+  "act2": {
+   "from": 109.83,
+   "to": 110.53,
+   "mark": 110.28,
+   "next_line": 112.48
+  },
+  "act3": {
+   "from": 164.195,
+   "to": 164.895,
+   "mark": 164.645,
+   "next_line": 166.845
+  },
+  "act4": {
+   "from": 223.91,
+   "to": 224.61,
+   "mark": 224.36,
+   "next_line": 226.56
+  },
+  "act5": {
+   "from": 292.525,
+   "to": 293.225,
+   "mark": 292.975,
+   "next_line": 295.175
+  },
+  "sing": {
+   "from": 353.335,
+   "to": 354.035,
+   "mark": 353.785,
+   "next_line": 355.985
+  },
+  "recap": {
+   "from": 442.355,
+   "to": 443.055,
+   "mark": 442.805,
+   "next_line": 443.105
+  },
+  "next": {
+   "from": 514.785,
+   "to": 515.485,
+   "mark": 515.285,
+   "next_line": 515.485
+  }
+ },
+ "stings": {
+  "title": {
+   "first": 40.75,
+   "stagger": 0.09,
+   "notes": "A3 E4 A4 C#5 E5",
+   "ring_end": 43.71,
+   "next_swell": 57.705,
+   "overlap": 0.0
+  },
+  "end": {
+   "first": 525.44,
+   "stagger": 0.12,
+   "notes": "A3 E4 A4 C#5 A5",
+   "ring_end": 530.251,
+   "next_swell": null,
+   "overlap": 0.0
+  }
+ },
+ "bed": [
+  {
+   "from": 39.45,
+   "to": 40.7,
+   "holds": [
+    "hook"
+   ],
+   "after": "b3a",
+   "before": "title",
+   "sounds": [
+    39.275,
+    40.875
+   ],
+   "full": [
+    39.625,
+    40.525
+   ]
+  },
+  {
+   "from": 57.88,
+   "to": 59.78,
+   "holds": [
+    "q0"
+   ],
+   "after": "b4a",
+   "before": "b5",
+   "sounds": [
+    57.705,
+    59.955
+   ],
+   "full": [
+    58.055,
+    59.605
+   ]
+  },
+  {
+   "from": 70.78,
+   "to": 73.08,
+   "holds": [
+    "act1"
+   ],
+   "after": "b5a",
+   "before": "o4",
+   "sounds": [
+    70.605,
+    73.255
+   ],
+   "full": [
+    70.955,
+    72.905
+   ]
+  },
+  {
+   "from": 109.93,
+   "to": 112.23,
+   "holds": [
+    "act2"
+   ],
+   "after": "b9",
+   "before": "o6",
+   "sounds": [
+    109.755,
+    112.405
+   ],
+   "full": [
+    110.105,
+    112.055
+   ]
+  },
+  {
+   "from": 164.295,
+   "to": 166.595,
+   "holds": [
+    "act3"
+   ],
+   "after": "b15",
+   "before": "o7",
+   "sounds": [
+    164.12,
+    166.77
+   ],
+   "full": [
+    164.47,
+    166.42
+   ]
+  },
+  {
+   "from": 224.01,
+   "to": 226.31,
+   "holds": [
+    "act4"
+   ],
+   "after": "b19",
+   "before": "o9",
+   "sounds": [
+    223.835,
+    226.485
+   ],
+   "full": [
+    224.185,
+    226.135
+   ]
+  },
+  {
+   "from": 292.625,
+   "to": 294.925,
+   "holds": [
+    "act5"
+   ],
+   "after": "b26",
+   "before": "o11",
+   "sounds": [
+    292.45,
+    295.1
+   ],
+   "full": [
+    292.8,
+    294.75
+   ]
+  },
+  {
+   "from": 353.685,
+   "to": 355.735,
+   "holds": [
+    "sing"
+   ],
+   "after": "octave",
+   "before": "b33",
+   "sounds": [
+    353.51,
+    355.91
+   ],
+   "full": [
+    353.86,
+    355.56
+   ]
+  },
+  {
+   "from": 441.955,
+   "to": 442.855,
+   "holds": [
+    "recap"
+   ],
+   "after": "b41",
+   "before": "b42",
+   "sounds": [
+    441.78,
+    443.03
+   ],
+   "full": [
+    442.13,
+    442.68
+   ]
+  },
+  {
+   "from": 449.555,
+   "to": 451.405,
+   "holds": [
+    "q1"
+   ],
+   "after": "b43",
+   "before": "b44",
+   "sounds": [
+    449.38,
+    451.58
+   ],
+   "full": [
+    449.73,
+    451.23
+   ]
+  },
+  {
+   "from": 485.445,
+   "to": 487.045,
+   "holds": [
+    "break"
+   ],
+   "after": "b47",
+   "before": "b48",
+   "sounds": [
+    485.27,
+    487.22
+   ],
+   "full": [
+    485.62,
+    486.87
+   ]
+  },
+  {
+   "from": 512.935,
+   "to": 515.235,
+   "holds": [
+    "next",
+    "card"
+   ],
+   "after": "b51",
+   "before": "b52",
+   "sounds": [
+    512.76,
+    515.41
+   ],
+   "full": [
+    513.11,
+    515.06
+   ]
+  }
+ ],
+ "pad": {
+  "notes": [
+   "C3",
+   "G3",
+   "C4"
+  ],
+  "hz": [
+   130.81,
+   196.0,
+   261.63
+  ],
+  "acts": [
+   "act1",
+   "act2",
+   "act3",
+   "act4",
+   "act5",
+   "sing",
+   "recap",
+   "next"
+  ],
+  "pauses": [
+   "hook",
+   "q0",
+   "q1",
+   "break",
+   "card"
+  ],
+  "silent": [
+   "predict",
+   "q-jumps",
+   "q-slide",
+   "predict2",
+   "q-auld",
+   "rest",
+   "feel",
+   "q2",
+   "q3",
+   "lift",
+   "turn-d",
+   "turn-f"
+  ]
+ },
+ "balance": {
+  "voice": {
+   "measured": -23.9,
+   "target": -18.0,
+   "gain_db": 5.9
+  },
+  "examples": {
+   "measured": -16.2,
+   "target": -21.0,
+   "gain_db": -4.8
+  },
+  "fx": {
+   "measured": -30.3,
+   "target": -30.0,
+   "gain_db": 0.3
+  },
+  "bed": {
+   "measured": -39.9,
+   "target": -34.0,
+   "gain_db": 5.9
+  },
+  "stings": {
+   "measured": -22.9,
+   "target": -26.0,
+   "gain_db": -3.1
+  },
+  "floor": {
+   "measured": 0.3,
+   "target": -55.0,
+   "gain_db": -55.3
+  }
+ },
+ "voice_limiter": {
+  "ceiling_dbfs": -2.0,
+  "release_s": 0.05,
+  "most_db": -6.79,
+  "seconds_under": 65.924,
+  "seconds_over_1db": 12.356,
+  "seconds_over_3db": 3.089,
+  "at": 277.48
+ },
+ "limiter": {
+  "ceiling_dbfs": -2.0,
+  "release_s": 0.12,
+  "most_db": -0.05,
+  "seconds_under": 17.496,
+  "seconds_over_1db": 0.0,
+  "seconds_over_3db": 0.0,
+  "at": 381.641
+ },
+ "stems": {
+  "voice": {
+   "file": "assets/audio/stems/voice.flac",
+   "bytes": 31103479,
+   "peak_dbfs": -2.1
+  },
+  "examples": {
+   "file": "assets/audio/stems/examples.flac",
+   "bytes": 3089762,
+   "peak_dbfs": -9.75
+  },
+  "fx": {
+   "file": "assets/audio/stems/fx.flac",
+   "bytes": 386652,
+   "peak_dbfs": -14.48
+  },
+  "bed": {
+   "file": "assets/audio/stems/bed.flac",
+   "bytes": 609455,
+   "peak_dbfs": -19.84
+  },
+  "stings": {
+   "file": "assets/audio/stems/stings.flac",
+   "bytes": 342505,
+   "peak_dbfs": -10.79
+  },
+  "floor": {
+   "file": "assets/audio/stems/floor.flac",
+   "bytes": 28840773,
+   "peak_dbfs": -40.44
+  }
+ },
+ "master": {
+  "before": {
+   "integrated": -15.9,
+   "range": 5.1,
+   "true_peak": -1.4
+  },
+  "target": -16.0,
+  "gain_db": -0.1,
+  "expected": {
+   "integrated": -16.0,
+   "true_peak": -1.5
+  }
+ },
+ "overlaps": [],
+ "gaps": {
+  "line-c": {
+   "after_line": null,
+   "before_line": 0.3
+  },
+  "line-fs": {
+   "after_line": 3.85,
+   "before_line": 0.35
+  },
+  "shape": {
+   "after_line": 0.35,
+   "before_line": 0.35
+  },
+  "lines-c": {
+   "after_line": 0.35,
+   "before_line": 2.05
+  },
+  "fifth": {
+   "after_line": 0.3,
+   "before_line": 0.35
+  },
+  "tone": {
+   "after_line": 0.3,
+   "before_line": 0.35
+  },
+  "semitone": {
+   "after_line": 0.3,
+   "before_line": 0.35
+  },
+  "line-e": {
+   "after_line": 0.35,
+   "before_line": 0.35
+  },
+  "line-a": {
+   "after_line": 0.35,
+   "before_line": 0.35
+  },
+  "compare": {
+   "after_line": 2.7,
+   "before_line": 0.35
+  },
+  "swapped": {
+   "after_line": 0.35,
+   "before_line": 0.3
+  },
+  "fifth-2": {
+   "after_line": 0.3,
+   "before_line": 0.35
+  },
+  "auld": {
+   "after_line": 0.35,
+   "before_line": 1.9
+  },
+  "fourth-fifth": {
+   "after_line": 0.3,
+   "before_line": 0.3
+  },
+  "octave": {
+   "after_line": 0.3,
+   "before_line": 2.9
+  },
+  "sing-d": {
+   "after_line": 0.6,
+   "before_line": 6.7
+  },
+  "count-d": {
+   "after_line": 5.7,
+   "before_line": 5.4
+  },
+  "turn-d": {
+   "after_line": 6.7,
+   "before_line": 0.6
+  },
+  "sing-f": {
+   "after_line": 0.6,
+   "before_line": 6.7
+  },
+  "count-f": {
+   "after_line": 5.7,
+   "before_line": 5.4
+  },
+  "turn-f": {
+   "after_line": 6.7,
+   "before_line": 0.6
+  },
+  "fourth-q": {
+   "after_line": 0.3,
+   "before_line": 2.2
+  },
+  "swapped-q": {
+   "after_line": 0.3,
+   "before_line": 2.6
+  }
+ },
+ "kit": {
+  "file": "assets/audio/kit-sound.json",
+  "sources": {
+   "assets/vendor/gsap-3.14.2.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+   "assets/cues.js": "fe817b0d6bad74601b0bd29a199fd4496bc95021c9495ff45f5950a3ec381814",
+   "assets/scenes.js": "4b33c6d22725d1d9cfa1f7ea42c1bf39f2586562f9fd833c78754f609e5d5d51",
+   "assets/lib/lesson.js": "c71a747836cfe9873ea93d3f1950be05a49da07dc17d72db4c271558b591e117",
+   "assets/lib/motion.js": "52f736945c99b939689874c32ed5fbbae330759a801658b7e6e2096ce46dc4e2",
+   "assets/lib/marks.js": "a049ae1b99ff6c5294a38b0681963fb9b0023328462f2799ab80316b6c24b31c",
+   "assets/lib/frames.js": "41d79ec356ad1bfb83a0c7dd72229afe8337c9b841b1e1a61d8747ef9e02384b",
+   "assets/lib/tune.js": "8d5da42cf187f677b7631714bf1001a02ede6243146d10fb1593cc14cf76b3d4",
+   "assets/lib/gap.js": "53037d22822e1b313e6d71ba3e54e3e8e0762f2b3288f1598021c370d4979a2b",
+   "assets/lib/stairs.js": "594eaa1ca44a48fb53409276a079ed57b8ce6a201f36a7da251d99eb3b237d0b",
+   "assets/lib/specimen.js": "d116691111f8907f2f5db16ced7d8f58b7b5c31084cf7a959a9ad975daf87756",
+   "assets/lib/mixup.js": "dbe280192dc02fd2309e3e2e2c84586c3180e4b38ab1087c2ff168b914c52c24",
+   "assets/lib/guide.js": "c59080648734303c31115c706810b2052258900fbd2b0021bb07c93c0151c3e8",
+   "assets/lib/turn.js": "ff6b38e07ca485235d3c3abdcf2761628b2628436826b478be03d336f5ae6d69",
+   "assets/lib/recap.js": "9af2683de0b1a50cffd1ebcccaf6c4db30f7b85d3068045ea99d23cb926f92d3",
+   "assets/lib/board.js": "bfa1999bb6e0e2ea66b883820b16b6ab54b4a00f15aa985186ea0d1d40614feb",
+   "assets/lib/tease.js": "f06da417e43d82e8daf3b05295ced47d18d82bc994dedfa557ed23135cce8481",
+   "assets/lib/column.js": "6b57e1ee8ee80e70f03f17d4fffd355a139a6fce0a44e4355792e3826d7469ac",
+   "assets/lib/hosts.js": "20ad7cdcc5b05e0adffb0dea5ba29473d2c3002b10c1c86f171ff92713625bf7",
+   "compositions/s01-cold-open.html": "0ae6adba954db1be6863b56e861b47ac157c955e4a90bb201d2af96d0d788941",
+   "compositions/s05-shape.html": "1f4ce4fb469dff366d929145f1a678d765bd6ba59dff6872bc35308929f67fa7",
+   "compositions/s06-far.html": "b20f34e67437dfe6fd6f634b75a773c6b68ec805fb525365064b20ed43224af6",
+   "compositions/s07-slide.html": "2ca959186998ede575df905a718074694faa79706aec4584aac86183cebdc018",
+   "compositions/s08-swap.html": "cce4d5359200e467e5cb74e774211532d81fa21711f543a4390974ea4f7421e9",
+   "compositions/s09-names.html": "bb8dde5dab9dac752a5d60d1f4723c6cd2a6db47ee8fa79a8d77a13bc90c4d75",
+   "compositions/s11-your-turn.html": "e79d0f8ca33b20fb11b5a6e0fab74a6bfc026b9bbc55135f22191306ef85d798",
+   "compositions/s12-recap.html": "32b69ebdd11a387f3f96b655d4dd1a7564c17be92ab21298485375136b3e63cd"
+  }
+ }
+}

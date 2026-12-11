@@ -1,0 +1,51 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.058,
+ "words": [
+  {
+   "w": "The",
+   "t": 0.02,
+   "e": 0.13
+  },
+  {
+   "w": "intervals",
+   "t": 0.205,
+   "e": 0.705
+  },
+  {
+   "w": "between",
+   "t": 0.755,
+   "e": 1.105
+  },
+  {
+   "w": "the",
+   "t": 1.13,
+   "e": 1.205
+  },
+  {
+   "w": "notes:",
+   "t": 1.28,
+   "e": 1.6
+  },
+  {
+   "w": "every",
+   "t": 2.215,
+   "e": 2.455
+  },
+  {
+   "w": "one",
+   "t": 2.505,
+   "e": 2.68
+  },
+  {
+   "w": "stayed",
+   "t": 2.73,
+   "e": 3.075
+  },
+  {
+   "w": "put.",
+   "t": 3.155,
+   "e": 3.44
+  }
+ ]
+}

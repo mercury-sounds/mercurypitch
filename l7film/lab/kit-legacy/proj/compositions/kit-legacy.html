@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: Lesson 6's own modules after Lesson 7's kit step (KIT-HYGIENE 5, 11 and 12). tune.js and board.js
+         are not loaded by this film (assets/lib/scripts.txt); this page names them in data-kit-extra, so the labs'
+         tools load them for it alone. Lab seconds:
+           0.0 to 2.0    the tune chart with a ghost-style line (hollow rings, their segments stopping at each ring's
+                         outer edge: KIT-HYGIENE 12, no mask and no clip) and a dashed copy six rows up that fades
+                         1.2 to 1.5 and is then out of the paint (KIT-HYGIENE 11)      stills 0.8, 1.8
+           2.0 (a lab cut)  the anchor board: each figure 1.1 times about its top edge, its two beads joined by their
+                         line; the waiting row's figure two empty rings (KIT-HYGIENE 5)   still 3.0 -->
+    <div id="kit-legacy" data-composition-id="kit-legacy" data-kit-extra="assets/lib/tune.js,assets/lib/board.js" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-legacy-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-legacy', D = 4
+          const C = L.C, P = L.prog, TU = L.TUNE
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const ch = L.tuneChart(world, { place: TU.P.S1, rows: TU.ROWSETS.sixteen, lines: { ghost: { rows: 'C', style: 'ghost' }, copy: { rows: 'Fs', style: 'dashed' } } })
+          const bd = L.board(hud)
+          const note = L.labNote(hud)
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); dust(t)
+            note.textContent = `kit-legacy  ${t.toFixed(2)} s`
+            const A = t < 2
+            ch.draw({ a: A ? 1 : 0, lines: { ghost: { a: 1 }, copy: { a: 1 - P(t, 1.2, 0.3, 'none') } } })
+            bd.draw({ a: A ? 0 : 1, open: 1, heading: 1, rows: (r) => ({ a: r < 1 ? 1 : 0, figure: 1, lit: { name: 1, label: 1, tune: 1 } }), wait: { a: 1, q: 1 } })      // row 1 filled, row 2 waiting
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 2], [2, 4]] }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.8 }, { t: 1.8 }, { t: 3.0 }],
+            seek: [[1.8, 0.5, 1.3], [3.0, 0.8, 2.2]],
+            contrast: [0.8, 3.0],
+            times: [0.8, 1.8, 3.0],
+            check(t) {
+              const gl = ch.lines.ghost, cp = ch.lines.copy
+              if (t === 0.8) {
+                const m = gl.g.getScreenCTM(), sc = m.a
+                const rings = gl.beads.map((b) => { const r = b.ghost.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2] })
+                // each drawn segment's two ends against the rings they join
+                const gaps = []
+                gl.segs.forEach((S, i) => { const p = S.ghost; if (!p.getAttribute('d')) return; const L0 = p.getTotalLength(); for (const [pt, k] of [[p.getPointAtLength(0), i], [p.getPointAtLength(L0), i + 1]]) gaps.push(Math.hypot(m.a * pt.x + m.e - rings[k][0], m.d * pt.y + m.f - rings[k][1]) / sc) })
+                const flat = gl.segs.filter((S) => !S.ghost.getAttribute('d')).length
+                return [{ name: 'KIT-HYGIENE 12: every ghost segment ends on its ring\'s outer edge (20 chart units from the ring\'s centre: r 19 and half the 2 px stroke): the least', got: Math.min(...gaps), want: 20, tol: 0.05 }, { name: 'and the most', got: Math.max(...gaps), want: 20, tol: 0.05 },
+                  { name: 'no mask and no clip on the ghost line', got: [gl.g, ...gl.g.querySelectorAll('*')].filter((el) => el.hasAttribute('mask') || el.hasAttribute('clip-path')).length, want: 0, tol: 0 },
+                  { name: 'segments drawn (the two level pairs of rings, 2 px apart at their edges, have none to draw between them: 3 of the 6)', got: 6 - flat, want: 3, tol: 3 }]
+              }
+              if (t === 1.8) return [{ name: 'KIT-HYGIENE 11: the faded copy is out of the paint (its group hidden)', got: cp.g.getAttribute('visibility'), want: 'hidden' }, { name: 'the ghost still shown', got: String(gl.g.getAttribute('visibility')), want: 'null' }]
+              const fg = bd.rows[0].fig, sub = fg.g.firstElementChild, m = sub.getCTM(), top = sub.querySelector('rect').getBoundingClientRect()
+              return [{ name: 'KIT-HYGIENE 5: a figure drawn 1.1 times (its group\'s scale)', got: sub.transform.baseVal.consolidate().matrix.a, want: 1.1, tol: 0.001 },
+                { name: 'about its top edge (the first row\'s top stays at baseline - 40)', got: top.y, want: L.BOARD.ROWS[0] - 40, tol: 0.05 },
+                { name: 'its two beads joined by their line, 3 px on screen', got: Number(fg.join.getAttribute('stroke-width')) * 1.1, want: 3, tol: 0.02 },
+                { name: 'the line under the beads (drawn before them)', got: [...sub.children].indexOf(fg.join) < [...sub.children].indexOf(fg.beads[0].c), want: true },
+                { name: 'the waiting figure: two empty rings and no line', got: `${bd.waitFig.beads.map((b) => b.c.getAttribute('fill')).join(' ')} ${bd.waitFig.join}`, want: 'none none null' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

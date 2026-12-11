@@ -1,0 +1,625 @@
+1
+00:00:00,600 --> 00:00:04,600
+[Merc sings the first
+line of "Twinkle, Twinkle"]
+
+2
+00:00:04,900 --> 00:00:08,075
+Now I'll move the whole
+tune up 6 semitones.
+
+3
+00:00:08,275 --> 00:00:11,820
+TAVI: If every note changes,
+isn't it a different tune?
+
+4
+00:00:12,120 --> 00:00:14,667
+MERC: Let's change every one and listen.
+
+5
+00:00:14,750 --> 00:00:18,672
+What will still match the version from C:
+some of the notes,
+
+6
+00:00:18,755 --> 00:00:20,365
+or the gaps between them?
+
+7
+00:00:20,715 --> 00:00:22,715
+[pause and predict]
+
+8
+00:00:24,215 --> 00:00:28,215
+[Merc sings the line again,
+from another note]
+
+9
+00:00:28,565 --> 00:00:30,195
+Not one note matches.
+
+10
+00:00:30,495 --> 00:00:33,304
+TAVI: So why can you
+start "Twinkle, Twinkle"
+
+11
+00:00:33,387 --> 00:00:36,440
+on any note and it is still the same tune?
+
+12
+00:00:36,790 --> 00:00:39,100
+MERC: The gaps: every gap is the same.
+
+13
+00:00:40,700 --> 00:00:43,900
+[chime]
+
+14
+00:00:44,300 --> 00:00:47,147
+By the end,
+you'll tell a step from a leap,
+
+15
+00:00:47,230 --> 00:00:50,152
+name a few intervals by tunes you know,
+
+16
+00:00:50,235 --> 00:00:53,170
+and sing one phrase
+from two different notes.
+
+17
+00:00:53,770 --> 00:00:57,530
+From Lesson 4: in D major,
+which note is mi?
+
+18
+00:00:57,880 --> 00:00:59,680
+[think]
+
+19
+00:01:00,030 --> 00:01:05,580
+F♯. Do is D, re is E, mi is F♯.
+The names move with home.
+
+20
+00:01:06,080 --> 00:01:10,430
+Four words you'll meet:
+interval, step, leap and transpose.
+
+21
+00:01:13,330 --> 00:01:14,945
+TAVI: What shape is a tune?
+
+22
+00:01:15,245 --> 00:01:19,272
+MERC: Here's that first line
+on a chart like MercuryPitch's:
+
+23
+00:01:19,355 --> 00:01:23,085
+each note at its height,
+one row per semitone.
+
+24
+00:01:23,385 --> 00:01:26,515
+Listen again, and watch which way it goes.
+
+25
+00:01:26,865 --> 00:01:30,865
+[Merc sings the first line again]
+
+26
+00:01:31,215 --> 00:01:34,812
+Same, up, same, up, same, down.
+
+27
+00:01:34,895 --> 00:01:38,860
+Which way a tune goes from each
+note to the next is its contour.
+
+28
+00:01:39,160 --> 00:01:43,362
+TAVI: So the contour is the ups,
+the downs and the repeats:
+
+29
+00:01:43,445 --> 00:01:45,440
+a shape I could draw with a finger?
+
+30
+00:01:45,740 --> 00:01:49,580
+MERC: Yes. Contour says which way.
+It doesn't say how far.
+
+31
+00:01:52,480 --> 00:01:54,810
+TAVI: Then how far apart are the notes?
+
+32
+00:01:55,110 --> 00:01:58,292
+MERC: The distance between
+two notes is an interval.
+
+33
+00:01:58,375 --> 00:02:02,180
+We'll count it in semitones: one row each.
+
+34
+00:02:02,530 --> 00:02:07,205
+Here are the tune's first two lines.
+How many big jumps do you hear?
+
+35
+00:02:07,555 --> 00:02:15,555
+[Merc sings the first two lines]
+
+36
+00:02:15,755 --> 00:02:17,255
+[think]
+
+37
+00:02:17,605 --> 00:02:20,327
+One. From the first
+"twin-kle" to the second,
+
+38
+00:02:20,410 --> 00:02:24,190
+the tune leaps up 7 semitones, C to G.
+
+39
+00:02:24,490 --> 00:02:26,040
+[two notes: C, then G]
+
+40
+00:02:26,390 --> 00:02:29,450
+On "lit-tle star" it
+steps down two, a tone.
+
+41
+00:02:29,750 --> 00:02:31,300
+[two notes: A, then G]
+
+42
+00:02:31,650 --> 00:02:34,320
+On "I won-der", just one, a semitone.
+
+43
+00:02:34,620 --> 00:02:36,170
+[two notes: F, then E]
+
+44
+00:02:36,520 --> 00:02:42,042
+A step goes to the next letter:
+in this tune, a semitone or a tone.
+
+45
+00:02:42,125 --> 00:02:43,945
+Anything bigger is a leap.
+
+46
+00:02:46,845 --> 00:02:52,185
+TAVI: You moved the tune six up.
+Does that work anywhere: up four, or down?
+
+47
+00:02:52,485 --> 00:02:54,052
+MERC: Let's try both.
+
+48
+00:02:54,135 --> 00:02:58,005
+Which changes under the notes:
+the numbers or the letters?
+
+49
+00:02:58,355 --> 00:02:59,855
+[think]
+
+50
+00:03:00,205 --> 00:03:05,815
+I lift the line off the chart, and slide
+it up 4 semitones, to start on E.
+
+51
+00:03:06,165 --> 00:03:10,165
+[Merc sings the line from E]
+
+52
+00:03:10,515 --> 00:03:11,762
+The letters.
+
+53
+00:03:11,845 --> 00:03:18,202
+Every note moved by the same 4 semitones,
+so every interval stayed the same.
+
+54
+00:03:18,285 --> 00:03:20,655
+Now down seven, to start on A.
+
+55
+00:03:21,005 --> 00:03:25,005
+[Merc sings the line from A]
+
+56
+00:03:25,355 --> 00:03:30,805
+That's transposing: moving a whole tune,
+every note by the same interval.
+
+57
+00:03:31,105 --> 00:03:36,470
+TAVI: The letters changed every time.
+Do the do re mi names change too?
+
+58
+00:03:36,820 --> 00:03:41,952
+MERC: No. From any start,
+the first line is do do so so la la so.
+
+59
+00:03:42,035 --> 00:03:43,660
+Only the letters change.
+
+60
+00:03:46,560 --> 00:03:50,560
+TAVI: So is it the ups
+and downs I remember: the contour?
+
+61
+00:03:50,860 --> 00:03:52,317
+MERC: Let's test that.
+
+62
+00:03:52,400 --> 00:03:56,992
+This version keeps every up and down,
+and five of the seven notes.
+
+63
+00:03:57,075 --> 00:03:59,720
+But its two rises swap sizes.
+
+64
+00:04:00,020 --> 00:04:03,805
+Here's the tune, then the swap.
+Is it still "Twinkle"?
+
+65
+00:04:04,155 --> 00:04:06,155
+[pause and predict]
+
+66
+00:04:06,505 --> 00:04:15,105
+[Merc sings the tune,
+then the swapped version]
+
+67
+00:04:15,455 --> 00:04:21,035
+It changes: the first rise is now
+2 semitones, and the second is seven.
+
+68
+00:04:21,235 --> 00:04:24,275
+Two intervals changed,
+and so did the tune.
+
+69
+00:04:24,625 --> 00:04:28,625
+[Merc sings the swapped version again]
+
+70
+00:04:28,925 --> 00:04:32,137
+TAVI: So changing
+every note kept the tune,
+
+71
+00:04:32,220 --> 00:04:36,990
+and keeping most of them lost it.
+A tune isn't a list of notes?
+
+72
+00:04:37,290 --> 00:04:42,527
+MERC: Right. Thinking of it as
+a list is a common mix-up: on a piano,
+
+73
+00:04:42,610 --> 00:04:46,055
+a tune is a row
+of particular keys to press.
+
+74
+00:04:46,405 --> 00:04:52,275
+The better idea: a tune is a pattern
+of intervals, so it can start on any note.
+
+75
+00:04:55,175 --> 00:04:57,165
+TAVI: Do the distances have names?
+
+76
+00:04:57,465 --> 00:05:02,152
+MERC: Musicians name an interval
+by counting letters, both ends included.
+
+77
+00:05:02,235 --> 00:05:08,330
+C up to G: C, D, E, F, G.
+5 letters, so it's a fifth.
+
+78
+00:05:08,680 --> 00:05:11,400
+7 semitones make it a perfect fifth.
+
+79
+00:05:11,700 --> 00:05:15,245
+TAVI: How would I remember what
+a perfect fifth sounds like?
+
+80
+00:05:15,545 --> 00:05:20,010
+MERC: By a tune you know.
+A perfect fifth opens "Twinkle, Twinkle".
+
+81
+00:05:20,310 --> 00:05:21,860
+[two notes: C, then G]
+
+82
+00:05:22,210 --> 00:05:27,790
+This tune opens with a different leap.
+Is it wider than a fifth, or narrower?
+
+83
+00:05:28,140 --> 00:05:32,140
+[Merc sings the first
+line of another tune]
+
+84
+00:05:32,340 --> 00:05:33,840
+[think]
+
+85
+00:05:34,040 --> 00:05:34,885
+TAVI: Narrower?
+
+86
+00:05:35,085 --> 00:05:38,717
+MERC: Yes.
+"Auld Lang Syne" opens C up to F:
+
+87
+00:05:38,800 --> 00:05:42,295
+4 letters, 5 semitones, a perfect fourth.
+
+88
+00:05:42,595 --> 00:05:46,295
+[two notes, C then F; then C then G]
+
+89
+00:05:46,595 --> 00:05:51,035
+And 12 semitones is an octave:
+Lesson 1's two As.
+
+90
+00:05:51,118 --> 00:05:53,618
+[Merc sings an A, 220 Hz;
+Tavi sings an A, 440 Hz]
+
+91
+00:05:55,985 --> 00:05:59,127
+MERC: Your turn:
+one line of "Twinkle, Twinkle",
+
+92
+00:05:59,210 --> 00:06:00,655
+from two different notes.
+
+93
+00:06:00,955 --> 00:06:04,820
+Sore, hoarse or unwell today?
+Just listen along.
+
+94
+00:06:05,170 --> 00:06:11,287
+Otherwise, sing with my note, or Tavi's,
+an octave up: on the words, on do re mi,
+
+95
+00:06:11,370 --> 00:06:12,290
+or on "ooh".
+
+96
+00:06:12,490 --> 00:06:14,720
+Sing at about speaking volume.
+
+97
+00:06:14,920 --> 00:06:18,435
+Stop immediately if
+anything feels uncomfortable.
+
+98
+00:06:18,785 --> 00:06:20,437
+We sing it first.
+
+99
+00:06:20,520 --> 00:06:23,625
+Then one note to start you,
+and the line is yours.
+
+100
+00:06:24,225 --> 00:06:29,025
+[Merc and Tavi sing
+the line together, from D]
+
+101
+00:06:29,325 --> 00:06:30,425
+[one note to start: D]
+
+102
+00:06:30,508 --> 00:06:35,125
+[your turn: the line]
+
+103
+00:06:35,725 --> 00:06:38,137
+MERC: How did that feel? Effortful?
+
+104
+00:06:38,220 --> 00:06:42,407
+Keep it gentle:
+rest before you sing again. Uncomfortable?
+
+105
+00:06:42,490 --> 00:06:45,977
+That's enough singing for today:
+rest your voice.
+
+106
+00:06:46,060 --> 00:06:48,490
+Either way, just listen to the next one.
+
+107
+00:06:53,090 --> 00:06:56,712
+Easy or workable?
+That's one starting note.
+
+108
+00:06:56,795 --> 00:06:59,235
+Now the other version, from a new note.
+
+109
+00:06:59,835 --> 00:07:04,635
+[Merc and Tavi sing
+the line together, from F]
+
+110
+00:07:04,935 --> 00:07:06,035
+[one note to start: F]
+
+111
+00:07:06,118 --> 00:07:10,735
+[your turn: the line]
+
+112
+00:07:11,335 --> 00:07:14,592
+MERC: How did that feel?
+Effortful or uncomfortable?
+
+113
+00:07:14,675 --> 00:07:15,805
+Rest your voice.
+
+114
+00:07:17,955 --> 00:07:21,605
+One tune, two starting notes:
+that's transposing.
+
+115
+00:07:23,105 --> 00:07:24,010
+Quick check.
+
+116
+00:07:24,360 --> 00:07:29,205
+I sang the line from C, then from F♯.
+What stayed the same?
+
+117
+00:07:29,555 --> 00:07:31,355
+[think]
+
+118
+00:07:31,655 --> 00:07:35,215
+The intervals between the notes:
+every one stayed put.
+
+119
+00:07:35,565 --> 00:07:39,795
+Listen. From the first note to the second:
+a step or a leap?
+
+120
+00:07:40,095 --> 00:07:41,645
+[two notes]
+
+121
+00:07:41,845 --> 00:07:43,645
+[think]
+
+122
+00:07:43,845 --> 00:07:44,680
+TAVI: A leap?
+
+123
+00:07:44,880 --> 00:07:49,285
+MERC: Yes: 5 semitones up,
+a perfect fourth, like "Should auld".
+
+124
+00:07:49,635 --> 00:07:51,495
+Listen. Is this "Twinkle"?
+
+125
+00:07:51,795 --> 00:07:55,795
+[Merc sings a line]
+
+126
+00:07:55,995 --> 00:07:57,795
+[think]
+
+127
+00:07:58,395 --> 00:08:00,647
+No: two intervals changed.
+
+128
+00:08:00,730 --> 00:08:05,095
+The ups and downs aren't the whole tune;
+the sizes count too.
+
+129
+00:08:07,295 --> 00:08:08,512
+Practise it.
+
+130
+00:08:08,595 --> 00:08:12,547
+Interval Trainer plays two notes,
+the second always higher,
+
+131
+00:08:12,630 --> 00:08:13,930
+then you sing them back.
+
+132
+00:08:14,230 --> 00:08:17,640
+Free: mercurypitch.com/pitch-training.
+
+133
+00:08:18,440 --> 00:08:24,772
+Felt effortful or uncomfortable,
+or listened along today? Rest today.
+
+134
+00:08:24,855 --> 00:08:28,285
+Interval Trainer will be here
+when your voice feels comfortable.
+
+135
+00:08:28,635 --> 00:08:32,585
+For your ear, try Ear Lab's Leap.
+It needs no singing.
+
+136
+00:08:35,485 --> 00:08:36,525
+Next time.
+
+137
+00:08:36,875 --> 00:08:39,775
+Books often give a voice type two octaves.
+
+138
+00:08:40,075 --> 00:08:44,040
+TAVI: Why is your comfortable middle
+worth more than your highest note?
+
+139
+00:08:45,340 --> 00:08:51,257
+[chime]

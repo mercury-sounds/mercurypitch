@@ -1,0 +1,630 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s08-swap.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s08-swap" data-composition-id="s08-swap" data-start="0" data-duration="66.940" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s08-swap -->
+      <video id="s08-swap-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.955" data-media-start="0.025"></video>
+      <video id="s08-swap-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s08-merc.webm" data-start="0.000" data-duration="66.955" data-media-start="0.025"></video>
+      <video id="s08-swap-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.955" data-media-start="0.025"></video>
+      <video id="s08-swap-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s08-merc.webm" data-start="0.000" data-duration="66.955" data-media-start="0.025"></video>
+      <div class="scene" id="s08-swap-scene"></div>
+      <script>
+        ;(function () {
+          // S8, chapter 4, "Is it the ups and downs?" (STORYBOARD 8a to 8k, signature 3; HANDOFFS § Chapter 4, § The
+          // tune chart, § Framings F-swap, § Camera moves, § The cuts S7 to S8 and S8 to S9). From the cut chapter 3's
+          // tall chart stands as S7 left it; it dims under the card and settles at P8 (an object move); the six marks
+          // come back over the six numbers; a dashed copy is laid over the line, five notes shared and two lower, the
+          // same word under every move and two numbers traded; the predict's two pills and ring; the tune, then the
+          // swap, under push-and-return 2 (L.steady, F0 to the pushed framing and back); the reveal; the swap alone; then the
+          // chart, on screen once, lifts to F sharp and shrinks into the mix-up card's first miniature, the second is
+          // built in place and the card grows a row at a time. Every time is a cue, a word or a duration.
+          const SID = 's08-swap'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, T = L.TUNE, P = L.prog, M = L.MIXUP, lerp = L.lerp, f2 = L.f2, clamp = L.clamp
+
+          /* ---------------------------------------------------------------- the mix-up card (call 124), local */
+          // LEAD-ANSWERS 124 (items 7 and 8): the card's rows at equal gaps, 43 px ink to ink, with the miniatures at
+          // 0.33 (v2.1's 0.396 left rows 1 and 2 airy and rows 3 to 5 cramped: baseline steps 121, 70, 48, 43, 53,
+          // 54, 67); miniature 2 centred on row 2, miniature 1 26 px over it, the keys beside row 4 to its last line.
+          // Call 126 (item 3): rows 4 and 5 and the keys 14 px higher than 124's, so row 3 to row 4 is 43 px once row
+          // 3's underline has gone (it stood 57); the underline, while it stands, is 30 px over row 4's caps.
+          // The kit's L.MIXUP keeps v2.1's numbers, so S8 and S9 both build the card from these (HANDOFFS § Chapter 4)
+          const CARD = (() => {
+            const Y = { row1a: 226, row1b: 285, row2a: 356, row2b: 415, row3: 489, row4a: 555, row4b: 598, row4c: 651, row5a: 723, row5b: 790 }
+            const ROWS = {}
+            for (const [k, r] of Object.entries(M.ROWS)) ROWS[k] = { ...r, y: Y[k] }
+            const s = 0.33, dx = 1180 - s * 340                              // the rows from x 1180, as before (chart x 340 to 1500)
+            const MINI1 = { ...M.MINI1, place: { s, dx, dy: 138.5 - s * 280 } }       // sixteen rows, y 138.5 to 296.9
+            const MINI2 = { ...M.MINI2, place: { s, dx, dy: 322.95 - s * 460 } }      // ten rows, y 322.95 to 421.95
+            return { ROWS, MINI1, MINI2, DROP: MINI2.place.dy - MINI1.place.dy, KEYS: { ...M.KEYS, y0: 588, y1: 658 } }
+          })()
+          // local (call 124, item 8): the keys as a piano. Eight white keys butted with square corners (chrome 2 px at
+          // 40 %, as the kit's tiles), the black keys in a two and a three over them (solid, chrome 40 % over the
+          // ground), no names; a pressed white key lit chrome 40 %. The draw is the kit's L.keys', which draws eight
+          // rounded, gapped tiles
+          const piano = (svg, { x0, x1, y0, y1, n }) => {
+            const g = L.svg('g', { class: 'keys', opacity: 0 }, svg)
+            const w = (x1 - x0) / n, X = (i) => x0 + i * w, top = y0 + 1, bot = y1 - 1
+            const keys = [], blacks = []
+            for (let i = 0; i < n; i++) {
+              const kg = L.svg('g', { opacity: 0 }, g)
+              const lit = L.svg('rect', { x: f2(X(i) + 1), y: top, width: f2(w - 2), height: bot - top, fill: C.chrome, 'fill-opacity': 0.4, opacity: 0 }, kg)
+              const l = i === 0 ? X(i) + 1 : X(i), r = i === n - 1 ? X(i + 1) - 1 : X(i + 1)
+              const d = `M${f2(l)} ${bot} L${f2(l)} ${top} L${f2(r)} ${top} M${f2(l)} ${bot} L${f2(r)} ${bot}` + (i === n - 1 ? ` M${f2(r)} ${top} L${f2(r)} ${bot}` : '')
+              L.svg('path', { d, fill: 'none', stroke: C.chrome, 'stroke-opacity': 0.4, 'stroke-width': 2 }, kg)
+              keys.push({ g: kg, lit })
+            }
+            // the black keys: after the first and second white keys, and after the fourth, fifth and sixth
+            for (const b of [1, 2, 4, 5, 6]) blacks.push({ b, el: L.svg('rect', { x: f2(X(b) - 0.3 * w), y: top, width: f2(0.6 * w), height: f2(0.62 * (bot - top)), fill: L.mixHex(C.ground, C.chrome, 0.4), opacity: 0 }, g) })
+            return {
+              g, keys, blacks,
+              draw({ a = 1, draw = 1, press = null } = {}) {
+                g.setAttribute('opacity', clamp(a).toFixed(3))
+                keys.forEach((k, i) => {
+                  k.g.setAttribute('opacity', clamp(draw * n - i).toFixed(3))
+                  k.lit.setAttribute('opacity', clamp(press ? press(i) : 0).toFixed(3))
+                })
+                blacks.forEach(({ b, el }) => el.setAttribute('opacity', clamp(draw * n - b).toFixed(3)))
+              },
+            }
+          }
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          // push-and-return 2's far end, F-swap: 1.08 about world (860, 820), the strips' foot held. At v2.1's 1.06 the
+          // frame's lower corners travelled 6.3 and 7.6 px a second, and LEAD-ANSWERS 115 asks more than 8 of every slow
+          // push: at 1.08 they travel 8.4 to 12.5. 1.09 would bring bead 5's lit ring 9.5 px under the pills; at 1.08 it
+          // stands 14.2 px clear (HANDOFFS § Framings)
+          const PUSH_S = 1.08, F_SWAP = L.frameAbout(PUSH_S, 860, 820)
+          // 8h (LEAD-ANSWERS 124, item 3): a push to about 1.3 about world (800, 790), between the tune's strip of
+          // numbers and the swap's, through `swapped` (L.steady), back to F0 before the lift: the line, its marks and
+          // both strips of numbers large while the swap is sung alone and its two gaps light. Call 126 (small): 1.27,
+          // so "every up and down the same" stands inside the 54 px action-safe margin (at 1.3 its ink reached y 41);
+          // a pivot moved up instead would take the swap's underlines under the floor's 12 px
+          const GAP_S = 1.27, F_GAP = L.frameAbout(GAP_S, 800, 790)
+          // world type that the pushes enlarge, rastered at its largest (1.27): the marks, the swap's two numbers and
+          // their two copies in flight, the three labels and the copy's "?" in one layer; the tune's six numbers in a
+          // layer of their own, which also carries their ride from chapter 3's baseline to chapter 4's (8b)
+          const types = L.typeLayer(room, { max: GAP_S })
+          const tyNums = L.typeLayer(room, { max: GAP_S })
+
+          /* ---------------------------------------------------------------- anchors */
+          // under a chapter card the drawing's strokes stand at 10 % and its rows at 25 % (LEAD-ANSWERS 114)
+          const CARD_STROKES = 0.1, CARD_ROWS = 0.25
+          // 8a: the card over the dimmed chart
+          const ACT = at('act4'), HIDE_D = 0.2
+          const CARD_IN = ACT + 0.22, CARD_OUT = at('o9') - 0.48
+          // 8b: o9: the chart settles at P8; the marks; the trace
+          const O9 = at('o9')
+          const SETTLE = at('o9', 'start', 0.04), SETTLE_D = 1.0, NUMS_D = 0.4
+          // call 124 (small): the chart comes back from dim under the card's exit, not after it, so the frame is never
+          // near empty between the card and the settle: from the card's exit to the settle's end, linear. What crosses
+          // the card's title stays at 0 until the card is under half its alpha (its exit is 0.38 s on power3.in, so
+          // half at 0.38 times the cube root of 0.5: LEAD-ANSWERS 121, 122)
+          const CARD_HALF = CARD_OUT + 0.38 * Math.cbrt(0.5), BACK_END = SETTLE + SETTLE_D
+          const DOWNS = word('o9', 'downs'), CONTOUR = word('o9', 'contour'), TRACE_D = 0.7
+          const REMEMBER = word('o9', 'remember')                       // a light along the line she remembers
+          const KICK_OUT = at('b20', 'end')
+          // 8c: b20, signature 3: the dashed copy, the two labels, the two rises, the two traded numbers
+          const THAT = word('b20', 'that')                              // "Let's test that.": the marks' strip brightens once
+          const THIS = word('b20', 'This'), COPY_D = 0.8
+          const SEVEN_N = word('b20', 'seven')                          // a light along the copy's seven notes
+          const EVERY = word('b20', 'every'), FIVE = word('b20', 'five'), RISES = word('b20', 'two'), TRADED = word('b20', 'swap')
+          // call 124 (item 5): the swap is seen. Copies of the tune's "+7" and "+2" leave their places in its strip, drop
+          // into the lane under it and cross along the swap's baseline, each to the other's gap, and land as the ink-2
+          // pair on "swap" (0.6 s, power2.inOut along the route's length, as L.SPECIMEN.travel moves chapter 2's numbers;
+          // its routes are the specimen's, so this route is the scene's: L.route, corners rounded 30 px)
+          const TRAVEL_D = 0.6, TRAVEL = TRADED - TRAVEL_D
+          // local: the six marks pulse 1.06, not 1.08. At 1.08 the probe reads the fourth mark's "up" 11.9 px over the
+          // tune's "+2" at the peak (the board: 13.3); as S4's chips (LEAD-ANSWERS 99)
+          const MARK_PULSE = 0.06
+          // 8d: b21: each line glows as it is named; the question, then a pill and a pill behind it. The pills follow
+          // the question by lengths, so the three landings stay 0.46 and 0.45 s apart whatever the voice does
+          const TUNE = word('b21', 'tune'), THE_SWAP = word('b21', 'swap')
+          const ASK = word('b21', 'Is'), PILL_YES = ASK + 0.46, PILL_NO = PILL_YES + 0.45
+          // 8e: the pause
+          const PREDICT = at('predict2'), PREDICT_D = at('predict2', 'end') - PREDICT
+          // 8f: compare: the tune, 0.6 s of quiet, the swapped version (FACTS 82), under the slow push
+          const COMPARE = at('compare'), COMPARE_D = at('compare', 'end') - COMPARE
+          const LINE_LEN = 6 * T.ONSET + T.LAST, QUIET = 0.6, TURN_D = 0.3
+          // 8g: b22, b23: the pull, the check and the kind line, the two rises and their numbers, "2 intervals changed"
+          // LEAD-ANSWERS 141 (item 3): no pull at the compare's end. On b22 the camera goes on in from F-swap to the
+          // close shot of the two traded gaps (F-gap), replacing 8h's push at `swapped`; both lines come back as it starts
+          // LEAD-ANSWERS 148 (item 1): it lands 0.05 s before "rise", and lasts at most 1.8 s
+          const PULL = at('b22'), PUSH_D = Math.min(1.8, word('b22', 'rise') - 0.05 - at('b22'))
+          const CHANGES = word('b22', 'changes'), KIND = CHANGES + 0.49
+          const FIRST = word('b22', 'first'), TWO_S = word('b22', 'two'), SECOND = word('b22', 'second'), SEVEN_S = word('b22', 'seven')
+          const TWO_INT = word('b23', 'Two'), SO = word('b23', 'so')    // "and so did the tune": a light along the copy
+          const PREDICT_OUT = at('b23', 'end', -0.27), OUT_GAP = 0.1 / 3     // the question, the pills and the kind line, up fast in turn
+          // LEAD-ANSWERS 148 (item 2): the light on "so" is gone 0.05 s before the predict leaves: its run (L.run: in, held,
+          // out over 0.2 s) is its own 0.8 s or PREDICT_OUT - 0.05 - SO, whichever is shorter (0.4 s or more, or it is reported)
+          const SO_RUN = Math.min(0.8, PREDICT_OUT - 0.05 - SO)
+          // 8h: swapped: the tune's line to its ghost and its numbers to ink-2 before the sound
+          const SWAPPED = at('swapped'), GHOST = at('swapped', 'start', -0.32), GHOST_D = 0.3
+          // 8i: o10: the swap's marks leave; the replay to F sharp, quick and silent; the shrink into miniature 1;
+          // miniature 2 built in place; rows 1 to 3
+          const LEAVE = at('o10'), LEAVE_D = 0.3
+          const REPLAY = word('o10', 'changing'), QUICK = 0.15, REPLAY_D = 0.5
+          const SHRINK = word('o10', 'kept'), SHRINK_D = 0.6, ROW1 = SHRINK + SHRINK_D
+          const DROP = Math.max(word('o10', 'and'), ROW1 + 0.25), DROP_D = 0.5, COPY2 = DROP + 0.58, COPY2_D = 0.6
+          const ROW2 = word('o10', 'lost'), ROW3 = word('o10', "isn't")
+          // "lost it.": miniature 2's two rises, the intervals the swap traded, brighten in turn (a 0.4 s hold inside
+          // the line, LEAD-ANSWERS 113 and 120)
+          const IT = word('o10', 'it'), RISE_GAP = 0.3
+          // 8j: b25
+          // row 4 follows his words: the belief on "list", its name on "common", its dashed underline from "mix-up:"
+          const RIGHT = word('b25', 'Right'), LIST = word('b25', 'list'), COMMON = word('b25', 'common'), MIXUP = word('b25', 'mix-up'), MIXUP_D = 1.0
+          const PIANO = word('b25', 'piano'), KEYS_D = 0.8
+          const ROW_W = word('b25', 'row'), PRESS = word('b25', 'keys')
+          // 8k: b26: the sentence lands at ink-2 and lights part by part as it is said (the series' rule)
+          const IDEA = word('b26', 'idea'), A_TUNE = word('b26', 'a tune'), PATTERN = word('b26', 'pattern'), INTERVALS = word('b26', 'intervals')
+          const START = word('b26', 'start'), START_GAP = 0.3
+          const BREATH = [PIANO, A_TUNE]                     // 145's room breath
+          // "The better idea:": in miniature 1 the ghost's and the moved line's stretches light together, a pair at a
+          // time, left to right: the same six intervals (a 0.4 s hold inside the line, LEAD-ANSWERS 113 and 120)
+          const PAIR_GAP = 0.2
+
+          // push-and-return 2 (L.MOVES): the slow zoom over the sound (a named slow zoom, the kit's own rates). LEAD-ANSWERS
+          // 141 (item 3): on b22 ("It changes:") the camera goes on in from F-swap to F-gap, the two traded gaps close
+          // (1.8 s, power2.inOut, landed before "rise"), holds there through b22, b23 and the swap alone, and returns to
+          // F0 before the lift (269.27), so S8's last frame and the cut are unchanged
+          const SWAPPED_D = at('swapped', 'end') - at('swapped'), BACK2 = at('swapped', 'end'), BACK2_D = 0.6
+          cam.to(COMPARE, COMPARE_D, F_SWAP, L.steady(COMPARE_D))
+          cam.to(PULL, PUSH_D, F_GAP, 'power2.inOut')
+          cam.to(BACK2, BACK2_D, 'F0', 'power2.inOut')
+          // LEAD-ANSWERS 141 (item 3) and 132: the push and its return part the room's layers at the turn's rates, as S6,
+          // S10 and S11 do: the far glows k 0.15, the staves 0.5, the bokeh and the dust 1.6, the floor 1.5 about its
+          // horizon (the kit leaves it in screen space with the hosts, so its line stays at y 840). Each layer starts
+          // where the kit's slow zoom has left it (the staves still, the bokeh at 2.5), and is the kit's again at F0
+          const K_GAP = { back: 0.15, far: 0.5, under: 1.6, near: 1.6, floor: 1.5 }
+          const layerRig = (k, moves) => {
+            const img = (v, kk, fl) => ({ a: 1 + (v.s - 1) * kk, e: kk * v.ox, f: fl ? -L.ROOM.FLOOR_Y * (v.s - 1) * kk : kk * v.oy })
+            const els = { back: room.back, far: room.far, under: room.under, near: room.near, floor: room.floorLayer }
+            const kit = { back: null, far: 'far', under: 'near', near: 'near', floor: null }
+            const rigT0 = moves[0].at, rigT1 = moves[moves.length - 1].at + moves[moves.length - 1].dur
+            return {
+              apply(t) {
+                const on = t > rigT0 && t < rigT1
+                for (const [name, el] of Object.entries(els)) {
+                  if (!on) { if (name === 'back' || name === 'floor') { el.style.transform = ''; el.style.transformOrigin = '' } continue }
+                  const fl = name === 'floor'
+                  let M = kit[name] ? cam.matrix(rigT0, kit[name]) : { a: 1, e: 0, f: 0 }
+                  for (const m of moves) {
+                    if (t <= m.at) continue
+                    const u = P(t, m.at, m.dur, m.ease), T = img(L.frameOf(m.to), k[name], fl)
+                    M = { a: M.a + (T.a - M.a) * u, e: M.e + (T.e - M.e) * u, f: M.f + (T.f - M.f) * u }
+                  }
+                  el.style.transformOrigin = '0 0'
+                  el.style.transform = `matrix(${M.a.toFixed(5)}, 0, 0, ${M.a.toFixed(5)}, ${M.e.toFixed(2)}, ${M.f.toFixed(2)})`
+                }
+              },
+            }
+          }
+          // LEAD-ANSWERS 145 (item 2): the room breath. From "piano," (281.58) to "a tune" (288.18) the room's far layers drift on the per-layer rig while
+          // the chart and every piece of type stay still: the glows (back) to 1 %, the bokeh (under) and the dust (near) to
+          // 2 %, in one loop on a sine.inOut clock: a scale about a centre that swings across the frame (x 960 +- 480, so the
+          // ground always covers it), on top of what the camera and the rig set this frame. The layers start and end at rest
+          // on their own places, and never stop between
+          const BREATH_K = { back: 0.01, under: 0.02, near: 0.02 }
+          const breathe = (t) => {
+            if (t <= BREATH[0] || t >= BREATH[1]) return
+            const th = 2 * Math.PI * P(t, BREATH[0], BREATH[1] - BREATH[0], 'sine.inOut'), cx = 960 + 480 * Math.sin(th)
+            for (const [name, k] of Object.entries(BREATH_K)) {
+              const s = 1 + (k * (1 - Math.cos(th))) / 2, el = room[name], was = el.style.transform
+              el.style.transformOrigin = '0 0'
+              el.style.transform = `matrix(${s.toFixed(5)}, 0, 0, ${s.toFixed(5)}, ${(cx * (1 - s)).toFixed(2)}, ${(540 * (1 - s)).toFixed(2)})${was && was !== 'none' ? ' ' + was : ''}`
+            }
+          }
+          const layers = layerRig(K_GAP, [
+            { at: PULL, dur: PUSH_D, to: F_GAP, ease: 'power2.inOut' },
+            { at: BACK2, dur: BACK2_D, to: 'F0', ease: 'power2.inOut' },
+          ])
+
+          /* ---------------------------------------------------------------- the hosts at Small (screen space) */
+          const Hs = L.HOSTS.small
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hs.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hs.tavi })
+
+          /* ---------------------------------------------------------------- the chart: P7, P8, then miniature 1 (world) */
+          // one object the whole way: the ghost on C (8h's dimmed tune, then the replay's), the tune's line, the copy
+          const ch = L.tuneChart(world, {
+            place: T.P.P7, rows: [-3, 15],
+            lines: { ghost: { rows: 'C', style: 'ghost' }, C: { rows: 'C' }, sw: { rows: 'sw', style: 'swap' } },
+          })
+          const SW = ch.lines.sw
+          // 8k lights two lines 460 px long in a miniature, where the chart's 4-unit ink stroke is 1.6 px: 8 units here
+          for (const id of ['ghost', 'C']) ch.lines[id].segs.forEach((S) => S.ink.setAttribute('stroke-width', 8))
+          // miniature 2, built where it stands: a copy of the line on C, and the dashed copy over it
+          const m2 = L.tuneChart(world, { place: CARD.MINI2.place, rows: CARD.MINI2.rows, lines: { C: { rows: 'C' }, copy: { rows: 'sw', style: 'dashed' } } })
+
+          const S7 = T.STRIPS.P7, S8 = T.STRIPS.P8
+          const N1 = T.GAPS(T.LINES.C).map(T.gapText)
+          // chapter 3's strips as S7 leaves them: they hide under the card and leave from hidden
+          const letters7 = ch.strip('letters', { base: S7.letters, texts: T.LETTERS.C })
+          const names7 = ch.strip('names', { base: S7.names, texts: T.NAMES })
+          const nums7 = ch.strip('gaps7', { at: 'gaps', base: S7.gaps, texts: N1 })
+          // chapter 4's: the marks over the numbers, and the swap's two numbers in a row of their own
+          const marks = ch.strip('marks', { at: 'gaps', base: S8.marks, size: 36, kind: 'marks', texts: ['same', 'up', 'same', 'up', 'same', 'down'] })
+          const nums = ch.strip('gaps', { at: 'gaps', base: S8.gaps, texts: N1 })
+          types.g.appendChild(marks.g); tyNums.g.appendChild(nums.g)
+          // "Let's test that.": the marks' strip brightens once (a 12 % chrome band the rows' width, as S7 lights its
+          // strips), under the marks
+          const band = L.svg('rect', { x: T.P.P8.s * 340 + T.P.P8.dx, width: T.P.P8.s * (1500 - 340), y: f2(L.mid(S8.marks, 36) - 17), height: 40, fill: C.chrome, 'fill-opacity': 0.12, opacity: 0 }, world)
+          const gapX = (c) => T.P.P8.s * (T.X(c) + T.COL / 2) + T.P.P8.dx
+          const swapNums = [[1, '+2'], [3, '+7']].map(([c, text]) => L.beliefRow(types.g, { text, x: gapX(c), y: S8.swap, size: 48, anchor: 'middle', q: false, check: false, underline: S8.swapLine - S8.swap }))
+          // the two copies in flight, in world px (marked data-clear-skip for tools/clearance.mjs: each leaves from on
+          // top of its own number, and the two cross; a number travelling is a move, not a landing, LEAD-ANSWERS 77)
+          // call 126 (small): they no longer overprint as they pass ("+7+2" on one baseline): the "+2" crosses 20 px
+          // under the "+7", on baseline 828, and rises into its place as it lands. 20 px is as low as the floor allows
+          // (its ink ends at 828, 12 px over the floor at 840); 24 px higher would run it into the tune's middle number
+          const LANE2 = 20
+          const flyers = [[1, 3, '+7', 0], [3, 1, '+2', LANE2]].map(([c0, c1, text, dy]) => {
+            const lab = L.label(types.g, text, { x: gapX(c0), y: S8.gaps, size: 48, anchor: 'middle' })
+            lab.el.setAttribute('data-clear-skip', '')
+            const pts = dy ? [[gapX(c0), S8.gaps], [gapX(c0), S8.swap + dy], [gapX(c1), S8.swap + dy], [gapX(c1), S8.swap]] : [[gapX(c0), S8.gaps], [gapX(c0), S8.swap], [gapX(c1), S8.swap]]
+            return { lab, x0: gapX(c0), route: L.route(pts, 30) }
+          })
+          // call 124 (small): each traded number's dashed underline fitted to its length, so it ends on a whole dash
+          // (L.GUESS's 10 and 8, scaled: three dashes over its 55 px), not a 2 px stub
+          L.afterFonts(() => swapNums.forEach((n) => {
+            const len = n.line.getTotalLength(), k = Math.max(2, Math.round((len + 8) / 18)), u = len / (10 * k + 8 * (k - 1))
+            n.line.setAttribute('stroke-dasharray', `${f2(10 * u)} ${f2(8 * u)}`)
+          }))
+          const qm = L.label(types.g, '?', { x: 1366, y: 452, size: L.GUESS.q, fill: L.GUESS.stroke })
+          const lab1 = L.label(types.g, 'every up and down the same', { x: 300, y: 240, size: 36 })
+          const lab2 = L.label(types.g, '5 of 7 notes the same', { x: 300, y: 295, size: 36 })
+          const lab3 = L.label(types.g, '2 intervals changed', { x: 300, y: 360, size: 44 })
+          // a type layer that also carries a world offset (the six numbers' ride, in the layer's own transform)
+          const placeType = (ty, t, dy) => {
+            const m = cam.matrix(t, 'mid'), k = m.a / ty.max
+            ty.div.style.transform = `matrix(${k.toFixed(6)}, 0, 0, ${k.toFixed(6)}, ${m.e.toFixed(3)}, ${(m.f + m.a * dy).toFixed(3)})`
+          }
+
+          // chapter 3's labels as S7 leaves them (world): hidden under the card, and they leave from hidden
+          const transpose = L.chip(world, 'transpose', { x: 1456, y: 250 })
+          const transDef = L.para(world, ['every note moved', 'by the same interval'], { x: 1456, y: 318, pitch: 40, size: 30 })
+          const namesMove = L.para(world, ['the names move', 'with home (Lesson 4)'], { x: 1456, y: 430, pitch: 40, size: 30 })
+
+          /* ---------------------------------------------------------------- frame-fixed */
+          // The names switch as S7 leaves it (HANDOFFS § Chapter 3; not in the kit, built as S7 builds it): one capsule
+          // of two parts sharing an edge, 30 px type, 54 high a part, 14 px a side, a 1.5 px outline outside its box;
+          // "Do-re-mi" lit (ink over a 12 % chrome fill), "Letters" ink-2. It hides under the card
+          const SWX = 1456, SWP = 14, SWH = 54, SWS = 1.5, SWR = 8
+          const swY = [L.mid(S7.letters, 48), L.mid(S7.names, 48)]
+          const swG = L.svg('g', { class: 'names-switch', opacity: 0 }, hud)
+          const swOwn = L.svg('g', { 'data-own': 'switch' }, swG)
+          const swClipId = L.uid('switch')
+          const swClip = L.svg('rect', { x: SWX, y: f2(swY[0] - SWH / 2), height: f2(swY[1] - swY[0] + SWH), rx: SWR }, L.svg('clipPath', { id: swClipId }, L.svg('defs', {}, swOwn)))
+          const swFill = L.svg('rect', { x: SWX, y: f2(swY[1] - SWH / 2), height: SWH, fill: C.chrome, 'fill-opacity': 0.12, 'clip-path': `url(#${swClipId})` }, swOwn)
+          const swBox = L.svg('rect', { fill: 'none', stroke: C.chrome, 'stroke-width': SWS, 'stroke-opacity': 0.6 }, swOwn)
+          const swText = ['Letters', 'Do-re-mi'].map((s, i) => L.text(swOwn, s, { x: SWX + SWP, y: L.capBase(swY[i], 30) + 0.3 * i, size: 30, fill: i ? C.ink : C.ink2, opacity: 1 }))
+          const swEdge = L.svg('line', { x1: SWX, y1: f2((swY[0] + swY[1]) / 2), y2: f2((swY[0] + swY[1]) / 2), stroke: C.chrome, 'stroke-width': SWS, 'stroke-opacity': 0.6 }, swG)
+          L.afterFonts(() => {
+            const w = Math.max(...swText.map((el) => el.getComputedTextLength())) + 2 * SWP
+            L.outlineRect(swBox, SWX, swY[0] - SWH / 2, w, swY[1] - swY[0] + SWH, SWS, SWR)
+            swClip.setAttribute('width', f2(w)); swFill.setAttribute('width', f2(w)); swEdge.setAttribute('x2', f2(SWX + w))
+          })
+
+          // the predict (top right, over the rows' empty corner). Each part leaves up fast, so each is in its own
+          // composited layer: the question and the kind line are float labels, each pill sits in an L.floatStage.
+          // Call 126 (item 2): the block, its check and kind line with it, 60 px right of v2.1's x 800, so "every up
+          // and down the same" (to x 758) and the Yes pill no longer read as one row.
+          // LEAD-ANSWERS 141 (item 3): the camera holds F-gap from b22 while the answer stands, so the block stands 124 px
+          // higher and 100 px further right than 126's (x 960; baselines 84, 131 and 195): at F-gap the dashed rings
+          // round beads 5 and 6 stand 13 px under the kind line, and the question's ink tops at y 58, inside the 54 px
+          // action-safe margin. The pills keep 55 px between them
+          const PX = 960, PY = 131
+          const ask = L.label(hud, 'Is it still “Twinkle”?', { x: PX, y: PY - 47, size: 36, float: true })
+          const fYes = L.floatStage(hud), fNo = L.floatStage(hud)
+          const pillYes = L.pill(fYes.g, 'Yes: most notes are the same', { x: PX, y: PY })
+          const pillNo = L.pill(fNo.g, 'No: it changes', { x: PX, y: PY, check: 'inside' })
+          // LEAD-ANSWERS 141 (item 1): the answer is read with the sound off. On "changes:" the No pill fills (ink, its type
+          // obsidian) with the tick inside it, before its words; Yes dims to 50 %. Local: the pill is built 39 px wider than
+          // its words need from the start (the tick's 27 px of ink and 12 px to the words), so nothing moves when it fills
+          const TICK_W = 27 + 12
+          L.afterFonts(() => {
+            pillNo.place(pillYes.x1 + 55)
+            const x0 = pillNo.x0, w = pillNo.w + TICK_W
+            pillNo.w = w; pillNo.x1 = x0 + w
+            L.outlineRect(pillNo.box, x0, PY - 28, w, 56, 2, 28)
+            pillNo.el.setAttribute('x', f2(x0 + 24 + TICK_W))
+            pillNo.g.querySelector('g').setAttribute('data-x', f2(x0 + 24 + 13))     // the check's ink: -13 to +14 of its x
+          })
+          const ring = L.ringTimer(hud, { after: pillNo })
+          const kind = L.label(hud, 'a fair guess: most notes did match', { x: PX + 24, y: PY + 64, size: 30, weight: 500, fill: C.ink2, float: true })
+
+          // the mix-up card: words left (from x 300), evidence right
+          const R = CARD.ROWS
+          const rowEls = {}
+          // rows 4c and 5b are said after they land: each is one text whose later parts stand at ink-2 until said
+          const PARTS = { row4c: ['on a piano:', ' a row of keys to press'], row5b: ['a tune', ' is a pattern', ' of intervals'] }
+          const rowParts = {}
+          for (const [k, r] of Object.entries(R)) {
+            if (k === 'row3' || k === 'row4b') continue
+            const parts = PARTS[k] || [r.text]
+            rowEls[k] = L.label(hud, parts[0], { x: r.x, y: r.y, size: r.size, family: r.family || 'outfit', weight: r.weight || 600, fill: r.fill || C.ink, tracking: r.tracking || 0, overlap: true })   // a stack the board clears ink to ink
+            rowParts[k] = parts.slice(1).map((text) => L.svg('tspan', { text, fill: C.ink2, 'data-layout-allow-overlap': '' }, rowEls[k].el))
+          }
+          const row3 = L.beliefRow(hud, { text: R.row3.text, x: R.row3.x, y: R.row3.y, size: R.row3.size })
+          const row4b = L.beliefRow(hud, { text: R.row4b.text, x: R.row4b.x, y: R.row4b.y, size: R.row4b.size, q: false, check: false })
+          const keys = piano(hud, CARD.KEYS)
+          const ROW_AT = { row1a: ROW1, row1b: ROW1, row2a: ROW2, row2b: ROW2, row4a: COMMON, row4c: PIANO, row5a: IDEA, row5b: A_TUNE }
+          const said = (el, k) => el.setAttribute('fill', L.mixHex(C.ink2, C.ink, clamp(k)))
+
+          const kicker = L.kicker(hud, '04 · IS IT THE UPS AND DOWNS?')
+          const card = L.chapterCard(hud, { num: 4, title: 'Is it the ups and downs?', baseline: 480, tIn: CARD_IN, tOut: CARD_OUT })
+
+          // LEAD-ANSWERS 121: under the card a stroke that crosses the title's ink, or stands in a gap of it, stands at 0;
+          // every other stroke at 114's 10 %, the rows at 25 %. The card's ink is its number's and its title's boxes
+          // (L.measure, the board's model), breathing to 1.03 about (960, 420), swept over its rise in and its exit up
+          // while it stands at half its alpha or more (17.3 px under its place to 45 px over), 2 px more all round. A
+          // stretch of the line (sampled every 2 px, half its stroke wide) or a bead (its radius) that touches a box is
+          // cut to 0 under the card: at P7, stretches 2, 3, 4 and 6 and beads 2, 3, 4 and 7
+          const cardInk = []
+          const inkHit = (pts, w) => cardInk.some(([x0, y0, x1, y1]) => pts.some(([x, y]) => x >= x0 - w && x <= x1 + w && y >= y0 - w && y <= y1 + w))
+          const segPts = (a, b) => { const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)); return Array.from({ length: n + 1 }, (_, j) => [lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]) }
+          const underInk = (c, lid, pl) => {
+            const l = c.lines[lid], Q = l.rows.map((k, i) => [pl.s * T.X(l.cols[i]) + pl.dx, pl.s * T.Y(k) + pl.dy])
+            return { segs: Q.slice(1).map((q, i) => inkHit(segPts(Q[i], q), 2 * pl.s)), beads: Q.map((q) => inkHit([q], 20 * pl.s)) }
+          }
+          let cutC = { segs: [], beads: [] }
+          L.afterFonts(() => {
+            const k = card.fit() * 1.03, O = [960, 420]
+            cardInk.length = 0
+            for (const [el, size] of [[card.numEl, 250], [card.titleEl, 140]]) {
+              const m = L.measure(el.textContent, { size, family: 'serif' }), x = Number(el.getAttribute('x'))
+              const b = [x + m.left, 480 - m.top, x + m.right, 480 + m.bot].map((v, j) => O[j % 2] + k * (v - O[j % 2]))
+              cardInk.push([b[0] - 2, b[1] - 45 - 2, b[2] + 2, b[3] + 17.3 + 2])
+            }
+            cutC = underInk(ch, 'C', T.P.P7)
+          })
+
+          // For tools/clearance.mjs, as S7 marks them: a paragraph's lines are one text (LEAD-ANSWERS 96); a lit bead's
+          // halo ends 12 px past the bead's edge and the bead itself stays measured (LEAD-ANSWERS 103: the kit marks
+          // L.bead's halo, but not the tune chart's own lit halo, so the scene still marks that one)
+          transDef.g.setAttribute('data-own', 'para'); namesMove.g.setAttribute('data-own', 'para')
+          for (const c of [ch, m2]) for (const l of Object.values(c.lines)) l.beads.forEach((b) => b.halo.setAttribute('data-clear-skip', ''))
+
+          /* ---------------------------------------------------------------- the sounds, and the lights they drive */
+          const onTune = T.onsets(COMPARE), onSwap = T.onsets(COMPARE + LINE_LEN + QUIET), onAlone = T.onsets(SWAPPED)
+          const TURN = onTune[6][1] + 0.15                              // in the quiet: the tune's line gives way to the copy
+          const RISE1 = onAlone[2][0], RISE2 = onAlone[4][0]            // the swap's two rises, as each sounds (8h)
+          const OWN = (i) => i === 2 || i === 3                         // the two notes the swap does not share with the tune
+          const SHARED = [0, 1, 4, 5, 6]
+          const once = (t, t0) => P(t, t0, 0.2, 'none') * (1 - P(t, t0 + 0.4, 0.2, 'none'))     // a light, 0.6 s
+          const wave = (t, t0, g) => L.envA(t, t0 + 0.05 * (g - 1), 0.15, 0.05, 0.15)            // a light along a line's six stretches, 0.6 s
+          const REPLAY_SPEC = { at: REPLAY, n: 6, travel: REPLAY_D, quick: true, off: QUICK, settle: QUICK }
+
+          // LEAD-ANSWERS 120: the kit leaves a line at alpha 0 with the paths of its last draw, and stale paths under a
+          // visible line change how its edges are drawn after a seek. While a chart, a line, its run or its trace is
+          // out, it is out of the paint (display: none), as S7 does with its ghost
+          const paint = (el) => { const o = el.getAttribute('opacity'); if (o === null || Number(o) > 0) el.removeAttribute('display'); else el.setAttribute('display', 'none') }
+          const unpaint = (c) => { paint(c.g); for (const l of Object.values(c.lines)) for (const el of [l.g, l.run, l.trace, l.traceDot]) paint(el) }
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t)
+            layers.apply(t)
+            breathe(t)
+            types.draw(t, cam)
+            // as S10 and S11 (LEAD-ANSWERS 128, 141): a dx under 0.01 px that names the camera's scale lays the world's type
+            // out again whenever the scale changes, so a frame after the push does not depend on the frames seeked before
+            const kq = (Math.round(cam.scale(t, 'mid') * 1e4) * 1e-7).toFixed(7)
+            for (const el of typeTexts) if (el.getAttribute('dx') !== kq) el.setAttribute('dx', kq)
+            dust(T0 + t)
+            const boxes = { merc: merc(t), tavi: tavi(t) }
+
+            // 8a: chapter 3's chart dims to 25 % under the card, its strips and labels hide; 8b: it comes back as it
+            // settles at P8: rows -1 to -3 fade, 14 and 15 come in, the line slides 90 px down with its rows
+            const hide = P(t, ACT, HIDE_D, 'none')
+            const settled = P(t, SETTLE, SETTLE_D, 'none'), settle = P(t, SETTLE, SETTLE_D, 'power2.inOut')
+            const back = P(t, CARD_OUT, BACK_END - CARD_OUT, 'none'), backCut = P(t, CARD_HALF, BACK_END - CARD_HALF, 'none')
+            const cut = (on) => (on ? 1 - hide * (1 - backCut) : 1)       // LEAD-ANSWERS 121: what crosses the card's title, to 0
+            // call 124 (item 2): through `compare` the evidence labels ("every up and down the same" and "5 of 7 notes
+            // the same") dim as the copy dims, and stay there until both lines come back as the pull starts. Call 126
+            // (item 2): to 60 %, so they hold 4.5:1 or more over the ground (at 40 % they stood at 3.7:1); the swap's
+            // "+2" and "+7", what is being compared, stay at ink-2
+            // LEAD-ANSWERS 141: the camera no longer pulls back, and at F-gap the two labels meet the question's row, so they
+            // stay at 60 % until the predict has left (264.07)
+            const evid = lerp(1, 0.6, P(t, COMPARE, TURN_D, 'none') * (1 - P(t, PREDICT_OUT + 2 * OUT_GAP, TURN_D, 'none')))
+            // 8f: the copy at 40 % while the tune is sung, then the tune's line at 40 % while the swap is; both back as
+            // the pull starts. 8h: the tune's line to its ghost. 8i: the swap's marks leave and the line returns
+            const tuneTake = P(t, COMPARE, TURN_D, 'none') * (1 - P(t, TURN, TURN_D, 'none'))
+            const swapTake = P(t, TURN, TURN_D, 'none') * (1 - P(t, PULL, TURN_D, 'none'))
+            const leave = P(t, LEAVE, LEAVE_D, 'none')
+            const ghosted = P(t, GHOST, GHOST_D, 'none') * (1 - leave)
+            const lf = T.lift(t, REPLAY_SPEC)                           // 8i: the replay, C to F sharp, rigid
+            const shrink = P(t, SHRINK, SHRINK_D, 'power2.inOut')
+            const own = lerp(1, 0.4, swapTake) * (1 - ghosted)          // the tune's own strokes: its line and its two unshared beads
+            const ghostA = Math.max(ghosted, lf.ghostA)
+            const tracing = t >= CONTOUR
+            const swGlow = L.glow(t, [THE_SWAP])
+            const riseLit = (g) => (g === 2 ? Math.max(once(t, RISES), once(t, FIRST), once(t, RISE1)) : g === 4 ? Math.max(once(t, RISES), once(t, SECOND), once(t, RISE2)) : 0)
+            // a shared note's dashed ring: lit one after another on "five", all on "swap.", and while its note sounds
+            const ringLit = (i) => Math.max(once(t, FIVE + 0.1 * SHARED.indexOf(i)), swGlow, T.litAt(t, ...onSwap[i]), T.litAt(t, ...onAlone[i]))
+            const pairs = (g) => L.envA(t, IDEA + PAIR_GAP * (g - 1), 0.2, 0, 0.4)
+
+            ch.draw({
+              place: t < SHRINK ? T.lerp(T.P.P7, T.P.P8, settle) : T.lerp(T.P.P8, CARD.MINI1.place, shrink),
+              rows: { a: lerp(lerp(1, CARD_ROWS, hide), 1, back), rowA: (k) => (k < 0 ? 1 - settled : k > 13 ? settled : 1) },
+              lines: {
+                // the ghost on C: the tune's own strokes while the swap is sung alone (8h), all of it from the replay
+                ghost: {
+                  a: ghostA > 0 ? 1 : 0,
+                  segs: (g) => ({ a: ghostA, ink: Math.max(wave(t, START, g), pairs(g)) }),
+                  beads: (i) => ({ a: OWN(i) ? ghostA : lf.ghostA }),
+                },
+                C: {
+                  a: lerp(lerp(1, CARD_STROKES, hide), 1, back),
+                  lift: lf,
+                  glow: L.glow(t, [TUNE]),
+                  run: L.run(t, REMEMBER) || L.run(t, TUNE),
+                  trace: tracing ? { u: P(t, CONTOUR, TRACE_D, 'sine.inOut'), a: P(t, CONTOUR, 0.1, 'none') * (1 - P(t, CONTOUR + TRACE_D, 0.4, 'power2.in')) } : null,
+                  segs: (g) => ({ a: own * cut(cutC.segs[g - 1]), ink: Math.max(wave(t, START + START_GAP, g), pairs(g)) }),
+                  // a bead is lit only while its note sounds: the tune's seven, then the five the swap shares with it
+                  beads: (i) => ({
+                    a: (OWN(i) ? own : 1) * cut(cutC.beads[i]),
+                    lit: Math.max(T.litAt(t, ...onTune[i]), OWN(i) ? 0 : Math.max(T.litAt(t, ...onSwap[i]), T.litAt(t, ...onAlone[i]))),
+                  }),
+                },
+                // the swapped copy: rings round the five notes it shares, its own two dashed beads, a dashed line
+                sw: {
+                  a: P(t, THIS, 0.2, 'none') * lerp(1, 0.4, tuneTake) * (1 - leave),
+                  draw: P(t, THIS, COPY_D, 'sine.inOut'),
+                  run: L.run(t, SEVEN_N, 0.8) || L.run(t, THE_SWAP) || L.run(t, SO, SO_RUN - 0.2),
+                  beads: (i) => (OWN(i) ? { lit: Math.max(T.litAt(t, ...onSwap[i]), T.litAt(t, ...onAlone[i])) } : { ring: ringLit(i) }),
+                },
+              },
+            })
+            // local: a dashed stroke brightens to ink, and widens, and stays dashed (the chart's own `ink` and `glow`
+            // are solid strokes): the copy's two rises (8c, 8g, 8h: 3 to 6 px), the whole copy on "swap." (8d: 3 to 4),
+            // and a shared note's ring while it is lit (3 to 4.5)
+            SW.segs.forEach((S, i) => {
+              const r = clamp(riseLit(i + 1)), k = Math.max(r, clamp(swGlow))
+              S.dashed.setAttribute('stroke', k > 0 ? L.mixHex(L.GUESS.stroke, C.ink, k) : L.GUESS.stroke)
+              S.dashed.setAttribute('stroke-width', f2(L.GUESS.width + Math.max(3 * r, clamp(swGlow))))
+            })
+            SW.beads.forEach((B, i) => {
+              if (OWN(i)) B.dashed.setAttribute('stroke', swGlow > 0 ? L.mixHex(L.GUESS.stroke, C.ink, swGlow) : L.GUESS.stroke)
+              else B.ring.setAttribute('stroke-width', f2(L.GUESS.width + 1.5 * clamp(ringLit(i))))
+            })
+            unpaint(ch)
+
+            // miniature 2: a copy of the line on C comes up over the ghost in miniature 1, drops 145 px with its ten
+            // rows, and the dashed copy draws over it there
+            const drop = P(t, DROP, DROP_D, 'power2.inOut')
+            m2.draw({
+              a: P(t, DROP - 0.2, 0.2, 'none'),
+              place: { ...CARD.MINI2.place, dy: CARD.MINI2.place.dy - CARD.DROP * (1 - drop) },
+              rows: { a: P(t, DROP, DROP_D, 'none') },
+              lines: { C: {}, copy: { a: P(t, COPY2 - 0.1, 0.1, 'none'), draw: P(t, COPY2, COPY2_D, 'none') } },
+            })
+            // "lost it.": its two rises brighten in turn, as the copy's did in 8c, 8g and 8h (to ink, still dashed; 3 to 8
+            // units wide, 1.2 to 3.2 px at the miniature's 0.396); no hold between the two
+            m2.lines.copy.segs.forEach((S, i) => {
+              const r = i === 1 ? L.envA(t, IT, 0.25, 0, 0.45) : i === 3 ? L.envA(t, IT + RISE_GAP, 0.25, 0, 0.45) : 0
+              S.dashed.setAttribute('stroke', r > 0 ? L.mixHex(L.GUESS.stroke, C.ink, r) : L.GUESS.stroke)
+              S.dashed.setAttribute('stroke-width', r > 0 ? f2(L.GUESS.width + 5 * r) : String(L.GUESS.width))
+            })
+            unpaint(m2)
+
+            /* chapter 3's strips and labels, hiding under the card */
+            const seen = 1 - hide
+            letters7.draw({ a: seen }); names7.draw({ a: seen }); nums7.draw({ a: seen })
+            transpose.draw({ alpha: seen, lit: 1 }); transDef.draw({ a: seen }); namesMove.draw({ a: seen })
+            swG.setAttribute('opacity', seen.toFixed(3))
+
+            /* chapter 4's world type */
+            // the six numbers ride the move from chapter 3's baseline, coming back over its last 0.4 s; 8h: to ink-2
+            placeType(tyNums, t, (1 - settle) * (S7.gaps - S8.gaps))
+            nums.draw({ a: P(t, SETTLE + SETTLE_D - NUMS_D, NUMS_D, 'none') * (1 - leave), item: () => ({ lit: 1 - P(t, GHOST, GHOST_D, 'none') }) })
+            band.setAttribute('opacity', L.light(t, [THAT], 0.3, 0.4).toFixed(3))
+            marks.draw({ a: P(t, DOWNS, 0.2, 'none') * (1 - leave), item: (i) => ({ scale: L.pulse(t, [EVERY + 0.08 * i], 'pill', { amp: MARK_PULSE }) }) })
+            qm.draw({ a: P(t, THIS + COPY_D - 0.2, 0.2, 'none') * (1 - leave) })
+            lab1.draw({ a: P(t, EVERY, 0.2, 'none') * (1 - leave) * evid })
+            lab2.draw({ a: P(t, FIVE, 0.2, 'none') * (1 - leave) * evid })
+            lab3.draw({ a: P(t, TWO_INT, 0.2, 'none') * (1 - leave) })
+            // the copies in flight (8c): from the tune's ink to the swap's ink-2 along the way; they hand over to the pair
+            // on "swap"
+            flyers.forEach((f) => {
+              const tau = t - TRAVEL, on = tau >= 0 && tau < TRAVEL_D
+              const e = on ? L.ease('power2.inOut')(tau / TRAVEL_D) : 0, [x, y] = on ? f.route.at(e) : [f.x0, S8.gaps]
+              f.lab.el.setAttribute('fill', on ? L.mixHex(C.ink, C.ink2, e) : C.ink)
+              f.lab.draw({ a: on ? 1 : 0, dx: x - f.x0, dy: y - S8.gaps })
+            })
+            // the swap's two numbers: ink-2 over their dashed underlines, in place as their copies arrive; each lights to
+            // ink as it is said (8g) and scales 1.08 about its left baseline as its rise sounds (8h)
+            swapNums.forEach((n, j) => {
+              n.draw({ a: (t >= TRADED ? 1 : 0) * (1 - leave), line: P(t, TRADED, 0.3, 'power2.out'), lit: P(t, j ? SEVEN_S : TWO_S, 0.3, 'none') })
+              n.label.draw({ a: 1, scale: L.pulse(t, [j ? RISE2 : RISE1], 'pill') })
+            })
+
+            /* frame-fixed */
+            card.draw(t)
+            kicker.draw(t, O9, KICK_OUT)
+            // the predict: lands part by part, holds through the compare without moving, leaves up fast in turn
+            const up = (k) => L.fade(t, null, PREDICT_OUT + OUT_GAP * k, { upFast: true })
+            const u0 = up(0), u1 = up(1), u2 = up(2), u3 = up(3)
+            ask.draw({ a: P(t, ASK, 0.2, 'none') * u0.a, dy: u0.dy })
+            const ans = P(t, CHANGES, 0.3, 'none')
+            fYes.place({ a: P(t, PILL_YES, 0.2, 'none') * u1.a * lerp(1, 0.5, ans), dy: u1.dy })
+            pillYes.draw({ alpha: 1 })
+            fNo.place({ a: P(t, PILL_NO, 0.2, 'none') * u2.a, dy: u2.dy })
+            pillNo.draw({ alpha: 1, check: P(t, CHANGES, 0.3, 'power2.out') })
+            // the fill: the box to ink, its words and the tick to obsidian (the ground)
+            pillNo.box.setAttribute('fill', L.mixHex(C.ground, C.ink, ans)); pillNo.box.setAttribute('fill-opacity', lerp(0.7, 1, ans).toFixed(3))
+            pillNo.box.setAttribute('stroke', L.mixHex(C.chrome, C.ink, ans)); pillNo.box.setAttribute('stroke-opacity', lerp(0.7, 1, ans).toFixed(3))
+            pillNo.el.setAttribute('fill', L.mixHex(C.ink, C.ground, ans))
+            noTick.setAttribute('stroke', C.ground)
+            ring.draw(t, PREDICT, PREDICT_D)
+            kind.draw({ a: P(t, KIND, 0.2, 'none') * u3.a, dy: u3.dy })
+            // the mix-up card, a row at a time
+            for (const [k, el] of Object.entries(rowEls)) el.draw({ a: P(t, ROW_AT[k], 0.2, 'none') })
+            said(rowParts.row4c[0], P(t, ROW_W, 0.3, 'none'))
+            said(rowEls.row5b.el, P(t, A_TUNE, 0.3, 'none')); said(rowParts.row5b[0], P(t, PATTERN, 0.3, 'none')); said(rowParts.row5b[1], P(t, INTERVALS, 0.3, 'none'))
+            row3.draw({ a: P(t, ROW3, 0.2, 'none'), line: P(t, ROW3, 0.4, 'power2.out'), check: P(t, RIGHT, 0.3, 'power2.out') })
+            row4b.draw({ a: P(t, LIST, 0.2, 'none'), line: P(t, MIXUP, MIXUP_D, 'sine.inOut') })
+            // the keys draw on "piano,"; a light runs along the row on "row"; the seven presses on "keys"
+            const press = M.pressAt(t, PRESS)
+            keys.draw({ a: 1, draw: P(t, PIANO + 0.02, KEYS_D, 'none'), press: (i) => Math.max(0.45 * L.lit(t, [ROW_W + 0.06 * i]), press(i)) })
+
+            probe.boxes = boxes
+          }
+          const probe = {
+            layers, K_GAP, PUSH_D, PX, PY, TICK_W, cardInk, cut: () => cutC, cam, ch, m2, types, tyNums, band, F_SWAP, F_GAP, CARD, flyers, letters7, names7, nums7, marks, nums, swapNums, qm, lab1, lab2, lab3, transpose, transDef, namesMove, rowParts,
+            sw: { g: swG, box: swBox, text: swText, edge: swEdge, fill: swFill }, ask, fYes, fNo, pillYes, pillNo, ring, kind, rowEls, row3, row4b, keys, kicker, card, boxes: {},
+            at: { SO_RUN, TRAVEL, TRAVEL_D, CARD_HALF, BACK_END, SWAPPED_D, BACK2, BACK2_D, D, ACT, CARD_IN, CARD_OUT, O9, SETTLE, SETTLE_D, DOWNS, REMEMBER, CONTOUR, THAT, SEVEN_N, SO, LIST, MIXUP, MIXUP_D, ROW_W, PATTERN, INTERVALS, THIS, COPY_D, EVERY, FIVE, RISES, TRADED, TUNE, THE_SWAP, ASK, PILL_YES, PILL_NO, PREDICT, PREDICT_D, COMPARE, COMPARE_D, TURN, PULL, PUSH_D, CHANGES, KIND, FIRST, TWO_S, SECOND, SEVEN_S, TWO_INT, PREDICT_OUT, OUT_GAP, SWAPPED, GHOST, RISE1, RISE2, LEAVE, LEAVE_D, REPLAY, REPLAY_D, QUICK, SHRINK, SHRINK_D, ROW1, DROP, DROP_D, COPY2, COPY2_D, ROW2, IT, RISE_GAP, ROW3, RIGHT, COMMON, PIANO, PRESS, IDEA, PAIR_GAP, BREATH, A_TUNE, START, onTune, onSwap, onAlone },
+          }
+          const typeTexts = [types.g, tyNums.g, world].flatMap((g) => [...g.querySelectorAll('text')])
+          const noTick = pillNo.g.querySelector('g path')
+          L.clock(tl, D, draw)
+          // the first draw runs before the fonts are in, and a seek to the time the timeline already stands at draws
+          // nothing: draw again once they are (the strips, the marks and the pills measure their type)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+        })()
+      </script>
+    </div>
+  </div></body></html>

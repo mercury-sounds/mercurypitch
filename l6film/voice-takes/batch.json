@@ -1,0 +1,650 @@
+[
+ {
+  "id": "b1",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 46,
+  "text": "Now I'll move the whole tune up six semitones."
+ },
+ {
+  "id": "o1",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 49,
+  "text": "If every note changes, isn't it a different tune?"
+ },
+ {
+  "id": "b2",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 121,
+  "text": "Let's change every one and listen. What will still match the version from C: some of the notes, or the gaps between them?"
+ },
+ {
+  "id": "b3",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 21,
+  "text": "Not one note matches."
+ },
+ {
+  "id": "o2",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 82,
+  "text": "So why can you start \"Twinkle, Twinkle\" on any note and it is still the same tune?"
+ },
+ {
+  "id": "b3a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 32,
+  "text": "The gaps: every gap is the same."
+ },
+ {
+  "id": "b4",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 129,
+  "text": "By the end, you'll tell a step from a leap, name a few intervals by tunes you know, and sing one phrase from two different notes."
+ },
+ {
+  "id": "b4a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 45,
+  "text": "From Lesson 4: in D major, which note is mee?"
+ },
+ {
+  "id": "b5",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 70,
+  "text": "F sharp. Doh is D, ray is E, mee is F sharp. The names move with home."
+ },
+ {
+  "id": "b5a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 59,
+  "text": "Four words you'll meet: interval, step, leap and transpose."
+ },
+ {
+  "id": "o4",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 21,
+  "text": "What shape is a tune?"
+ },
+ {
+  "id": "b6",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 101,
+  "text": "Here's that first line on a chart like MercuryPitch's: each note at its height, one row per semitone."
+ },
+ {
+  "id": "b7",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 42,
+  "text": "Listen again, and watch which way it goes."
+ },
+ {
+  "id": "b8",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 96,
+  "text": "Same, up, same, up, same, down. Which way a tune goes from each note to the next is its contour."
+ },
+ {
+  "id": "o5",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 89,
+  "text": "So the contour is the ups, the downs and the repeats: a shape I could draw with a finger?"
+ },
+ {
+  "id": "b9",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 52,
+  "text": "Yes. Contour says which way. It doesn't say how far."
+ },
+ {
+  "id": "o6",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 33,
+  "text": "Then how far apart are the notes?"
+ },
+ {
+  "id": "b10",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 89,
+  "text": "The distance between two notes is an interval. We'll count it in semitones: one row each."
+ },
+ {
+  "id": "b11",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 68,
+  "text": "Here are the tune's first two lines. How many big jumps do you hear?"
+ },
+ {
+  "id": "b12",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 87,
+  "text": "One. From the first \"twinkle\" to the second, the tune leaps up seven semitones, C to G."
+ },
+ {
+  "id": "b13",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 43,
+  "text": "On \"little star\" it steps down two, a tone."
+ },
+ {
+  "id": "b14",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 36,
+  "text": "On \"I wonder\", just one, a semitone."
+ },
+ {
+  "id": "b15",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 94,
+  "text": "A step goes to the next letter: in this tune, a semitone or a tone. Anything bigger is a leap."
+ },
+ {
+  "id": "o7",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 69,
+  "text": "You moved the tune six up. Does that work anywhere: up four, or down?"
+ },
+ {
+  "id": "b16",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 74,
+  "text": "Let's try both. Which changes under the notes: the numbers or the letters?"
+ },
+ {
+  "id": "b16a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 77,
+  "text": "I lift the line off the chart, and slide it up four semitones, to start on E."
+ },
+ {
+  "id": "b17",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 123,
+  "text": "The letters. Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A."
+ },
+ {
+  "id": "b18",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 73,
+  "text": "That's transposing: moving a whole tune, every note by the same interval."
+ },
+ {
+  "id": "o8",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 68,
+  "text": "The letters changed every time. Do the doh ray mee names change too?"
+ },
+ {
+  "id": "b19",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 91,
+  "text": "No. From any start, the first line is doh doh soh soh lah lah soh. Only the letters change."
+ },
+ {
+  "id": "o9",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 51,
+  "text": "So is it the ups and downs I remember: the contour?"
+ },
+ {
+  "id": "b20",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 113,
+  "text": "Let's test that. This version keeps every up and down, and five of the seven notes. But its two rises swap sizes."
+ },
+ {
+  "id": "b21",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 54,
+  "text": "Here's the tune, then the swap. Is it still \"Twinkle\"?"
+ },
+ {
+  "id": "b22",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 73,
+  "text": "It changes: the first rise is now two semitones, and the second is seven."
+ },
+ {
+  "id": "b23",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 43,
+  "text": "Two intervals changed, and so did the tune."
+ },
+ {
+  "id": "o10",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 101,
+  "text": "So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes?"
+ },
+ {
+  "id": "b25",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 108,
+  "text": "Right. Thinking of it as a list is a common mix-up: on a piano, a tune is a row of particular keys to press."
+ },
+ {
+  "id": "b26",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 79,
+  "text": "The better idea: a tune is a pattern of intervals, so it can start on any note."
+ },
+ {
+  "id": "o11",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 28,
+  "text": "Do the distances have names?"
+ },
+ {
+  "id": "b27",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 124,
+  "text": "Musicians name an interval by counting letters, both ends included. C up to G: C, D, E, F, G. Five letters, so it's a fifth."
+ },
+ {
+  "id": "b28",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 40,
+  "text": "Seven semitones make it a perfect fifth."
+ },
+ {
+  "id": "o12",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 54,
+  "text": "How would I remember what a perfect fifth sounds like?"
+ },
+ {
+  "id": "b29",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 61,
+  "text": "By a tune you know. A perfect fifth opens \"Twinkle, Twinkle\"."
+ },
+ {
+  "id": "b30",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 77,
+  "text": "This tune opens with a different leap. Is it wider than a fifth, or narrower?"
+ },
+ {
+  "id": "o12a",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 9,
+  "text": "Narrower?"
+ },
+ {
+  "id": "b31",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 86,
+  "text": "Yes. \"Auld Lang Syne\" opens C up to F: four letters, five semitones, a perfect fourth."
+ },
+ {
+  "id": "b32",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 54,
+  "text": "And twelve semitones is an octave: Lesson 1's two A's."
+ },
+ {
+  "id": "b33",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 68,
+  "text": "Your turn: one line of \"Twinkle, Twinkle\", from two different notes."
+ },
+ {
+  "id": "b34",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 48,
+  "text": "Sore, hoarse or unwell today? Just listen along."
+ },
+ {
+  "id": "b35",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 95,
+  "text": "Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on ooh."
+ },
+ {
+  "id": "b36",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 30,
+  "text": "Sing at about speaking volume."
+ },
+ {
+  "id": "b37",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 49,
+  "text": "Stop immediately if anything feels uncomfortable."
+ },
+ {
+  "id": "b38",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 68,
+  "text": "We sing it first. Then one note to start you, and the line is yours."
+ },
+ {
+  "id": "b39",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 179,
+  "text": "How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice. Either way, just listen to the next one."
+ },
+ {
+  "id": "b40",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 83,
+  "text": "Easy or workable? That's one starting note. Now the other version, from a new note."
+ },
+ {
+  "id": "b40a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 63,
+  "text": "How did that feel? Effortful or uncomfortable? Rest your voice."
+ },
+ {
+  "id": "b41",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 49,
+  "text": "One tune, two starting notes: that's transposing."
+ },
+ {
+  "id": "b42",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 12,
+  "text": "Quick check."
+ },
+ {
+  "id": "b43",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 64,
+  "text": "I sang the line from C, then from F sharp. What stayed the same?"
+ },
+ {
+  "id": "b44",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 54,
+  "text": "The intervals between the notes: every one stayed put."
+ },
+ {
+  "id": "b45",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 60,
+  "text": "Listen. From the first note to the second: a step or a leap?"
+ },
+ {
+  "id": "o13a",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 7,
+  "text": "A leap?"
+ },
+ {
+  "id": "b46",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 61,
+  "text": "Yes: five semitones up, a perfect fourth, like \"Should auld\"."
+ },
+ {
+  "id": "b46a",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 26,
+  "text": "Listen. Is this \"Twinkle\"?"
+ },
+ {
+  "id": "b47",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 88,
+  "text": "No: two intervals changed. The ups and downs aren't the whole tune; the sizes count too."
+ },
+ {
+  "id": "b48",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 97,
+  "text": "Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back."
+ },
+ {
+  "id": "b49",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 48,
+  "text": "Free: mercurypitch dot com slash pitch training."
+ },
+ {
+  "id": "b50",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 134,
+  "text": "Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer will be here when your voice feels comfortable."
+ },
+ {
+  "id": "b51",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 54,
+  "text": "For your ear, try Ear Lab's Leap. It needs no singing."
+ },
+ {
+  "id": "b52",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 10,
+  "text": "Next time."
+ },
+ {
+  "id": "b53",
+  "who": "blue",
+  "host": "Merc",
+  "voice": "Merc V1 Gentle Whimsical D2",
+  "voice_id": "B4fBPRmasEsTgd6YlSok",
+  "chars": 42,
+  "text": "Books often give a voice type two octaves."
+ },
+ {
+  "id": "o14",
+  "who": "orange",
+  "host": "Tavi",
+  "voice": "Tavi - Orange Merc (recreated)",
+  "voice_id": "nIlUZMilnuQseg9riG4H",
+  "chars": 65,
+  "text": "Why is your comfortable middle worth more than your highest note?"
+ }
+]

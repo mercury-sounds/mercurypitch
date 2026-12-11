@@ -1,0 +1,367 @@
+<!doctype html>
+<!-- lab/s12-recap/probe.mjs's harness for s13-next, s14-end: the kit, the fonts, the scenes, the checks. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s13-next" data-composition-id="s13-next" data-start="0" data-duration="9.980" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s13-next -->
+      <video id="s13-next-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="10.000" data-media-start="0.025"></video>
+      <video id="s13-next-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s13-merc.webm" data-start="0.000" data-duration="10.000" data-media-start="0.025"></video>
+      <video id="s13-next-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="10.000" data-media-start="0.025"></video>
+      <video id="s13-next-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s13-merc.webm" data-start="0.000" data-duration="10.000" data-media-start="0.025"></video>
+      <div class="scene" id="s13-next-scene"></div>
+      <script>
+        ;(function () {
+          // S13, next time (STORYBOARD 13a, 13b; HANDOFFS § The tease and the end card, § The cuts S12 to S13 and S13 to
+          // S14). F0, the camera still; thirds: the column on the left third, the words beside it from x 780. The Leap
+          // glyph's two beads land on the column's ends with a squash as its first octave's rows fade in (this film's
+          // octave, stood up); the bracket and "an octave · 12"; the tease line; the second octave rises out of the first,
+          // the bracket grows and its label switches to "2 octaves"; Lesson 7's hook in two lines, the middle half lit,
+          // the top bead's pulse on "highest"; the hook holds to the last 0.3 s, and the column starts its shrink to the
+          // end card across the cut. Every time is a cue, a word or a duration.
+          const SID = 's13-next'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, CO = L.COLUMN, W = CO.WORDS, P = L.prog, clamp = L.clamp
+
+          /* ---------------------------------------------------------------- anchors */
+          // 13a: the carry (S12's, from film time) lands on the column's ends; the rows come in under it
+          const CARRY0 = L.cue('card', 'start', 1.62) - T0, CARRY_D = 1.6, LAND = CARRY0 + CARRY_D   // (515.80)
+          // local (LEAD-ANSWERS 131, item 1), S12's own curves in film time: the carried beads at r 14 with their glow from
+          // 514.50, the glow going as they land; the first octave's rows in from 514.60 (0.7 s, power2.out), so the
+          // beads fly into a target the viewer can see
+          const CARRY0_F = L.cue('card', 'start', 1.62), BEAD_GROW0 = L.cue('card', 'start', 1.70), BEAD_GROW_D = 0.215   // S12's
+          const COL_IN = L.cue('card', 'start', 2.015), COL_IN_D = 0.7                    // 514.60 to 515.30, film time
+          // (LEAD-ANSWERS 136, item 5, S12's: r at most (gap - 4) / 2, the gap between the centres; it binds only before
+          // 514.60, so in this scene it never does, and the formula is kept the same so the two scenes cannot drift)
+          const carry = (T) => {
+            const c = CO.carry(T)
+            if (!c) return c
+            const gap = Math.hypot(c[1].x - c[0].x, c[1].y - c[0].y), r = Math.min(L.lerp(8, CO.R, P(T, BEAD_GROW0, BEAD_GROW_D, 'power2.inOut')), (gap - 4) / 2)
+            return c.map((b) => ({ ...b, r }))
+          }
+          const carryGlow = (T) => P(T, BEAD_GROW0, BEAD_GROW_D, 'none') * (1 - P(T, CARRY0_F + CARRY_D - 0.3, 0.3, 'none'))
+          const KICK = word('b52', 'Next', 'start', -0.06)                               // 515.44
+          const BRACKET = LAND + 0.3, BRACKET_D = 0.4                                    // the bracket and its label (516.10)
+          const LINE = word('b53', 'Books')
+          // holds inside speech get a motion on their word (LEAD-ANSWERS 113, 120): the tease line lands at ink-2 and lights
+          // part by part as it is said, and the hook's second line likewise (STORYBOARD § Type, Lines not yet said)
+          const LINE_LIT = [LINE, word('b53', 'often'), word('b53', 'voice'), word('b53', 'two')]
+          const TWO = word('b53', 'two')                                                 // the second octave rises (to 519.17)
+          const GROW = TWO + CO.RISE.dur, GROW_D = 0.33                                  // the bracket grows to span both
+          const SWITCH = GROW + 0.4                                                      // "2 octaves", 0.4 s after it settles (519.57)
+          // 13b: the tease line and the kicker leave up fast as the hook comes in; the hook holds to the scene's last 0.3 s,
+          // which LEAD-ANSWERS 131 (item 4) made 1.0 s after "note?" (the `end` sting's gap 1.3 s): 524.04 to 525.04
+          const UP = 0.3
+          const HOOK1 = word('o14', 'Why'), HOOK2 = word('o14', 'worth'), TEASE_OUT = HOOK1 - UP
+          const HOOK2_LIT = [HOOK2, word('o14', 'your#2')]
+          const MIDDLE = word('o14', 'comfortable'), MIDDLE_D = 0.4
+          const HIGHEST = word('o14', 'highest')
+          const HOOK_OUT = D - UP
+          // the shrink to the end card (film time, both scenes: L.COLUMN.shrink), its bracket and label fading over 0.4 s
+          // and the middle half going back to rest over 0.3 s from its start
+          const SHRINK0 = L.cue('end', 'start', -0.31), LABEL_OUT_D = 0.4, MIDDLE_OUT_D = 0.3
+
+          // local (LEAD-ANSWERS 131, item 2), the same in S12, S13 and S14: the column reads as a column. Its row lines and
+          // an outline (each octave's two sides) at the recap's 24 % ink, 1 px on screen at any size (through the shrink to
+          // 0.45); the middle half lit as twelve separate row bands 4 px apart on screen (group C's counted cells, chrome
+          // 18 %), not one slab, the row lines between them out while they are lit so the gaps read dark; the six rows at each end dimmed to 60 % of their rest while it is lit (the kit's 40 % of
+          // its 6 % lines vanished). The kit's own middle slab is left at 0
+          const COL = { line: 0.24, ends: 0.6, gap: 4, band: 0.18 }
+          const columnLook = (co) => {
+            const R = CO.ROWS, M = CO.MIDDLE
+            const lines = [...co.first.rows, ...co.second.rows].map((r) => r.line).concat([co.first.g.lastElementChild])
+            const lineY = lines.map((el) => Number(el.getAttribute('y')) + Number(el.getAttribute('height')) / 2)
+            const sides = [[co.first.g, 0], [co.second.g, 12]].flatMap(([g, j0]) => [R.x0, R.x1].map((x) => ({ x, el: L.svg('rect', { y: R.y0(j0 + 11), height: 12 * R.h, fill: C.ink, 'fill-opacity': COL.line }, g) })))
+            for (const el of lines) el.setAttribute('fill-opacity', COL.line)
+            const bandsG = L.svg('g', { opacity: 0 }, co.fig)
+            co.fig.insertBefore(bandsG, co.second.g.nextSibling)
+            const bands = []
+            for (let j = M.j0; j <= M.j1; j++) bands.push({ j, el: L.svg('rect', { x: R.x0, width: R.x1 - R.x0, fill: C.chrome, 'fill-opacity': COL.band }, bandsG) })
+            const ends = [...co.first.rows, ...co.second.rows].filter((r) => r.j < M.j0 || r.j > M.j1)
+            const inner = [...co.first.rows, ...co.second.rows].filter((r) => r.j >= M.j0 && r.j < M.j1)   // the lines between bands
+            let lastPx = null
+            // after co.draw (which sets every row's opacity): (the middle's light 0..1, the column's scale on screen)
+            return (middle, s) => {
+              const m = clamp(middle), px = 1 / s
+              if (px.toFixed(5) !== lastPx) {
+                lastPx = px.toFixed(5)
+                lines.forEach((el, i) => { el.setAttribute('height', px.toFixed(5)); el.setAttribute('y', (lineY[i] - px / 2).toFixed(4)) })
+                sides.forEach((sd) => { sd.el.setAttribute('x', (sd.x - px / 2).toFixed(4)); sd.el.setAttribute('width', px.toFixed(5)) })
+                const e = (COL.gap / 2) * px
+                bands.forEach((b) => { b.el.setAttribute('y', (R.y0(b.j) + e).toFixed(4)); b.el.setAttribute('height', (R.h - 2 * e).toFixed(4)) })
+              }
+              bandsG.setAttribute('opacity', m.toFixed(3))
+              if (m > 0) bandsG.removeAttribute('display'); else bandsG.setAttribute('display', 'none')
+              const ea = (1 - (1 - COL.ends) * m).toFixed(3)
+              for (const r of ends) { r.fill.setAttribute('opacity', ea); r.line.setAttribute('opacity', ea) }
+              for (const r of inner) r.line.setAttribute('opacity', (1 - m).toFixed(3))
+            }
+          }
+
+          /* ---------------------------------------------------------------- the room, the camera, the hosts */
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const H = L.HOSTS.mercRight
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...H.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...H.tavi })
+
+          /* ---------------------------------------------------------------- world: the column */
+          const co = L.column(world)
+          const colTexts = [co.label1.el, co.label2.el]
+          const colLook = columnLook(co)
+          const colHalos = [...co.g.children].filter((el) => el.classList && el.classList.contains('bead')).map((g) => g.querySelector(':scope > circle'))
+
+          /* ---------------------------------------------------------------- frame-fixed: the words beside it */
+          const kicker = L.kicker(hud, W.kicker)
+          const line = L.label(hud, W.line.text, { x: W.line.x, y: W.line.y, size: W.line.size, float: true })
+          const split = (el, parts) => { el.textContent = ''; return parts.map((p) => { const sp = L.svg('tspan', { fill: C.ink2 }, el); sp.textContent = p; return sp }) }
+          const lineSp = split(line.el, ['Books', ' often give', ' a voice type', ' two octaves.'])
+          // the hook: one block whose two lines land apart (LEAD-ANSWERS 101), in one composited layer that leaves up fast
+          const hookF = L.floatStage(hud)
+          hookF.svg.setAttribute('data-own', 'hook')
+          const hook = W.hook.map((h) => L.label(hookF.g, h.text, { x: h.x, y: h.y, size: W.hookSize, family: 'serif' }))
+          const hookSp = split(hook[1].el, ['worth more than', ' your highest note?'])
+
+          const paint = (el) => { const o = el.getAttribute('opacity'); if (o === null || Number(o) > 0.0005) el.removeAttribute('display'); else el.setAttribute('display', 'none') }
+          const paintF = (F) => { F.div.style.display = Number(F.div.style.opacity || 0) > 0.0005 ? '' : 'none' }
+          const fadeIn = (t, t0, d = 0.2) => P(t, t0, d, 'none')
+          // leaves rise (LEAD-ANSWERS 131, item 7; 136, item 3, as S12's): 24 px on power2.in over the leave's 0.3 s; the
+          // alpha holds full for the window's first 40 %, then fades linearly (outUp), so the type is still about half
+          // visible some 12 px up; the kicker's (the kit's 16 px on power3.in) drawn here the same way; landings stay
+          // alpha-only (100)
+          const RISE = 24, HOLD = 0.4
+          const upDy = (t, t0) => -RISE * P(t, t0, UP, 'power2.in')
+          const outUp = (t, t0) => 1 - P(t, t0 + HOLD * UP, (1 - HOLD) * UP, 'none')
+          const kick = (t, tIn, tOut) => kicker.layer.place({ a: P(t, tIn, 0.2, 'none') * outUp(t, tOut), dx: -18 * (1 - P(t, tIn, 0.45, 'power2.out')), dy: upDy(t, tOut) })
+          const lightUp = (spans, times, t) => spans.forEach((sp, i) => sp.setAttribute('fill', L.mixHex(C.ink2, C.ink, P(t, times[i], 0.3, 'none'))))
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            const boxes = { merc: merc(t), tavi: tavi(t) }
+
+            /* the column */
+            const carried = carry(T)
+            const landed = !carried || carried[0].u >= 1
+            const sh = CO.shrink(T)
+            const lbl = 1 - P(T, SHRINK0, LABEL_OUT_D, 'none')
+            const [o, n] = L.swap(t, SWITCH, 0, '', '')
+            const sq = L.bead4.squash(t, LAND)
+            const place = sh > 0 ? CO.place(sh) : null
+            co.draw({
+              a: 1, rowsA: P(T, COL_IN, COL_IN_D, 'power2.out'), second: P(t, TWO, CO.RISE.dur, 'none'),
+              beads: (i) => (i < 2 ? { a: landed ? 1 : 0, sx: sq[0], sy: sq[1] } : { a: 1, scale: L.pulse(t, [HIGHEST], 'bead') }),
+              carried: landed ? null : carried,
+              bracket: { a: lbl * fadeIn(t, BRACKET), to: L.lerp(CO.BRACKET.y1, CO.BRACKET.y2, P(t, GROW, GROW_D, 'power2.inOut')), draw: P(t, BRACKET, BRACKET_D, 'power2.out') },
+              label1: { a: lbl * fadeIn(t, BRACKET) * o.a, dy: o.dy }, label2: { a: lbl * n.a, dy: n.dy },
+              middle: 0, place, t, rings: [{ t: HIGHEST }],
+            })
+            colLook(P(t, MIDDLE, MIDDLE_D, 'power2.inOut') * (1 - P(T, SHRINK0, MIDDLE_OUT_D, 'none')), place ? place.s : 1)
+            colHalos.forEach((h) => h.setAttribute('opacity', (!landed && carried ? carryGlow(T) : 0).toFixed(3)))
+            // local (LEAD-ANSWERS 128): Chromium lays SVG text out for the scale it stands at when its attributes last
+            // changed; the shrink scales the column's labels as they fade, so a dx under 0.01 px that names the scale
+            // lays them out again whenever it changes (S10's way)
+            const kq = (Math.round(cam.scale(t, 'mid') * (place ? place.s : 1) * 1e4) * 1e-7).toFixed(7)
+            for (const el of colTexts) if (el.getAttribute('dx') !== kq) el.setAttribute('dx', kq)
+            for (const el of [co.label1.el, co.label2.el, co.bracket.g]) paint(el)
+
+            /* the words */
+            kick(t, KICK, TEASE_OUT)
+            line.draw({ a: fadeIn(t, LINE) * outUp(t, TEASE_OUT), dy: upDy(t, TEASE_OUT) })
+            hookF.place({ a: outUp(t, HOOK_OUT), dy: upDy(t, HOOK_OUT) })
+            hook[0].draw({ a: fadeIn(t, HOOK1) })
+            hook[1].draw({ a: fadeIn(t, HOOK2) })
+            lightUp(lineSp, LINE_LIT, t); lightUp(hookSp, HOOK2_LIT, t)
+            for (const F of [hookF, line.layer, kicker.layer]) paintF(F)
+            probe.boxes = boxes
+          }
+          const probe = { co, kicker, line, hook, hookF, cam, at: { CARRY0, LAND, COL_IN: COL_IN - T0, KICK, BRACKET, LINE, TWO, GROW, SWITCH, TEASE_OUT, HOOK1, HOOK2, MIDDLE, HIGHEST, HOOK_OUT, SHRINK0: SHRINK0 - T0, D }, boxes: {} }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+        })()
+      </script>
+    </div>
+  
+
+    <div id="s14-end" data-composition-id="s14-end" data-start="0" data-duration="6.200" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s14-end -->
+      <video id="s14-end-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.220" data-media-start="0.025"></video>
+      <video id="s14-end-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s14-merc.webm" data-start="0.000" data-duration="6.220" data-media-start="0.025"></video>
+      <video id="s14-end-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.220" data-media-start="0.025"></video>
+      <video id="s14-end-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s14-merc.webm" data-start="0.000" data-duration="6.220" data-media-start="0.025"></video>
+      <div class="scene" id="s14-end-scene"></div>
+      <script>
+        ;(function () {
+          // S14, the end card (STORYBOARD 14; HANDOFFS § The tease and the end card, § The cuts S13 to S14, § Camera moves:
+          // the 3 % end push). The column settles small at the top right on its shrink (film time, as S13 draws it); the
+          // lockup is wiped in top left, the address under it, the free line under that, all at rest by 526.50; the
+          // hosts grow to 400, Tavi hopping 190 px left; the room and the column ride a slow 3 % push to the film's last
+          // frame, the type frame-fixed. The lower-left third carries nothing but the floor line. Every time is a cue or
+          // a duration.
+          const SID = 's14-end'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const C = L.C, CO = L.COLUMN, E = L.TEASE.END, P = L.prog, clamp = L.clamp
+
+          /* ---------------------------------------------------------------- anchors (the `end` sting) */
+          const MOVES = at('end', 'start', 0.05)                                         // the hosts' end moves (525.39)
+          const WIPE = at('end', 'start', 0.15), WIPE_D = 0.5                            // the lockup (525.49 to 525.99)
+          const ADDR = at('end', 'start', 0.55)                                         // the address (525.89)
+          const FREE = at('end', 'start', 0.95)                                         // the free line (526.29), at rest 526.49
+          const LAND_D = 0.2, RISE = 10                                                  // a line lands over 0.2 s, rising 10 px
+          // the column's shrink, its bracket and label, its middle: S13's, from film time
+          const SHRINK0 = L.cue('end', 'start', -0.31), LABEL_OUT_D = 0.4, MIDDLE_OUT_D = 0.3
+
+          // local (LEAD-ANSWERS 131, item 2), the same in S12, S13 and S14: the column reads as a column; on the end card its
+          // outline stays at 24 % (20 % or more). Its row lines and
+          // an outline (each octave's two sides) at the recap's 24 % ink, 1 px on screen at any size (through the shrink to
+          // 0.45); the middle half lit as twelve separate row bands 4 px apart on screen (group C's counted cells, chrome
+          // 18 %), not one slab, the row lines between them out while they are lit so the gaps read dark; the six rows at each end dimmed to 60 % of their rest while it is lit (the kit's 40 % of
+          // its 6 % lines vanished). The kit's own middle slab is left at 0
+          const COL = { line: 0.24, ends: 0.6, gap: 4, band: 0.18 }
+          const columnLook = (co) => {
+            const R = CO.ROWS, M = CO.MIDDLE
+            const lines = [...co.first.rows, ...co.second.rows].map((r) => r.line).concat([co.first.g.lastElementChild])
+            const lineY = lines.map((el) => Number(el.getAttribute('y')) + Number(el.getAttribute('height')) / 2)
+            const sides = [[co.first.g, 0], [co.second.g, 12]].flatMap(([g, j0]) => [R.x0, R.x1].map((x) => ({ x, el: L.svg('rect', { y: R.y0(j0 + 11), height: 12 * R.h, fill: C.ink, 'fill-opacity': COL.line }, g) })))
+            for (const el of lines) el.setAttribute('fill-opacity', COL.line)
+            const bandsG = L.svg('g', { opacity: 0 }, co.fig)
+            co.fig.insertBefore(bandsG, co.second.g.nextSibling)
+            const bands = []
+            for (let j = M.j0; j <= M.j1; j++) bands.push({ j, el: L.svg('rect', { x: R.x0, width: R.x1 - R.x0, fill: C.chrome, 'fill-opacity': COL.band }, bandsG) })
+            const ends = [...co.first.rows, ...co.second.rows].filter((r) => r.j < M.j0 || r.j > M.j1)
+            const inner = [...co.first.rows, ...co.second.rows].filter((r) => r.j >= M.j0 && r.j < M.j1)   // the lines between bands
+            let lastPx = null
+            // after co.draw (which sets every row's opacity): (the middle's light 0..1, the column's scale on screen)
+            return (middle, s) => {
+              const m = clamp(middle), px = 1 / s
+              if (px.toFixed(5) !== lastPx) {
+                lastPx = px.toFixed(5)
+                lines.forEach((el, i) => { el.setAttribute('height', px.toFixed(5)); el.setAttribute('y', (lineY[i] - px / 2).toFixed(4)) })
+                sides.forEach((sd) => { sd.el.setAttribute('x', (sd.x - px / 2).toFixed(4)); sd.el.setAttribute('width', px.toFixed(5)) })
+                const e = (COL.gap / 2) * px
+                bands.forEach((b) => { b.el.setAttribute('y', (R.y0(b.j) + e).toFixed(4)); b.el.setAttribute('height', (R.h - 2 * e).toFixed(4)) })
+              }
+              bandsG.setAttribute('opacity', m.toFixed(3))
+              if (m > 0) bandsG.removeAttribute('display'); else bandsG.setAttribute('display', 'none')
+              const ea = (1 - (1 - COL.ends) * m).toFixed(3)
+              for (const r of ends) { r.fill.setAttribute('opacity', ea); r.line.setAttribute('opacity', ea) }
+              for (const r of inner) r.line.setAttribute('opacity', (1 - m).toFixed(3))
+            }
+          }
+
+          /* ---------------------------------------------------------------- the room, the camera, the hosts */
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          // the end push, 3 % about the frame's centre, over the whole card (a slow push: the far layer still, the near
+          // layers 2.5 times the chart, L.SLOW_K)
+          cam.to(0, D, 'F-end', 'sine.inOut')
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.mercRight.merc, moves: L.HOSTS.endMoves(MOVES, 'merc') })
+          // Tavi's landing is the final pass's `hop` (LEAD-ANSWERS 136 item 6), so her 190 px carry rides the hop's air
+          // (L.HOP: from MOVES + 0.12, 0.41 s up), not the leap's that L.HOSTS.endMoves times it to; her growth to 400 is endMoves'
+          const taviMoves = [...L.HOSTS.resize(MOVES, L.HOSTS.end.tavi.size), { at: MOVES + L.HOP.crouch, dur: L.HOP.air + L.CARRY_SETTLE, x: L.HOSTS.end.tavi.x, ease: L.carry(L.HOP.air) }]
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.mercRight.tavi, moves: taviMoves })
+
+          /* ---------------------------------------------------------------- world: the column */
+          const co = L.column(world)
+          const colTexts = [co.label1.el, co.label2.el]
+          const colLook = columnLook(co)
+
+          /* ---------------------------------------------------------------- frame-fixed: the end card */
+          const lock = L.lockup(hud, E.lockup)
+          const addr = L.label(hud, E.address.text, { x: E.address.x, y: E.address.y, size: E.address.size, float: true })
+          const free = L.label(hud, E.free.text, { x: E.free.x, y: E.free.y, size: E.free.size, weight: E.free.weight, float: true })
+
+          const paint = (el) => { const o = el.getAttribute('opacity'); if (o === null || Number(o) > 0.0005) el.removeAttribute('display'); else el.setAttribute('display', 'none') }
+          const lands = (t, t0) => ({ a: P(t, t0, LAND_D, 'none'), dy: RISE * (1 - P(t, t0, LAND_D, 'power2.out')) })
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            const boxes = { merc: merc(t), tavi: tavi(t) }
+
+            /* the column, settling small at the top right (526.23), riding the push */
+            const sh = CO.shrink(T)
+            const lbl = 1 - P(T, SHRINK0, LABEL_OUT_D, 'none')
+            const place = CO.place(sh)
+            co.draw({
+              a: 1, rowsA: 1, second: 1, beads: () => ({ a: 1 }),
+              bracket: { a: lbl, to: CO.BRACKET.y2, draw: 1 }, label2: { a: lbl },
+              middle: 0, place,
+            })
+            colLook(1 - P(T, SHRINK0, MIDDLE_OUT_D, 'none'), place.s * cam.scale(t, 'mid'))
+            // local (LEAD-ANSWERS 128): SVG type laid out again for each frame's scale (the push and the shrink), so a frame
+            // renders the same whatever was seeked before it (S10's dx under 0.01 px)
+            const kq = (Math.round(cam.scale(t, 'mid') * place.s * 1e4) * 1e-7).toFixed(7)
+            for (const el of colTexts) if (el.getAttribute('dx') !== kq) el.setAttribute('dx', kq)
+            for (const el of [co.label1.el, co.label2.el, co.bracket.g]) paint(el)
+
+            /* the end card: the lockup's feathered wipe, the address, the free line */
+            lock.draw({ wipe: P(t, WIPE, WIPE_D, 'power2.inOut'), a: t >= WIPE ? 1 : 0 })
+            addr.draw(lands(t, ADDR))
+            free.draw(lands(t, FREE))
+            probe.boxes = boxes
+          }
+          const probe = { co, lock, addr, free, cam, at: { MOVES, WIPE, ADDR, FREE, D }, boxes: {} }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+        })()
+      </script>
+    </div>
+  </div>
+<script src="/lab/s12-recap/probe-lib.js"></script>
+<script src="/lab/s14-end/probe-checks.js"></script></body></html>

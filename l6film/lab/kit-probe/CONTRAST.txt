@@ -1,0 +1,15 @@
+tune: contrast 76 of 76 pass at 1.5,3.5,4.5,5.5,6.5; 0 findings; lint 0 errors; layout 0 errors
+lift: contrast 18 of 18 pass at 2.5,7.5; 0 findings; lint 0 errors; layout 0 errors
+open: contrast 5 of 5 pass at 3.0; 0 findings; lint 0 errors; layout 0 errors
+coldopen: contrast 27 of 27 pass at 0.2,1.7; 0 findings; lint 0 errors; layout 0 errors
+stairs: contrast 28 of 28 pass at 1.5,3.5,5.0; 0 findings; lint 0 errors; layout 0 errors
+gap: contrast 5 of 5 pass at 3.2; 0 findings; lint 0 errors; layout 0 errors
+specimen: contrast 86 of 86 pass at 1.9,2.5,3.5,4.5,7.25; 0 findings; lint 0 errors; layout 0 errors
+mixup: contrast 24 of 24 pass at 0.9,1.5,2.9; 0 findings; lint 0 errors; layout 0 errors
+board: contrast 41 of 41 pass at 0.5,1.5,2.9,3.5; 0 findings; lint 0 errors; layout 0 errors
+guide: contrast 37 of 37 pass at 0.5,1.95,3.5; 0 findings; lint 0 errors; layout 0 errors
+turn: contrast 77 of 77 pass at 0.5,1.95,2.5,3.5,5.5; 0 findings; lint 0 errors; layout 0 errors
+recap: contrast 44 of 44 pass at 1.6,2.7,3.5,4.3; 0 findings; lint 0 errors; layout 0 errors
+column: contrast 14 of 14 pass at 1.95,3.45,4.2,6.45; 0 findings; lint 0 errors; layout 0 errors
+frame0: contrast 2 of 2 pass at 0.0; 0 findings; lint 0 errors; layout 0 errors
+swap: contrast 4 of 4 pass at 0.4,1.0; 0 findings; lint 0 errors; layout 0 errors

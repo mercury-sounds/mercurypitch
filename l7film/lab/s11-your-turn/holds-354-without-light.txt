@@ -1,0 +1,23 @@
+# S11 window 353.89-355.89 (scene 13.00 + 2 s, 30 fps) rendered with the guide light on "have" removed (LEAD-ANSWERS 170 item 3 test; the clip is not kept: the light was restored)
+    0.30-  1.00 (film  354.19- 354.89)  0.7 s SPEECH o13a: Do I have to
+  runs >=0.4 s inside a line: 0.7 s
+# film t, mean, max (hold: mean < 0.1 and max < 16)
+353.99 0.063 47
+354.09 0.094 83
+354.19 0.098 83
+354.29 0.022 13 H
+354.39 0.006 7 H
+354.49 0.007 6 H
+354.59 0.007 7 H
+354.69 0.006 8 H
+354.79 0.006 8 H
+354.89 0.007 6 H
+354.99 0.172 83
+355.09 0.227 102
+355.19 0.070 73
+355.29 0.031 71
+355.39 0.019 48
+355.49 0.009 10 H
+355.59 0.101 17
+355.69 0.321 51
+355.79 0.022 7 H

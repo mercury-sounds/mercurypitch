@@ -1,0 +1,5 @@
+m01-blue       0.00-  41.63   2498 fr at 60 fps   18 cues (7 added)   18 voice  7 pauses with its blink
+m01-orange     0.00-  41.63   2498 fr at 60 fps   12 cues (3 added)    2 voice  3 pauses with its blink
+m-orange      54.23- 559.77  30332 fr at 60 fps  160 cues (39 added)   29 voice  48 pauses with its blink  12 chunks
+m-blue        61.05- 559.77  29923 fr at 60 fps  140 cues (72 added)  154 voice  81 pauses with its blink  11 chunks
+75 of 75 files written under ../../shots-asis/ (the shots, 70 talk envelopes, final-report.md)

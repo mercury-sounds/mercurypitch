@@ -1,0 +1,7 @@
+{
+ "32.067": "Tavi's box in S1 (a pose), a whole-pixel step; draft-01 had it, draft-02 did not reach measure's threshold. Draft passes, not judged.",
+ "459.700": "the hosts' boxes in S12 (Merc x 48-192, Tavi x 1728-1824) and a speck at 256,80-368,112; the same frames read 0.12 / 0.08 % either side in both drafts, so this is measure's threshold, as in draft-01 (gone in draft-02). Not a change.",
+ "a:203.500": "S7's slow return over line-a: the whole-pixel step is still in the picture (0.33 / 0.18 % at 6104 to 6105 in both drafts) but falls under measure's threshold this time. Not a change.",
+ "a:381.733": "S10's block close: draft-02's cross-fade and 12 px rise (whole-pixel steps) replaced by the wipe by lines (polish 145 item 5, 381.205 to 381.804).",
+ "a:381.800": "S10's block close: as 381.733 (polish 145 item 5)."
+}

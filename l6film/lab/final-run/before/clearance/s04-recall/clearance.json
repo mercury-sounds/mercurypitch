@@ -1,0 +1,407 @@
+{
+ "D": 17.21,
+ "windows": [
+  [
+   0,
+   17.21
+  ]
+ ],
+ "frames": 1034,
+ "rows": [
+  {
+   "a": "\"do\" #1",
+   "b": "rect in stairs #2",
+   "min": 12,
+   "at": 0.8496708615682479,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"re\" #3",
+   "b": "rect in stairs #6",
+   "min": 12,
+   "at": 0.8496708615682479,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"fa\" #8",
+   "b": "rect in stairs #9",
+   "min": 12,
+   "at": 0.8829912875121007,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"so\" #10",
+   "b": "rect in stairs #11",
+   "min": 12,
+   "at": 0.9496321393998064,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"la\" #12",
+   "b": "rect in stairs #13",
+   "min": 12,
+   "at": 1.0329332042594386,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do\" #16",
+   "b": "rect in stairs #17",
+   "min": 12,
+   "at": 1.199535333978703,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #18",
+   "b": "rect in stairs #2",
+   "min": 12,
+   "at": 8.046882865440464,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #18",
+   "b": "line in stairs #19",
+   "min": 12.5,
+   "at": 8.046882865440464,
+   "first": null,
+   "last": 12.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"?\" #21",
+   "b": "rect in stairs #7",
+   "min": 12.96,
+   "at": 3.8318489835430785,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #32",
+   "min": 12.43,
+   "at": 14.22782187802517,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #34",
+   "min": 12.43,
+   "at": 14.760948693126817,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #36",
+   "min": 12.43,
+   "at": 15.227434656340755,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #38",
+   "min": 12.43,
+   "at": 15.660600193610843,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"do\" #1",
+   "b": "rect in stairs #2",
+   "min": 12,
+   "at": 0.8496708615682479,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"re\" #3",
+   "b": "rect in stairs #6",
+   "min": 12,
+   "at": 0.8496708615682479,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"fa\" #8",
+   "b": "rect in stairs #9",
+   "min": 12,
+   "at": 0.8829912875121007,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"so\" #10",
+   "b": "rect in stairs #11",
+   "min": 12,
+   "at": 0.9496321393998064,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"la\" #12",
+   "b": "rect in stairs #13",
+   "min": 12,
+   "at": 1.0329332042594386,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"do\" #16",
+   "b": "rect in stairs #17",
+   "min": 12,
+   "at": 1.199535333978703,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #18",
+   "b": "rect in stairs #2",
+   "min": 12,
+   "at": 8.046882865440464,
+   "first": null,
+   "last": 12,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #32",
+   "min": 12.43,
+   "at": 14.22782187802517,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #34",
+   "min": 12.43,
+   "at": 14.760948693126817,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #36",
+   "min": 12.43,
+   "at": 15.227434656340755,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"FOUR WORDS YOU’LL MEET\" #30",
+   "b": "rect in chip #38",
+   "min": 12.43,
+   "at": 15.660600193610843,
+   "first": null,
+   "last": 14.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"D\" #18",
+   "b": "line in stairs #19",
+   "min": 12.5,
+   "at": 8.046882865440464,
+   "first": null,
+   "last": 12.5,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"?\" #21",
+   "b": "rect in stairs #7",
+   "min": 12.96,
+   "at": 3.8318489835430785,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    17.21
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

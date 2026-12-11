@@ -1,0 +1,33 @@
+== s01-cold-open
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s02-title
+0 Merc tags, 0 stale, 0 problems
+exit 0
+== s03-promise
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s04-recall
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s05-shape
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s06-far
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s07-slide
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s08-swap
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s09-names
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s10-sing
+4 Merc tags, 0 stale, 0 problems
+exit 0
+== s11-your-turn
+4 Merc tags, 0 stale, 0 problems
+exit 0

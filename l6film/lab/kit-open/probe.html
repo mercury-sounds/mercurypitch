@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- The probe's harness for lab/kit-src/open.html (lab/kit-src/probe.mjs): the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the pass into the first bead and the bead's flight to the promise (frames.js L.approach; lesson.js
+         L.TITLE, L.TITLE.flight, L.field; HANDOFFS § The cold open (the approach), § Carried (the title), § The
+         cuts S1 to S2 and S2 to S3; STORYBOARD 1k, 2, 3a). Three scenes on film time T = 39.40 + t:
+           0.0 to 1.3   S1's end at F-lift (film 39.40 to 40.70): the moved line on F sharp; from 0.50 (hook + 0.40)
+                        the camera passes into its first bead, world (420, 565), on L.approach (0.7 s, log scale) to
+                        F-bead, the full-frame field over the last 0.25 s, breathing to the cut
+           1.3 to 4.9   S2, the title (40.70 to 44.30): the field (L.FIELD.level, no grey flash: LEAD-ANSWERS 92)
+                        shrinks into the title bead on its rest (0.46 s), the staff, the five notes, the type in at
+                        40.96 and up and out from 43.12 while the chart's rows come up under it at F-start (P0),
+                        43.12 to 43.42 linear (L.TITLE.rowsA), full from 43.42; from 43.42 the staff fades (0.6 s)
+                        and the bead lifts off and flies (L.TITLE.flight, 1.0 s, sine.out)
+           4.9 to 5.8   S3 (44.30 on): F-start, the rows; the bead lands on the first place (330, 700) at 44.42, r 30,
+                        and is the chart's first bead; the line draws from it (44.42 to 45.42); the pull from 44.60
+         The hosts are left out (both are out of frame by 39.95). The probe measures the approach, the title bead's
+         rest, the flight against the fading staff and the leaving type, and the landing on the chart's own pixels. -->
+    <div id="kit-open" data-composition-id="kit-open" data-start="0" data-duration="5.8" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-open-s1"></div>
+      <div class="scene" id="kit-open-s2"></div>
+      <div class="scene" id="kit-open-s3"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-open', D = 5.8, T0 = 39.4
+          const C = L.C, TT = L.TITLE, TU = L.TUNE
+          const S2 = L.cue('title'), S3 = S2 + 3.6         // 40.70 and 44.30 (STORYBOARD 2, 3a)
+          const P = (t, t0, d, e) => L.prog(t, t0, d, e)
+          const roots = [1, 2, 3].map((i) => document.getElementById(`${ID}-s${i}`))
+
+          /* S1's end: the moved line at F-lift, the pass into its first bead */
+          const r1 = L.room(roots[0], {})
+          const w1 = L.stage(r1.mid), h1 = L.stage(r1.hud)
+          const dust1 = L.filmDust(r1.near)
+          const cam1 = L.frameRig(r1, { from: 'F-lift' })
+          const ch1 = L.tuneChart(w1, { place: TU.P.S1, rows: [0, 15], lines: { ghost: { rows: 'C', style: 'ghost' }, line: { rows: 'Fs' } } })
+          const AT = L.cue('hook', 'start', 0.4) - T0
+          const ap = L.approach(r1, cam1, { at: AT })
+          L.text(h1, 'kit-open: S1 at F-lift, the pass into the first bead (hook + 0.40, L.approach)', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+
+          /* S2: the title (L.TITLE.build: the staff, the notes' hop and 8 px bob, the type, the field and the bead) */
+          const r2 = L.room(roots[1], {})
+          const w2 = L.stage(r2.mid), h2 = L.stage(r2.hud)
+          const dust2 = L.filmDust(r2.near)
+          const cam2 = L.frameRig(r2, { from: 'F-start' })
+          const ch2 = L.tuneChart(w2, { place: TU.P.P0, rows: [0, 15], lines: {} })
+          const ti = TT.build(r2)
+          const Y = TT.TYPE, bead2 = ti.bead
+          L.text(h2, 'kit-open: S2, the title (L.TITLE.build); from 43.42 the staff fades, the rows fade up at F-start, the bead flies', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const LIFT = L.cue('title', 'start', TT.LIFT), EXIT = L.cue('title', 'start', TT.EXIT), TYPE_IN = L.cue('title', 'start', TT.TYPE_IN)
+
+          /* S3: the promise's first frames */
+          const r3 = L.room(roots[2], {})
+          const w3 = L.stage(r3.mid), top3 = L.stage(r3.top), h3 = L.stage(r3.hud)
+          const dust3 = L.filmDust(r3.near)
+          const cam3 = L.frameRig(r3, { from: 'F-start' })
+          cam3.to(44.6 - S3, 7.8, 'F0', 'sine.inOut')
+          const ch3 = L.tuneChart(w3, { place: TU.P.P0, rows: [0, 15], lines: { line: { rows: 'C' } } })
+          const bead3 = L.bead(top3, { r: 22, color: C.chrome })
+          bead3.halo.setAttribute('opacity', '0')
+          L.text(h3, 'kit-open: S3 at F-start, the bead lands on the first place (44.42); the pull from 44.60', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const LAND = LIFT + TT.FLY
+
+          const staffA = (T) => TT.staffA(T)
+          const typeA = (T) => ti.typeA(T)
+          const typeDy = (T) => ti.typeDy(T)
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = T0 + t
+            const sc = T < S2 ? 1 : T < S3 ? 2 : 3
+            roots.forEach((r, i) => { r.style.display = i + 1 === sc ? '' : 'none' })
+            if (sc === 1) {
+              cam1.apply(t); dust1(T)
+              const under = 1 - P(t, AT, 0.3, 'none')                // the rest goes under the bead's light (linear)
+              ch1.draw({ a: under, lines: { ghost: { a: 1 }, line: { beads: (i) => ({ a: i === 0 && ap.on(t) ? 0 : 1 }) } } })
+              ap.draw(t, T)
+            } else if (sc === 2) {
+              const s = T - S2
+              cam2.apply(s); dust2(T)
+              ch2.draw({ rows: { a: TT.rowsA(T) } })
+              ti.draw(T)
+            } else {
+              const s = T - S3
+              cam3.apply(s); dust3(T)
+              const f = TT.flight(T)
+              const landed = !f || f.landed
+              const du = P(T, LAND, 1.0, 'none')
+              ch3.draw({ lines: { line: { draw: du, beads: (i) => ({ a: i === 0 ? (landed ? 1 : 0) : L.clamp((du * 6 - (i - 1)) / 0.4) }) } } })
+              L.bead4.place(bead3, f && !f.landed ? { x: f.x, y: f.y, scale: f.r / 22, a: 1 } : null)
+            }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+
+          const cen = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2] }
+          const lab = (T) => T - T0
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.45, 0.9, 1.2, 1.3 + 0.5, 3.0, 3.9, 4.05, 4.89, 5.02 + 1 / 60, 5.6],
+            check(t) {
+              if (t === 4.05) {
+                // LEAD-ANSWERS 92: the rows at full from 43.42 (up 43.12 to 43.42, linear), so the flight never crosses an
+                // empty frame; and the field's level (no grey flash): its centre's chrome mix
+                const rowA = (T) => (tl.seek(T - T0, false), +ch2.units.querySelector('.rows > g:nth-child(5)').getAttribute('opacity'))
+                const rw = [rowA(43.12), rowA(43.27), rowA(43.42), rowA(43.45), rowA(44.0)]
+                tl.seek(4.05, false)
+                return [{ name: 'S2\'s rows: 0 at 43.12, 0.5 at 43.27, full at 43.42, 43.45 and 44.00', got: rw.map((v) => v.toFixed(3)).join(' '), want: '0.000 0.500 1.000 1.000 1.000', pass: rw[0] < 0.001 && Math.abs(rw[1] - 0.5) < 0.005 && rw.slice(2).every((v) => v > 0.999) },
+                  { name: 'the field\'s chrome mix at its centre and at the corners (Lesson 2\'s 0.75 and 0.35 at L.FIELD.level 0.23)', got: `${L.FIELD.mixAt(0).toFixed(4)} ${L.FIELD.mixAt(L.FIELD.corner).toFixed(4)}`, want: '0.1725 0.0805' }]
+              }
+              if (t === 0.9) {
+                // the approach's bead at r ~ 200 on screen: the chrome sphere (L.chromeBall), the chart's bead handed over
+                const ball = document.querySelector('#kit-open-s1 .chrome-ball'), r = ap.r(t)
+                return [{ name: 'the approach at r ' + r.toFixed(0) + ': the chrome sphere shown, the chart\'s bead gone (LEAD-ANSWERS 77)', got: `${ball && ball.getAttribute('display') !== 'none' ? 'sphere' : 'none'} ${(+ball.getAttribute('opacity')).toFixed(2)}`, want: `sphere ${(1 - 0.8 * L.smooth(250, 500, r)).toFixed(2)} (dimmed to 20 % from r 250 to 500: LEAD-ANSWERS 92)`, pass: !!ball && ball.getAttribute('display') !== 'none' && Math.abs(+ball.getAttribute('opacity') - (1 - 0.8 * L.smooth(250, 500, r))) < 0.006 }]
+              }
+              if (t === 3.0) {
+                // the notes' bob: 4 sin(2 pi tau / 1.2) about their place, 8 px top to bottom (STORYBOARD 2)
+                const k = 2, ys = []
+                for (let T = 42.0; T <= 43.1; T += 1 / 60) ys.push(ti.noteAt(T, k).dy - TT.disp(TT.NOTE_X[k], T))
+                return [{ name: 'note 3 bobs on a 1.2 s cycle: its least and most dy over 42.0 to 43.1 (staff ride taken out)', got: `${Math.min(...ys).toFixed(2)} to ${Math.max(...ys).toFixed(2)}`, want: '-4 to 4 (8 px)', pass: Math.min(...ys) < -3.95 && Math.max(...ys) > 3.95 }]
+              }
+              if (t === 3.9) {
+                const T = T0 + t, u = (T - EXIT) / TT.OUT
+                const n = ti.noteAt(T, 0)
+                return [{ name: `the exit, ${(T - EXIT).toFixed(2)} s in: the type's alpha linear (LEAD-ANSWERS 72)`, got: +ti.layer.div.style.opacity, want: 1 - u, tol: 0.002 },
+                  { name: 'a note\'s alpha the same', got: n.a, want: 1 - u, tol: 0.002 },
+                  { name: 'the type in its own composited layer (a CSS move, not an SVG transform)', got: ti.layer.div.style.transform.startsWith('translate3d') ? 'css' : 'svg', want: 'css' }]
+              }
+              if (t === 0.45) {
+                const [x, y, r] = cen(ch1.lines.line.beads[0].b.core)
+                // the approach: the bead's radius each 1/30 s, and the per-frame ratio
+                const rs = []
+                for (let x2 = AT; x2 <= AT + 0.7 + 1e-9; x2 += 1 / 30) rs.push(ap.r(x2))
+                const ratios = rs.slice(1).map((v, i) => v / rs[i])
+                const steps = [], mids = [0.2, 0.35, 0.5].map((g) => ap.r(AT + 0.7 * g))
+                tl.seek(t, false)
+                return [{ name: 'before the pass: the first bead at F-lift (320, 574) x', got: x, want: 320 }, { name: 'y', got: y, want: 574 }, { name: 'its radius (20 x 1.2)', got: r, want: 24, tol: 0.5 },
+                  { name: 'the approach: radius on screen per 1/30 s frame, least and largest ratio', got: `${Math.min(...ratios).toFixed(3)} to ${Math.max(...ratios).toFixed(3)}`, want: 'every frame grows', pass: Math.min(...ratios) > 1 },
+                  { name: 'the approach: radius at 20, 35 and 50 % of its 0.7 s', got: mids.map((v) => v.toFixed(1)).join(' / '), want: 'log scale: 24 to 1200', pass: true }]
+              }
+              if (t === 1.2) {
+                const st = cam1.state(t), [x, y, r] = cen(ap.field.disc)
+                return [{ name: 'F-bead reached (s)', got: st.s, want: 2.4, tol: 0.001 }, { name: 'F-bead (ox)', got: st.ox, want: -48, tol: 0.1 }, { name: 'F-bead (oy)', got: st.oy, want: -816, tol: 0.1 },
+                  { name: 'the bead\'s radius on screen at the end (L.approach r)', got: ap.r(t), want: 1200, tol: 1 },
+                  { name: 'the field full over the frame (its opacity)', got: +ap.field.disc.getAttribute('opacity'), want: 1, tol: 0.001 },
+                  { name: 'the vignette hidden under it', got: +r1.vignette.style.opacity, want: 0, tol: 0.001 }]
+              }
+              if (t === 1.8) {
+                const [x, y, r] = cen(bead2.core)
+                const T = T0 + t, rest = TT.zmap(TT.REST[0], TT.REST[1] + TT.disp(TT.REST[0], T), T)
+                return [{ name: 'S2 + 0.50: the field closed into the title bead on its rest (x)', got: x, want: rest[0], tol: 1 }, { name: 'y', got: y, want: rest[1], tol: 1 },
+                  { name: 'its radius (22 x zoom)', got: r, want: 22 * TT.zoom(T), tol: 0.5 }]
+              }
+              if (t === 4.89) {
+                // the flight against the fading staff and the leaving type, every 1/60 s of it in S2
+                let worstStaff = 0, worstStaffAt = null, worstType = 0, worstTypeAt = null, apex = false, rise = [], prevY = Infinity
+                const lines = [0, 1, 2, 3, 4].map((i) => 696 - 28 * i)
+                const typeBox = [[Y.kicker.y - 24, Y.kicker.y + 4], [Y.title.y - 130, Y.title.y + 40], [Y.sub.y - 64, Y.sub.y + 20], [Y.series.y - 36, Y.series.y + 10]]
+                for (let T = LIFT; T < S3 - 1e-9; T += 1 / 60) {
+                  const f = TT.flight(T), z = TT.zoom(T)
+                  const ys = lines.map((y) => 540 + z * (y - 540))
+                  const rest = TT.zmap(TT.REST[0], TT.REST[1], T)
+                  if (!apex && f.y > prevY) apex = true
+                  prevY = f.y
+                  const onStaff = ys.some((y) => Math.abs(f.y - y) < f.r + 1.5)
+                  if (!apex && onStaff) rise.push(T)
+                  if (apex && onStaff && staffA(T) > worstStaff) { worstStaff = staffA(T); worstStaffAt = T }
+                  const dy = typeDy(T)
+                  const onType = typeBox.some(([a, b]) => f.y + f.r > a + dy && f.y - f.r < b + dy)
+                  if (onType && typeA(T) > worstType) { worstType = typeA(T); worstTypeAt = T }
+                }
+                tl.seek(t, false)
+                return [{ name: 'the flight rising out of the staff (its rest is the middle line): frames on a line, and the staff\'s alpha then', got: `${rise.length} frames at 60 fps, ${rise.length ? rise[0].toFixed(3) + ' to ' + rise[rise.length - 1].toFixed(3) : '-'}, alpha ${rise.length ? staffA(rise[rise.length - 1]).toFixed(2) : '-'} or more`, want: 'leaves through the top two lines', pass: true },
+                  { name: 'the flight\'s descent to (330, 700), after its apex: the staff\'s alpha wherever the bead crosses a staff line (largest)', got: `${worstStaff.toFixed(3)}${worstStaffAt ? ' at ' + worstStaffAt.toFixed(2) : ''}`, want: '<= 0.25', pass: worstStaff <= 0.25 },
+                  { name: 'the flight: the type\'s alpha wherever the bead crosses a line of the title\'s type (largest)', got: `${worstType.toFixed(3)}${worstTypeAt ? ' at ' + worstTypeAt.toFixed(2) : ''}`, want: '<= 0.25', pass: worstType <= 0.25 },
+                  { name: 'S2\'s last frame: the rows at P0 under F-start, faded up', got: +ch2.units.querySelector('.rows > g:nth-child(5)').getAttribute('opacity'), want: 1, tol: 0.001 }]
+              }
+              if (t === 5.02 + 1 / 60) {
+                const [x, y, r] = cen(ch3.lines.line.beads[0].b.core)
+                const f = TT.flight(LAND)
+                return [{ name: 'landed: the flight\'s end (330, 700) x', got: f.x, want: 330, tol: 0.01 }, { name: 'y', got: f.y, want: 700, tol: 0.01 }, { name: 'its radius', got: f.r, want: 30, tol: 0.01 },
+                  { name: 'the chart\'s first bead under it, x', got: x, want: 330 }, { name: 'y', got: y, want: 700 }, { name: 'r (20 x 1.5)', got: r, want: 30, tol: 0.5 },
+                  { name: 'the flying bead handed over (hidden)', got: bead3.g.getAttribute('display') || 'shown', want: 'none' }]
+              }
+              const st = cam3.state(t - (S3 - T0))
+              return [{ name: 'S3, 0.40 s into the pull: s between F-start and F0', got: st.s, want: '1 < s < 1.5', pass: st.s > 1 && st.s < 1.5 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

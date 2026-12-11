@@ -1,0 +1,809 @@
+{
+ "title": "Find Your Pitch, Lesson 7: Slides, sirens and your range",
+ "voices": {
+  "blue": {
+   "voice": "am_michael",
+   "speed": 0.84
+  },
+  "orange": {
+   "voice": "af_heart",
+   "speed": 0.78
+  }
+ },
+ "gap": 0.3,
+ "events": [
+  {
+   "id": "open",
+   "type": "mark",
+   "gap": 0.6
+  },
+  {
+   "id": "o1",
+   "type": "line",
+   "who": "orange",
+   "text": "If I could reach more notes, would I be a better singer?",
+   "facts": "104 (her guess, LESSON.md's cold open word for word: the lesson's misconception as her question; the film's first sound)",
+   "gap": 0.0
+  },
+  {
+   "id": "b1",
+   "type": "line",
+   "who": "blue",
+   "text": "Let's see how many a song asks for.",
+   "facts": "104 (the page's Merc line, word for word)",
+   "gap": 0.2
+  },
+  {
+   "id": "b2",
+   "type": "line",
+   "who": "blue",
+   "text": "Books often give a voice type two octaves, twenty-four semitones: this column. Will \"Twinkle, Twinkle\" use most of it, or less than half?",
+   "facts": "23, 104 (the page's predict and its two choices, as Merc would say it)",
+   "gap": 0.3
+  },
+  {
+   "id": "predict",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "o1a",
+   "type": "line",
+   "who": "orange",
+   "text": "Most of it?",
+   "facts": "104 (new: she commits to the tempting answer, after the hold)",
+   "gap": 0.2
+  },
+  {
+   "id": "twinkle-col",
+   "type": "sound",
+   "sound": "twinkle",
+   "dur": 4.0,
+   "gap": 0.35,
+   "facts": "27 to 29, 83, 101, 102 [coach] (listen only: each note lights on the column as Merc sings it)"
+  },
+  {
+   "id": "b3",
+   "type": "line",
+   "who": "blue",
+   "text": "Less than half: nine semitones of twenty-four.",
+   "facts": "23, 27, 104 (the page's reveal, its first two sentences, in short)",
+   "gap": 0.35
+  },
+  {
+   "id": "b4",
+   "type": "line",
+   "who": "blue",
+   "text": "This song asks for a slice of your voice, and you choose where the slice sits. Put it in your comfortable middle.",
+   "facts": "27, 104, 109 [coach] (changed: the page's reveal with \"this song\", then the mix-up card's better idea in five words)",
+   "gap": 0.3
+  },
+  {
+   "id": "o2",
+   "type": "line",
+   "who": "orange",
+   "text": "Why is that worth more than my highest note?",
+   "facts": "1, 104 (changed: the hook in her own words; the title keeps it in type)",
+   "gap": 0.3
+  },
+  {
+   "id": "hook",
+   "type": "pause",
+   "dur": 0.8,
+   "gap": 0.4
+  },
+  {
+   "id": "title",
+   "type": "sting",
+   "dur": 3.2,
+   "gap": 0.4
+  },
+  {
+   "id": "b5",
+   "type": "line",
+   "who": "blue",
+   "text": "By the end, you'll warm up with gentle sirens, lip trills and the \"ng\" sound, start to find your comfortable middle, and know what a voice type can and can't tell you.",
+   "facts": "5, 100, 104 (changed: the page's promise, with \"the \"ng\" sound\" and \"start to find\")",
+   "gap": 0.4
+  },
+  {
+   "id": "act1",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "b6",
+   "type": "line",
+   "who": "blue",
+   "text": "From Lesson 3: when you sing a higher note, what are your vocal folds doing?",
+   "facts": "3, 105 (L3 quick check 1, word for word, after \"From Lesson 3\")",
+   "gap": 2.2
+  },
+  {
+   "id": "q0",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b7",
+   "type": "line",
+   "who": "blue",
+   "text": "Stretched longer and tighter, they vibrate faster.",
+   "facts": "3, 9, 105 (changed: its feedback, which holds its answer)",
+   "gap": 0.35
+  },
+  {
+   "id": "o3",
+   "type": "line",
+   "who": "orange",
+   "text": "What does a siren do?",
+   "facts": "- (a question: Step 1's heading, word for word)",
+   "gap": 0.6
+  },
+  {
+   "id": "b8",
+   "type": "line",
+   "who": "blue",
+   "text": "It stretches them smoothly: one glide, up from a low note and back down.",
+   "facts": "8, 9, 106 (changed: Step 1 as Merc would say it)",
+   "gap": 0.3
+  },
+  {
+   "id": "siren",
+   "type": "sound",
+   "sound": "siren-oo",
+   "dur": 6.0,
+   "gap": 0.35,
+   "facts": "8, 21, 56, 82, 101, 102, 106 [coach] (listen only: Merc's siren, on \"oo\")"
+  },
+  {
+   "id": "o4",
+   "type": "line",
+   "who": "orange",
+   "text": "One smooth hill, with no steps. And it turned round inside the lit middle: on purpose?",
+   "facts": "8, 10, 56, 106 (changed: what she saw, in Step 1's words, then its Notice as her question)",
+   "gap": 0.35
+  },
+  {
+   "id": "b11",
+   "type": "line",
+   "who": "blue",
+   "text": "On purpose. When it's your turn, keep it gentle, at about speaking volume, and go only as high as is easy.",
+   "facts": "46, 47, 48, 106 [coach] (changed: \"When it's your turn\"; the comfort line and Lesson 3's care line are on screen here)",
+   "gap": 0.3
+  },
+  {
+   "id": "act2",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o5",
+   "type": "line",
+   "who": "orange",
+   "text": "Why lip trills, and why the \"ng\" sound?",
+   "facts": "100 (changed: Step 2's heading, worded for the sound)",
+   "gap": 2.2
+  },
+  {
+   "id": "b12",
+   "type": "line",
+   "who": "blue",
+   "text": "A lip trill sends the siren through loose, buzzing lips.",
+   "facts": "11, 107 [coach] (Step 2, word for word)",
+   "gap": 0.3
+  },
+  {
+   "id": "b12a",
+   "type": "line",
+   "who": "blue",
+   "text": "Through buzzing lips, will the line change?",
+   "facts": "21, 107 (new: the film's predict, moved here from chapter 1)",
+   "gap": 0.3
+  },
+  {
+   "id": "q-trill",
+   "type": "pause",
+   "dur": 1.5,
+   "gap": 0.35
+  },
+  {
+   "id": "siren-trill",
+   "type": "sound",
+   "sound": "siren-trill",
+   "dur": 6.0,
+   "gap": 0.35,
+   "facts": "21, 82, 101, 102, 107 [coach] (listen only: the same siren on a lip trill)"
+  },
+  {
+   "id": "b12b",
+   "type": "line",
+   "who": "blue",
+   "text": "The same line.",
+   "facts": "21, 107 (new: the reveal)",
+   "gap": 0.35
+  },
+  {
+   "id": "b13",
+   "type": "line",
+   "who": "blue",
+   "text": "\"Ng\" is the sound at the end of \"sing\": the back of your tongue touches the soft palate, so the sound leaves through your nose.",
+   "facts": "12, 107 [coach] (Step 2; its gloss of the soft palate is on screen)",
+   "gap": 0.35
+  },
+  {
+   "id": "siren-ng",
+   "type": "sound",
+   "sound": "siren-ng",
+   "dur": 6.0,
+   "gap": 0.35,
+   "facts": "21, 82, 101, 102, 107 [coach] (listen only: the same siren on \"ng\")"
+  },
+  {
+   "id": "o6",
+   "type": "line",
+   "who": "orange",
+   "text": "So the siren is the shape, and the sound is my choice?",
+   "facts": "21, 107 (Step 2's Notice, as her re-explanation)",
+   "gap": 0.35
+  },
+  {
+   "id": "b14",
+   "type": "line",
+   "who": "blue",
+   "text": "Yes. Why those two? Both the lip trill and the \"ng\" sound partly close the sound's way out, and voice teachers and therapists have long used them.",
+   "facts": "13, 14, 100, 107 [coach] (changed: it answers her opening question)",
+   "gap": 0.3
+  },
+  {
+   "id": "o7",
+   "type": "line",
+   "who": "orange",
+   "text": "Do they help singers?",
+   "facts": "16, 107 (the page's question, as hers)",
+   "gap": 0.3
+  },
+  {
+   "id": "b15",
+   "type": "line",
+   "who": "blue",
+   "text": "That's still open. Studies that test singers are few, and most had no comparison group.",
+   "facts": "16, 17, 107 [coach]",
+   "gap": 0.3
+  },
+  {
+   "id": "act3",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o8",
+   "type": "line",
+   "who": "orange",
+   "text": "How many notes can my voice reach?",
+   "facts": "- (a question: Step 3's heading, word for word)",
+   "gap": 2.2
+  },
+  {
+   "id": "b16",
+   "type": "line",
+   "who": "blue",
+   "text": "Your range runs from your lowest note to your highest. Two octaves is a guide, not a rule: voices differ.",
+   "facts": "22, 23, 24, 25, 108 (changed: \"voices differ\")",
+   "gap": 0.3
+  },
+  {
+   "id": "b17",
+   "type": "line",
+   "who": "blue",
+   "text": "And a range can move. Across recordings in one study, the average adult's lowest note, highest note and range each varied by several semitones.",
+   "facts": "26, 108 (changed: the study's gist, with none of its numbers)",
+   "gap": 0.3
+  },
+  {
+   "id": "act4",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o10",
+   "type": "line",
+   "who": "orange",
+   "text": "Why is the middle worth more? Doesn't a good singer have the widest range?",
+   "facts": "1, 109 (Step 4's heading, then the mix-up card's belief as her question)",
+   "gap": 2.2
+  },
+  {
+   "id": "b19",
+   "type": "line",
+   "who": "blue",
+   "text": "In one small study, adults with untrained voices sang their quietest note at pitches across their range. Where did a note seem to need the least push of breath: at the bottom, or near a comfortable pitch?",
+   "facts": "30, 109 [coach] (changed: the study's gist, with none of its numbers, then the film's predict; \"push\" throughout)",
+   "gap": 0.3
+  },
+  {
+   "id": "predict2",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "o10a",
+   "type": "line",
+   "who": "orange",
+   "text": "At the bottom?",
+   "facts": "31, 109 (new: she commits to the tempting answer, after the hold)",
+   "gap": 0.2
+  },
+  {
+   "id": "climb",
+   "type": "sound",
+   "sound": "climb",
+   "dur": 7.0,
+   "gap": 0.35,
+   "facts": "85, 101, 102, 109 [coach] (listen only: the page's push note climbs the column, the gauge beside it; no host sings it)"
+  },
+  {
+   "id": "b20",
+   "type": "line",
+   "who": "blue",
+   "text": "Near a comfortable pitch. The push seemed least there, and greater towards the top.",
+   "facts": "30, 85, 109 [coach] (changed: \"push\")",
+   "gap": 0.35
+  },
+  {
+   "id": "o11",
+   "type": "line",
+   "who": "orange",
+   "text": "Then the widest range doesn't make the best singer?",
+   "facts": "109 (changed: the better idea as her question)",
+   "gap": 0.35
+  },
+  {
+   "id": "b22",
+   "type": "line",
+   "who": "blue",
+   "text": "Right. \"A good singer has the widest range\" is a common mix-up. The better idea: a song like this one asks for a slice of your voice, sung with ease, in your comfortable middle.",
+   "facts": "27, 109 [coach] (changed: b22 and b23 in one; \"a song like this one\"; why it seems right is on the card)",
+   "gap": 0.3
+  },
+  {
+   "id": "act5",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "o12",
+   "type": "line",
+   "who": "orange",
+   "text": "So am I a tenor, or an alto?",
+   "facts": "- (a question: Step 5's heading, word for word)",
+   "gap": 2.2
+  },
+  {
+   "id": "b24",
+   "type": "line",
+   "who": "blue",
+   "text": "Voice types are names for kinds of voice: bass, baritone, tenor, alto, metso-soprano, soprano.",
+   "facts": "36, 41, 100, 110 (changed: the six named as they land)",
+   "gap": 0.3
+  },
+  {
+   "id": "b25",
+   "type": "line",
+   "who": "blue",
+   "text": "Two singers have the same range. Same voice type?",
+   "facts": "38, 110 (Step 5's predict, word for word)",
+   "gap": 0.3
+  },
+  {
+   "id": "predict3",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "b26",
+   "type": "line",
+   "who": "blue",
+   "text": "Not always. Teachers also listen for where a voice is most comfortable, and for how it sounds.",
+   "facts": "37, 110 (changed: Step 5's reveal, as Merc would say it)",
+   "gap": 0.35
+  },
+  {
+   "id": "b27",
+   "type": "line",
+   "who": "blue",
+   "text": "One is most comfortable up high, and could be a soprano. The other, lower down, could be a metso-soprano.",
+   "facts": "38, 86, 100, 110 (changed: as Merc would say it)",
+   "gap": 0.3
+  },
+  {
+   "id": "o13",
+   "type": "line",
+   "who": "orange",
+   "text": "One range, two comfortable middles, two labels?",
+   "facts": "38, 110 (Step 5's Notice, as her re-explanation)",
+   "gap": 0.3
+  },
+  {
+   "id": "b28",
+   "type": "line",
+   "who": "blue",
+   "text": "Yes. A voice type is a label, not a box: the spans overlap. A range alone can't name yours.",
+   "facts": "39, 110",
+   "gap": 0.3
+  },
+  {
+   "id": "sing",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "b29",
+   "type": "line",
+   "who": "blue",
+   "text": "Your turn to warm up: one gentle siren, on the \"ng\" sound.",
+   "facts": "5, 58, 100, 111 [coach] (changed: a warm-up, and \"the \"ng\" sound\")",
+   "gap": 2.2
+  },
+  {
+   "id": "b30",
+   "type": "line",
+   "who": "blue",
+   "text": "Sore, hoarse or unwell today? Just listen along.",
+   "facts": "48 [coach]",
+   "gap": 0.3
+  },
+  {
+   "id": "b31",
+   "type": "line",
+   "who": "blue",
+   "text": "Choose listening if any of these is true. Anything hurts, or singing has felt uncomfortable. Your voice feels unusually hoarse or tired. Notes you usually reach have suddenly gone. You're ill. Or talking or singing feels like hard work today.",
+   "facts": "50, 111 [coach] (changed: the comfort check's six conditions, the page's words, said as a list)",
+   "gap": 0.3
+  },
+  {
+   "id": "b32",
+   "type": "line",
+   "who": "blue",
+   "text": "Listening along? Rest your voice and watch the line.",
+   "facts": "52, 111 [coach] (Lesson 5's film's line for a listener)",
+   "gap": 0.3
+  },
+  {
+   "id": "b34",
+   "type": "line",
+   "who": "blue",
+   "text": "Otherwise, hum the \"ng\" sound, as in \"sing\". Start on an easy low note, glide up only as far as is easy, and come back down, at about speaking volume.",
+   "facts": "46, 58, 100, 111 [coach] (changed: Your turn, word for word after \"as in \"sing\"\")",
+   "gap": 0.5
+  },
+  {
+   "id": "o13a",
+   "type": "line",
+   "who": "orange",
+   "text": "Do I have to hit your notes?",
+   "facts": "56, 111 (new: the learner's question)",
+   "gap": 0.3
+  },
+  {
+   "id": "b33",
+   "type": "line",
+   "who": "blue",
+   "text": "No. Copy the way my voice slides, not the exact notes.",
+   "facts": "54, 56, 111 [coach] (changed: the page's cue, as his answer)",
+   "gap": 0.2
+  },
+  {
+   "id": "o13b",
+   "type": "line",
+   "who": "orange",
+   "text": "What if my voice flips on the way up?",
+   "facts": "57, 111 (new: the learner's question, in the register line's words)",
+   "gap": 0.3
+  },
+  {
+   "id": "b35",
+   "type": "line",
+   "who": "blue",
+   "text": "Let it: that's a change of register, a switch between your voice's gears, which every voice has.",
+   "facts": "57, 111 [coach] (changed: the register line, as his answer)",
+   "gap": 0.2
+  },
+  {
+   "id": "b36",
+   "type": "line",
+   "who": "blue",
+   "text": "Stop immediately if anything feels uncomfortable.",
+   "facts": "51 [coach]",
+   "gap": 0.3
+  },
+  {
+   "id": "b37",
+   "type": "line",
+   "who": "blue",
+   "text": "Listen first.",
+   "facts": "56, 58, 111 [coach]",
+   "gap": 0.4
+  },
+  {
+   "id": "model-merc",
+   "type": "sound",
+   "sound": "siren-ng",
+   "dur": 6.0,
+   "gap": 0.4,
+   "facts": "54, 56, 82, 101, 102, 111, 115 [coach] (changed: Merc alone, on \"ng\")"
+  },
+  {
+   "id": "o13c",
+   "type": "line",
+   "who": "orange",
+   "text": "Can I try it, an octave up?",
+   "facts": "54, 111 (new: Tavi tries, playbook rule 16)",
+   "gap": 0.35
+  },
+  {
+   "id": "model-tavi",
+   "type": "sound",
+   "sound": "siren-ng-tavi",
+   "dur": 6.0,
+   "gap": 0.35,
+   "facts": "54, 56, 82, 101, 102, 111, 115 [coach] (new: Tavi alone, an octave up, on \"ng\")"
+  },
+  {
+   "id": "b38",
+   "type": "line",
+   "who": "blue",
+   "text": "Now you. Breathe in.",
+   "facts": "58, 111 [coach] (changed)",
+   "gap": 0.5
+  },
+  {
+   "id": "breathe",
+   "type": "pause",
+   "dur": 1.1,
+   "gap": 0.0
+  },
+  {
+   "id": "b38a",
+   "type": "line",
+   "who": "blue",
+   "text": "And glide.",
+   "facts": "58, 111 [coach] (new: the start cue, as the window opens)",
+   "gap": 0.0
+  },
+  {
+   "id": "turn",
+   "type": "pause",
+   "dur": 8.0,
+   "gap": 0.0,
+   "facts": "58, 62, 111 [coach] (changed: the viewer's siren, 8.0 s of room tone; nothing listens)"
+  },
+  {
+   "id": "b39",
+   "type": "line",
+   "who": "blue",
+   "text": "How did that feel? Easy, workable, effortful, or uncomfortable?",
+   "facts": "60, 111 [coach]",
+   "gap": 0.6
+  },
+  {
+   "id": "feel",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b40",
+   "type": "line",
+   "who": "blue",
+   "text": "Easy or workable? That's it: one gentle siren, done.",
+   "facts": "60, 111 [coach] (the page's line for a siren that lit no band)",
+   "gap": 0.3
+  },
+  {
+   "id": "b40a",
+   "type": "line",
+   "who": "blue",
+   "text": "Where did the glide feel easiest? That's near your comfortable middle.",
+   "facts": "32, 111 [coach] (new: the noticing line, for this answer only)",
+   "gap": 0.3
+  },
+  {
+   "id": "b41",
+   "type": "line",
+   "who": "blue",
+   "text": "Effortful? Keep it gentle: rest before you sing again.",
+   "facts": "60, 111 [coach]",
+   "gap": 0.4
+  },
+  {
+   "id": "b42",
+   "type": "line",
+   "who": "blue",
+   "text": "Uncomfortable? That's enough singing for today: rest your voice.",
+   "facts": "60, 111 [coach] (changed: without \"Thanks for saying so.\")",
+   "gap": 0.3
+  },
+  {
+   "id": "b42a",
+   "type": "line",
+   "who": "blue",
+   "text": "If hoarseness or discomfort lasts more than a couple of weeks, see a doctor (a GP or an ear, nose and throat specialist). If it's very painful, or breathing or swallowing is hard, get help straight away.",
+   "facts": "53, 111 [coach] (new as a line: the doctor lines, word for word, voiced once)",
+   "gap": 0.3
+  },
+  {
+   "id": "rest",
+   "type": "pause",
+   "dur": 1.0,
+   "gap": 0.0,
+   "facts": "53, 111 [coach] (changed: the doctor lines' type stays 1 s after the line)"
+  },
+  {
+   "id": "recap",
+   "type": "mark",
+   "gap": 1.2
+  },
+  {
+   "id": "b43",
+   "type": "line",
+   "who": "blue",
+   "text": "Quick check.",
+   "facts": "-"
+  },
+  {
+   "id": "b44",
+   "type": "line",
+   "who": "blue",
+   "text": "What does a siren look like on the pitch line?",
+   "facts": "10, 112 (quiz question 1, word for word)",
+   "gap": 0.35
+  },
+  {
+   "id": "q1",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b45",
+   "type": "line",
+   "who": "blue",
+   "text": "A smooth hill, up and back down, with no steps.",
+   "facts": "8, 10, 112"
+  },
+  {
+   "id": "b46",
+   "type": "line",
+   "who": "blue",
+   "text": "A friend says the best singers have the widest range. What does this lesson suggest?",
+   "facts": "112 (quiz question 3, word for word)",
+   "gap": 0.35
+  },
+  {
+   "id": "q2",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "b47",
+   "type": "line",
+   "who": "blue",
+   "text": "Not really: a song like \"Twinkle\" uses only a slice of a voice.",
+   "facts": "27, 112 (changed: \"a song like \"Twinkle\"\")"
+  },
+  {
+   "id": "b48",
+   "type": "line",
+   "who": "blue",
+   "text": "Two singers have exactly the same range. Are they the same voice type?",
+   "facts": "112 (quiz question 4, word for word)",
+   "gap": 0.35
+  },
+  {
+   "id": "q3",
+   "type": "pause",
+   "dur": 1.8,
+   "gap": 0.35
+  },
+  {
+   "id": "o14",
+   "type": "line",
+   "who": "orange",
+   "text": "Not always?",
+   "facts": "38, 112 (her guess, after the hold)",
+   "gap": 0.2
+  },
+  {
+   "id": "b49",
+   "type": "line",
+   "who": "blue",
+   "text": "Not always: where each voice is comfortable, and how it sounds, count too.",
+   "facts": "33, 37, 39, 112",
+   "gap": 0.2
+  },
+  {
+   "id": "break",
+   "type": "pause",
+   "dur": 1.9,
+   "gap": 0.6
+  },
+  {
+   "id": "b53",
+   "type": "line",
+   "who": "blue",
+   "text": "Felt effortful or uncomfortable, or listened along today? Rest today. The Vocal Range Test will be here when your voice feels comfortable.",
+   "facts": "60, 113 [coach] (changed: the rest card comes first)",
+   "gap": 0.0
+  },
+  {
+   "id": "b50",
+   "type": "line",
+   "who": "blue",
+   "text": "Felt easy or workable? Practise it. The Vocal Range Test has you glide up and back down, hold one comfortable note, then sing back five notes from the middle of your range.",
+   "facts": "65a, 113 [coach] (changed: who it is for, and \"from the middle of your range\" back)",
+   "gap": 0.6
+  },
+  {
+   "id": "b51",
+   "type": "line",
+   "who": "blue",
+   "text": "It shows your span in semitones: today's measurement, not a score. Keep the glides comfortable.",
+   "facts": "26, 66a, 67a, 113 [coach] (the card)",
+   "gap": 0.3
+  },
+  {
+   "id": "b52",
+   "type": "line",
+   "who": "blue",
+   "text": "Free, in your browser: mercurypitch dot com slash vocal range test.",
+   "facts": "68a, 71, 100, 113, 116 [coach] (the card; its care line is on screen)",
+   "gap": 0.3
+  },
+  {
+   "id": "card",
+   "type": "pause",
+   "dur": 2.0,
+   "gap": 0.35
+  },
+  {
+   "id": "next",
+   "type": "mark",
+   "gap": 0.7
+  },
+  {
+   "id": "b54",
+   "type": "line",
+   "who": "blue",
+   "text": "Next time.",
+   "facts": "-",
+   "gap": 0.2
+  },
+  {
+   "id": "b55",
+   "type": "line",
+   "who": "blue",
+   "text": "Same song, same speed. Only the claps move.",
+   "facts": "6, 114 (Lesson 8's tease line, word for word)",
+   "gap": 0.35
+  },
+  {
+   "id": "o15",
+   "type": "line",
+   "who": "orange",
+   "text": "Why does the same song feel different when you clap on 2 and 4 instead of 1 and 3?",
+   "facts": "6, 114 (Lesson 8's hook, word for word)"
+  },
+  {
+   "id": "end",
+   "type": "sting",
+   "dur": 6.0,
+   "gap": 1.3
+  }
+ ]
+}

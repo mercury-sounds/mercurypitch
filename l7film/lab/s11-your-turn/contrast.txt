@@ -1,0 +1,60 @@
+[heavy] slot 1: npx --yes hyperframes@0.8.97 check lab/s11-your-turn/proj --at=9.11,14.11,16.50,20.71,54.61
+◆  Checking proj
+[hyperframes] media proxy pre-resolve: 2/2 ready, 0 failed (4951ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s11-your-turn/proj/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 484 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s11-your-turn/proj/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  0 error(s), 2 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 5 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 50/50 text checks pass WCAG AA
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+[heavy] slot 1: npx --yes hyperframes@0.8.97 check lab/s11-your-turn/proj --at=55.31,65.71,79.11,99.11,53.00
+◆  Checking proj
+[hyperframes] media proxy pre-resolve: 2/2 ready, 0 failed (1ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s11-your-turn/proj/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  ⚠ composition_file_too_large: This HTML composition file has 484 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s11-your-turn/proj/compositions/s11-your-turn.html [data-composition-id] t=0s
+    Fix: Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  0 error(s), 2 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 3 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 25/25 text checks pass WCAG AA
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed

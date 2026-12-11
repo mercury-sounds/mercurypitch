@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: chapter 4's predict and the mix-up card (mixup.js L.MIXUP, L.beliefRow, L.keys; marks.js L.pill,
+         L.ringTimer; tune.js at MINI1 and MINI2; HANDOFFS § Chapter 4; STORYBOARD 8d, 8e, 8i to 8k). F0, screen px:
+           0.0 to 1.0  the chart at P8 with the swapped copy; the predict: the question, two pills 48 px apart, the
+                       ring timer 16 px after the second, the check between them (drawn by 0.8), the kind line
+           1.0 to 2.0  rows 1 to 3 and the miniatures, row 3 still Tavi's guess (ink-2, dashed underline, "?"): as the
+                       film has it before "Right." (277.31); rows 4 and 5 and the keys land after the underline has gone
+           2.0 to 3.0  "Right.": row 3 to ink with its check, its underline going (2.0 to 2.3); then rows 4 and 5 and
+                       the keys (2.3 to 2.5), the card complete; on "start" the two lines in miniature 1 brighten to
+                       ink
+                       in turn (2.2 and 2.5, 0.6 s each)
+           3.0 to 4.0  the keys pressed in the tune's order from 3.1 (0.1 s apart)
+           4.0 to 8.6  how the card is built (8i; lab = 4.0 + film - 269.20): the line on C lifts to F sharp (a quick
+                       lift, 4.07), the chart shrinks from P8 to miniature 1's place (5.74 to 6.34, power2.inOut) and
+                       row 1 lands (6.34); a copy of the line on C drops 145 px out of miniature 1 with its ten rows
+                       (7.02 to 7.52) and the dashed copy draws over it (7.60 to 8.20); row 2 lands (8.32). Clipped at
+                       60 fps from 5.4 (lab/kit-mixup/clip-5.40.mp4) -->
+    <div id="kit-mixup" data-composition-id="kit-mixup" data-start="0" data-duration="8.6" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-mixup-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-mixup', D = 8.6
+          const C = L.C, T = L.TUNE, M = L.MIXUP
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const p8 = L.tuneChart(world, { place: T.P.P8, rows: [0, 15], lines: { C: { rows: 'C' }, sw: { rows: 'sw', style: 'swap' } }, q: { x: 1366, y: 452 } })
+          const pq = L.label(hud, 'Is it still “Twinkle”?', { x: 800, y: 208, size: 36 })
+          const pa = L.pill(hud, 'Yes: most notes are the same', { x: 800, y: 255 })
+          const pb = L.pill(hud, 'No: it changes', { x: 800, y: 255, checkGap: 8.5 })   // its check centred between the pills
+          L.afterFonts(() => pb.place(pa.x1 + 48))                                // 48 px after the first: the check's place
+          const ring = L.ringTimer(hud, { after: pb })
+          const kind = L.label(hud, 'a fair guess: most notes did match', { x: 824, y: 319, size: 30, weight: 500 })
+          // the card
+          const R = M.ROWS
+          const rowEls = {}
+          for (const [k, r] of Object.entries(R)) if (k !== 'row3' && k !== 'row4b') rowEls[k] = L.label(hud, r.text, { x: r.x, y: r.y, size: r.size, family: r.family || 'outfit', weight: r.weight || 600, fill: r.fill || C.ink, tracking: r.tracking || 0, overlap: true })   // a stack the board clears ink to ink (25 px between rows)
+          const row3 = L.beliefRow(hud, { text: R.row3.text, x: R.row3.x, y: R.row3.y, size: R.row3.size })
+          const row4b = L.beliefRow(hud, { text: R.row4b.text, x: R.row4b.x, y: R.row4b.y, size: R.row4b.size, q: false, check: false })
+          const m1 = L.tuneChart(hud, { place: M.MINI1.place, rows: M.MINI1.rows, lines: { ghost: { rows: 'C', style: 'ghost' }, C: { rows: 'C' }, Fs: { rows: 'Fs' } } })
+          const m2 = L.tuneChart(hud, { place: M.MINI2.place, rows: M.MINI2.rows, lines: { C: { rows: 'C' }, copy: { rows: 'sw', style: 'dashed' } } })
+          const keys = L.keys(hud, M.KEYS)
+          // the build (8i): the chart at P8 with its ghost; miniature 2 built where it stands
+          const b8 = L.tuneChart(hud, { place: T.P.P8, rows: [0, 15], lines: { ghost: { rows: 'C', style: 'ghost' }, C: { rows: 'C' } } })
+          const b2 = L.tuneChart(hud, { place: M.MINI2.place, rows: M.MINI2.rows, lines: { C: { rows: 'C' }, copy: { rows: 'sw', style: 'dashed' } } })
+          const r1 = ['row1a', 'row1b'], r2 = ['row2a', 'row2b']
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const build = t >= 4
+            b8.draw({ a: 0 }); b2.draw({ a: 0 })
+            if (build) {
+              note.textContent = 'kit-mixup: how the card is built (8i): the lift, the shrink to miniature 1, the drop, the dashed copy'
+              p8.draw({ a: 0 }); pq.draw({ a: 0 }); pa.draw({ alpha: 0 }); pb.draw({ alpha: 0 }); ring.draw(t, -9, 0.1); kind.draw({ a: 0 })
+              m1.draw({ a: 0 }); m2.draw({ a: 0 }); keys.draw({ a: 0 }); row3.draw({ a: 0 }); row4b.draw({ a: 0 })
+              const lf = T.lift(t, { at: 4.07, n: 6, travel: 0.5, quick: true })
+              const u = L.prog(t, 5.74, 0.6, 'power2.inOut')
+              b8.draw({ place: T.lerp(T.P.P8, M.MINI1.place, u), rows: { k0: 0, k1: 15 }, lines: { ghost: { a: lf.ghostA }, C: { lift: lf } } })
+              const d = L.prog(t, 7.02, 0.5, 'power2.inOut')
+              b2.draw({ a: t >= 7.02 ? 1 : 0, place: { ...M.MINI2.place, dy: M.MINI2.place.dy - 145 * (1 - d) }, lines: { C: {}, copy: { draw: L.prog(t, 7.6, 0.6, 'none') } } })
+              for (const [k, el] of Object.entries(rowEls)) el.draw({ a: r1.includes(k) ? L.prog(t, 6.34, 0.2, 'none') : r2.includes(k) ? L.prog(t, 8.32, 0.2, 'none') : 0 })
+              return
+            }
+            const seg = Math.min(3, Math.floor(t))
+            note.textContent = 'kit-mixup: ' + ['the predict at P8', 'rows 1 to 3, row 3 a guess (before "Right.")', 'the card complete, "Right.": row 3 checked; the lines in miniature 1 brighten in turn', 'the keys pressed in the tune\'s order'][seg]
+            const card = seg >= 1 ? 1 : 0
+            p8.draw({ a: 1 - card, lines: { C: {}, sw: {} }, q: { a: 1 } })
+            pq.draw({ a: 1 - card }); pa.draw({ alpha: 1 - card }); pb.draw({ alpha: 1 - card, check: L.prog(t, 0.5, 0.3, 'power2.out') }); ring.draw(t, 0.1, 0.6); kind.draw({ a: 1 - card })
+            const late = seg >= 2 ? L.prog(t, 2.3, 0.2, 'none') : 0         // rows 4 and 5 and the keys: once "Right." has taken row 3's underline (2.0 to 2.3)
+            for (const [k, el] of Object.entries(rowEls)) el.draw({ a: /^row[45]/.test(k) ? late : card })
+            row3.draw({ a: card, check: seg >= 2 ? L.prog(t, 2.0, 0.3, 'power2.out') : 0 })
+            row4b.draw({ a: late })
+            m1.draw({ a: card, lines: { ghost: { glow: seg === 2 ? L.envA(t, 2.2, 0.2, 0.3, 0.2) : 0 }, C: { a: 0 }, Fs: { glow: seg === 2 ? L.envA(t, 2.5, 0.2, 0.3, 0.2) : 0 } } })
+            m2.draw({ a: card, lines: { C: {}, copy: {} } })
+            keys.draw({ a: late, press: seg === 3 ? M.pressAt(t, 3.1) : null })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 8.6]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.9, 2.5, 2.9, 3.5],
+            check(t) {
+              if (t === 0.9) {
+                const q = tb(pq.el), rc = BR(ring.g), ck = BR(pb.g.querySelector('g')), kb = tb(kind.el)
+                return [{ name: 'the question x 800 to 1101, baseline 208', got: `${q.x0.toFixed(1)} to ${q.x1.toFixed(1)}, ${q.base.toFixed(1)}`, want: '800 to 1101, 208', pass: near(q.x0, 800) && near(q.x1, 1101) && near(q.base, 208, 1) },
+                  { name: 'pill 1 x 800 to 1264', got: `${pa.x0.toFixed(1)} to ${pa.x1.toFixed(1)}`, want: '800 to 1264', pass: near(pa.x0, 800) && near(pa.x1, 1264) },
+                  { name: 'pill 2 x 1312 to 1564, 48 px after the first', got: `${pb.x0.toFixed(1)} to ${pb.x1.toFixed(1)}`, want: '1312 to 1564', pass: near(pb.x0, 1312) && near(pb.x1, 1564) },
+                  { name: 'the pills 56 high, centred y 255 (box 227 to 283, 2 px stroke outside)', got: `${BR(pa.box).y.toFixed(1)} to ${BR(pa.box).bottom.toFixed(1)}`, want: '226.0 to 284.0 (geometry: the stroke\'s centre line)', pass: near(BR(pa.box).y, 226, 0.25) && near(BR(pa.box).bottom, 284, 0.25) },
+                  { name: 'the ring timer centred (1598, 255)', got: `${(rc.x + rc.width / 2).toFixed(1)}, ${(rc.y + rc.height / 2).toFixed(1)}`, want: '1598, 255', pass: near(rc.x + rc.width / 2, 1598) && near(rc.y + rc.height / 2, 255) },
+                  { name: 'the check centred between the pills (its ink 8.5 px from each outline): geometry x 1276.5 to 1299.5', got: `${ck.x.toFixed(1)} to ${ck.right.toFixed(1)}`, want: '1276.5 to 1299.5', pass: near(ck.x, 1276.5, 1) && near(ck.right, 1299.5, 1) },
+                  { name: '"a fair guess" x 824, baseline 319', got: `${kb.x0.toFixed(1)}, ${kb.base.toFixed(1)}`, want: '824, 319', pass: near(kb.x0, 824) && near(kb.base, 319, 1) }]
+              }
+              if (t === 2.5) {
+                const out = []
+                for (const [k, r] of Object.entries(R)) {
+                  const el = k === 'row3' ? row3.label.el : k === 'row4b' ? row4b.label.el : rowEls[k].el
+                  const b = tb(el)
+                  out.push({ name: `${k} "${r.text}" x ${r.x}, baseline ${r.y}`, got: `${b.x0.toFixed(1)}, ${b.base.toFixed(1)} (to x ${b.x1.toFixed(1)})`, want: `${r.x}, ${r.y}`, pass: near(b.x0, r.x) && near(b.base, r.y, 1) })
+                }
+                const r3 = tb(row3.label.el), u4 = BR(row4b.line)
+                out.push({ name: 'row 3 to x 606', got: r3.x1, want: 606 }, { name: 'row 4\'s dashed underline at y 642, to x 654', got: `${(u4.y + u4.height / 2).toFixed(1)}, to ${u4.right.toFixed(1)}`, want: '642, to 654', pass: near(u4.y + u4.height / 2, 642, 0.5) && near(u4.right, 654) })
+                const b1 = BR(m1.units.querySelector('.rows')), b2 = BR(m2.units.querySelector('.rows'))
+                out.push({ name: 'miniature 1: x 1180 to 1640, y 150 to 340 (its rows)', got: `${b1.x.toFixed(1)} to ${b1.right.toFixed(1)}, ${b1.y.toFixed(1)} to ${b1.bottom.toFixed(1)}`, want: '1180 to 1640, 150 to 340', pass: near(b1.x, 1180, 3) && near(b1.right, 1640, 3) && near(b1.y, 150, 3) && near(b1.bottom, 340, 3) })
+                out.push({ name: 'miniature 2: y 366 to 485', got: `${b2.y.toFixed(1)} to ${b2.bottom.toFixed(1)}`, want: '366 to 485', pass: near(b2.y, 366, 3) && near(b2.bottom, 485, 3) })
+                const kb = BR(keys.g)
+                out.push({ name: 'the keys x 1180 to 1500, y 620 to 690', got: `${kb.x.toFixed(1)} to ${kb.right.toFixed(1)}, ${kb.y.toFixed(1)} to ${kb.bottom.toFixed(1)}`, want: '1180 to 1500, 620 to 690', pass: near(kb.x, 1180) && near(kb.right, 1500) && near(kb.y, 620) && near(kb.bottom, 690) })
+                return out
+              }
+              if (t === 2.9) {
+                const ck = BR(row3.check.g)
+                return [{ name: 'row 3\'s check x 622 to 646 (16 px after its end)', got: `${ck.x.toFixed(1)} to ${ck.right.toFixed(1)}`, want: '622 to 646', pass: near(ck.x, 622, 3) && near(ck.right, 646, 3) }, { name: 'row 3 lit to ink (#e6edf3)', got: row3.label.el.getAttribute('fill'), want: 'rgb(230,237,243)' }]
+              }
+              const lit = keys.keys.map((k) => +k.lit.getAttribute('opacity'))
+              return [{ name: 'the keys pressed so far: the tune\'s order (0 0 4 4 5 5 4)', got: lit.map((v) => v.toFixed(2)).join(' '), want: 'keys 0, 4, 5 lit; the rest dark', pass: lit[0] > 0 && lit[1] === 0 && lit[2] === 0 && lit[3] === 0 && lit[6] === 0 && lit[7] === 0 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

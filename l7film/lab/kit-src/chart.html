@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the range chart (chart.js L.rangeChart, L.siren, L.keepFill; marks.js L.plate, L.para; lesson.js
+         L.noteBead; HANDOFFS § The chart at P1, § Framings F-siren and F-listen; STORYBOARD 5a to 5f, 6e, 6h, 6i;
+         § Codes, the three strokes). Lab seconds; the board's times in brackets:
+           0.0 to 1.2    the opening (73.59 to 74.79): C0 to P1, the lines run out to x 1150; the zones come up and
+                         the two words land at 0.9; 1.2 to 1.8 the lines run on to x 1660 (76.90 to 77.50)
+           2.0           the note on the column's centre, the line n 7                    still 2.2 = 5b
+           2.4 to 3.0    it slides out to the field's edge and parks as an amber ring (78.47 to 79.07); 3.2 the
+                         band, its edges and the hatch run the field's width (80.245)
+           3.4 to 9.4    THE SIREN under its slow zoom, F0 to F-siren, L.steady(6) (80.445 to 86.445): the head
+                         sweeps at 180 px a second, the line lit behind it; it settles 9.4 to 9.7; pull 9.7 to 10.9
+           11.0 to 12.3  "no steps"; the turn's bracket; "turns round here" inside the band    still 12.3 = 5d
+           12.6          the bracket and its label scale 1.08 about the bracket's middle (92.63)
+           13.4, 13.57   the two marks leave up fast, one after the other, before the next lands (on "a" 94.95 and
+                         "siren" 95.12; LEAD-ANSWERS 136)
+           14.3          "never the whole range" on its plate (on "whole", 96.84)          still 14.6 = 5e
+           14.8 to 15.6  the stanza's three lines                                         still 16.0 = 5f
+           16.5 (a lab cut to F-listen)  chapter 2: the lip trill's dashes over the plain line, then "ng" drawn
+                         (16.6 to 19.6, twice its speed here)                             still 19.9: three strokes, F-listen
+           20.0 to 21.2  the pull to F0                                                   still 21.5 = 6i
+           21.8 to 22.1  the chart dims as under the grown workbench                      still 22.6
+         The hosts are not drawn here (no pass is rendered yet): Tavi's body box, at Corners to 16.5 and at Small
+         after, is given to the chart as its keep-out, so the lines' fade round her shows at F-siren and F-listen. -->
+    <div id="kit-chart" data-composition-id="kit-chart" data-start="0" data-duration="23" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-chart-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-chart', D = 23
+          const C = L.C, CO = L.COLUMN, CH = L.CHART, P = L.prog, M = CH.MARKS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(3.4, 6, 'F-siren', L.steady(6)).to(9.7, 1.2, 'F0').to(16.5, 0.001, 'F-listen').to(20.0, 1.2, 'F0')
+          const types = L.typeLayer(room, { max: 1.1 })
+          const ch = L.rangeChart(world, { typeLayer: types })
+          const noSteps = L.label(types.g, M.noSteps.text, { x: M.noSteps.x, y: M.noSteps.y, size: 36 })
+          const br = L.svg('line', { x1: M.turn.bracket.x, x2: M.turn.bracket.x, y1: M.turn.bracket.y0, stroke: C.chrome, 'stroke-width': 2, opacity: 0 }, world)
+          const turns = L.label(types.g, M.turn.text, { x: M.turn.x, y: M.turn.y, size: 36 })   // no plate (S5's, the kit pass)
+          const never = L.plate(types.g, M.never.text, { x: M.never.x, y: M.never.y, size: 36 })
+          const stanza = L.para(types.g, M.stanza.lines, { x: M.stanza.x, y: M.stanza.y, pitch: M.stanza.pitch, size: M.stanza.size, anchor: 'middle' })
+          const note = L.labNote(hud)
+          const co = ch.column
+          L.B(co.el.sides, 'column outline'); L.B(co.el.edges[0], 'column band foot edge'); L.B(co.el.edges[1], 'column band top edge')
+          L.B(co.el.hatch[0], 'hatch (top end)'); L.B(co.el.hatch[1], 'hatch (foot end)')
+          L.B(co.el.words[0], 'middle', 'type'); L.B(co.el.words[1], 'the ends', 'type')
+          L.B(ch.el.fieldEdges[0], 'band edge (field) foot'); L.B(ch.el.fieldEdges[1], 'band edge (field) top')
+          L.B(ch.el.fieldHatch[0], 'hatch (field, top end)'); L.B(ch.el.fieldHatch[1], 'hatch (field, foot end)')
+          L.B(ch.el.head, 'the note', 'c')
+          L.B(noSteps.el, 'no steps', 'type'); L.B(br, "the turn's bracket"); L.B(turns.el, 'turns round here', 'type'); L.B(never.el, 'never the whole range', 'type')
+          stanza.els.forEach((el, i) => L.B(el, M.stanza.lines[i], 'type'))
+          const tavi = (t) => (t < 16.5 ? L.mercBox(1800, 840, 300) : L.mercBox(1820, 840, 240))
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t)
+            note.textContent = `kit-chart  ${t.toFixed(2)} s  scale ${cam.scale(t).toFixed(3)}`
+            const u = P(t, 0, 1.2, 'power2.inOut')
+            const place = CO.mix('C0', 'P1', u)
+            const zin = P(t, 0.6, 0.3, 'none')
+            const ch2 = t >= 16.5
+            const ts = t - 3.4, lit = t < 3.4 ? 0 : 1 - P(t, 9.4, 0.3, 'none')
+            const x1 = t < 1.2 ? L.lerp(660, 1150, u) : L.lerp(1150, 1660, P(t, 1.2, 0.6, 'power2.inOut'))
+            // the tag follows what the plain line is in each still
+            L.B(ch.el.plain, ch2 ? 'three strokes *' : 'hill *')
+            const slide = P(t, 2.4, 0.6, 'power2.inOut')
+            ch.draw({
+              place, px, keep: [cam.worldBox(tavi(t), t)], dim: P(t, 21.8, 0.3, 'none'),
+              column: { look: 1, band: zin, hatch: zin, words: P(t, 0.9, 0.2, 'none') },
+              field: { x1 }, zones: P(t, 3.2, 0.2, 'none'),
+              siren: {
+                plain: { a: t >= 3.4 ? 1 : 0, upto: ch2 ? 6 : ts, lit },
+                trill: ch2 ? { a: 1, upto: 6, lit: 0 } : null,
+                ng: ch2 ? { a: 1, upto: Math.min(6, (t - 16.6) * 2), lit: 1 - P(t, 19.6, 0.3, 'none') } : null,
+              },
+              head: ch2 ? (t < 19.8 ? { ts: Math.max(0, Math.min(6, (t - 16.6) * 2)), lit: 1, a: 1 - P(t, 19.6, 0.2, 'none') } : null)
+                : t < 2.0 ? null
+                : t < 3.4 ? { x: L.lerp(470, 580, slide), y: 494, color: slide >= 1 ? C.amber : C.chrome, ring: P(t, 2.9, 0.2, 'none'), a: P(t, 2.0, 0.2, 'none') }
+                : { ts, lit: 1, a: 1 - P(t, 9.4, 0.2, 'none') },
+            })
+            noSteps.draw(L.fade(t, 11.0, 13.4, { upFast: true }))
+            const bu = P(t, 11.4, 0.4, 'power2.out'), fo = L.fade(t, 11.9, 13.57, { upFast: true }), k = L.pulse(t, [12.6], 'chip')
+            L.show(br, bu > 0 ? fo.a || (t < 11.9 ? 1 : 0) : 0)
+            br.setAttribute('y2', L.f2(L.lerp(M.turn.bracket.y0, M.turn.bracket.y1, bu)))
+            const [px0, py0] = M.turn.pulseAbout
+            br.setAttribute('transform', `translate(0 ${L.f2(fo.dy)}) translate(${px0} ${py0}) scale(${k.toFixed(4)}) translate(${-px0} ${-py0})`)
+            turns.draw({ a: fo.a, dy: fo.dy, scale: k, ox: M.turn.pulseAbout[0], oy: M.turn.pulseAbout[1] })
+            never.draw({ a: P(t, 14.3, 0.2, 'none') * (1 - P(t, 16.3, 0.2, 'none')) })
+            stanza.draw({ a: t < 16.5 ? 1 : 0, lineA: (i) => P(t, 14.8 + 0.3 * i, 0.2, 'none') * (1 - P(t, 16.3, 0.2, 'none')) })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 16.5], [16.5, 23]] }
+          const bb = (el) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.right, r.bottom] }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.6 }, { t: 2.2, board: '5b 77.5' }, { t: 3.3 }, { t: 6.4 }, { t: 9.3 }, { t: 12.3, board: '5d 92.0' }, { t: 14.6, board: '5e 97.5' }, { t: 16.0, board: '5f 105.0' }, { t: 18.0 }, { t: 19.9 }, { t: 21.5, board: '6i 147.0' }, { t: 22.6 }],
+            seek: [[14.6, 6.0, 9.5], [19.9, 12.3, 16.0], [22.6, 9.0, 19.0]],
+            clip: { from: 3.2, len: 4.0 }, contrast: [2.2, 12.3, 14.6, 16.0, 21.5],
+            times: [6.4, 9.3, 19.9],
+            check(t) {
+              const sp = ch.path('P1')
+              if (t === 6.4) {
+                const h = ch.el.head.getBoundingClientRect(), w = cam.map(...sp.at(3.0), t)
+                return [{ name: 'the head at 3.0 s of the siren: on the path, 180 px a second from x 580 (world (1120, 296))', got: h.x + h.width / 2, want: w[0], tol: 0.1 },
+                  { name: 'its y on the path', got: h.y + h.height / 2, want: w[1], tol: 0.1 },
+                  { name: "the line's drawn end at the head", got: ch.el.plain.getPointAtLength(ch.el.plain.getTotalLength()).x, want: 1120, tol: 0.05 }]
+              }
+              if (t === 9.3) {
+                const l0 = ch.el.fieldLines[0], f = l0.getAttribute('fill'), k = cam.worldBox(tavi(t), t)
+                const stops = f.startsWith('url') ? [...document.querySelector(f.slice(4, -1)).children].map((s) => [Number(s.getAttribute('offset')), Number(s.getAttribute('stop-opacity'))]) : []
+                const xa = 580, xb = 1660, inside = stops.filter(([o]) => xa + o * (xb - xa) >= k.x0 - 20 / k.s - 0.01)
+                return [{ name: 'F-siren: the foot line (n 0) fades round Tavi (it reaches x 1714 on screen; her keep-out starts at x 1700)', got: f.startsWith('url') ? 'a gradient' : 'plain', want: 'a gradient' },
+                  { name: 'its alpha inside her keep-out (within 20 screen px of her body)', got: inside.length ? Math.max(...inside.map((s) => s[1])) : -1, want: 0, tol: 0.001 },
+                  { name: 'a line no host is near (n 12) keeps its plain fill', got: ch.el.fieldLines[12].getAttribute('fill').startsWith('url') ? 'a gradient' : 'plain', want: 'plain' },
+                  { name: 'the slowest frame corner in the slow zoom (px a second, at its middle; the board has 8.5)', got: cam.corner(6.4), want: 8.5, tol: 0.6 }]
+              }
+              const a = bb(ch.el.plain), d = bb(ch.el.trill), n0 = bb(ch.el.ng[0]), n1 = bb(ch.el.ng[1])
+              const mean = n0.map((v, i) => (v + n1[i]) / 2)
+              const dashes = (ch.el.trill.getAttribute('d').match(/M/g) || []).length
+              return [{ name: 'F-listen: the dashes on the plain line (their box against the line\'s, the last gap aside)', got: Math.max(Math.abs(a[0] - d[0]), Math.abs(a[1] - d[1]), Math.abs(a[3] - d[3])), want: 0, tol: 1 },
+                { name: 'the pair about the path: the mean of its two lines against the plain line', got: Math.max(...mean.map((v, i) => Math.abs(v - a[i]))), want: 0, tol: 1 },
+                { name: 'the dashes: 22 to the second of the siren\'s 6 s', got: dashes, want: 132, tol: 0 },
+                { name: 'the three strokes 27 px across on screen at F-listen (24.5 x 1.1)', got: Math.abs(n1[1] - n0[1]) + 2.5 * 1.1, want: 27, tol: 0.5 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

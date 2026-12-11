@@ -1,0 +1,121 @@
+{
+ "D": 12,
+ "windows": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   12
+  ]
+ ],
+ "frames": 732,
+ "rows": [
+  {
+   "a": "\"+2\" #68",
+   "b": "line #70",
+   "min": 8.5,
+   "at": 6,
+   "first": 8.5,
+   "last": 8.5,
+   "w": [
+    6,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"+7\" #69",
+   "b": "line #71",
+   "min": 8.5,
+   "at": 6,
+   "first": 8.5,
+   "last": 8.5,
+   "w": [
+    6,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [
+  {
+   "a": "\"+2\" #68",
+   "b": "line #70",
+   "min": 8.5,
+   "at": 6,
+   "first": 8.5,
+   "last": 8.5,
+   "w": [
+    6,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"+7\" #69",
+   "b": "line #71",
+   "min": 8.5,
+   "at": 6,
+   "first": 8.5,
+   "last": 8.5,
+   "w": [
+    6,
+    7
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "close": [],
+ "errors": []
+}

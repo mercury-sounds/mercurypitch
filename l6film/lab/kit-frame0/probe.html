@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- The probe's harness for lab/kit-src/frame0.html (lab/kit-src/probe.mjs): the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: frame 0 (HANDOFFS § Carried from Lesson 5, Frame 0; STORYBOARD 1a). The tune chart at S1 {1, 0, 0}:
+         sixteen rows x 340 to 1500, the seven chrome beads at x = 420 + 160 i, the dashed copy six rows up and its
+         "?" at (1430, 375); the kicker "FIND YOUR PITCH · LESSON 06" at (120, 110); the hosts at Corners with S1's
+         key glows (m01-blue and m01-orange, their frame 0); no arrows, no hook. Compared with Lesson 5's
+         renders/film-draft-02.mp4 at 542.0 s by lab/kit-frame0/compare.py (COMPARE.md). -->
+    <div id="kit-frame0" data-composition-id="kit-frame0" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+      <video id="kf-merc" data-merc="m01-blue" data-merc-manual class="clip" src="/assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="1" data-media-start="0"></video>
+      <video id="kf-merc-refl" data-merc-refl="m01-blue" data-merc-manual class="clip" src="/assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="1" data-media-start="0"></video>
+      <video id="kf-tavi" data-merc="m01-orange" data-merc-manual class="clip" src="/assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="1" data-media-start="0"></video>
+      <video id="kf-tavi-refl" data-merc-refl="m01-orange" data-merc-manual class="clip" src="/assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="1" data-media-start="0"></video>
+      <div class="scene" id="kit-frame0-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-frame0', D = 1
+          const C = L.C, T = L.TUNE, H = L.HOSTS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const ch = L.tuneChart(world, { place: T.P.S1, rows: [0, 15], lines: { line: { rows: 'C' }, copy: { rows: 'Fs', style: 'dashed' } }, q: {} })
+          const kick = L.kicker(hud, L.TEASE.KICKER.text, { x: L.TEASE.KICKER.x, y: L.TEASE.KICKER.y })
+          const merc = L.mercGate(room.top, { start: 0, pass: 'm01-blue', tag: 'kf-merc', ...H.corners.merc, glow: { rgb: H.GLOW.merc } })
+          const tavi = L.mercGate(room.top, { start: 0, pass: 'm01-orange', tag: 'kf-tavi', ...H.corners.tavi, glow: { rgb: H.GLOW.tavi } })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            dust(t)
+            ch.draw({ lines: { line: { segDraw: () => 0 }, copy: { segDraw: () => 0 } }, q: { a: 1 } })
+            kick.draw(t, -1, null)
+            merc(t); tavi(t)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          const BR = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0],
+            check() {
+              const c = ch.lines.line.beads.map((b) => BR(b.b.core)).map((r) => [r.x + r.width / 2, r.y + r.height / 2, r.width / 2])
+              const want = L.TEASE.BEADS
+              const err = Math.max(...c.map((p, i) => Math.hypot(p[0] - want[i].x, p[1] - want[i].y)))
+              const rows = [...ch.units.querySelectorAll('.rows > g')].map(BR).filter((r) => r.width > 0 && r.height > 0)
+              return [{ name: 'the seven beads on L.TEASE.BEADS (x 420 + 160 i, Lesson 5\'s), worst centre error (px)', got: err, want: 0, tol: 0.01 },
+                { name: 'their radius 20', got: c[0][2], want: 20, tol: 0.01 },
+                { name: 'the rows x 340 to 1500, y 280 to 760', got: `${Math.min(...rows.map((r) => r.x)).toFixed(1)} to ${Math.max(...rows.map((r) => r.right)).toFixed(1)}, ${Math.min(...rows.map((r) => r.y)).toFixed(1)} to ${Math.max(...rows.map((r) => r.bottom)).toFixed(1)}`, want: '340.0 to 1500.0, 280.0 to 760.5', note: 'the foot row\'s 1 px line is centred on 760' },
+                { name: 'the kicker reads', got: kick.el.textContent, want: 'FIND YOUR PITCH · LESSON 06' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

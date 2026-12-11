@@ -1,0 +1,27 @@
+[heavy] slot 1: npx --yes hyperframes@0.8.97 check lab/s13-next/proj --at=0.3,11.055
+◆  Checking proj
+[hyperframes] media proxy pre-resolve: 2/2 ready, 0 failed (469ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s13-next/proj/compositions/s13-next.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  0 error(s), 1 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 2 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 28/28 text checks pass WCAG AA
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed

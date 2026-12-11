@@ -1,0 +1,787 @@
+# Tool changes
+
+These tools came from Lesson 6's film project (`l6film/tools/` in the session scratchpad) on 3
+December 2026 at 03:01 UTC, as they stood then, with Lesson 6's film in its final run. The sha256
+of each of Lesson 6's tools at the copy is in `tools/l6-tools.sha256`, and of each kit file
+(`assets/lib/`, `assets/merc-lib/`, `assets/vendor/`, `assets/brand/`) in `tools/l6-kit.sha256`.
+Every change made for Lesson 7 is logged here, newest first: the date, the tool, what changed and
+why. A change that alters output says which outputs to regenerate. Lesson 6's history stays in
+Lesson 6's own `tools/CHANGES.md`, as Lesson 5's stayed in Lesson 5's.
+
+Not copied: `tools/__pycache__/`, Lesson 6's `tools/CHANGES.md`, its `tools/l5-tools.sha256` and
+its frozen board clock, `tools/board-cues.json` (below).
+
+Environment variables, the same names as Lessons 1 to 6: `MERCURYPITCH_REPO`, `TTS_PYTHON`,
+`KOKORO_MODEL`, `KOKORO_VOICES`, `ESBUILD_MODULE`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, `MIX`, and
+one new one, `MERCURYPITCH_COMMIT` (`facts-check.py`, below). This project has no Python
+environment and no models of its own: it uses Lesson 5's by path, and installs nothing.
+
+```bash
+S=<the session scratchpad>; P5=$S/l5film
+export KOKORO_MODEL=$P5/models/kokoro-v1.0.onnx KOKORO_VOICES=$P5/models/voices-v1.0.bin
+$S/bin/heavy $P5/.venv/bin/python tools/cues.py      # speak what changed, then the clock (heavy)
+MIX=voice python3 -I tools/gen-root.py               # the scene table, the root, the placeholders
+python3 -I tools/script-md.py                        # SCRIPT.md, the clock as a script
+python3 -I tools/script-draft.py                     # SCRIPT-DRAFT.md, with pictures and facts
+python3 -I tools/facts-check.py                      # the sounds, counts and carried lines against the page's code
+HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hyperframes@0.8.97 check
+```
+
+Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
+heavy helper on this shared machine, one at a time.
+
+## 2026-12-11 (Lesson 7, the kit pass: LEAD-ANSWERS 143 to 175's kit items; `KIT-PASS.md`)
+
+- `assets/lib/marks.js`: `floatStage.place` composites the layer only while it moves, with a 0.01 degree turn
+  added (a pure translate baked its fraction into the raster when first drawn mid-move), and lays its type out
+  again whenever the scale changes (a `dx` naming the scale); `L.chapterCard` is uncomposited, lays its title out
+  each frame, and takes the knockout as an option (`knock`, `knockEl`, `cutSide`, `inkBoxes`, `alpha`; a 6 px soft
+  edge; only what crosses the title's ink goes to 0, moving with the card); `L.label`'s plate draws its up-and-down
+  feather as crisp rows of the fill at the ramp's alpha instead of a mask (a mask kept raster from earlier frames).
+- `assets/lib/frames.js`: `L.typeLayer` sets `text-rendering: geometricPrecision`, offsets fractional while the
+  camera moves and whole at rest, and lays its type out every frame; after each bokeh opacity it calls
+  `room.holdBokeh()`.
+- `assets/lib/lesson.js`: `L.room(root, { floor, bokehHold })` and `room.holdBokeh()`: a held disc keeps its rest
+  level while the room's layer fades (S11's disc 19 behind the hill's apex).
+- `assets/lib/chart.js`: `MARKS.turn` at 1200/292, its pulse about 1120/252 (S5's place).
+- `assets/lib/tease.js`: the lockup's gradient tspan carries `color` and `data-contrast-as="#58a6ff"` for the
+  contrast check.
+- Scenes: `s04-recall` "A higher note:" lights on "higher" (64.02); `s05-siren` the hill lights an 8 px core over a
+  20 px halo at 0.32; `s06-sounds` the card's knockout from the kit, and the nose arrow at full and 2.2 times as
+  wide while each light runs (its trace's halo 0.9); `s07-range` the card's knockout from the kit; `s11-your-turn`
+  `bokehHold: [19]`.
+- `lab/kit-src/chart.html` (the turn's place) and `lab/kit-probe/board.json` regenerated (kit probe 75/75).
+- `BUILD-GUIDE.md` (the type layer, the float layer and the card, the card's API, `L.room`), `HANDOFFS.md` (the
+  card's knockout, "A higher note:", S11's held disc, the plates), `STORYBOARD.md` rows 4b, 5f and 6g. The board
+  tools unchanged: `board-geom.py` and `board-sweep.py` already had the turn at 1200/292; 0 failures.
+- Regenerate: every scene's renders and lab stills or clips made before this entry (the kit draws all fourteen);
+  the stills that differ and why are in `KIT-PASS.md` § Log.
+
+## 2026-12-04 (Lesson 7, group E's fix pass 02 after critic E-02: LEAD-ANSWERS 173 and 174)
+
+- `board-sweep.py`: the noticing lines (11n) stand to 451.97 (were 451.85: S12 takes them out 451.67 to
+  451.97); 12a's glide 451.50 to 452.70 and its light 452.70 to 453.10 (were 451.40 to 452.60 and 452.60 to
+  453.00); QUICK CHECK lands on "Quick" at 451.83 (was 451.90: LEAD-ANSWERS 174, item 4); 12k's drift is gone
+  (174, item 5: inside `card`, so no silence outside a pause changes) and the grid's lines come in 530.15 to
+  530.27 (were 529.95 to 530.25: 174, item 3). 0 failures; 137 silences outside the pauses, as before.
+- `board-geom.py`, S12: 12a's label (the noticing lines leave 451.67 to 451.97, the kicker lands 451.83), and a
+  new move, the kicker landing while the noticing lines leave (451.67 to 452.28, 38 frames, least clearance
+  19.7 px; the kicker at its place, its slide in being every kicker's entrance). 64 stills, 72 moves and
+  pulses, 0 failures.
+- `STORYBOARD.md` rows 12a, 12k, 13a and 13b (v2.2, LEAD-ANSWERS 174), and § The world's "Motion with the sound
+  off" (`card` holds, the hosts idle: 173). `HANDOFFS.md`: § Moving type (the drift's example gone), the
+  noticing line, § The recap and the cards (the kicker; the cards stand still; how a moving card is
+  composited), § The tease and the end card (the hook's gap and its ink's end), and E's side of § The cuts
+  (S11 to S12: the leave, the glide, the kicker; S12 to S13: the carry's start, the grid's lines, the
+  practise card's type).
+- Scenes (no kit file changed; `recap.js` as it was): `s12-recap` and `s13-next` composite a float layer only
+  while it moves, with a 0.01 degree turn added (seek order: a pure translate baked its fraction into the
+  raster when first drawn mid-move, up to 125 levels), and question 2's pulse scales a group inside its
+  layer by attribute, never the layer (13,431 px composited, 436 px uncomposited); `s12-recap`: the glide
+  0.1 s later, the noticing lines' leave 451.67 to 451.97, the kicker on "Quick" (0.1 s in), no drift, the
+  practise card's type and glyph to 20 % by 530.15 and out by 530.35, its rules ahead of them (so clearance never takes a
+  rule for the card's outline once the outline's 25 % stroke is under 12 %), the grid's lines from 530.15
+  (0.12 s), the carry from the glyph's own dots (14 px down, to 0 as they land; `s13-next` the same);
+  `s13-next`: the hook's gap before "1" (dx 8). `s14-end` unchanged.
+- Regenerate: nothing outside group E.
+
+## 2026-12-04 (Lesson 7, group E's fix pass 01 after critic E-01: LEAD-ANSWERS 169 and 172)
+
+- `board-sweep.py`, rows 12a to 12k: QUICK CHECK lands at 451.90 (was 452.35); the column's two words
+  leave at 473.16 (was 475.28); question 2's answer, "not really" (469.76) and "· only a slice"
+  (472.96), with "slice" lit from ink-2 (473.46) and the column's words leaving as it lands whole; the
+  six chrome runs boarded (LEAD-ANSWERS 169, question 10): on "exactly" (475.96), "always:" (484.19),
+  "voice" (485.80), "how" (487.17, now up both bars, never down the gap: 172, item 8), "count"
+  (488.23) and "today?" (494.56); the rest card's move (500.61 to 501.25); the title rule's own light
+  (518.05 to 518.80) and the run on "measurement," (519.00 to 519.60) give way to one run along the
+  rule (518.05 to 519.45); the underline under each part as said (524.37 to 528.38, was 524.35 to
+  528.66); the grid's lines in while the cards leave (529.95 to 530.25; each card's panel fill fades ahead of
+  its type, so the lines show through it); the light on the hill to 461.90 and
+  along the bar's top edge to 478.85 (were 461.65 and 478.60: each left a 0.4 s hold inside its line, holds.py
+  with the hosts masked). 0 failures; at most 20 words outside the cards.
+- `board-geom.py`, S12: question 2's answer at 471.0 and 474.5 (the column's words gone at 474.5); the
+  rest card at its large place (1.5 times, x 110 to 1094, y 228 to 666) and its move to its place
+  (39 frames, least clearance 16.9 px); the kicker's time in 12a's label. 64 stills, 71 moves and
+  pulses, 0 failures.
+- `STORYBOARD.md` rows 12a, 12b, 12d, 12e, 12f, 12h, 12i, 12j, 12k, 13a and 13b (marked v2.2), and the
+  history row for 58 (3): the recap's bar draws from 475.15 (LEAD-ANSWERS 169, question 5).
+  `HANDOFFS.md`: § The recap and the cards (S12), § The tease and the end card (the hook's figures),
+  and E's side of § The cuts (S11 to S12: the kicker, the lines' 24 %; S12 to S13: the grid's lines).
+- Scenes (no kit file changed; `recap.js` as it was): `s12-recap` builds its own `pass`/`passOf` path runs (dash
+  gap 1 + len + 0.05, offset +len to -1, fading while moving), the rest card's large place and eased move (a CSS
+  matrix inside its layer), the cards uncomposited (2D translate; seek order 0 px), the underline's knots, the 24 %
+  field lines to the column, question 2's answer, and each card's panel fill fading ahead of its type; `s13-next`
+  the grid's lines on S12's curve and the hook's figures in Outfit 600. `s14-end` unchanged.
+- Regenerate: nothing outside group E.
+
+## 2026-12-04 (Lesson 7, group D's last fix pass after critic D-02: LEAD-ANSWERS 170)
+
+- `tools/board-sweep.py`, S10: 10a's event at the cut names Tenor and Alto leaving whole, strokes included
+  (308.03 to 308.13; 170, item 2). S11: 11b's guide light on "have" (354.49 to 355.19) boarded as an event (170,
+  item 3: without it the holds method finds 354.19 to 354.89 still inside "Do I have to"). 0 failures.
+- `tools/board-geom.py`: no change (no geometry moved). 0 failures.
+- No board change for S10's hill light on "Choose" (318.74 to 319.43): it was not on the board, and it is gone
+  from the scene with its brighter rest (170, item 1); no cover needed (the holds method finds no run in 318.5 to
+  320.0).
+- `STORYBOARD.md` rows 10a (Tenor and Alto whole; the other four bands leave with the card) and 11b (the guide
+  light on "have"); `HANDOFFS.md` (the S9-to-S10 cut; S11's guide light beside Tavi's questions).
+
+## 2026-12-04 (Lesson 7, group C's last fix pass after critic C-02: LEAD-ANSWERS 166)
+
+- No kit change: S9 orders its own step-out (its `out` function, rank (1, 3, 5, 4, 2, 0): the farthest first),
+  so `bands.js` and its lab are as they were; `L.BANDS.stepOut` (low to high) is still the kit's.
+- `tools/board-sweep.py`, S9: the bare column at the bands' resting look and the step-out farthest first as one
+  event (259.85 to 261.50; 166, items 1 and 3); the overlaps' shading (303.32 to 305.12) out, the D4 line
+  (303.92 to 304.51) and the fills it lights (to 305.42) in, the line leaving with "yours." (to 307.45; item 2).
+  0 failures.
+- `tools/board-geom.py`, S9: `step_out` in the new order, the bare column to 261.22; a still at 305.0 with the D4
+  line (x 222 to 1698, y 394, 2 px); the 307.5 still without shading. 0 failures.
+- `STORYBOARD.md` rows 9a, 9b and 9j, the S9-to-S10 line of the cuts table and the s09 note on "the spans
+  overlap"; `HANDOFFS.md` (the step out, the overlap, the S9-to-S10 cut, the provisional values); `FACTS.md` 41's
+  note (the D4 line carries "the spans overlap").
+
+## 2026-12-04 (Lesson 7, group D's fix pass 01 after critic D-01: LEAD-ANSWERS 163, 164 and 166)
+
+- `tools/board-sweep.py`, S10: 10a's card in at 308.18 (was 308.08); what crosses the title's ink, the names and
+  the shelf go 308.03 to 308.13; the guide's lines draw in lit under the card, 309.00 to 309.78 (was 309.40 to
+  311.20, in 10b); the bands leave with the card, 309.40 to 309.78. 10b's title lands by parts at ink-2 from
+  "Next," (309.90; was 310.49), each part lit as said (310.49, 311.59); the lines go to rest 310.49 to 311.09.
+- `tools/board-sweep.py`, S11: "easy low note" lands at ink-2 on "on" (345.73; was 346.17) and lights on "easy";
+  the head pulses on "speaking" and "volume." and fades 353.55 to 353.75 (was 352.65 to 352.95); "voice flips?"
+  lands at ink-2 on "my" (361.09; was 361.87), its dashes 361.39 to 361.87, ink on "flips"; the two models' labels
+  leave by 391.30 (was 391.65); the tag moves with the push; the turn's head shrinks as it fades; the `feel` light
+  fills each capsule; 11n's lines come back lit 444.30 to 444.60, the hill 444.60 to 445.00 (was the guide 444.40
+  to 444.80). The masked holds (critic B-02's `holds.py`) found still runs inside lines, covered and re-timed here:
+  the three hill labels leave in turn (352.65, 353.30, 353.92; were all 353.92) and "easy low note" lights word by
+  word; Tavi's head comes up on "up?" (384.26; was 383.90); "Your siren" lights to ink with "And" (395.95); the
+  `feel` light 410.10 to 412.47 (was 410.35 to 412.35, four envelopes in turn): a 640 px light at 800 px/s along the row; the question at ink-2, to ink as "feel?" ends (406.73); "enough singing for today" lands at ink-2 on "That's" (413.71; was
+  413.92); the outlines of "Easy" and "Workable" from 439.45 (was 439.65). Run: 0 failures.
+- `tools/board-geom.py`: the "ng" tag's name on a plate, moving down 70 with the push to F-sing (`ng_at`,
+  `ng_low`) and standing low at F-sing and in the pull; "copy the slide, not the notes" at baseline 352, under its
+  question (was 240); the feel capsules at 56 px type, 96 high, the row centred on x 960 (was 48, 80 high, from x
+  365.2); the line slot 48 px at baseline 504 (was 40 at 498); the care card in the pull's sample to 406.04 (was
+  405.64), "Your siren" to 406.31; the turn's head shrinking to r 4 on screen as it fades. Run: 0 failures.
+- `STORYBOARD.md` rows 10a to 11n and the frame-fill rows 11j to 11m and 11k (69 %, 29 %; 69 %, 60 %);
+  `HANDOFFS.md` § The guide and the turn (the lines, the head table, the tag, the world labels, the feel block, the
+  title, the guide's return), § The cuts S9 to S10 (S10's side), the feel capsules' rule and the F-sing row of
+  § The frames: the same. Regenerate: nothing outside group D.
+
+## 2026-12-04 (Lesson 7, group E's build: LEAD-ANSWERS 162)
+
+- `tools/board-sweep.py`: 12e re-timed to the lead's call (162): the field's strokes inside the bar's box go
+  474.98 to 475.13, the rest of the chart fades 474.98 to 475.73, the bar draws up 475.15 to 475.75 (was the
+  chart 474.98 to 475.38, then the bar 475.40 to 476.00); the column's two words ("PR words") gone by 475.28
+  (was 475.38). `board-geom.py` holds no 12e timing and is unchanged. Regenerate: nothing outside group E.
+- `STORYBOARD.md` row 12e and `HANDOFFS.md` § The recap and the cards (card 3): the same times.
+- 12a, nothing runs through text: the noticing line and its answer leave 451.55 to 451.85 (was 452.00 to 452.30),
+  gone before the gliding lines' left ends come within 12 px of their ink (`L.RECAP.glide`'s x0 = 840 - 260 v
+  passes x 767 at 451.87). `board-sweep.py`: the two lines' L rows (listed under 11n) end at 451.85.
+  `board-geom.py`: the 12a still of the carried lines at 451.6 (was 451.9). `STORYBOARD.md` row 12a and
+  `HANDOFFS.md` (§ The recap and the cards, § The cuts S11 to S12): the same.
+- 12k, the cards' leave (LEAD-ANSWERS 164, item 3): each card's lines fade ahead of its outline (the panel's stroke
+  stands at 25 %), so the outline goes with the last line; the address lights part by part without a scale (at 1.08
+  its right end came within 2 px of the card's edge). `STORYBOARD.md` row 12k.
+- 12b to 12j, holds inside speech (holds.py, hosts masked, on the first draft: 12 runs of 0.4 to 1.0 s): "steps" lights
+  from ink-2 on its own word; the gold frame's light, the bar's edges, outline and brackets are runs along their paths (chrome:
+  LEAD-ANSWERS 164) on their words; "9 of 24"'s rule draws linearly; on "voice." a light runs up the slice; the
+  practise card has runs round it on "it.", "middle" and "It" (was "shows") and along its rule from "Range" (to
+  "glide"), on "range." and on "measurement,"; two keys corrected to the words the board names ("today.#2", 496.63; "range.#2", 514.68: they
+  matched the line's first "today" and "range"); the rule under the practise card's title draws on "Practise" (504.32,
+  was 504.60), and "Practise it." is no longer scaled (the lab check's overlap with the title, 504.37 to 504.90).
+  `STORYBOARD.md` rows 12b, 12d, 12e, 12f, 12i, 12j; `board-sweep.py`.
+- 13a and 13b, holds inside speech (holds.py, hosts masked, on the first draft: 0.6 s in "time.", 0.5 s in "does the
+  same", 0.4 s before "instead"): the numbers land in turn, 0.08 s apart (531.35 to 532.11), and the hook's words land
+  at ink-2 and each lights to ink as Tavi says it (0.15 s). `STORYBOARD.md` rows 13a and 13b, `HANDOFFS.md` § The
+  tease and the end card, `board-sweep.py` (two events).
+- 13b to 14, no dip (157, item 1): the end card's lockup wipes in from 542.935 to 543.435, across the cut (was
+  543.385 to 543.885), and the grid's numbers fade with its shrink, 542.925 to 543.535 (was to 543.325), gone before the
+  shrink brings them within 12 px of its lines. `board-sweep.py`: the numbers to 543.535, the lockup's wipe as an event. `board-geom.py`:
+  the shrink's move holds the lockup from its start (543.235). `STORYBOARD.md` rows 13b and 14 and
+  `HANDOFFS.md` § The cuts (S13 to S14): the same.
+
+## 2026-12-04 (Lesson 7, group B's fix pass 02 after critic B-02: LEAD-ANSWERS 158)
+
+- `assets/lib/marks.js` (kit): `L.PLATE` to `{ pad: 4, a: 0.80, feather: 12 }` (was 0.92 and 7): a plate's ground
+  at 80 % and its edge feathered to nothing over 12 px past its 4 px pad (158, item 4). Every `L.plate` label
+  changes: "never the whole range" in S5 and S6, the chart lab's plates, and group C's next. Regenerate: the chart
+  lab (`lab/kit-src/prove.sh chart`), S5's and S6's stills with the plate.
+- `tools/board-sweep.py`: card 02 from 106.015 and card 03 from 167.345 (the cut + 0.15), S5's labels and S6's
+  gone by the cut + 0.1 (105.965, 167.295); 6g's inner lines to 128.90; 6k's drawings leave 158.74 to 158.94; the
+  fix pass's lights as events (5b, 5f, 6b, 6g, 6i, 6j, 6k, 7b, 7c, 7d). 0 failures.
+- `tools/board-geom.py`: 6g's inner lines 127.50 to 128.90. 0 failures, and 0 with `--tight`.
+- `STORYBOARD.md` rows 5b, 5f, 6a, 6b, 6g, 6i, 6j, 6k, 7a to 7d and `HANDOFFS.md` (the grown workbench's table and
+  dim, the S5-to-S6 and S6-to-S7 cuts): the same times, the strokes at 0 under the grown workbench (158, item 6),
+  and the lights.
+
+## 2026-12-04 (Lesson 7, group C's scene fix pass after critic C-01: LEAD-ANSWERS 157)
+
+- `assets/lib/bands.js` (157 items 3 and 6; the one kit file this pass may change):
+  - `FILL` 0.08 (was 0.025): the bands' resting fill.
+  - `LIT_FILL` 0.2 (new): `bands(i).lit` lights the band's fill from `FILL` to `LIT_FILL`; the sides and caps
+    stay chrome (they went to ink before).
+  - The overlaps: each neighbouring pair's shared rows (`top(k)` to `foot(k + 1)`) are shaded inside each of
+    the two bands' own columns (`x(j)`, `W`), not centre to centre across the gap. Each pair is a group of two
+    rects at `OVERLAP` (10 %), feathered `OVER_FEATHER` (12 px, new) at their top and foot by a vertical
+    gradient. `el.overlaps[k]` is now that group.
+  - `open` by default: `clamp(out / 0.1)` (was `clamp((out - 0.6) / 0.4)`). An outline loses its caps in the
+    first 10 % of its way, so no closed box flies through a band that has landed.
+  - `stretch`: the names ride the top's stretch (`translate(0, -stretch)`).
+  - Pages drawn with it: s09-types, s10-sing (group D: its first frame follows S9's last; not edited here),
+    the kit's `bands` lab page. S3 reads `L.BANDS.SOFT` and `SIDE` only, which did not change.
+  - Regenerate: `lab/kit-bands/` (done in this pass), S9's proofs, and S10's when group D next proves.
+- `lab/kit-src/bands.html`: the overlap check follows the new geometry (x 222 to 690, two rects); the lab's
+  stretch is 24 px.
+- `tools/board-sweep.py`, S8 and S9: card 04 from 192.175 and card 05 from 258.42 (the cut + 0.15), what stands
+  hidden by the cut + 0.12 (192.145, 258.39) (157, item 2); her belief from 196.48 and the study's label from
+  199.68, word by word; the pills from 211.40 and 212.96; the kind line in two lines (228.66, 228.99); the
+  mix-up card's rows by word (245.48, 247.92), its axis and "push" (246.28); the bare column from 259.85 under
+  the leaving card, the bar from 274.45 over the leaving bands, and the 9j cross-fade 300.00 to 300.60 (157,
+  item 1); the chip by word from 262.64; the range bracket and "same range" (275.25, 275.63; item 5); the
+  stretch and overlaps as drawn; every word light of items 4 and 6 as an event. 0 failures.
+- `tools/board-geom.py`, S8 and S9: her belief at x 760, baseline 531, its dashes at y 545 (12 px clear of
+  the line n 9) and the study's label at x 740, baseline 534, 48 px, both plated; the kind line in two plated
+  lines at x 940, 22 px over and under the first pill's baseline; the mix-up card's panel to x 1420 and its
+  axis (x 946 to 1380, y 628) with "push" right-aligned at x 1380, baseline 670; the range bracket (x 686, y 150
+  to 636) and "same range" (right-aligned at x 666, baseline 407, 40 px) in 9e, 9f and 9g. 0 failures.
+- `STORYBOARD.md` rows 8a to 8c, 8e, 8g to 8j, 9a to 9c, 9e and 9g to 9j, and `HANDOFFS.md` (S8's frame-fixed
+  type, the mix-up card, the bands, the singers, the S7-to-S8 and S8-to-S9 cuts): the same times and places,
+  the alphas (bands 8 %, lit 20 %) and the new drawings (the bracket, the axis).
+
+## 2026-12-04 (Lesson 7, group A's fix pass 02 after critic A-02: LEAD-ANSWERS 156)
+
+Copies of the files as they stood before this pass: `tmp/l7-fixA01/board-old/*.fix02pre.*` and
+`tmp/l7-fixA01/scenes-old/*.fix02pre.html` beside the session's work, not in the project. No kit file changed.
+
+- **STORYBOARD.md rows 1b, 1c and 1g, and HANDOFFS § The column, the bracket (156, 3).** The bracket rests at 60 %:
+  as `b1` ends it eases there (7.09 to 7.39, sine.inOut), after the push has landed (5.61), before the light on
+  "voice type," (8.105), in no camera move; frame 0 stays Lesson 6's, at full. A stroke that lights goes to full
+  ink with a halo under it (a blurred ink copy, about 4 px on screen at F-col): the run on "voice type," (8.105 to
+  10.83), the ticks (11.05), the halves (11.62, 12.01) and both halves on "twenty-four." (31.46).
+- **STORYBOARD.md rows 3a to 3c and HANDOFFS § The promise (156, 2 and 4).** The first two labels land at ink-2 with
+  the kicker (50.22, 50.32) and light as they are said (51.51, 54.03; 0.3 s, linear). The third lands lit on
+  "voice" (57.13), as before: with the kicker up, all three would stand 23 words, and the board fails on 21
+  (§ Type). The six outlines' fill is 8 %, S3's own (not `L.BANDS.FILL`, which S9 keeps); on "can't" (58.44)
+  the stretch they share lights as a feathered wash (chrome, 30 % at the light's peak, smoothstepped over 10 px
+  across each edge and softened with each band's ends), with no hard edge.
+- **STORYBOARD.md row 4b and HANDOFFS § The recall (156, 2).** The question lands at ink-2 0.15 s after "3:"
+  (62.52), and lights word by word from "what" (65.06; "A higher note:" with "what") to "doing?" (66.50).
+- **board-sweep.py (rows 1b, 3a to 3c and 4b).** The bracket's rest (7.09 to 7.39); the kicker and the first two
+  labels as one landing (group `promise`, 50.12), and their lights as events; the stretch's wash; the question's
+  landing at 62.52 and its light (65.06 to 66.80). 0 failures; 136 landings, the closest 0.40 s apart; 20 words
+  at most (57.13, as before); the one hold left is group B's.
+- **board-geom.py (rows 3a and 4b).** The glide's frames carry both dim labels, and the hop's frames the question.
+  61 stills and 70 moves and pulses, 0 failures.
+
+## 2026-12-04 (Lesson 7, group B's scene fix pass after critic B-01: LEAD-ANSWERS 147 and 151)
+
+The pass's brief is `briefs/l7-fix-B-01.md` in the session scratchpad. Copies of every file it changes, as they
+stood, are beside the session's work (`tmp/l7-fixB01/`: `kit-old/`, `scenes-old/`, the board files), not in the
+project.
+
+- **The kit, `assets/lib/range.js` (151, item 1).** The drift's schedule only: `L.RANGE.TOP` and `FOOT` are new
+  (five visits of eight move both ends the same way, two part them, none mirrors), and `L.RANGE.LAG` (new) starts the
+  foot's schedule 0.5 s after the top's. The ghost ticks follow each end's own schedule. Home and settle are as they
+  were: the foot home by 189.84, the top by 190.54, the ticks at 25 % by 191.90, so S7's last frame (the B-to-C cut)
+  is unchanged. S12's drift takes the same schedule from the kit. Regenerate: S7's and S12's renders,
+  `lab/kit-range/`.
+- **The kit, `assets/lib/marks.js` (151, item 5).** `L.plate`'s edge only: `L.PLATE.feather` (7 px) past the 4 px
+  pad, the plate's fill fading to nothing over it (a horizontal gradient and a vertical mask), so the hatch reads as
+  passing behind it. A label with no `feather` (Lesson 6's NEQ plate) is drawn as before. Regenerate: S5's render
+  ("never the whole range"), `lab/kit-chart/`.
+- **The kit, `assets/lib/bench.js` (151, item 11).** The trill's gap and its side ticks at `TRILL_HZ` 7.5 a second
+  (was 27; the ticks at that rate too, not twice it). Regenerate: S6's render, `lab/kit-bench/`.
+- **`lab/kit-src/range.html`.** Its probe's checks follow the new schedule (the foot home first; the top's visits;
+  the ticks building below both ends); the check on the bracket's length during a move is gone, since the ends now
+  move apart in time.
+- **board-geom.py (rows 5d, 6c to 6j, 7d, call 151).** 5d: "turns round here" inside the band at (1200, 292), no
+  plate, the bracket's 10 px end ticks (item 4). The small workbench lowered 18 px (y 542 to 718; item 8), the grows
+  starting from there; the side view drawn on with the 6g grow and its inner lines after (item 2); the side view
+  centred in the small panel after the ease back and leaving the centre in the 6j grow's first 0.5 s, the lips at its
+  right from 149.50 (item 9); the drift on the new schedule (item 1). The 5d pulse scales about the bracket's top on the band's edge (1120, 252),
+  not its middle, so the label inside the band scales away from the edge (12.9 px least). 0 failures, `--tight` 0
+  failures; least clearance 12.0 px.
+- **board-sweep.py (rows 6g, 6j, call 151).** 6g: the side view draws on with the grow (126.70 to 127.50), its inner
+  lines after (127.50 to 128.50). 6j: the lips flutter through "trill" (149.53 to 150.52; item 3). 0 failures.
+- **STORYBOARD.md and HANDOFFS.md, rows 5a to 7d only (calls 147 and 151).** Rows 5d, 5e ("turns round here" fades in
+  place: inside the band a rise would cross its edge), 6c, 6f, 6g, 6j, 6k, 7c and 7d; HANDOFFS § Plates (feathered), chapter 1's marks, the workbench (the small panel, the lips, "brrr", the side
+  view's place, the grows), the drift, and the provisional values for the plate and the drift.
+
+## 2026-12-04 (Lesson 7, group A's follow-up: LEAD-ANSWERS 152)
+
+Copies of the files as they stood after the fix pass: `tmp/l7-fixA01/board-old/*.fix01.*` and
+`tmp/l7-fixA01/scenes-old/*.fix01.html` beside the session's work, not in the project.
+
+- **STORYBOARD.md row 2 and HANDOFFS § The title (152, 3).** The sting's five chimes sound on the notes' landings
+  (46.855 + 0.09 k, 46.855 to 47.215), never at the hops' starts (46.555 + 0.09 k): the sting does not exist yet,
+  so it is made to fit the picture. The picture is unchanged (S2's notes already land 0.3 s after their hops
+  start); S2's comments say so. For the sound round: make the title's sting to these five times.
+- **STORYBOARD.md row 1c and HANDOFFS § The column, the bracket (152, 1).** On "voice type," the whole bracket and
+  "2 octaves" light once: a light runs up the bracket from its foot (8.105 to 9.005, "voice" - 0.45 to "type,"),
+  "2 octaves" pulses 1.2 on "type," (9.005 to 9.755), and the light runs back down from "tenor" (9.98 to 10.83),
+  out before the ticks light (11.05) and before "middle" lands (12.005).
+- **board-sweep.py (rows 1c and 2).** The light's three events in 1c; row 2's event says the notes land on their
+  chimes. 0 failures; the closest landings 0.40 s; the one hold left is group B's.
+- **board-geom.py (row 1c).** The pulse of "2 octaves" on "type," (46 frames, least clearance 16.9 px). 70 moves
+  and pulses, 0 failures.
+
+## 2026-12-03 (Lesson 7, group A's scene fix pass after critic A-01: LEAD-ANSWERS 150)
+
+The pass's brief is `briefs/l7-fix-A-01.md` in the session scratchpad. Copies of every file it changes, as they
+stood, are beside the session's work (`tmp/l7-fixA01/`), not in the project.
+
+- **The kit, `assets/lib/folds.js` (150, item 2).** `L.FOLDS.SHIMMER` 6 a second, then 9 once stretched and
+  "faster." is said (was 18 and 27: 27 a second aliased to about 3 at 30 fps and strobed at 60). The film's rule:
+  every drawn flicker samples cleanly at 30 and 60 fps, at most 9 a second. Regenerate: S4's and S5's renders,
+  `lab/kit-folds/`.
+- **The kit, `assets/lib/slice.js` (150, item 5).** The beads are drawn over the gold frame, each on a 2 px keyline
+  in the ground colour (`L.SLICE.KEY`). Regenerate: S1's, S8's and S12's renders, `lab/kit-slice/`.
+- **board-sweep.py (rows 1c to 4b, call 150).** "middle" lands on "octaves," (12.01) and the hatch and "the ends"
+  on "semitones." (13.71), neither inside "a voice type, such as tenor or alto," (item 11); the count eases back by
+  32.16 (item 10); "you choose where" is gone by 37.70 (item 7); the hosts lean from 45.155 (item 12); the slice
+  holds and fades 46.10 to 46.40 (item 4); S2's lines come up 48.93 to 49.71 and S4's ring on "3:" 62.37 to 62.62
+  (item 4). Still 0 failures; the closest landings 0.40 s; the one hold left is group B's (b11, 0.49 s).
+- **board-geom.py (rows 1c, 1i, 3c, call 150).** The 1c still moves from 10.5 to 14.5 (both zone words up, the
+  longer label); "you choose where" leaves the pull at 37.70 and the 1i still; S3's six outlines are two sides
+  each, with no top or foot edge (item 3). 0 failures (with group B's 5d and 6g changes in the same file).
+- **STORYBOARD.md and HANDOFFS.md, rows 1a to 4d only (call 150).** Rows 1c, 1f, 1g, 1i, 1j, 1k, 2, 3a, 3c, 4b and
+  4d; HANDOFFS § The column (the close, group A's line levels, the hatch's and the words' times, `plain` from
+  48.93), § The slice (the keyline; 1g's count), § The cold open ("you choose where"), § Shared formulas'
+  entrances (the lean), § The title (the notes, the column), § The promise (the open outlines, 40 %), § The recall
+  (the ring, the shimmer), § The cuts S1 to S2 and S2 to S3.
+
+## 2026-12-03 (Lesson 7, fix round 02 after kit critic 02: LEAD-ANSWERS 120 to 140)
+
+The round's brief is `briefs/l7-kit-fix-02.md` in the session scratchpad. Copies of every tool as it stood before
+the round are beside the session's work (`tmp/l7-fix02/tools-old/`), not in the project.
+
+- **merc-pass.mjs.** A chunk's `floorOff` ([[a, b], ...], pass frames; `--floor-off=a-b,...` for a lab): on those
+  frames the renderer's floor light is off (`setLook` with the pool, wash, foot streak and ring at 0, only when the
+  state changes), and on each range and one frame either side the floor uniforms the renderer sets are recorded
+  (`uColor`, `uShape`, `uRing`, through a `uniform4fv` wrapper) with the root. The sidecar gains `floor`: { off,
+  light, view, footC, footR, note, frames: [frame, root x y z, emis, glow, sq, cos yaw, sin yaw, ring x 4] }. A lab
+  run without video writes `<dumpDir>/<outId>-floor.json`. A chunk with both `parts` and `floorOff` is refused.
+  Without `floorOff` nothing changes: frames outside the ranges are byte for byte as before.
+- **merc-shots.py.** `floorOff` for the chunks with a leap or a hop (`JUMP_AIR`: celebrate 0.15 s crouch and 0.43 s
+  up, hop 0.12 and 0.41; a pass frame is off when any of its 60 fps film samples falls strictly inside the air):
+  m-blue-s02 and m-orange-s02 [[5, 17]], m-blue-s12 [[13203, 13215], [13223, 13234]]. The `--final` path has no
+  `floorOff` yet: add it there before the final passes. Regenerate: the shots (done), then the three chunks.
+- **merc-inputs.py.** `floorOff` is a render input. This round: 3 of 28 chunks change.
+- **merc-roots.py.** `assets/merc/roots.js` carries each chunk's `floor` table (chunk-relative `off` and `rows`,
+  `light`, `view`, `footC`, `footR`) and checks it against the chunk's `floorOff`; a chunk that asks for `floorOff`
+  with no table in its sidecar stops the run.
+- **merc-passes.py.** PASSES.md: the floor-off ranges, the floor light under a lifted host, hop 1's carry ending at
+  touchdown (LEAD-ANSWERS 129), and § Placing's roots.js line (loaded by `scripts.txt`, LEAD-ANSWERS 107; 134).
+- **merc-sheet.py.** The hop's placement at the carry that ends at touchdown (x 405 at the top); the leaps' and
+  hops' rows say the floor light in the air is the kit's.
+- **board-geom.py.** The workbench's pivot `WB_C` computed from the kit's boxes and asserted (1732, 764); the type
+  12 px right of the side view; "partly closed" under the two (1200, 660); the `b13` grow empty and the side view's
+  draw-on its own move (127.50 to 128.90); the 5e still without "no steps" and the turn's label (136); the stale
+  comment on HANDOFFS' prose gone (134). Regenerate: `board-export.py` (done: 61 stills, 1011 boxes).
+- **board-sweep.py.** "no steps" leaves by 95.25 and "turns round here" by 95.42, on "a siren"; the hatched ends
+  light on "range." (97.195 to 97.945); the moves are "slow zoom" (133); Merc is carried to (1290, 840) by touchdown,
+  490.43, and the hops' motion ends with the state's landing in place, 490.56 (129). Run: 0 failures, one hold left, 0.49 s at 97.94 in the pause after "range.".
+- **The lab sources** (`lab/kit-src/`, not tools but logged here): `hops.html` drawn at frame 0
+  (`L.afterFonts(() => draw(tl.time()))`) and checking the floor light and the carry; `leaps.html` new (both leaps
+  with their s02 roots); `bench.html`, `bands.html` and `chart.html` for 130 to 132 and 136; `summary.py` lists
+  `leaps`.
+
+## 2026-12-03 (Lesson 7, fix round 01 after kit critic 01: LEAD-ANSWERS 108 to 119)
+
+The round's brief is `briefs/l7-kit-fix-01.md` in the session scratchpad. Copies of every tool as it stood before
+the round are beside the session's work (`tmp/l7-fix01/tools-old/`), not in the project.
+
+- **merc-shots.py.** Merc's frame 0 is Lesson 6's last turn (`L6_LAST`, yaw 0.32, lookX 0.35, lookY 0; `check_l6()`
+  reads it from Lesson 6's `m-blue-s13` last frame while that file is there): m01-blue starts turned to Tavi and has
+  no turn at `o1`. Tavi turns to her way out (`EXIT_T`) from `o2`'s end over 0.3 s. A talker's arcs are out by the
+  first frame of each breath before a sung sound, either host's (`score`), and `check_pauses` checks every breath's
+  frames for arcs. S6's chunk of m-blue carries `parts` (closed, `buzz` from pass frame 2083, closed from 2423;
+  `BUZZ`, `buzz_parts`, `own_voice`, `longest_quiet`, `SPLIT_QUIET`), S12's carries `light` (`CHUNK_LIGHT`: the
+  `dots` slot at 0). Regenerate: the shots (done), then the chunks `tools/merc-inputs.py` lists.
+- **merc-pass.mjs.** A chunk's `light` (slots over the shot's) and `parts` ([{ from, glideMouth }]: each part its own
+  page and mount, pre-rolled to the frame before its `from`; the three frames about each boundary rendered by both
+  parts, compared byte for byte, recorded in the sidecar's `partJoins` and dumped as `<chunk>-p<k>-f<frame>.rgba`;
+  one WebM). The sidecar gains `light`, `parts` and `partJoins` where a chunk has them; without them nothing changes.
+- **merc-queue.py.** `--jobs=<ids>`: only those jobs, in the order given, each still skipped while done.
+- **merc-inputs.py (new).** Compares every chunk's render inputs between an earlier copy of the shot files and
+  today's (`merc/review/inputs.md`); `--touch` marks the unchanged chunks current (their WebM and sidecar times), so
+  the queue and `merc-verify.py` read them so. This round: 7 of 28 chunks change, the brief's seven.
+- **merc-joins.py.** Also proves a chunk's part boundaries (from the part dumps and the sidecar's `partJoins`).
+- **merc-passes.py.** PASSES.md: how a pass is scaled (drawn at three quarters of its `size`, shown up to its size),
+  frame 0's facing, S6's parts and S12's light, the hops' arc.
+- **merc-sheet.py.** The contact sheet follows the round: frame 0's Merc turned to Tavi, Tavi's slide-out to the
+  right, each sung sound's breath shown 0.055 s after its first frame (the first critic's 80.20, 135.70, 375.90,
+  384.70), the trill's `buzz`, and the hop's placement at the scene's constant-speed carry and arc (`place(lift)`).
+- **clearance.mjs.** A plate's type is measured against its own outline (the plate's child marked `data-outline`,
+  else its largest stroked child), and a plate whose outline is marked `data-outline` also holds its drawings: type
+  or a drawing across its outline or outside it, on any frame, fails. Its report gains a section, "Inside its own
+  outline". The kit pages proved before this round were proved without it.
+- **board-geom.py.** The workbench's grown drawings at twice the small ones about the panel's corner (LEAD-ANSWERS
+  109; the grows carry the drawings) and "turns round here" at baseline 234 (116; HANDOFFS updated).
+- **lab/kit-src/** (not tools, logged here): `board-export.py` leaves no `__pycache__` in tools/; `frame0.mjs` and
+  `frame0.py` compare frame 0 with the hosts shown; new page `hops.html`; `bench.html`, `folds.html` and
+  `guide.html` follow the kit.
+
+## 2026-12-03 (Lesson 7, the hosts' passes on the scratch clock: DECISIONS 106 to 115)
+
+The step's brief is `briefs/l7-film-merc.md` in the session scratchpad. Outputs: `merc/shots/*.json`,
+`assets/merc/*-merc.webm` and `.json`, `assets/merc/roots.js`, `merc/PASSES.md`, `merc/render.log`,
+`merc/review/` (the join proof, the whole-file check, the extents, the contact sheet). Lesson 6's
+copies of the three tools changed most are kept beside the session's work, not in the project.
+
+- **merc-shots.py: this film's performances.** Its docstring is the specification. What changed
+  from Lesson 6's:
+  - `NOTES`, and now `PATHS` and `SINGER`, read this film's `SOUNDS` (FACTS 102: a voice is a
+    host or none, with notes or a path). A tune is sung as before (`sing`, a voice entry a note);
+    **a siren is ridden**: state `ride` over the sound, the voice on the siren's own path in
+    entries of a sixtieth of a second, each a fractional MIDI number, meeting exactly. A sound
+    with no host (`climb`, `band-notes`) leaves both hosts idle with their eyes held on the
+    drawing; the tool asserts that those two are the only ones and that no two hosts sing at once.
+  - **A breath in before every sound a host makes** in the scratch profile too (`SUNG_BREATH`,
+    0.3 s: Lesson 6 had 0.15 s, in its final profile only): the mouth's small o in `sing`, no
+    arcs. The sound's arcs fade in from its first frame, not in the breath.
+  - **Where a host is turned** is a track of the pose bias (`base`, `turns`, `facing()`):
+    `glance_bias()` now writes the facing and the cancelled glances together, a key on every
+    frame the bias changes. Lesson 6 had one facing for a whole pass, and its turn to the voice
+    (4a, a short `listen`) is gone.
+  - `no_listen` (lines a host does not `listen` to), `rise` (a fresh `idle` 2.25 s before
+    `breathe`, so the idle's own breath rises through the pause), `watch` kept for `turn`.
+  - `QUIET` is every pause of this script; `HOLDS` names the board's. A pause that ends as a
+    line starts (`breathe`, `break`) keeps the talker's arcs out to its last frame, as one that
+    starts as a line ends did. `check_pauses()` also checks every sound: its singer rides or
+    sings it, the other host is idle with no arcs.
+  - The leaps (both from `title` + 2.745), the hops (from b49's end + 0.185, before `break`),
+    the m01 pair's end (the board's 46.00), `CHUNK_SIZE` and `GLIDE_MOUTH` (below) are this
+    film's.
+  - **`--final` stops with a message.** The final profile is still Lesson 6's code (the talk
+    cycle, the blinks, the cuts): the final passes' step adapts it to the rides, the turns and
+    the 0.3 s breath. Regenerate: `python3 -I tools/merc-shots.py`, then the queue.
+- **merc-pass.mjs: a chunk's own mouth.** `chunks[i].glideMouth`, when a chunk has one, is the
+  mount option for that chunk's render (the renderer's `glideMouth`: one for a render), and the
+  sidecar records the mouth used. Nothing else changed; a shot without it renders as before.
+  Used once: `m-blue-s05` is `open` (the siren on "oo").
+- **merc-passes.py: the guide's text.** The moments, the scene table, "What the hosts do", the
+  leaps and the hops are this film's; the clock's length is read from `cues.json`; a line names
+  the chunks rendered with a mouth of their own.
+- **merc-sheet.py: the sheet's moments.** This film's rows (frame 0 and Tavi's turn, the leaps,
+  the tune, the five rides with their breaths, the sounds with no singer and the pauses, Tavi's
+  look to the care card, `breathe`, the hops, the end) and placements (S1 right of the column);
+  it reads board times through `board-clock.py`. `--hops` starts 0.6 s before hop 1 and carries
+  him at a constant speed.
+- **merc-extents.py: `ride`.** Lesson 6's tool knew no `ride` state and stopped on it: a frame in
+  `ride` is now its own group, "ride a siren, arcs on", counted with the sung frames in the screen
+  table; the `sing` frames with no arcs are named for what they are here ("sing, no arcs (a breath
+  in, or between sounds)", Lesson 6's "mouth shut between sounds"); the docstring's hop note names
+  b53. Regenerate: `merc/review/extents.md` and `.json`, then `merc/PASSES.md` (both done).
+- **merc-passes.py: three wording fixes, found on the first run.** The ride's lean is given as a
+  lean of 0.076 against the renderer's full ride lean (0.17) and `listen`'s 0.24, with a line that
+  `ride` does not raise the body with the pitch; S6 to S10 (not S6 to S9) show 300 renders at 240;
+  hop 2 ends 0.11 s before b53, named by its first words (Lesson 6's line said "Practise").
+  Regenerate: `merc/PASSES.md` (done).
+- **Run unchanged:** `merc-queue.py` (its `END_SCENE` and its default scene hold here),
+  `merc-joins.py`, `merc-verify.py`, `merc-roots.py`, `merc-sheet.py` (as adapted above) and
+  `merc-pass.mjs --stills` (one lab, `merc/review/ride-vs-reach.png`). Not run: `merc-tags.py`
+  (the scene builders'), `merc-whole.py`.
+- **`assets/lib/scripts.txt` is not touched** (the kit's): its `assets/merc/roots.js` line is still
+  commented out, and the file exists from this step on, so the lead restores the line.
+
+## 2026-12-03 (Lesson 7, the kit step)
+
+The kit itself (`assets/lib/`) is described in `BUILD-GUIDE.md` § The kit and in each file's header;
+what the step did, found and left is `lab/KIT-NOTES.md`. The tools:
+
+- **clearance.mjs**: three additions, none of which changes what an earlier scene's run would
+  report. (1) A path marked `data-clear-zone` (the column's hatch) is measured as its whole box,
+  as the board's `Z`: type may not touch it or stand within the minimum of it unless it is on a
+  plate; a hatch's own lines are too many to sample one by one. (2) Type inside an element marked
+  `data-plate` (a pill, a chip, a term's chip, the workbench, a card) stands on its own ground, as
+  type on a `.label-plate` already did: it is not paired with what passes under that ground.
+  (3) A kit lab page may name kit files the film does not load in its root's `data-kit-extra`
+  (below).
+- **lab.mjs**: a kit lab page's root may carry `data-kit-extra="a.js,b.js"`: kit files in
+  `assets/lib` that `scripts.txt` no longer loads (Lesson 6's own modules), loaded after the kit
+  for that page only (`lab/kit-src/legacy.html`).
+- **seek-order.mjs** (new): seek order for a scene or a kit lab page. Each case is one target time
+  rendered on a fresh page directly, and on a fresh page after the earlier times given, and the
+  two PNGs are compared pixel by pixel; `--dom` also compares every element's attributes and
+  inline style, hidden ones too, and names what differs. `node tools/seek-order.mjs <scene-id |
+  kit:name> "<target,earlier,earlier>" ... [--dom]`; 0 px is the pass. Its header lists what the
+  kit step found (soft layers that are faded or moved over, masks, things left at alpha 0, world
+  type under a push).
+- **`lab/kit-src/`** (new, the kit labs' own tools; not used by a scene's build):
+  `board-export.py` (every still's boxes from `tools/board-geom.py` to `lab/kit-probe/board.json`),
+  `probe.mjs` (a kit lab page against the board: each tagged element's box against the board's box
+  of that name, the page's own checks, a JPEG still a checkpoint, the seek cases; writes
+  `lab/kit-probe/RESULTS.md` and `results.json`), `seekcmp.py` (`lab/kit-probe/SEEK.md`),
+  `seekdom.mjs` (the two pages' DOMs side by side, for a seek difference), `frame0.mjs` and
+  `frame0.py` (frame 0 against Lesson 6's last tease frame: `lab/kit-frame0/COMPARE.md`),
+  `prove.sh <name> [probe seek clear clip check]` (every proof of one kit page, one heavy job
+  after another).
+
+Nothing to regenerate: no scene exists yet. `board-geom.py`, `board-sweep.py`, `board-clock.py`,
+`clock-lint.py` and `gen-root.py` are as the storyboard step left them.
+
+## 2026-12-03 (Lesson 7, storyboard v2.1: LEAD-ANSWERS 82 to 96, DECISIONS 99 to 105)
+
+The two tools as critic 02 read them are in `review/storyboard-02/before/`.
+
+- **board-geom.py**: the cold open's pull is checked with the band and the hatch at full (call
+  85); the grown panel's ease back is 135.30 to 135.96 with the chart up from 135.50 (84); 6k's
+  "?" is r 90 and its question 64 px (92); the six outlines step out from the card's place,
+  0.4 s each (88); the singers' bar is 520 px and parts down its middle, in S9 and S12, with the
+  pills and labels moved right of it (91); the guide's head is r 5, with a still for its places
+  at a hill's start and end (89, 92); the echo rings stop at r 28 (92); "NOTHING LISTENS" is a
+  kicker and stands in every still to the turn's end (86); the feel block is 100 px lower (92);
+  **a new move, the reading line**, sampled over 416.86 to 433.25 (87); the gauge's bar is noted
+  as stroked inside its box (90: the model already had no outside stroke). The fill table no
+  longer counts the key or the doctor lines, and gains rows for 9e to 9f, 9g, 11k and 12e (94).
+  Last run: 61 stills, 68 moves and pulses, 7,992 frames, 0 failures; least clearance 12.5 px
+  still, 12.7 px in motion.
+- **board-sweep.py**: the gauge's print lands alone at 201.40 (83); the kicker "NOTHING LISTENS"
+  stands 312.80 to 451.20 (86); "QUICK CHECK" lands at 452.35 and the two carried lines leave by
+  452.30 (92); the branch lines' times (92); new events for Tavi's turn at 0.15, the head's
+  comings and goings, the dim trace's fade, the reading line as one continuous event, and the
+  lights of DECISIONS 100; the "Effortful" dashes are gone (93). Last run: 138 landings, the
+  closest 0.40 s apart; 93 rows, 239 word keys; at most 20 words; 137 silences, 0 holds; 0
+  failures.
+- **Run both with the system `python3 -I`** (call 96): PIL is there, and not in the l5film venv.
+
+## 2026-12-03 (Lesson 7, storyboard v2: LEAD-ANSWERS 56 to 76, DECISIONS 88 to 98)
+
+- **board-geom.py: rewritten for Lesson 7** (Lesson 6's copy is in its own film's `tools/`). It
+  holds STORYBOARD v2's and HANDOFFS v2's places as data, on `board_lib.py`'s measured type:
+  60 stills, and 67 moves and pulses sampled on every 60 fps frame (7,016 frames). It fails on
+  type within 12 px of the floor, a host's box, a stroke or other type; on a hatch or a field's
+  band edge under type that has no plate; on type outside x 120 to 1800; on anything under
+  30 px; on an essential label under 48 px. Lesson 6's interface is kept: `--tight`, `--dump
+  <still>`, and `--moves`, `--fill` (the frame-fill table of STORYBOARD § Camera plan). Run with
+  the system `python3 -I` (it needs PIL). Last run: 0 failures; least clearance 12.5 px in a
+  still, 12.7 px in motion.
+- **board-sweep.py: rewritten for Lesson 7.** It holds every label (from landing to gone) and
+  every other event of the board, and the camera moves. Six checks: landings 0.4 s apart; each
+  landing's time in its row of STORYBOARD.md; each `on "word" (time)` in a row against
+  `board-cues.json`, and each cue a row names inside the row's span; no landing inside a camera
+  move of 2.2 s or less; at most 20 words outside the cards; every silence of 0.3 s or more
+  outside the pauses covered by an event (the hosts' idle is not one). `--md`, `--gaps`,
+  `--words`. Last run: 137 landings, 93 rows, 243 word keys, 137 silences, 0 holds, 0 failures.
+- **board_lib.py, board-clock.py, board-cues.json: unchanged.** The board clock is as frozen.
+- **gen-root.py: not run.** The scene table is unchanged.
+
+## 2026-12-03 (Lesson 7, the storyboard: DECISIONS 70 to 87)
+
+- **board-clock.py**: its header, `ACT_NAMES` (this film's chapters), the note `--freeze` writes
+  and the hook's time in the drift report are Lesson 7's; nothing else changed. `--freeze` then
+  wrote **`tools/board-cues.json`** (114 events, 549.435 s): the board clock of `STORYBOARD.md`
+  and `HANDOFFS.md`. Never regenerate it.
+- **board-geom.py, board-sweep.py: still Lesson 6's data.** The storyboard's checks ran inline on
+  `board_lib.py` (61 stills, 133 landings, 0 failures: STORYBOARD § Build checks). Both tools
+  take this board's stills and landings in the fix round or the kit step (STORYBOARD § Open for
+  the director, 6); until then neither is run.
+- **gen-root.py: not run.** The scene table is unchanged.
+
+## 2026-12-03 (Lesson 7, the last script pass: LEAD-ANSWERS 26 to 39)
+
+DECISIONS 54 to 69. The script as the second critic read it (9:03.6) is in
+`review/draft-2/as-read-by-critic-02/`, with the tools and documents as they stood. The one-off
+scripts of this pass are in `review/draft-3/`.
+
+- **script.json is written by `review/draft-3/apply-calls.py`**, from the copy the critic read,
+  so the pass can be run again; `PACE=0` leaves out the pace changes. New ids: b13a, o6a, o13d,
+  b40b, the sound `band-notes` (3.0 s) and the hold `notice` (1.5 s). 114 events, 79 lines.
+  Regenerate: everything below.
+- **cues.py, tts.py, gen-root.py, script-md.py: unchanged.** Three runs of `cues.py` through the
+  heavy helper spoke 21 lines in all (`review/draft-3/cues-run-1.log` to `-3.log`): 9:25.7,
+  9:17.6, 9:09.4. A take of a line that did not stay ("The same type?", o12a) was removed from
+  `assets/voice-kokoro/` and `assets/voice/`, with its entry in `_lines.json`.
+- **script-draft.py** (by `review/draft-3/pictures.py`): new picture notes for calls 26 to 39,
+  each saying what leaves as the next thing lands; the header states the rule for text on
+  screen (about 20 words outside the cards); the footer adds Tavi's longest silence, computed
+  from `cues.json` (her lines and her sung siren). Regenerate `SCRIPT-DRAFT.md`.
+- **facts-check.py: 109 checks (80 before).**
+  - `SOUNDS` holds `band-notes`: the six bands' middle notes, low to high, 0.5 s each, in the
+    soft tone at 0.65 of the "ooh", no host. `band_middle` and `band_notes` build it from
+    `BANDS`.
+  - Against the page's code: the soft tone's partials, lowpass and level (`kit/sound.ts`);
+    `bandMiddle`, `BAND_SEC` and `playBand`'s soft tone (`lesson-07/range-data.ts`,
+    `range-toy.ts`).
+  - The last pass's rules: the term first said in b4, with its definition; b1, b2, b3, b11,
+    b19, b20, b21, b22, b29, b31 (the page's sentence, word for word), b38, b40a, b40b, b41,
+    b44 and o13d as the calls word them; every predict and recap hold at 2.0 s; the chapter
+    leads at 2.2 s; the six notes straight after the six names; the feeling branches' order;
+    "Yes.", "Then why those two?", then the answer; b22 and b51 with the words the director
+    kept.
+  - New, `the_pictures`: reads `SCRIPT-DRAFT.md`'s fourteen picture notes for the words the
+    calls bar ("bowl", a counter, a note name on a voice-type bar, "a fair guess" where Tavi
+    has not guessed, a singer's span as a lit band) and for what they must hold (the chip at
+    the gauge's "less" end, the practise card's two new lines). Run `script-draft.py` first.
+  - Fixed: `--md` named two constants of draft 1's climb that no longer exist and raised an
+    error; it prints the climb from the film's own step and dwell, and every level.
+- **clock-lint.py, check:** silent, and 0 errors and 0 warnings (`review/draft-3/check.log`).
+
+## 2026-12-03 (Lesson 7, draft 2 accepted with b21 restored: LEAD-ANSWERS 25)
+
+DECISIONS 53. Draft 2 as first handed back (8:57.2) is in `review/draft-2/as-accepted/`.
+
+- **script.json: one line back.** b21, after b20: "Where singing feels easiest is your
+  comfortable middle. Singers call it your tessitoora." `review/draft-2/build-script.py` no
+  longer reproduces `script.json`, which is the source.
+- **script-draft.py, script-md.py:** "tessitoora" is back in `SAY` and in both headers; s08's
+  picture note lands the chip with Merc's definition. Outputs: `SCRIPT-DRAFT.md`, `SCRIPT.md`.
+- **facts-check.py: one check more** (80): b21's words, and its place between b20 and o11.
+- **tts.py, cues.py: run unchanged**, once, through the heavy helper
+  (`review/draft-2/cues-run-5.log`): one line spoken (6.05 s, with its word times). The clock:
+  108 events, 543.575 s (9:03.6), under the locked script's ceiling of 9:04; `PACING.md`: 147
+  words a minute while speaking, Merc 142, Tavi 176.
+- **gen-root.py: run unchanged.** `s08-middle` is now 3:09.7 to 4:14.4 (64.7 s); every scene
+  after it starts 6.4 s later.
+- **clock-lint.py:** silent. **`hyperframes@0.8.97 check`**, once, through the heavy helper
+  (`review/draft-2/check-2.log`): lint, runtime, layout, motion and contrast at 0 errors and 0
+  warnings. Nothing was rendered.
+
+## 2026-12-03 (Lesson 7, script draft 2: the fix round after the director's calls and script critic 01)
+
+Three tools changed, for `LEAD-ANSWERS.md` 1 to 24 (DECISIONS 38 to 52). Regenerate in the order
+at the top of this file: `cues.py`, `gen-root.py`, `script-md.py`, `script-draft.py`,
+`facts-check.py`. Draft 1's `script.json`, documents and these three tools as they stood are in
+`review/draft-1/`.
+
+- **gen-root.py: two first cues and two titles** (`SCENES`). `s04-recall` starts on `act1`
+  (chapter 1's card comes before the recall, LEAD-ANSWERS 22), `s05-siren` on `o3`, and
+  `s11-your-turn` on `b34`; the fourteen scenes and `MARKS` are otherwise unchanged. Outputs
+  rewritten: `assets/scenes.js`, `index.html`, the placeholders.
+- **script-draft.py: draft 2's picture notes, and its clock.** `PICTURE` is rewritten for every
+  scene but the last two, by a one-off kept as `review/draft-2/pictures.py`. **Every time in
+  `SCRIPT-DRAFT.md` now comes from `cues.json` and `assets/scenes.js`**, the footer included
+  (LEAD-ANSWERS 24): draft 1 printed a word-rate estimate, so its footer (9:04.9) disagreed with
+  `SCRIPT.md` (8:53). It stops if `cues.json` lacks an event, so run `cues.py` and `gen-root.py`
+  first. The footer also prints Tavi's share of the words and the lines. `SAY` loses
+  "tessitoora": the word is no longer said. Output: `SCRIPT-DRAFT.md`.
+- **script-md.py: its header's spellings** (two strings). Output: `SCRIPT.md`.
+- **facts-check.py: draft 2's sounds and rules.** `SOUNDS` loses `siren-duo` and gains
+  `siren-ng-tavi` (Tavi's siren alone, an octave up); `climb` is 7.0 s (0.25 s a note, 0.5 s
+  more at the curve's lowest point, 0.5 s on the top note: `CLIMB_STEP`, `CLIMB_DWELL`,
+  `CLIMB_TOP`); the viewer's turn is checked as the siren's length and 2.0 s. New checks: the
+  model in turn; the hook in type with Tavi's own words; the promise with its two changes; the
+  six conditions' words in b31; the slice voiced three times and never of songs in general; no
+  "Thanks for saying so."; the rest card before "Practise it"; no number from either study;
+  "push" and never "pressure"; no "rows"; no bare "ng"; at most three Tavi lines opening on
+  "So"; Tavi's guess after two predicts. 79 checks, all passing.
+- **tts.py, cues.py: run unchanged**, four times through the heavy helper (logs in
+  `review/draft-2/`): 9:11.6; 9:00.4 and 8:57.7 (a working version that took the reserve's
+  third cut out of order, undone); and 8:57.2, the draft as it stands. Every take has its word
+  times. The takes of dropped lines (b9, b10, b18, b21, b23, o9) were removed from
+  `assets/voice/` and `assets/voice-kokoro/`. The clock: 107 events, 537.220 s (8:57.2);
+  `PACING.md`: 147 words a minute while speaking, Merc 143, Tavi 176.
+- **clock-lint.py:** silent, exit 0. **`hyperframes@0.8.97 check`**, once, through the heavy
+  helper: lint, runtime, layout, motion and contrast at 0 errors and 0 warnings
+  (`review/draft-2/check.log`). Nothing was rendered.
+- **For the sound round** (nothing changed yet): `mix.py` must sing the model twice, in turn
+  (`siren-ng` at `model-merc`, `siren-ng-tavi` at `model-tavi`), never together; its bed list
+  is FACTS 103's (the pad now also under `predict` and `q-trill`).
+
+## 2026-12-03 (Lesson 7, pre-production: the scaffold, script draft 1 and the scratch clock)
+
+### Changed for Lesson 7
+
+- **gen-root.py: Lesson 7's scene table and title** (`SCENES`, lines 22 to 37; the root's comment,
+  line 99). Fourteen scenes: `s01-cold-open`, `s02-title` (on `title`), `s03-promise` (`b5`),
+  `s04-recall` (`b6`), `s05-siren` (`act1`), `s06-sounds` (`act2`), `s07-range` (`act3`),
+  `s08-middle` (`act4`), `s09-types` (`act5`), `s10-sing` (`sing`), `s11-your-turn` (`b33`),
+  `s12-recap` (`recap`), `s13-next` (`next`), `s14-end` (`end`). `MARKS` is unchanged: this film
+  has the same eight act marks, each cut 0.15 s before it. Run with `MIX=voice`, so the root plays
+  the scratch voice (`assets/audio/voice.wav`). Outputs: `assets/scenes.js`, `index.html`,
+  fourteen placeholders in `compositions/`. Regenerate after every `cues.py`.
+- **script-draft.py: Lesson 7's spellings, pictures and header.** `SAY` maps the voice's
+  "tessitoora", "metso-soprano" and "mercurypitch dot com slash vocal range test" to what captions
+  and the picture write (FACTS 100). `PICTURE` holds this film's fourteen scenes. The closing line
+  prints the hook's end and the viewer's one turn (`turn`), where Lesson 6's printed its two. The
+  rates are unchanged (Merc 2.32 and Tavi 3.08 words a second, Lesson 2's voiced pace). Output:
+  `SCRIPT-DRAFT.md`.
+- **script-md.py: Lesson 7's title, folder and spellings** (three strings). Output: `SCRIPT.md`.
+- **facts-check.py: rewritten, read-only.** Lesson 6's held a tune's notes. This film's sounds
+  are mostly glides, so `SOUNDS` is now, for each sound, a list of voices, each with its host (or
+  none), its timbre (`ooh`, `ng`, `trill`), its level against the "ooh" and a path of
+  `[seconds, MIDI]` points (or, for the tune, notes). It reads the lesson page's code with
+  `git show <commit>:<path>` in the repository (`MERCURYPITCH_REPO`, default
+  `/home/user/mercurypitch`; `MERCURYPITCH_COMMIT`, default `d6394254e`, the commit the series
+  documents were read at), never a working tree, since the checkouts in this machine are older
+  than main. It checks the tune, the siren, the column, the push curve, the bands, the two
+  singers, the three timbres and the voice presets against that code; every sound of
+  `script.json` against `SOUNDS`, with its length; the counts the script says or the picture
+  shows; each sung sound inside its voice's presets; and the lines the film carries word for
+  word (the hooks and the tease, Lesson 3's question, the cold open, the promise, the comfort
+  check, the feel lines, the rest card) against `learn/07.html` and the page's modules. `--md`
+  prints FACTS 102's tables. It writes nothing and exits 1 on a failure. **`mix.py`,
+  `sound-measure.py` and `sync-check.py` read Lesson 6's `SOUNDS` shape (a list of
+  `(voice, midi, at, dur)`), so each needs this film's shape when it is taken up** (below).
+- **board-cues.json: not copied.** It is Lesson 6's frozen board clock. This film has no board
+  yet, so `board-clock.py`, `board-sweep.py` and `merc-shots.py`, which read it, stop on its
+  absence. Freeze this film's own with `board-clock.py --freeze` when the storyboard is timed.
+- **assets/lib/scripts.txt: one line off.** `assets/merc/roots.js` is written by
+  `tools/merc-roots.py` once passes exist; a missing script breaks `check`, so the line is
+  commented out with a note to restore it. Nothing else in `assets/lib/` was touched.
+- **meta.json, package.json:** the project's name is `lesson-07`.
+
+### Run in this step, unchanged
+
+- **tts.py, cues.py.** Read in full before the first run. Local Kokoro through the heavy helper,
+  with Lesson 5's environment and models by path, three times (logs in `review/draft-1/`). Run 1
+  spoke a working draft under working ids (9:00.4); its takes were then cleared, the ids
+  renumbered in order, and run 2 spoke all 70 lines, every take with its word times from the
+  model (no fallback to the plain model; lag 38 to 165 ms, median 71). Run 3 re-spoke the one
+  line reworded after it (b16). The clock: 103 events, 533.725 s (8:53.7). `PACING.md`: 149
+  words a minute while speaking, Merc 145, Tavi 169. Both tools' headers still say "Recreated
+  for Lesson 5": history, not behaviour.
+- **clock-lint.py:** silent on the fourteen placeholders (it skips them), exit 0.
+- **`hyperframes@0.8.97 check`** on the generated root, once, through the heavy helper: lint,
+  runtime, layout, motion and contrast at 0 errors and 0 warnings (one info: `s01-cold-open`'s
+  long placeholder title overflows its card by 38.9 px). Nothing was rendered.
+- **scratch-voices.json: unchanged.** Merc `am_michael` at 0.84, Tavi `af_heart` at 0.78, as
+  Lessons 5 and 6 left them; `script.json`'s `voices` give the same two.
+
+### Still Lesson 6's: each waits for its step
+
+Nothing below was changed. Each carries Lesson 6's tables or names. The third column says what it
+does today on this film, from the code; none was run, because each would stop or write Lesson 6's
+names.
+
+| Tool | What in it is Lesson 6's | On this film today | Its step |
+| ---- | ------------------------ | ------------------ | -------- |
+| `captions.py` | `WORDS` (the `/pitch-training` address, the solfège and F♯ spellings), `KEEP` (the two tunes' titles and syllables), `SOUNDS`, `QUIET` and `SUNG` (Lesson 6's sounds and pauses); the output names, `captions/lesson-06.en.srt` and `.vtt` | stops before it writes: a sound, pause or sting with no entry stops the run | captions, after the storyboard's sound table |
+| `chapters.py` | `CHAPTERS`: Lesson 6's twelve chapters by scene id | stops on the first scene id this film does not have (`s05-shape`) | with the storyboard's scene table |
+| `board-clock.py` | `ACT_NAMES` (Lesson 6's chapter names); the header's 8:50.6 board | stops: no `tools/board-cues.json`. `--freeze` would write a board from this film's `cues.json`: do it when the storyboard is timed, not before | the storyboard |
+| `board-geom.py` | all of its data: every still of Lesson 6's board as boxes and strokes (the frames, the stairs, the specimen, the letters, the guide, the care block's lines, the recap's panel) | would check Lesson 6's board, not this film's: do not run it until its data is this board's | the storyboard |
+| `board-sweep.py` | `L`, every landing on Lesson 6's board, and `RETIMED` (its `end` sting) | stops: no `tools/board-cues.json` | the storyboard |
+| `board_lib.py` | the engine is general; `LINES`, `AULD`, `X`, `Y` (the tune chart's units) and `HOSTS` (the hosts' places) are Lesson 6's | imported by `board-geom.py` only | the storyboard |
+| `merc-shots.py` | the three performances (`PASSES`), `NOTES` (which host sings which notes of a sound: it imports `facts-check.py` and reads `SOUNDS` in Lesson 6's shape, steady notes only), `HOLDS` (Lesson 6's pauses), `CHUNK_SIZE` and `CHUNK_SIZE_FINAL` by Lesson 6's scene ids | stops as it loads: this film's `SOUNDS` is a different shape, and there is no board clock | the Merc performances: a siren needs a pitch path for the host who rides it (MERC-BIBLE § 5, `hum` and `ride`) |
+| `merc-passes.py`, `merc-sheet.py` | the guide's text and the contact sheet's moments, by Lesson 6's passes, lines, sounds and scenes (`line-c`, `octave`, `sing-d`, `turn-d`, `b48`) | not run: no shots, no passes | after the passes |
+| `merc-queue.py` | `END_SCENE = 's14'` (true here too) and the default scene `s01-cold-open` for a pass without chunks; the order is general | not run | the Merc performances |
+| `merc-verify.py`, `merc-extents.py`, `merc-joins.py`, `merc-roots.py`, `merc-whole.py` | general engines; their headers name Lesson 6's chunks as examples, and `merc-verify.py` holds the pin (Chromium build 1243, Playwright 1.63.0, the bundle built at `b5ddaf2d7`) | not run: no passes | after the passes |
+| `mix.py` | `SOUNDS` read in Lesson 6's shape; one timbre, `ooh(midi, dur, amp)`, a steady note; the pad on C (`PAD_NOTES`); `BED_PAUSES` and `SILENT` (Lesson 6's pauses); it runs `sound-kit.mjs` first | not run: by its code it stops in `sound-kit.mjs`, or on the first sound | the sound round. FACTS 101 to 103 are its specification: a voice on a path (Lesson 5's `ooh(base, cents, ...)` in `l5film/tools/mix.py` is the model), the "ng" lowpass, the lip trill's wobble and breath, the pad on E, this film's lists |
+| `sound-kit.mjs` | `SPEC`: each of Lesson 6's sounds mapped to the scene statement that lights it (`L.TUNE`, the guide, `pairOn`) | not run: those scenes do not exist here | the sound round |
+| `sound-measure.py` | measures steady notes against `SOUNDS` in Lesson 6's shape; its turns are `turn-d` and `turn-f` | not run | the sound round (a glide needs a pitch track against a path, as Lesson 5's measured its contours) |
+| `sync-check.py` | finds a light as Lesson 6's kit makes one (`L.TUNE.litAt`: a bead's fill, the guide's path) | not run | the sound round |
+| `film-cuts.py` | the hosts' boxes and the matched cuts' regions, scene by scene, still under Lesson 5's scene ids (`HOSTS`, `MATCHED`, lines 40 to 64: Lesson 6 left them as they were) | not run | the first film draft |
+| `film-compare.py` | a list of typed times for one earlier decision and the clean break's hops | not run | the second film draft |
+| `import.py`, `ctc_align.py`, `ctc-calibration.json` | general; the calibration is from Lesson 6's 71 Kokoro takes (1,034 words) | not run | the final voices: calibrate again on this film's takes (`ctc_align.py --calibrate`) |
+| `build-merc.mjs`, `merc-pass.mjs` | general; the pin reads `assets/merc-lib/BUILD.json`, which is Lesson 5's build from `b5ddaf2d7` | not run | re-pin on purpose if the renderer moves (the lesson page asks for `ride` and `hum`, which the renderer has) |
+
+General engines with only earlier lessons' examples or history in their headers, not run in this
+step because nothing exists for them to work on: `lab.mjs`, `clearance.mjs`, `clock-lint.py`,
+`merc-tags.py`, `film-events.py`.
+
+### The kit (`assets/lib/`), copied as it stood
+
+| Module | Whose | Note |
+| ------ | ----- | ---- |
+| `lesson.js`, `lesson.css`, `fonts.css.txt`, `motion.js`, `marks.js`, `frames.js`, `hosts.js` | the series' | the clock, the room, the title, timing helpers, type and marks (pills, chips, brackets, the chapter card), the camera, the hosts' layer. `KIT-HYGIENE.md` lists what this film's first build step moves into them; nothing in it was acted on here |
+| `column.js` | Lesson 6's, and this film's start | Lesson 7's two-octave column as Lesson 6's tease draws it: 24 rows, three beads, the bracket and "2 octaves", the middle half lit. It is this film's frame 0: reuse its geometry, so the two films' pictures agree. Its carry, its flight to the end card and its words are Lesson 6's |
+| `tune.js` | Lesson 6's | beads on semitone rows and their lights: "Twinkle" on the column may reuse its beads; the lift, the slide, the strips and the gap numbers are not in this film |
+| `turn.js` | Lesson 5's and 6's | the care and feel blocks are this film's too, with new text; the hold ring and the two-version flow are not |
+| `recap.js`, `mixup.js` | Lesson 5's and 6's | the recap frame, the panel and the mix-up card's rows carry over; the cards' glyphs and rows do not |
+| `guide.js` | Lesson 6's | the sing-along's path, sweep and counter: the viewer's siren needs the sweep, on a hill with no names |
+| `gap.js`, `stairs.js`, `specimen.js`, `board.js`, `tease.js` | Lesson 6's | the measure, Lesson 4's staircase, the specimen, the anchor board, Lesson 5's tease figure and Lesson 6's end card: none is in this film |
+
+This film's kit step adds the range chart (the column on its window, the lit band and the hatched
+ends, the siren's glowing line, the beads of "Twinkle" and their gold bracket, the slide, the push
+gauge, the six bands and the two singers), the siren guide for the viewer's turn and Lesson 8's
+tease figure, and cuts `scripts.txt` to what the film loads.

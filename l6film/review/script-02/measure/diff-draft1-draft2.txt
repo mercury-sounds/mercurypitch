@@ -1,0 +1,72 @@
+CHANGED  b1:
+   was: blue: Now I'll move every single note up, by six semitones.
+   now: blue: Now I'll move the whole tune up six semitones.
+CHANGED  b3:
+   was: blue: The gaps. Not one note matches, but every gap is the same.
+   now: blue: Not one note matches.
+NEW      b3a: blue: The gaps: every gap is the same.
+CHANGED  b4:
+   was: blue: By the end, you'll know what keeps a tune the same, tell a step from a leap, name a few intervals by tunes you know, and sing one phrase from two different notes.
+   now: blue: By the end, you'll tell a step from a leap, name a few intervals by tunes you know, and sing one phrase from two different notes.
+NEW      b4a: blue: From Lesson 4: in D major, which note is mee?
+NEW      b5a: blue: Four words you'll meet: interval, step, leap and transpose.
+CHANGED  o7:
+   was: orange: What happens to those numbers if I slide the whole tune? Won't the gaps stretch?
+   now: orange: That was six up. Does it hold anywhere: up four, or down?
+CHANGED  b16:
+   was: blue: Watch them. I lift the line off the chart, and slide it up four semitones, to start on E.
+   now: blue: Let's try both. Which changes under the notes: the numbers or the letters?
+NEW      q-slide: pause  dur=1.5 gap=0.35
+NEW      b16a: blue: I lift the line off the chart, and slide it up four semitones, to start on E.
+CHANGED  b17:
+   was: blue: Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A.
+   now: blue: The letters. Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A.
+CHANGED  b18:
+   was: blue: That's transposing: moving a whole tune, every note by the same interval. It's why "Twinkle" was still "Twinkle" from F sharp.
+   now: blue: That's transposing: moving a whole tune, every note by the same interval.
+NEW      swapped: sound swapped dur=4.0 gap=0.35
+CHANGED  b24:
+   was: blue: Same ups and downs, new sizes: in one study, people recognised familiar tunes changed that way less often than ones that kept the sizes too.
+   now: blue: In one study, familiar tunes with new sizes were recognised less often than ones that kept them.
+CHANGED  b25:
+   was: blue: That's a common mix-up. On a piano, a tune is a row of particular keys to press.
+   now: blue: Right. Thinking of it as a list is a common mix-up: on a piano, a tune is a row of particular keys to press.
+CHANGED  b29:
+   was: blue: By a tune you know. A perfect fifth opens "Twinkle, Twinkle". Hear a leap, and ask which tune starts that way.
+   now: blue: By a tune you know. A perfect fifth opens "Twinkle, Twinkle".
+NEW      fifth-2: sound fifth dur=1.55 gap=0.3
+NEW      b29a: blue: Hear a leap, and ask which tune starts that way.
+NEW      o12a: orange: Narrower?
+CHANGED  b31:
+   was: blue: Narrower. "Auld Lang Syne" opens C up to F: four letters, five semitones, a perfect fourth.
+   now: blue: Yes. "Auld Lang Syne" opens C up to F: four letters, five semitones, a perfect fourth.
+NEW      fourth-fifth: sound fourth-fifth dur=3.7 gap=0.3
+CHANGED  b39:
+   was: blue: How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice.
+   now: blue: How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice, and just listen to the next one.
+NEW      rest: pause  dur=4.0 gap=0.3
+CHANGED  b40:
+   was: blue: Easy or workable? That's one starting note. Now the same line from a new note, three semitones higher.
+   now: blue: Easy or workable? That's one starting note. Now the other version, from a new note.
+NEW      b40a: blue: How did that feel? Effortful or uncomfortable? Rest your voice.
+NEW      feel: pause  dur=1.5 gap=0.3
+CHANGED  b41:
+   was: blue: One tune, two starting notes: you just transposed it.
+   now: blue: One tune, two starting notes: that's transposing.
+NEW      o13a: orange: A leap?
+CHANGED  b46:
+   was: blue: A leap: five semitones up, a perfect fourth, like "Should auld".
+   now: blue: Yes: five semitones up, a perfect fourth, like "Should auld".
+NEW      b46a: blue: Listen. Is this "Twinkle"?
+NEW      swapped-q: sound swapped dur=4.0 gap=0.3
+CHANGED  q3:
+   was: pause  dur=1.8 gap=0.35
+   now: pause  dur=1.8 gap=0.2
+CHANGED  b49:
+   was: blue: It wants each note in the octave it plays, so set your voice range in Settings first. Free: mercurypitch dot com slash pitch training.
+   now: blue: Free: mercurypitch dot com slash pitch training.
+DROPPED  o3: orange: From Lesson 4: in D major, which note is mee?
+DROPPED  q-names: pause  dur=1.5 gap=0.3
+DROPPED  fourth: sound fourth dur=1.55 gap=0.3
+DROPPED  o13: orange: A version keeps five of the seven notes and every up and down, but swaps the sizes of its two rises. Is it still "Twinkle"?
+order draft2: open line-c b1 o1 b2 predict lift line-fs b3 o2 b3a hook title b4 b4a q0 b5 b5a act1 o4 b6 b7 shape b8 o5 b9 act2 o6 b10 b11 lines-c q-jumps b12 fifth b13 tone b14 semitone b15 act3 o7 b16 q-slide b16a line-e b17 line-a b18 o8 b19 act4 o9 b20 b21 predict2 compare b22 b23 swapped b24 o10 b25 b26 act5 o11 b27 b28 o12 b29 fifth-2 b29a b30 auld q-auld o12a b31 fourth-fifth b32 octave sing b33 b34 b35 b36 b37 b38 sing-d count-d turn-d b39 rest b40 sing-f count-f turn-f b40a feel b41 recap b42 b43 q1 b44 b45 fourth-q q2 o13a b46 b46a swapped-q q3 b47 break b48 b49 b50 b51 card next b52 b53 o14 end

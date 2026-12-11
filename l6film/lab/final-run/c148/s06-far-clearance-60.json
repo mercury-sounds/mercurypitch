@@ -1,0 +1,108 @@
+{
+ "D": 58.07,
+ "windows": [
+  [
+   0,
+   58.07
+  ]
+ ],
+ "frames": 3485,
+ "rows": [
+  {
+   "a": "\"02 · HOW FAR: INTERVALS\" #13",
+   "b": "circle in bead < specimen-copies #14",
+   "min": 10.069,
+   "at": 5.016954649827784,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  },
+  {
+   "a": "\"02 · HOW FAR: INTERVALS\" #13",
+   "b": "circle in bead < specimen-copies #15",
+   "min": 10.069,
+   "at": 5.016954649827784,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  },
+  {
+   "a": "\"+7\" #41",
+   "b": "\"you\" #31",
+   "min": 12,
+   "at": 48.636125143513205,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [
+  {
+   "a": "\"02 · HOW FAR: INTERVALS\" #13",
+   "b": "circle in bead < specimen-copies #14",
+   "min": 10.069,
+   "at": 5.016954649827784,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  },
+  {
+   "a": "\"02 · HOW FAR: INTERVALS\" #13",
+   "b": "circle in bead < specimen-copies #15",
+   "min": 10.069,
+   "at": 5.016954649827784,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  }
+ ],
+ "still": [],
+ "close": [
+  {
+   "a": "\"+7\" #41",
+   "b": "\"you\" #31",
+   "min": 12,
+   "at": 48.636125143513205,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

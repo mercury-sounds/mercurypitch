@@ -1,0 +1,5 @@
+renders/film-draft-02-full.mp4:  I: -16.1 LUFS  LRA: 5.1 LU 
+assets/audio/full.wav:  I: -16.0 LUFS  LRA: 5.1 LU 
+renders/film-draft-02.mp4:  I: -16.9 LUFS  LRA: 5.2 LU 
+renders/film-draft-02-full.mp4  I: -16.1 LUFS  Peak: -1.5 dBFS 
+assets/audio/full.wav  I: -16.0 LUFS  Peak: -1.5 dBFS 

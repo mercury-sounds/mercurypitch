@@ -1,0 +1,3 @@
+s06-far-fixed first: seeks 54.2; DOM sha256 ae73c970c2a05fe0
+s06-far-fixed after: seeks 20, 34.5, 54.2; DOM sha256 ae73c970c2a05fe0
+s06-far-fixed straight: seeks 53.20 to 54.20 every 1/60 s; DOM sha256 ae73c970c2a05fe0

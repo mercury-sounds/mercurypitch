@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/hosts.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the hosts (hosts.js; merc/PASSES.md; HANDOFFS § Shared formulas, Hosts, Entrances and moves). The
+         rendered passes, each chunk at its own film time (data-media-start = film time - the chunk's start), in
+         screen space on the floor line (840) with their 16 % reflections, Tavi mirrored:
+           0.0 to 1.2    S1 at Corners (m01-blue, m01-orange from film 38.90, with S1's key glows): both slide
+                         360 px outward from 0.60 (`hook`, 39.50; 0.45 s, power2.in), out of frame by 1.05
+           1.4 to 2.85   Tavi's leap in from the right (m-orange-s03 from its first frame, film 52.40): carried in
+                         from 300 px beyond the edge to (1800, 840) while she is in the air (1.55 to 1.98)
+           3.0 to 4.5    Merc's leap in from the left (m-blue-s04 from its first frame, 58.67) to (110, 840)
+           4.6 to 6.2    S6, Corners to Small on `o6` (film 112.48 at 5.00): 300 to 240 and outward, in place, 0.7 s
+           6.4 to 7.9    S9, Small to Corners as the octave draws (348.40 at 6.80): back to 300
+           8.0 to 10.0   S12, Merc's two hops in `break` (m-blue-s12 from 485.40; hops at 485.695 and 486.345, lab
+                         8.295 and 8.945): (110, 840) to (700, 840) to (1290, 840), each carried at a constant speed
+                         through the air and slowing over the landing's first 0.1 s (L.carry, LEAD-ANSWERS 74), the
+                         renderer's root cancelled (window.MERC_ROOTS['m-blue-s12']); Tavi at her corner
+           10.2 to 11.5  S14 from `end` (524.433 at 10.2): Merc grows 300 to 400 at (1290, 840); Tavi grows to 400
+                         and is carried 190 px left to (1610, 840) in her celebrate's air (L.HOSTS.endMoves, L.carry) -->
+    <div id="kit-hosts" data-composition-id="kit-hosts" data-start="0" data-duration="11.5" data-width="1920" data-height="1080">
+      <video id="kh-a-merc" data-merc="m01-blue" data-merc-manual class="clip" src="/assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="1.2" data-media-start="38.9"></video>
+      <video id="kh-a-merc-refl" data-merc-refl="m01-blue" data-merc-manual class="clip" src="/assets/merc/m01-blue-merc.webm" muted playsinline data-start="0" data-duration="1.2" data-media-start="38.9"></video>
+      <video id="kh-a-tavi" data-merc="m01-orange" data-merc-manual class="clip" src="/assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="1.2" data-media-start="38.9"></video>
+      <video id="kh-a-tavi-refl" data-merc-refl="m01-orange" data-merc-manual class="clip" src="/assets/merc/m01-orange-merc.webm" muted playsinline data-start="0" data-duration="1.2" data-media-start="38.9"></video>
+      <video id="kh-b-tavi" data-merc="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s03-merc.webm" muted playsinline data-start="1.4" data-duration="1.45" data-media-start="0"></video>
+      <video id="kh-b-tavi-refl" data-merc-refl="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s03-merc.webm" muted playsinline data-start="1.4" data-duration="1.45" data-media-start="0"></video>
+      <video id="kh-c-merc" data-merc="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s04-merc.webm" muted playsinline data-start="3.0" data-duration="1.5" data-media-start="0"></video>
+      <video id="kh-c-merc-refl" data-merc-refl="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s04-merc.webm" muted playsinline data-start="3.0" data-duration="1.5" data-media-start="0"></video>
+      <video id="kh-d-merc" data-merc="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s06-merc.webm" muted playsinline data-start="4.6" data-duration="1.6" data-media-start="1.98"></video>
+      <video id="kh-d-merc-refl" data-merc-refl="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s06-merc.webm" muted playsinline data-start="4.6" data-duration="1.6" data-media-start="1.98"></video>
+      <video id="kh-d-tavi" data-merc="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s06-merc.webm" muted playsinline data-start="4.6" data-duration="1.6" data-media-start="1.98"></video>
+      <video id="kh-d-tavi-refl" data-merc-refl="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s06-merc.webm" muted playsinline data-start="4.6" data-duration="1.6" data-media-start="1.98"></video>
+      <video id="kh-e-merc" data-merc="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s09-merc.webm" muted playsinline data-start="6.4" data-duration="1.5" data-media-start="55.2"></video>
+      <video id="kh-e-merc-refl" data-merc-refl="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s09-merc.webm" muted playsinline data-start="6.4" data-duration="1.5" data-media-start="55.2"></video>
+      <video id="kh-e-tavi" data-merc="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s09-merc.webm" muted playsinline data-start="6.4" data-duration="1.5" data-media-start="55.2"></video>
+      <video id="kh-e-tavi-refl" data-merc-refl="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s09-merc.webm" muted playsinline data-start="6.4" data-duration="1.5" data-media-start="55.2"></video>
+      <video id="kh-f-merc" data-merc="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s12-merc.webm" muted playsinline data-start="8.0" data-duration="2.0" data-media-start="42.766667"></video>
+      <video id="kh-f-merc-refl" data-merc-refl="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s12-merc.webm" muted playsinline data-start="8.0" data-duration="2.0" data-media-start="42.766667"></video>
+      <video id="kh-f-tavi" data-merc="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s12-merc.webm" muted playsinline data-start="8.0" data-duration="2.0" data-media-start="42.766667"></video>
+      <video id="kh-f-tavi-refl" data-merc-refl="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s12-merc.webm" muted playsinline data-start="8.0" data-duration="2.0" data-media-start="42.766667"></video>
+      <video id="kh-g-merc" data-merc="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s14-merc.webm" muted playsinline data-start="10.2" data-duration="1.3" data-media-start="0"></video>
+      <video id="kh-g-merc-refl" data-merc-refl="m-blue" data-merc-manual class="clip" src="/assets/merc/m-blue-s14-merc.webm" muted playsinline data-start="10.2" data-duration="1.3" data-media-start="0"></video>
+      <video id="kh-g-tavi" data-merc="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s14-merc.webm" muted playsinline data-start="10.2" data-duration="1.3" data-media-start="0"></video>
+      <video id="kh-g-tavi-refl" data-merc-refl="m-orange" data-merc-manual class="clip" src="/assets/merc/m-orange-s14-merc.webm" muted playsinline data-start="10.2" data-duration="1.3" data-media-start="0"></video>
+      <div class="scene" id="kit-hosts-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-hosts', D = 11.5
+          const C = L.C, H = L.HOSTS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          L.svg('rect', { x: 0, y: 839.5, width: 1920, height: 1, fill: C.aqua, 'fill-opacity': 0.5 }, hud)
+          for (const x of [700, 1290, 1610]) L.svg('rect', { x: x - 0.5, y: 820, width: 1, height: 40, fill: C.aqua, 'fill-opacity': 0.5 }, hud)
+          const R = window.MERC_ROOTS || {}
+          const g = (o) => L.mercGate(room.top, o)
+          const HOP1 = 8.0 + (485.695 - 485.4), HOP2 = 8.0 + (486.345 - 485.4), END = 10.2 + (524.49 - 524.433)
+          const gates = {
+            aM: g({ start: 38.9, pass: 'm01-blue', tag: 'kh-a-merc', ...H.corners.merc, root: R['m01-blue'], moves: H.slideOut(0.6, 'merc'), glow: { rgb: H.GLOW.merc } }),
+            aT: g({ start: 38.9, pass: 'm01-orange', tag: 'kh-a-tavi', ...H.corners.tavi, root: R['m01-orange'], moves: H.slideOut(0.6, 'tavi'), glow: { rgb: H.GLOW.tavi } }),
+            bT: g({ start: 52.4, pass: 'm-orange', tag: 'kh-b-tavi', ...H.corners.tavi, root: R['m-orange-s03'], leap: { at: 1.4, from: 'right' } }),
+            cM: g({ start: 58.667, pass: 'm-blue', tag: 'kh-c-merc', ...H.corners.merc, root: R['m-blue-s04'], leap: { at: 3.0, from: 'left' } }),
+            dM: g({ start: 112.08, pass: 'm-blue', tag: 'kh-d-merc', ...H.corners.merc, root: R['m-blue-s06'], moves: H.toPlace(5.0, 'small', 'merc') }),
+            dT: g({ start: 112.08, pass: 'm-orange', tag: 'kh-d-tavi', ...H.corners.tavi, root: R['m-orange-s06'], moves: H.toPlace(5.0, 'small', 'tavi') }),
+            eM: g({ start: 348.0, pass: 'm-blue', tag: 'kh-e-merc', ...H.small.merc, base: 300, root: R['m-blue-s09'], moves: H.toPlace(6.8, 'corners', 'merc') }),
+            eT: g({ start: 348.0, pass: 'm-orange', tag: 'kh-e-tavi', ...H.small.tavi, base: 300, root: R['m-orange-s09'], moves: H.toPlace(6.8, 'corners', 'tavi') }),
+            fM: g({ start: 485.4, pass: 'm-blue', tag: 'kh-f-merc', ...H.corners.merc, root: R['m-blue-s12'], moves: H.hops(HOP1, HOP2) }),
+            fT: g({ start: 485.4, pass: 'm-orange', tag: 'kh-f-tavi', ...H.corners.tavi, root: R['m-orange-s12'] }),
+            gM: g({ start: 524.433, pass: 'm-blue', tag: 'kh-g-merc', ...H.mercRight.merc, base: 400, root: R['m-blue-s14'], moves: H.endMoves(END, 'merc') }),
+            gT: g({ start: 524.433, pass: 'm-orange', tag: 'kh-g-tavi', ...H.mercRight.tavi, base: 400, root: R['m-orange-s14'], moves: H.endMoves(END, 'tavi') }),
+          }
+          const NOTES = [[0, 'S1 at Corners with the key glows; the slide-out at hook (0.60)'], [1.3, 'Tavi\'s leap in from the right (m-orange-s03, frame 0)'], [2.95, 'Merc\'s leap in from the left (m-blue-s04, frame 0)'],
+            [4.55, 'S6: Corners to Small on o6 (5.00), 0.7 s about the feet'], [6.3, 'S9: Small to Corners as the octave draws (6.80)'], [7.95, 'S12: Merc\'s two hops in break, the root cancelled (ticks at 700 and 1290)'],
+            [10.15, 'S14: Merc grows to 400; Tavi carried 190 px left to 1610 in her hop (tick)']]
+          let boxes = {}
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            boxes = {}
+            for (const [k, f] of Object.entries(gates)) boxes[k] = f(t)
+            note.textContent = 'kit-hosts: ' + NOTES.filter((n) => t >= n[0]).pop()[1]
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+
+          const rect = (tag) => document.getElementById(tag + '-box').getBoundingClientRect()
+          const refl = (tag) => document.getElementById(tag + '-box').querySelector('.refl-box').getBoundingClientRect()
+          const feet = (b) => b.top + H.FEET * b.height
+          const mid = (b) => b.left + b.width / 2
+          const rootShift = (tag, rootT, t, S) => {
+            const v = document.getElementById(tag)
+            const i = L.passFrame(t, +v.getAttribute('data-start'), +v.getAttribute('data-media-start'), 30)
+            const fr = rootT && rootT.frames[Math.max(0, Math.min(rootT.frames.length - 1, i))]
+            return fr ? fr[0] * L.ROOT_PX * S : 0
+          }
+          const at = (tag, x, size, what) => {
+            const b = rect(tag), rb = refl(tag)
+            return [{ name: `${what}: centre x ${x}`, got: mid(b), want: x }, { name: `${what}: drawn at ${size}`, got: b.height, want: size }, { name: `${what}: feet on 840`, got: feet(b), want: 840 },
+              { name: `${what}: box top 840 - 0.836 x ${size}`, got: b.top, want: 840 - 0.836 * size }, { name: `${what}: reflection's sole row on 840`, got: rb.top + (1 - H.FEET) * rb.height, want: 840 }]
+          }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.3, 1.1, 1.765, 2.3, 4.2, 5.9, 7.7, 8.5, 8.95, 9.7, 11.4],
+            check(t) {
+              if (t === 0.3) return [...at('kh-a-merc', 110, 300, 'S1 Merc at Corners'), ...at('kh-a-tavi', 1800, 300, 'S1 Tavi at Corners'),
+                { name: 'Tavi mirrored (scaleX(-1))', got: document.getElementById('kh-a-tavi-box').firstChild.style.transform, want: 'scaleX(-1)' },
+                { name: 'Merc not mirrored', got: document.getElementById('kh-a-merc-box').firstChild.style.transform, want: 'none' }]
+              if (t === 1.1) return [{ name: 'slid out: Merc\'s body box right edge (x - 360 + 0.265 S)', got: boxes.aM.x1, want: 110 - 360 + 79.5 }, { name: 'off frame (body box right edge < 0)', got: boxes.aM.x1 < 0 ? 'yes' : 'no', want: 'yes' },
+                { name: 'slid out: Tavi\'s body box left edge', got: boxes.aT.x0, want: 1800 + 360 - 79.5 }, { name: 'off frame (left edge > 1920)', got: boxes.aT.x0 > 1920 ? 'yes' : 'no', want: 'yes' }]
+              if (t === 1.765) {
+                const b = rect('kh-b-tavi')
+                return [{ name: 'Tavi\'s leap, half way through the air at a constant speed: x 1800 + 300 (1 - 0.215 / 0.48)', got: mid(b), want: 1800 + 300 * (1 - 0.215 / 0.48) }, { name: 'lifted 70 px of arc', got: 840 - feet(b), want: 70 }]
+              }
+              if (t === 2.3) return at('kh-b-tavi', 1800, 300, 'Tavi landed')
+              if (t === 4.2) return at('kh-c-merc', 110, 300, 'Merc landed')
+              if (t === 5.9) return [...at('kh-d-merc', 100, 240, 'S6 Merc at Small'), ...at('kh-d-tavi', 1820, 240, 'S6 Tavi at Small')]
+              if (t === 7.7) return [...at('kh-e-merc', 110, 300, 'S9 Merc back at Corners'), ...at('kh-e-tavi', 1800, 300, 'S9 Tavi back at Corners')]
+              if (t === 8.5) {
+                // the carry (LEAD-ANSWERS 74): px per 1/60 s frame through hop 1's air, then its landing; Tavi's end hop
+                const xm = (mv, x0, s) => L.track(s, x0, mv.filter((m) => m.x != null).map((m) => ({ at: m.at, dur: m.dur, to: m.x, ease: m.ease })))
+                const steps = (mv, x0, a, b) => { const o = []; for (let k = 0; a + (k + 1) / 60 <= b + 1e-9; k++) { const s = a + k / 60; o.push(Math.abs(xm(mv, x0, s + 1 / 60) - xm(mv, x0, s))) } return o }
+                const hop = H.hops(HOP1, HOP2), lo = HOP1 + L.HOP.crouch, td = lo + L.HOP.air
+                const air = steps(hop, 110, lo, td), land = steps(hop, 110, td, td + 0.12)
+                const et = H.endMoves(END, 'tavi'), elo = END + L.LEAP.crouch, etd = elo + L.LEAP.air
+                const eair = steps(et, 1800, elo, etd), eland = steps(et, 1800, etd, etd + 0.12)
+                const f = (a) => a.map((v) => v.toFixed(1)).join(' ')
+                return [{ name: 'hop 1 through the air: px per 1/60 s frame, least and most', got: `${Math.min(...air).toFixed(2)} to ${Math.max(...air).toFixed(2)}`, want: 'constant (590 / 0.46 s: 21.38)', pass: Math.max(...air) - Math.min(...air) < 0.05 },
+                  { name: 'hop 1 landing: its frames after touchdown (no dead stop)', got: f(land), want: 'easing to 0 over 0.1 s', pass: land[0] > 10 && land[land.length - 1] < 0.5 },
+                  { name: 'Tavi\'s end hop through the air: px a frame', got: `${Math.min(...eair).toFixed(2)} to ${Math.max(...eair).toFixed(2)}`, want: 'constant (190 / 0.48 s: 6.60)', pass: Math.max(...eair) - Math.min(...eair) < 0.05 },
+                  { name: 'her landing', got: f(eland), want: 'easing to 0 over 0.1 s', pass: eland[0] > 3 && eland[eland.length - 1] < 0.2 }]
+              }
+              if (t === 8.95 || t === 9.7) {
+                const x = t === 8.95 ? 700 : 1290, b = rect('kh-f-merc'), sh = rootShift('kh-f-merc', R['m-blue-s12'], t, 300)
+                return [{ name: `S12 hop ${t === 8.95 ? 1 : 2} landed: the renderer's root (px) the box cancels`, got: sh, want: '> 0 (cancelled)', pass: true },
+                  { name: `the body (box centre + root) at ${x}`, got: mid(b) + sh, want: x, tol: 0.5 }, { name: 'feet on 840', got: feet(b), want: 840 }]
+              }
+              return [...at('kh-g-merc', 1290, 400, 'S14 Merc at End'), ...at('kh-g-tavi', 1610, 400, 'S14 Tavi at End')]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

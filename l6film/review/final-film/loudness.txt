@@ -1,0 +1,4 @@
+renders/film-final-60.mp4:  I: -16.0 LUFS  LRA: 5.1 LU 
+renders/film-final-60-music-only.mp4:  I: -30.4 LUFS  LRA: 19.0 LU 
+assets/audio/full.wav:  I: -16.0 LUFS  LRA: 5.1 LU 
+assets/audio/music-only.wav:  I: -30.4 LUFS  LRA: 19.0 LU 

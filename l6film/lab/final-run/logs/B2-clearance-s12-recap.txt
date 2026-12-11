@@ -1,0 +1,9 @@
+[heavy] slot 2: node tools/clearance.mjs s12-recap
+s12-recap: 4602 frames over 76.69 of 76.69 s; 1 failures; 0 still pairs under 12 px; 6 pairs 12 to 13 px; lab/s12-recap/CLEARANCE.md
+  FAIL motion "+7" #8 | path in line < lines < tune-units #14 10.4 px at 14.500 (first -, last -)
+  12-13 "Ear Lab’s Leap" #53 | "For your ear · no singing" #51 12.0 px at 71.018
+  12-13 "Ear Lab’s Leap" #53 | circle in glyph #55 12.0 px at 72.385
+  12-13 "then tap Shape, then Leap" #57 | rect #52 12.0 px at 72.818
+  12-13 "Ear Lab’s Leap" #53 | circle in bead #59 12.0 px at 75.768
+  12-13 "Ear Lab’s Leap" #53 | circle in bead #60 12.0 px at 75.768
+  12-13 "Rest today" #47 | "or “Just listen today”" #46 12.5 px at 59.601

@@ -1,0 +1,1 @@
+run 2: film f0 mean luma 26.75; snapshot 27.93; mean|dluma| 1.40; px>24 0.007%

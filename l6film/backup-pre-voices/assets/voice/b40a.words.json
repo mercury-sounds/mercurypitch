@@ -1,0 +1,56 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.072,
+ "words": [
+  {
+   "w": "How",
+   "t": 0.02,
+   "e": 0.19
+  },
+  {
+   "w": "did",
+   "t": 0.215,
+   "e": 0.315
+  },
+  {
+   "w": "that",
+   "t": 0.365,
+   "e": 0.565
+  },
+  {
+   "w": "feel?",
+   "t": 0.665,
+   "e": 1.085
+  },
+  {
+   "w": "Effortful",
+   "t": 1.31,
+   "e": 1.89
+  },
+  {
+   "w": "or",
+   "t": 1.965,
+   "e": 2.115
+  },
+  {
+   "w": "uncomfortable?",
+   "t": 2.215,
+   "e": 3.01
+  },
+  {
+   "w": "Rest",
+   "t": 3.34,
+   "e": 3.615
+  },
+  {
+   "w": "your",
+   "t": 3.665,
+   "e": 3.79
+  },
+  {
+   "w": "voice.",
+   "t": 3.865,
+   "e": 4.45
+  }
+ ]
+}

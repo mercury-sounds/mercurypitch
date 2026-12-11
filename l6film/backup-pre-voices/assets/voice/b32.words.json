@@ -1,0 +1,56 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.089,
+ "words": [
+  {
+   "w": "And",
+   "t": 0.02,
+   "e": 0.12
+  },
+  {
+   "w": "twelve",
+   "t": 0.195,
+   "e": 0.52
+  },
+  {
+   "w": "semitones",
+   "t": 0.62,
+   "e": 1.32
+  },
+  {
+   "w": "is",
+   "t": 1.37,
+   "e": 1.445
+  },
+  {
+   "w": "an",
+   "t": 1.47,
+   "e": 1.625
+  },
+  {
+   "w": "octave:",
+   "t": 1.685,
+   "e": 2.255
+  },
+  {
+   "w": "Lesson",
+   "t": 2.71,
+   "e": 3.12
+  },
+  {
+   "w": "1's",
+   "t": 3.195,
+   "e": 3.42
+  },
+  {
+   "w": "two",
+   "t": 3.52,
+   "e": 3.72
+  },
+  {
+   "w": "A's.",
+   "t": 3.795,
+   "e": 4.42
+  }
+ ]
+}

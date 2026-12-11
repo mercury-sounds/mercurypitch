@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the turn's frame-fixed blocks (turn.js L.TURN, L.para, L.readingMark; marks.js L.pill, L.icon,
+         L.bracket; HANDOFFS § The guide and the turn: the care block, the closed block, the feel block, the reading
+         mark; STORYBOARD 10b to 11j). hud px:
+           0.0 to 1.0  the care block at F0, every line
+           1.0 to 2.0  the close: the comfort line, its icon, the conditions, the ways and the level fade (1.10 to
+                       1.40, linear); the stop line and the small doctor lines rise 110 and 87 px (1.40 to 1.80,
+                       power2.out); the status list lands (1.85), "Get ready" the current one
+           2.0 to 3.0  the closed block in the second version: "Resting? Just listen"
+           3.0 to 4.0  the feel block: the question, the four capsules ("Uncomfortable" lit), their two lines; the stop
+                       line and the small doctor lines under the answers
+           4.0 to 8.5  "either way" and its bracket; the doctor lines at full size in the stop line's place; the
+                       reading mark from 4.20, gliding 300 px at 88 px a second to 7.61, each underline drawn as it
+                       reaches its line -->
+    <div id="kit-turn" data-composition-id="kit-turn" data-start="0" data-duration="8.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-turn-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-turn', D = 8.5
+          const C = L.C, TU = L.TURN
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const CA = TU.CARE, CL = TU.CLOSED, FE = TU.FEEL
+          const P = (lines, o) => L.para(hud, lines, o)
+          const title = L.label(hud, CA.title.text, { x: CA.title.x, y: CA.title.y, size: CA.title.size, family: 'serif' })
+          const icon = L.icon(hud, CA.icon.name, { x: CA.icon.x, y: CA.icon.y, size: CA.icon.size })
+          const comfort = P(CA.comfort.lines, CA.comfort)
+          const cond = P(CA.conditions.lines, CA.conditions)
+          const ways = L.label(hud, CA.ways.text, { x: CA.ways.x, y: CA.ways.y, size: CA.ways.size, fill: C.ink2 })
+          const level = L.label(hud, CA.level.text, { x: CA.level.x, y: CA.level.y, size: CA.level.size })
+          const stop = P(CA.stop.lines, CA.stop)
+          const docS = P(CA.doctorSmall.lines, CA.doctorSmall)
+          const status = P(CL.status.lines, CL.status)
+          const resting = L.label(hud, CL.resting.text, { x: CL.resting.x, y: CL.resting.y, size: CL.resting.size })
+          const q = L.label(hud, FE.question.text, { x: FE.question.x, y: FE.question.y, size: FE.question.size, family: 'serif' })
+          const K = FE.capsule
+          const caps = FE.capsules.map((c) => L.pill(hud, c.text, { x: c.x ?? 260, y: c.y, size: K.size, h: K.h, pad: K.pad }))
+          L.afterFonts(() => caps[1].place(caps[0].x1 + K.gap))
+          const capLines = FE.lines.map((ln) => ({ ln, el: L.label(hud, ln.text, { x: 0, y: L.capBase(FE.capsules[ln.after].y, ln.size, 'outfit', ln.weight), size: ln.size, weight: ln.weight }) }))
+          L.afterFonts(() => capLines.forEach(({ ln, el }) => el.el.setAttribute('x', (caps[ln.after].x1 + K.gap).toFixed(2))))
+          const either = L.label(hud, FE.either.text, { x: FE.either.x, y: FE.either.y, size: FE.either.size })
+          const br = L.bracket(hud, { x1: FE.either.bracket.y0, x2: FE.either.bracket.y1, y: FE.either.bracket.x, vertical: true, dir: 'up', tick: 8, color: C.chrome, width: 2 })
+          const docF = P(FE.doctorFull.lines, FE.doctorFull)
+          const rm = L.readingMark(hud)
+          const RM0 = 4.2
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const seg = t < 1 ? 0 : t < 2 ? 1 : t < 3 ? 2 : t < 4 ? 3 : 4
+            note.textContent = 'kit-turn: ' + ['the care block at F0', 'the close, then the closed block ("Get ready")', 'the closed block, second version: "Resting? Just listen"', 'the feel block', 'the doctor lines at full size; the reading mark (88 px a second)'][seg]
+            const fade = seg === 0 ? 1 : seg === 1 ? 1 - L.prog(t, 1.1, 0.3, 'none') : 0
+            const rise = seg === 1 ? L.prog(t, 1.4, 0.4, 'power2.out') : seg >= 2 ? 1 : 0
+            title.draw({ a: seg <= 2 ? 1 : 0 })
+            icon.setAttribute('opacity', fade.toFixed(3))
+            comfort.draw({ a: fade }); cond.draw({ a: fade }); ways.draw({ a: fade }); level.draw({ a: fade })
+            const under = seg <= 3 ? 1 : 0
+            stop.draw({ a: under, dy: -TU.CLOSE.stopRise * rise }); docS.draw({ a: under, dy: -TU.CLOSE.doctorRise * rise })
+            status.draw({ a: seg === 1 ? L.prog(t, 1.85, 0.1, 'none') : seg === 2 ? 1 : 0, lit: (i) => (i === 1 ? 1 : 0) })
+            resting.draw({ a: seg === 2 ? 1 : 0 })
+            const feel = seg >= 3 ? 1 : 0
+            q.draw({ a: feel })
+            caps.forEach((c, i) => c.draw({ alpha: feel, lit: i === 3 ? 1 : 0 }))
+            // "either way" and its bracket come with the full-size doctor lines, in the place the stop line leaves
+            const full = seg === 4 ? 1 : 0
+            capLines.forEach(({ el }) => el.draw({ a: feel })); either.draw({ a: full }); br.draw(full, full)
+            // in the feel block the stop line and the small doctor lines stand under the answers (the closed block's)
+            if (seg === 3) { stop.draw({ a: 1, dy: -TU.CLOSE.stopRise }); docS.draw({ a: 1, dy: -TU.CLOSE.doctorRise }) }
+            docF.draw({ a: seg === 4 ? 1 : 0 })
+            if (seg === 4) rm.draw(t, RM0); else { rm.g.setAttribute('opacity', '0'); rm.underlines(t, [99, 99]) }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 8.5]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          // x0: the start point's x (an italic's ink may overhang it); x1: the box's right; base: the baseline
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: m.a * p.x + m.c * p.y + m.e, x1: r.right, base: m.b * p.x + m.d * p.y + m.f } }
+          const BR = (el) => el.getBoundingClientRect()
+          const near = (v, w, tol = 2) => Math.abs(v - w) <= tol
+          const fmt = (...v) => v.map((x) => x.toFixed(1)).join(', ')
+          const paraCheck = (name, p, x, bases) => {
+            const bs = p.els.map(tb)
+            return { name: `${name}: x ${x}, baselines ${bases.join(' ')}`, got: `${bs[0].x0.toFixed(1)}; ${bs.map((b) => b.base.toFixed(1)).join(' ')}`, want: `${x}; ${bases.map((b) => b.toFixed(1)).join(' ')}`, pass: near(bs[0].x0, x) && bs.every((b, i) => near(b.base, bases[i], 1)) }
+          }
+          const seq = (y0, n, d) => Array.from({ length: n }, (_, i) => y0 + d * i)
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 1.95, 2.5, 3.5, 4.2, 5.5, 8.45],
+            check(t) {
+              if (t === 0.5) {
+                const ti = tb(title.el), ic = BR(icon), co = comfort.els.map(tb), ds = docS.els.map(BR)
+                return [{ name: '"Your turn." x 260 to 674, baseline 200', got: fmt(ti.x0, ti.x1, ti.base), want: '260, 674, 200', pass: near(ti.x0, 260) && near(ti.x1, 674, 3) && near(ti.base, 200, 1) },
+                  { name: 'the leaf icon in x 260 to 296, y 236 to 272', got: fmt(ic.x, ic.right, ic.y, ic.bottom), want: 'within 260, 296, 236, 272', pass: ic.x >= 259 && ic.right <= 297 && ic.y >= 235 && ic.bottom <= 273 },
+                  paraCheck('the comfort line', comfort, 310, [264, 306]), { name: 'the comfort line to x 796', got: Math.max(...co.map((b) => b.x1)), want: 796 },
+                  paraCheck('the conditions', cond, 260, [348, 382, 416, 450]),
+                  { name: 'the ways, baseline 491; the level, 526', got: fmt(tb(ways.el).base, tb(level.el).base), want: '491, 526', pass: near(tb(ways.el).base, 491, 1) && near(tb(level.el).base, 526, 1) },
+                  paraCheck('the stop line', stop, 260, [572, 614]), paraCheck('the small doctor lines', docS, 260, seq(649, 6, 34)),
+                  { name: 'the small doctor lines within x 260 to 761', got: Math.max(...docS.els.map((e) => tb(e).x1)), want: '<= 761', pass: Math.max(...docS.els.map((e) => tb(e).x1)) <= 763 }]
+              }
+              if (t === 1.95) return [paraCheck('closed: the status list', status, 260, [270, 313, 356]), paraCheck('closed: the stop line (risen 110)', stop, 260, [462, 504]), paraCheck('closed: the small doctor lines (risen 87)', docS, 260, seq(562, 6, 34)),
+                { name: 'the comfort line and its icon gone', got: fmt(+comfort.g.getAttribute('opacity'), +icon.getAttribute('opacity')), want: '0.0, 0.0' }, { name: '"Get ready" the current one (ink)', got: status.els[1].getAttribute('fill'), want: 'rgb(230,237,243)' }]
+              if (t === 2.5) { const r = tb(resting.el); return [{ name: '"Resting? Just listen" x 260, baseline 399', got: fmt(r.x0, r.base), want: '260, 399', pass: near(r.x0, 260) && near(r.base, 399, 1) }] }
+              if (t === 3.5) {
+                const W = [[260, 373, 262], [389, 568, 262], [260, 424, 326], [260, 515, 390]]
+                const out = caps.map((c, i) => ({ name: `capsule "${FE.capsules[i].text}" x ${W[i][0]} to ${W[i][1]}, centred y ${W[i][2]}`, got: fmt(c.x0, c.x1, c.y), want: fmt(...W[i]), pass: near(c.x0, W[i][0]) && near(c.x1, W[i][1]) && c.y === W[i][2] }))
+                const l1 = tb(capLines[0].el.el), l2 = tb(capLines[1].el.el), qq = tb(q.el)
+                out.push({ name: '"How did that feel?" x 260, baseline 200', got: fmt(qq.x0, qq.base), want: '260, 200', pass: near(qq.x0, 260) && near(qq.base, 200, 1) },
+                  { name: '"rest before you sing again" from x 440, baseline 334', got: fmt(l1.x0, l1.base), want: '440, 334', pass: near(l1.x0, 440) && near(l1.base, 334, 1) },
+                  { name: '"enough singing for today" from x 531 to 861, baseline 398', got: fmt(l2.x0, l2.x1, l2.base), want: '531, 861, 398', pass: near(l2.x0, 531) && near(l2.x1, 861) && near(l2.base, 398, 1) },
+                  paraCheck('feel: the stop line under the answers', stop, 260, [462, 504]))
+                return out
+              }
+              if (t === 4.2) {
+                const bar = BR(rm.bar)
+                return [paraCheck('the full-size doctor lines', docF, 260, seq(502, 7, 50)), { name: 'the reading mark at the first line: x 238 to 244, y 474 to 514', got: fmt(bar.x, bar.right, bar.y, bar.bottom), want: '238, 244, 474, 514', pass: near(bar.x, 238, 0.5) && near(bar.right, 244, 0.5) && near(bar.y, 474, 0.5) && near(bar.bottom, 514, 0.5) }]
+              }
+              if (t === 5.5) {
+                const bar = BR(rm.bar), u = BR(rm.lines[0].el.g), e = tb(either.el), b = BR(br.g)
+                return [{ name: '"either way" x 260, baseline 454', got: fmt(e.x0, e.base), want: '260, 454', pass: near(e.x0, 260) && near(e.base, 454, 1) },
+                  { name: 'its bracket at x 246 from y 300 to 416', got: fmt(b.x, b.right, b.y, b.bottom), want: 'x about 246, 300, 416', pass: b.x <= 247 && b.right >= 245 && near(b.y, 300) && near(b.bottom, 416) },
+                  { name: 'the reading mark at 88 px a second (1.3 s in: y 474 + 114.4)', got: bar.y, want: 474 + 88 * 1.3, tol: 0.5 },
+                  { name: '"see a doctor" underlined, 12 px under line 3 (baseline 602), from x 260', got: fmt(u.x, u.y + u.height / 2), want: '260, 614', pass: near(u.x, 260, 1) && near(u.y + u.height / 2, 614, 1) }]
+              }
+              const bar = BR(rm.bar), u1 = BR(rm.lines[0].el.g), u2 = BR(rm.lines[1].el.g), w1 = L.measure('see a doctor', { size: 40, family: 'inter', weight: 400 }), w2 = L.measure('get help straight away.', { size: 40, family: 'inter', weight: 400 })
+              return [{ name: 'the mark resting on the last line: y 774 to 814', got: fmt(bar.y, bar.bottom), want: '774, 814', pass: near(bar.y, 774, 0.5) && near(bar.bottom, 814, 0.5) },
+                { name: 'both underlines drawn, to the phrases\' measured ends', got: fmt(u1.right - 260, u2.right - 260), want: fmt(w1.end, w2.end), pass: near(u1.right - 260, w1.end, 1.5) && near(u2.right - 260, w2.end, 1.5) },
+                { name: '"get help straight away." underlined at 814 (802 + 12)', got: u2.y + u2.height / 2, want: 814, tol: 1 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

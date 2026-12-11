@@ -1,0 +1,46 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.077,
+ "words": [
+  {
+   "w": "Books",
+   "t": 0.02,
+   "e": 0.44
+  },
+  {
+   "w": "often",
+   "t": 0.51,
+   "e": 0.9
+  },
+  {
+   "w": "give",
+   "t": 0.95,
+   "e": 1.1
+  },
+  {
+   "w": "a",
+   "t": 1.125,
+   "e": 1.175
+  },
+  {
+   "w": "voice",
+   "t": 1.225,
+   "e": 1.5
+  },
+  {
+   "w": "type",
+   "t": 1.55,
+   "e": 1.805
+  },
+  {
+   "w": "two",
+   "t": 1.9,
+   "e": 2.075
+  },
+  {
+   "w": "octaves.",
+   "t": 2.15,
+   "e": 2.36
+  }
+ ]
+}

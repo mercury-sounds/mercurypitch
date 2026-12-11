@@ -1,0 +1,4 @@
+[heavy] slot 2: node lab/s08-swap/probe.mjs s09-names
+s09-names: 76/78 pass; 0 console messages; lab/s09-names/PROBE.md
+FAIL 23.42 ... the frame's corners travel over the push and over the pull (px a second: top left, top right, bottom left, bottom right) | got 10.4 30.4 7.3 29.5 | 59.6 174.6 41.8 169.3 | want each over 8
+FAIL 54.8 ... the ruler again at x 308 from the C row (477.75) to the F row (305.25); hairlines to bead 1's left edge (x 327) and bead 2's (x 511); five ticks; its five rows lit; the stem back | got 308.00 477.75 305.25 327.00 511.00; 5; 0.933 0.933 0.933 0.933 0.933; 1 | want 308.00 477.75 305.25 327.00 511.00; 5; 1 1 1 1 1; 1

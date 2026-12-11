@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/gap.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the measure up a gap (gap.js L.gapMeasure, L.gapMeasure.onChart, .count; HANDOFFS § The tune chart,
+         The gap measure; § Chapter 1; STORYBOARD 5h to 5j). The chart at P1 {1.2, -144, -186}, F0, screen px, with
+         chapter 1's marks round it, each a kit call at its HANDOFFS place:
+           0.0 to 1.0  the measure grows (draw 0 to 1, power2.out over 0.8 s from 0.1): from bead 2's top (552, 684)
+                       up to row 7's centre (456), its ticks as it passes the row lines, then the hairline to bead 3's
+                       left edge (720); "how far?" 24 px left of it
+           1.0 to 2.5  the seven rows it spans counted one by one (0.08 s apart from 1.2, each up over 0.2 s, held)
+           2.5 to 3.5  the rest of chapter 1's frame: "higher" and its arrow, "one row = one semitone" and its
+                       bracket, "contour: which way" -->
+    <div id="kit-gap" data-composition-id="kit-gap" data-start="0" data-duration="3.5" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-gap-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-gap', D = 3.5
+          const C = L.C, T = L.TUNE
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const ch = L.tuneChart(world, { place: T.P.P1, rows: [0, 15], lines: { C: { rows: 'C' } } })
+          const opts = L.gapMeasure.onChart(ch, { c: 1, kLo: 0, kHi: 7, notes: [[1, 0], [2, 7]] })
+          const gm = L.gapMeasure(ch.units, { ...opts, scale: T.P.P1.s })
+          const howFar = L.label(world, 'how far?', { x: 352, y: 580, size: 44 })
+          const higher = L.label(world, 'higher', { x: 319, y: 186, size: 30, fill: C.ink2 })    // 13.2 px from the arrowhead's right arm (305.8): LEAD-ANSWERS 90
+          const arrow = L.arrow(world, { x1: 300, y1: 700, x2: 300, y2: 172, color: C.chrome, width: 2, head: 10 })
+          const bracket = L.bracket(world, { x1: 330, x2: 366, y: 344, vertical: true, dir: 'down', tick: 8, color: C.chrome, width: 2 })
+          const semi = L.label(world, 'one row = one semitone', { x: 360, y: 360, size: 34 })
+          const contour = L.label(world, 'contour: which way', { x: 360, y: 262, size: 64, family: 'serif' })
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            note.textContent = 'kit-gap: ' + (t < 1 ? 'the measure grows from bead 2\'s top to row 7, then its hairline' : t < 2.5 ? 'its seven rows counted, one by one' : 'chapter 1\'s frame round it')
+            ch.draw({ lines: { C: {} } })
+            gm.draw({ draw: L.prog(t, 0.1, 0.8, 'power2.out'), rows: L.gapMeasure.count(t, 1.2, 7) })
+            howFar.draw({ a: 1 })
+            const late = t >= 2.5 ? 1 : 0
+            higher.draw({ a: late }); arrow.draw(late, late); bracket.draw(late, late); semi.draw({ a: late }); contour.draw({ a: late })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 2.5], [2.5, 3.5]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const tb = (el) => { const r = el.getBoundingClientRect(), p = el.getStartPositionOfChar(0), m = el.getScreenCTM(); return { x0: r.x, x1: r.right, base: m.b * p.x + m.d * p.y + m.f } }
+          const R = (el) => el.getBoundingClientRect()
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.25, 1.0, 2.4, 3.2],
+            check(t) {
+              if (t === 0.25) {
+                const shown = gm.ticks.filter((k) => k.getAttribute('opacity') === '1.000').length
+                return [{ name: 'growing: the ticks shown are those the vertical has passed', got: shown, want: '3 (654, 618, 582; the line at y 552: power2.out is cubic)', pass: shown === 3 }]
+              }
+              if (t === 1.0) {
+                const l = R(gm.line), h = R(gm.hair[0])
+                const ty = gm.ticks.map((k) => R(k)).map((r) => r.y + r.height / 2)
+                return [{ name: 'the measure at x 552', got: l.x + l.width / 2, want: 552 }, { name: 'from bead 2\'s top, y 684', got: l.bottom, want: 684 }, { name: 'to row 7\'s centre, y 456', got: l.y, want: 456 },
+                  { name: 'its 2 px on screen (2 / 1.2 units at P1)', got: +gm.line.getAttribute('stroke-width') * 1.2, want: 2, tol: 0.01 },
+                  { name: 'ticks at the row lines it crosses (y, screen)', got: ty.map((y) => y.toFixed(1)).join(' '), want: '654.0 618.0 582.0 546.0 510.0 474.0', pass: ty.length === 6 && ty.every((y, i) => Math.abs(y - (654 - 36 * i)) <= 0.5) },
+                  { name: 'each tick 10 px', got: R(gm.ticks[0]).width, want: 10, tol: 0.1 },
+                  { name: 'the hairline from the measure to bead 3\'s left edge (x 720), at y 456', got: `${h.x.toFixed(1)} to ${h.right.toFixed(1)} at ${(h.y + h.height / 2).toFixed(1)}`, want: '552.0 to 720.0 at 456.0', pass: Math.abs(h.x - 552) <= 1 && Math.abs(h.right - 720) <= 1 && Math.abs(h.y + h.height / 2 - 456) <= 0.5 },
+                  { name: '"how far?": x 352 to 528, baseline 580; 24 px to the measure', got: (() => { const b = tb(howFar.el); return `${b.x0.toFixed(1)} to ${b.x1.toFixed(1)}, ${b.base.toFixed(1)}; ${(551 - b.x1).toFixed(1)}` })(), want: '352 to 528, 580; 23 (to the line\'s left edge)', pass: (() => { const b = tb(howFar.el); return Math.abs(b.x0 - 352) <= 2 && Math.abs(b.x1 - 528) <= 2 && Math.abs(b.base - 580) <= 1 })() }]
+              }
+              if (t === 2.4) {
+                const lit = gm.rows.map((r) => +r.getAttribute('opacity'))
+                const b = gm.rows.map((r) => R(r))
+                return [{ name: 'the seven rows counted, all lit', got: lit.map((v) => v.toFixed(2)).join(' '), want: '1.00 x 7', pass: lit.length === 7 && lit.every((v) => v > 0.999) },
+                  { name: 'counted rows: row 1 (C sharp) to row 7 (G), y 690 to 438 on screen', got: `${b[0].bottom.toFixed(1)} to ${b[6].y.toFixed(1)}`, want: '690.0 to 438.0', pass: Math.abs(b[0].bottom - 690) <= 0.5 && Math.abs(b[6].y - 438) <= 0.5 }]
+              }
+              const hi = tb(higher.el), se = tb(semi.el), co = tb(contour.el), a = R(arrow.g), br = R(bracket.g)
+              return [{ name: '"higher" x 319 to 407, baseline 186 (13.2 px from the arrowhead)', got: `${hi.x0.toFixed(1)} to ${hi.x1.toFixed(1)}, ${hi.base.toFixed(1)}`, want: '319 to 407, 186', pass: Math.abs(hi.x0 - 319) <= 2 && Math.abs(hi.x1 - 407) <= 2 && Math.abs(hi.base - 186) <= 1 },
+                { name: 'its arrow up x 300, y 700 to 172', got: `${(a.x + a.width / 2).toFixed(1)}, ${a.bottom.toFixed(1)} to ${a.y.toFixed(1)}`, want: '300, 701 to 171 (round caps)', pass: Math.abs(a.x + a.width / 2 - 300) <= 1 && Math.abs(a.bottom - 700) <= 2 && Math.abs(a.y - 172) <= 2 },
+                { name: '"one row = one semitone" x 360 to 719, baseline 360', got: `${se.x0.toFixed(1)} to ${se.x1.toFixed(1)}, ${se.base.toFixed(1)}`, want: '360 to 719, 360', pass: Math.abs(se.x0 - 360) <= 2 && Math.abs(se.x1 - 719) <= 2 && Math.abs(se.base - 360) <= 1 },
+                { name: 'its bracket at x 344 spanning y 330 to 366', got: `${br.x.toFixed(1)} to ${br.right.toFixed(1)}, ${br.y.toFixed(1)} to ${br.bottom.toFixed(1)}`, want: 'x near 344, y 330 to 366', pass: Math.abs(br.y - 330) <= 2 && Math.abs(br.bottom - 366) <= 2 && br.x <= 345 && br.right >= 343 },
+                { name: '"contour: which way" x 360 to 819, baseline 262', got: `${co.x0.toFixed(1)} to ${co.x1.toFixed(1)}, ${co.base.toFixed(1)}`, want: '360 to 819, 262', pass: Math.abs(co.x0 - 360) <= 2 && Math.abs(co.x1 - 819) <= 2 && Math.abs(co.base - 262) <= 1 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

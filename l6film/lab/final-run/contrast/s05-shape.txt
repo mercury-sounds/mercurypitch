@@ -1,0 +1,1 @@
+s05-shape: contrast 28 of 28 pass at 6.74,13.47,20.21,26.95,33.69; 0 findings

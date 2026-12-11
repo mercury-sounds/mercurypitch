@@ -1,0 +1,4 @@
+S11 last (still-110.46.png) / S12 first:  2029936 px differ, 26808 by more than 8, largest 66; box x 0-1919, y 0-1079
+S11 last (run13's render) / S12 first:    472930 px differ, 29923 by more than 8, largest 63; box x 0-1919, y 0-1079
+S12 last / S13 first:                     255476 px differ, 7912 by more than 8, largest 94; box x 0-1919, y 0-1079
+S13 last / S14 first:                     454484 px differ, 55650 by more than 8, largest 249; box x 0-1919, y 0-1079

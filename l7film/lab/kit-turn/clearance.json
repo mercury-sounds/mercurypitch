@@ -1,0 +1,137 @@
+{
+ "D": 33,
+ "windows": [
+  [
+   0,
+   33
+  ]
+ ],
+ "frames": 1981,
+ "rows": [],
+ "own": [
+  {
+   "a": "\"Sore, hoarse or\" #2",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 0.6666666666666666,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"unwell today?\" #1",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 0.6666666666666666,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Just listen along.\" #3",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 0.6666666666666666,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately\" #8",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 10.016666666666667,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"if anything feels\" #9",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 10.016666666666667,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"uncomfortable.\" #10",
+   "b": "its own outline (rect in care-card #5)",
+   "min": 20,
+   "at": 10.016666666666667,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Easy\" #13",
+   "b": "its own outline (rect in pill < feel-block #14)",
+   "min": 17.658,
+   "at": 13.216666666666667,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Workable\" #15",
+   "b": "its own outline (rect in pill < feel-block #16)",
+   "min": 16.658,
+   "at": 13.816666666666666,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Effortful\" #17",
+   "b": "its own outline (rect in pill < feel-block #18)",
+   "min": 16.659,
+   "at": 14.416666666666666,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Uncomfortable\" #19",
+   "b": "its own outline (rect in pill < feel-block #20)",
+   "min": 16.659,
+   "at": 15.016666666666667,
+   "w": [
+    0,
+    33
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [],
+ "errors": []
+}

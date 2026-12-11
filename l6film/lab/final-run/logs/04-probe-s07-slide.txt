@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s07-slide/probe.mjs s07-slide
+s07-slide: 96 of 96 checks pass; lab/s07-slide/PROBE.md

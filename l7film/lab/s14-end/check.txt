@@ -1,0 +1,29 @@
+[heavy] slot 2: npx --yes hyperframes@0.8.97 check lab/s14-end/proj --at=1.165
+◆  Checking proj
+[hyperframes] media proxy pre-resolve: 2/2 ready, 0 failed (1ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s14-end/proj/compositions/s14-end.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  0 error(s), 1 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 1 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ✗ div > div > div > div:nth-of-type(9) > svg > g > g > g > text > tspan:nth-of-type(2) 1.22:1 (need 3:1, t=1.165s)
+    Try rgb(102,102,102); source compositions/s14-end.html
+  1 error(s), 0 warning(s), 0 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check failed

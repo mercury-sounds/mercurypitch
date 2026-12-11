@@ -1,0 +1,5 @@
+[heavy] slot 2: node lab/s01-cold-open/probe.mjs s03-promise
+s03-promise: 39/42 pass; 0 console messages; lab/s03-promise/PROBE.md
+FAIL 8.39 the pull's length (the board: 7.8 s, 44.60 to 52.40) | got 8.09 | want 7.8
+FAIL 6.56 her leap starts on her pass's first frame (1.38 s before b4a) | got 6.56 | want 8.39
+FAIL 8.39 ... his leap starts with hers, on his final pass's first frame | got 8.39 | want 6.56

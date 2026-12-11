@@ -1,0 +1,68 @@
+{
+ "D": 41.4,
+ "windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   20
+  ],
+  [
+   20,
+   28.9
+  ],
+  [
+   28.9,
+   34
+  ],
+  [
+   34,
+   34.6
+  ],
+  [
+   34.6,
+   41.4
+  ]
+ ],
+ "frames": 2490,
+ "rows": [
+  {
+   "a": "\"push\" #5",
+   "b": "path in push-gauge #8",
+   "min": 12.684,
+   "at": 20.26663670411985,
+   "first": 12.687,
+   "last": 12.687,
+   "w": [
+    20,
+    28.9
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"push\" #5",
+   "b": "path in push-gauge #8",
+   "min": 12.684,
+   "at": 20.26663670411985,
+   "first": 12.687,
+   "last": 12.687,
+   "w": [
+    20,
+    28.9
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

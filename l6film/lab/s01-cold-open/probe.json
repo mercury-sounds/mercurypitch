@@ -1,0 +1,661 @@
+{
+ "rows": [
+  {
+   "at": 0,
+   "name": "frame 0: the seven chrome beads on L.TEASE.BEADS at F-tease (x 439.8 + 157.8 i): worst centre error (px)",
+   "got": 0.000028114709137022228,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... their radius (20 at F-tease)",
+   "got": 19.724395751953125,
+   "want": 19.7244,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the rows x 340 to 1500, y 280 to 760 at F-tease",
+   "got": "360.9, 1504.9, 277.3, 750.7",
+   "want": "360.9, 1504.9, 277.3, 750.7",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the dashed copy six rows up (y - 180): worst centre error (px)",
+   "got": 0.000022152812290266904,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... its \"?\" at x 1430, baseline 375, 64 px, ink-2, at F-tease",
+   "got": "1435.9, 371.0, 63.1 rgb(168, 179, 191)",
+   "want": "1435.9, 371.0, 63.1 rgb(168, 179, 191)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the kicker at (120, 110), whole (its layer at 1, not gliding)",
+   "got": "FIND YOUR PITCH · LESSON 06 120.0, 110.0 1 translate3d(0px, 0px, 0px)",
+   "want": "FIND YOUR PITCH · LESSON 06 120.0, 110.0 1 translate3d(0px, 0px, 0px)",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... no joining line, no arrows, no hook, no ghost, no bead lit",
+   "got": "0 0 0 0 0",
+   "want": "0 0 0 0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... nothing half in: every drawn group at 1 (the line's beads, the copy, the \"?\", the rows)",
+   "got": "1 1 1 1",
+   "want": "1 1 1 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... at F-tease (s, ox, oy)",
+   "got": "0.98622, 25.6, 1.1",
+   "want": "0.98622, 25.6, 1.1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 3.6,
+   "name": "the settle lands on the tune's seventh note: F0, and the beads on L.TEASE.BEADS (worst error, px)",
+   "got": "1.0, 0.0, 0.0; 0.00",
+   "want": "1.0, 0.0, 0.0; 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "... the hosts at Corners: Merc x 30 to 190, Tavi x 1720 to 1880, y 648 to 840",
+   "got": "30.5, 189.5, 1720.5, 1879.5, 648.0, 840.0",
+   "want": "30.5, 189.5, 1720.5, 1879.5, 648.0, 840.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0.8,
+   "name": "line-c, 0.2 s into note 1: its bead lit blue, full; the beads after it not lit",
+   "got": "1.00 0.00",
+   "want": "1.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 2.3000000000000003,
+   "name": "line-c, 0.2 s into note 4: its bead lit blue, full; the beads after it not lit",
+   "got": "1.00 0.00",
+   "want": "1.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 3.8000000000000003,
+   "name": "line-c, 0.2 s into note 7: its bead lit blue, full; the beads after it not lit",
+   "got": "1.00 0.00",
+   "want": "1.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 1.6,
+   "name": "... the line arrives on bead 3 on its onset (two stretches drawn whole, the third not started)",
+   "got": "110000",
+   "want": "110000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 4.949999999999999,
+   "name": "... the line whole (six stretches), every bead back to chrome",
+   "got": "6 0",
+   "want": "6 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 7.365,
+   "name": "the seven arrows from each bead's top (y - 24) to its copy's foot (y - 154): worst error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "at": 7.365,
+   "name": "\"+6 semitones\" x 1424 to 1638, baseline 455 (Outfit 600 36)",
+   "got": "1424.0, 1637.6, 455.0, 36.0",
+   "want": "1424, 1638, 455, 36",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 11.815,
+   "name": "\"a different tune?\" x 352 to 621, baseline 345; its dashed underline at y 356",
+   "got": "352.0, 620.6, 345.0, 356.0",
+   "want": "352, 621, 345, 356",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 11.815,
+   "name": "... the copy's \"?\" at the peak of its pulse (1.2 about its left baseline)",
+   "got": "1.2000",
+   "want": "1.2000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.760000000000002,
+   "name": "the push lands on F-lift (s, ox, oy)",
+   "got": "1.2, -184.0, -104.0",
+   "want": "1.2, -184.0, -104.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.760000000000002,
+   "name": "... before \"What\" (the board: 0.35 s)",
+   "got": 1.1099999999999977,
+   "want": ">= 0.3",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 12.56,
+   "name": "the push to F-lift: the layers part. A corner mark's travel on the far, mid and near layers (px), and the far and near layers' slide against the chart",
+   "got": "far 53, mid 211, near 338; far 159, near 127",
+   "want": "three different travels (a push or a pull, not a zoom)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 13.66,
+   "name": "... at its middle the bokeh and the staves are lifted (their alpha; 0.2 and 0.25 at rest)",
+   "got": "0.67 0.56",
+   "want": "> 0.2, > 0.25",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 14.96,
+   "name": "at F-lift: the line on C (320, 790) to (1472, 538), r 24: worst centre error (px)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "at": 14.96,
+   "name": "... the rows x 224 to 1616, y 232 to 808",
+   "got": "224.0, 1616.0, 232.0, 808.0",
+   "want": "224.0, 1616.0, 232.0, 808.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.96,
+   "name": "... the \"?\" at (1532, 346)",
+   "got": "1532.0, 346.0",
+   "want": "1532.0, 346.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 14.96,
+   "name": "... \"+6 semitones\" x 1525 to 1781, baseline 442, 43 px (its layer rastered at 1.2x: scale 1)",
+   "got": "1524.8, 1781.1, 442.0, 43.2 x 1.0000",
+   "want": "1525, 1781, 442, 43 x 1.0000",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 14.96,
+   "name": "... her guess at x 238, baseline 310",
+   "got": "238.4, 310.0",
+   "want": "238.4, 310.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 23.01,
+   "name": "the pills: 1 x 680 to 986 centred y 646, 2 x 680 to 1131 centred y 716; the ring at (1026, 646), r 24 (the kit pass)",
+   "got": "680.0, 986.4, 646.0, 680.0, 1131.0, 716.0, 1026.4, 646.0",
+   "want": "680, 986, 646, 680, 1131, 716, 1026, 646",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 23.01,
+   "name": "... in the predict: no bead lit, the ring half round",
+   "got": "0 0.5000 1",
+   "want": "0 0.5000 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 24.01,
+   "name": "LEAD-ANSWERS 106: the ring's pause ends on the lift's start (s between them)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "at": 24.21,
+   "name": "... the spent ring fades over 0.2 s, linear, from there (film 24.01 to 24.21): its alpha half way, and at its end",
+   "got": "0.50 0.00",
+   "want": "0.50 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 19.595,
+   "name": "on \"notes,\" the seven beads at the peak of their pulse (1.2 about their centres)",
+   "got": "1.2000 1.2000 1.2000 1.2000 1.2000 1.2000 1.2000",
+   "want": "1.2000 1.2000 1.2000 1.2000 1.2000 1.2000 1.2000",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 20.845000000000002,
+   "name": "on \"gaps\" the six stretches of line at ink (the peak of their light)",
+   "got": "1 1 1 1 1 1",
+   "want": "1 1 1 1 1 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 24.01,
+   "name": "the lift: no line is spoken and no tune sounds in it (cues that overlap it)",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 25.41,
+   "name": "... and the tune from F sharp starts only after the line has landed (s after)",
+   "got": 0.10000000000000142,
+   "want": "> 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 24.01,
+   "name": "the lift, every 1/60 s (85 frames): the seven centres keep their offsets (worst, px)",
+   "got": 0.00006103515625,
+   "want": 0,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "at": 24.01,
+   "name": "... no bead lit, none scaled",
+   "got": "0 0",
+   "want": "0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 24.26,
+   "name": "the off's end: risen 10 units (12 px at F-lift), 15 % brighter, the rows at 40 %, the ghost in",
+   "got": "12.00 1.15 0.40 1",
+   "want": "12.00 1.15 0.40 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 24.135,
+   "name": "... half way off: the light, the rows' dim and the ghost linear",
+   "got": "1.075 0.70 0.50",
+   "want": "1.075 0.70 0.50",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 25.41,
+   "name": "landed: six rows up, 216 px on screen",
+   "got": 216,
+   "want": 216,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 25.41,
+   "name": "... exactly into the dashed copy: worst distance from the copy's seven centres (px)",
+   "got": 0.00000762939453125,
+   "want": 0,
+   "tol": 0.05,
+   "pass": true
+  },
+  {
+   "at": 25.41,
+   "name": "... the light gone (no filter), the rows back, the dashed outlines gone, the copy's \"?\" still there",
+   "got": "1 1 0 1",
+   "want": "1 1 0 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 25.41,
+   "name": "... the guess gone before the line travels (it fades 0.2 s from the lift's start)",
+   "got": 0,
+   "want": 0,
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "at": 27.71,
+   "name": "line-fs, 0.2 s into note 5: its bead lit, the ghost's not (it has no light)",
+   "got": "1.00 0",
+   "want": "1.00 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 29.540000000000003,
+   "name": "\"+6 semitones\" leaves up fast from line-fs's end + 0.03, over 0.3 s (film 29.54 to 29.84): after the last note's end (29.51), gone before \"Not\" (29.88) (s to spare)",
+   "got": "0.03 0.04",
+   "want": ">= 0, >= 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 29.88,
+   "name": "... as the first \"≠\" starts in, its layer is at 0: no \"≠\" ever stands beside it",
+   "got": "0 0.00",
+   "want": "0 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 31.404999999999998,
+   "name": "the seven \"≠\" each on its arrow's middle, on a plate: worst offset (px)",
+   "got": 0.10504150390625,
+   "want": 0,
+   "tol": 3,
+   "pass": true
+  },
+  {
+   "at": 31.404999999999998,
+   "name": "... 36 px at F-lift, each plate under its text",
+   "got": "36.0 7",
+   "want": "36.0 7",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 31.404999999999998,
+   "name": "\"no note the same\" at x 238, baseline 310, 43 px",
+   "got": "238.4, 310.0, 43.2",
+   "want": "238.4, 310.0, 43.2",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 36.25,
+   "name": "the hook: line 1 x 424 to 1497, baseline 130; line 2 x 661 to 1260, baseline 200 (serif italic 60)",
+   "got": "426.4, 1494.7, 130.0, 661.4, 1261.1, 200.0",
+   "want": "424, 1497, 130, 661, 1260, 200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 36.25,
+   "name": "... \"+6 semitones\" and the copy's \"?\" gone",
+   "got": "0 0",
+   "want": "0 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 29.69,
+   "name": "\"+6 semitones\" up fast, half way: alpha linear, its rise 1 px (power3.in), a CSS move on its own layer",
+   "got": "0.5 -1.00",
+   "want": "0.5 -1.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 35.035,
+   "name": "on \"any\" the ghost's first bead at 1.2, the moved line's not yet",
+   "got": "1.2000 1",
+   "want": "1.2000 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 38.5,
+   "name": "the check draws on from \"gaps\" (film 38.20, 0.3 s); as it lands (film 38.50) no stretch is gold yet",
+   "got": "0.30 s; 0.00 0.00 0.00 0.00 0.00 0.00 | 0.00 0.00 0.00 0.00 0.00 0.00",
+   "want": "0.30 s; 0.00 0.00 0.00 0.00 0.00 0.00 | 0.00 0.00 0.00 0.00 0.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 38.7,
+   "name": "... 0.2 s on: pair 1 gold, pair 2 half, pair 3 starting (0.1 s apart, 0.2 s each, linear), the same on both lines",
+   "got": "1.00 0.50 0.00 0.00 0.00 0.00 | 1.00 0.50 0.00 0.00 0.00 0.00",
+   "want": "1.00 0.50 0.00 0.00 0.00 0.00 | 1.00 0.50 0.00 0.00 0.00 0.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 39.2,
+   "name": "... all six pairs gold 0.7 s after the check (film 39.20)",
+   "got": "1.00 1.00 1.00 1.00 1.00 1.00 | 1.00 1.00 1.00 1.00 1.00 1.00",
+   "want": "1.00 1.00 1.00 1.00 1.00 1.00 | 1.00 1.00 1.00 1.00 1.00 1.00",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 39.675000000000004,
+   "name": "the six gold pairs: every stretch of the ghost and of the moved line gold",
+   "got": "111111 111111",
+   "want": "111111 111111",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 39.675000000000004,
+   "name": "\"every gap the same\" at x 238, baseline 370, ending x 618",
+   "got": "238.4, 370.0, 618.2",
+   "want": "238, 370, 618",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 39.675000000000004,
+   "name": "pill 2 checked (its ink 12 px or more from the outline's outer edge, x 678), pill 1's stroke dimmed",
+   "got": "12.0 0.280",
+   "want": ">= 12, 0.280",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 38.2,
+   "name": "the answer is complete (film 39.28: the last pair gold, \"every gap the same\" in) and stands before anything leaves (s)",
+   "got": 1.8599999999999923,
+   "want": ">= 1.5",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.285,
+   "name": "hook + 0.25: the statements and the pills half gone (linear); the ring long gone; the chart and the \"≠\" whole",
+   "got": "0.50 0.50 0.00 1 1",
+   "want": "0.50 0.50 0.00 1 1",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "as the camera starts: the statements, the pills, the ring gone; the hook 5/6 gone",
+   "got": "0 0 0 0.17",
+   "want": "0 0 0 0.17",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 41.485,
+   "name": "the hosts slid 360 px outward, out of frame (Merc's body right edge, Tavi's left)",
+   "got": "-170.5, 2080.5",
+   "want": "< 0, > 1920",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "the approach: the bead's radius every 1/60 s, r 24 to 1200: least and largest growth a frame",
+   "got": "24.0 to 1200; 1.008 to 1.250",
+   "want": "every frame grows",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "... its measure of the frame's brightening (lift, 0 to 1) every 1/60 s: first and last; the least step; the least and largest step from 0.2 s on (an even rate is 1/33 = 0.030 over the 0.55 s pass)",
+   "got": "0.000 to 1.000; 0.0000; 0.0299 to 0.0490",
+   "want": "never falls; from 0.2 s on, 0.015 to 0.060 (half to twice the even rate)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.45166666666666,
+   "name": "the first frame: the farthest any corner mark travels on any layer (px), the next two frames' steps, and the bead's radius",
+   "got": "5.76, 17.85, 30.58; r 24.20",
+   "want": "<= 6 px",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.55499999999999,
+   "name": "... the bokeh's and the staves' lift eases in over the same 0.12 s (their alpha one frame in, half way, at its end; rest 0.2 and 0.25)",
+   "got": "0.218 0.251; 0.600 0.625; 1.000 1.000",
+   "want": "from rest, rising",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "the sphere every 0.1 s of the pass: its radius on screen",
+   "got": "0.1: r 35, 0.2: r 120, 0.3: r 276, 0.4: r 529, 0.5: r 904, 0.6: r 1200",
+   "want": "to r 1200",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "... its alpha (its layer x the chart's bead under the shaded ball while that comes in, then the ball alone): least; bodies with a stroke",
+   "got": "1.000 0",
+   "want": "1.000 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "... what stood in the room goes under its light on its own measure: the chart's alpha / 1 - lift at each",
+   "got": "0.995/0.995, 0.907/0.907, 0.690/0.690, 0.429/0.429, 0.141/0.141, 0.000/0.000",
+   "want": "the same, falling to 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.584999999999994,
+   "name": "... the chart's type, the seven \"≠\", goes first, on the clock (0.15 s, linear): its alpha half way and at the end, and the sphere's radius then (it is 12 px from the first \"≠\" at r 115)",
+   "got": "0.50 0.00; r 66",
+   "want": "0.50 0.00; r under 115",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.48499999999999,
+   "name": "... the first bead is the approach's from the pass's start (the chart's own hidden; the sphere's bead drawn at r 24 growing)",
+   "got": "0 1 25.9",
+   "want": "0 1 > 24",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.434999999999995,
+   "name": "the pass into the first bead: the layers part. A corner mark's travel on the far, mid and near layers (px), and the far and near layers' slide against the chart",
+   "got": "far 177, mid 687, near 1105; far 516, near 436",
+   "want": "three different travels (a push or a pull, not a zoom)",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.709999999999994,
+   "name": "... at its middle the bokeh and the staves are lifted (their alpha; 0.2 and 0.25 at rest)",
+   "got": "1.00 1.00",
+   "want": "> 0.2, > 0.25",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 41.98499999999999,
+   "name": "F-bead reached (s, ox, oy); the sphere full (alpha), the vignette hidden under it",
+   "got": "2.4, -48.0, -816.0 1 0",
+   "want": "2.4, -48.0, -816.0 1 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 41.98499999999999,
+   "name": "... the sphere is the field: centre and radius; its six stops on the field's values (breathing from film time); specular; grain",
+   "got": "960.0, 540.0, 1200.0; 6 of 6; 0.000; 0.0350",
+   "want": "960.0, 540.0, 1200.0; 6 of 6; 0.000; 0.0350",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 42.235,
+   "name": "... and holds so to the cut (0.1 s): the body's alpha, radius; the chart",
+   "got": "1 1200 0",
+   "want": "1 1200 0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": "-",
+   "name": "the ten landings: the closest two (the seven \"≠\" to \"no note the same\")",
+   "got": 1.125,
+   "want": ">= 0.4",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 12.56,
+   "name": "nothing lands during the push",
+   "got": "none",
+   "want": "none",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "at": 0,
+   "name": "cut s01-cold-open to s02-title (the full-frame chrome field, nothing else in front of it): marks on screen in s01-cold-open's last state and s02-title's first, the same on both sides",
+   "got": "3 of 3 and 3; only before 0, only after 0",
+   "want": "3 of 3 and 3; only before 0, only after 0",
+   "pass": true,
+   "tol": 2
+  }
+ ],
+ "errors": []
+}

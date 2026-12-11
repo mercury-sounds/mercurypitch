@@ -1,0 +1,137 @@
+    2.13-    2.64 0.51 s in o1 after 'notes,'                   | the top bead scales 1.2, with an echo ring
+   11.02-   11.62 0.60 s in b2 after 'alto,'                    | the bracket's three ticks light, foot to top
+   14.61-   15.25 0.64 s in b2 after 'semitones.'               | a light runs up the 25 lines; the lines settle
+   18.45-   18.77 0.32 s between b2 and predict                 | (a ring timer, a leave or a camera move)
+   22.04-   22.36 0.32 s between o1a and twinkle-col            | Merc breathes in
+   26.36-   26.68 0.32 s between twinkle-col and b3             | the tune draws as it plays; its last light settles
+   27.69-   28.21 0.52 s in b3 after 'half:'                    | a light runs the thread; the gold frame closes round the tune
+   30.84-   31.30 0.46 s in b3 after 'semitones'                | the nine steps light, one by one, and ease back
+   37.66-   38.23 0.57 s in b4 after 'sits.'                    | the band and the hatch dim to 25 %; the two words hide; the pull
+   40.73-   41.13 0.41 s in b4 after 'easiest:'                 | the gold frame lights once
+   45.05-   45.60 0.55 s between o2 and hook                    | the hosts slide out; the chip, the bracket, the column and the slice fade
+   49.70-   50.12 0.42 s between title and b5                   | the title's zoom, its notes hopping and bobbing; the note flies back; both hosts leap in; "BY THE END" lands
+   53.59-   54.03 0.44 s in b5 after 'siren,'                   | the note glides up nine lines and back
+   55.87-   56.41 0.54 s in b5 after 'middle,'                  | the note wanders: up five lines, down two, and settles
+   59.37-   61.61 2.24 s between b5 and b6                      | the chapter card; the column comes back up; "01 What a siren does" lands
+   62.81-   63.33 0.52 s in b6 after '3:'                       | the note swells once
+   66.97-   67.30 0.32 s between b6 and q0                      | (a ring timer, a leave or a camera move)
+   70.84-   71.18 0.34 s in b7 after 'tighter,'                 | the note on its higher line scales 1.2
+   72.36-   73.19 0.83 s between b7 and o3                      | the folds' shimmer quickens; ": faster" lights
+   76.39-   76.92 0.53 s in b8 after 'smoothly:'                | the folds stretch and ease back; the note glides up and back; the folds fade; the lines run on to the field's end
+   80.12-   80.44 0.32 s between b8 and siren                   | Merc breathes in; the band's fill and the ends' hatch run out across the field
+   86.44-   86.77 0.32 s between siren and o4                   | the siren sweeps the chart under its push, and settles; the pull
+   89.14-   89.66 0.52 s in o4 after 'steps.'                   | a light travels the whole hill
+   91.95-   92.36 0.41 s in o4 after 'middle:'                  | the band's fill lights once across the chart
+   92.89-   93.56 0.67 s between o4 and b11                     | the bracket and "turns round here" scale 1.08; the care card's panel draws
+   94.44-   94.94 0.50 s in b11 after 'purpose:'                | "Lesson 3’s care lines still apply: stop " lands
+   97.84-   98.44 0.59 s in b11 after 'range.'                  | "no steps" and "turns round here" leave, one after the other
+  105.50-  107.73 2.24 s between b11 and o5                     | the chapter card; both hosts shrink to 240; "02 Lip trills and “ng”" lands
+  113.38-  113.72 0.34 s in b12 after 'loose,'                  | the workbench lands; the lips draw on
+  114.49-  115.03 0.55 s between b12 and b12a                   | the lips flutter; the pill scales 1.08; "The line changes" lands
+  116.42-  116.73 0.32 s between b12a and q-trill               | the pill scales 1.08
+  125.03-  125.36 0.32 s between siren-trill and b12b           | the dashes are laid along the path under the push; the line settles
+  129.37-  130.06 0.69 s in b13 after '"sing":'                 | the tongue draws
+  135.63-  135.96 0.32 s between b13 and siren-ng               | Merc breathes in
+  141.96-  142.28 0.32 s between siren-ng and o6                | the pair is laid along the path; the line settles; the pull
+  143.99-  144.50 0.51 s in o6 after 'shape,'                   | a light runs the whole path
+  151.51-  151.96 0.45 s in b14 after '"ng"'                    | the arrow through the nose draws again
+  154.43-  155.10 0.67 s in b14 after 'out,'                    | the four arrows close a little more and ease back
+  156.81-  157.23 0.41 s in b14 after 'therapists'              | the side view lights
+  161.55-  162.12 0.57 s in b15 after 'open.'                   | the "?" scales 1.08
+  166.71-  169.06 2.35 s between b15 and o8                     | the chapter card; the field closes; the column grows to P3; "03 How many notes?" lands
+  171.16-  171.63 0.47 s between o8 and b16                     | the column's top line lights
+  174.89-  175.47 0.58 s in b16 after 'highest.'                | the top line lights; the bracket draws up
+  175.99-  176.35 0.37 s in b16 after 'octaves'                 | the bracket's two halves light in turn
+  178.29-  178.72 0.43 s in b16 after 'rule:'                   | the bracket's two ends stir
+  181.64-  182.38 0.74 s in b17 after 'move.'                   | the bracket's two ends drift, and come home
+  186.92-  187.38 0.46 s in b17 after 'note,'                   | the bracket's two ends drift, and come home
+  191.44-  193.90 2.46 s between b17 and o10                    | the bracket's two ends drift, and come home; the chapter card; "04 Why the middle?" lands
+  195.75-  196.24 0.49 s in o10 after 'more?'                   | the column's lines run out to the right
+  200.57-  200.90 0.33 s in b19 after 'study,'                  | the gauge's empty bar draws, left to right
+  207.16-  207.83 0.68 s in b19 after 'range.'                  | the bar's fill runs its length and back
+  210.87-  211.40 0.53 s in b19 after 'breath:'                 | (a ring timer, a leave or a camera move)
+  214.04-  214.49 0.44 s between b19 and predict2               | the pill scales 1.08
+  217.78-  218.10 0.32 s between o10a and climb                 | the note climbs; the gauge follows; the trace is left
+  225.10-  225.43 0.32 s between climb and b20                  | the note's light settles on the top dot
+  226.07-  226.54 0.47 s in b20 after 'up:'                     | a light runs up the trace
+  227.96-  228.51 0.55 s in b20 after 'pitch.'                  | the pills, the check and her tag leave
+  231.82-  232.20 0.38 s between b20 and b21                    | the top dot and the full bar light
+  234.83-  235.24 0.41 s in b21 after 'more:'                   | the tie draws from the chip to the bar's left end
+  237.50-  238.04 0.55 s in b21 after 'push.'                   | the gold frame draws on the column; its beads and thread come up
+  240.28-  240.82 0.54 s between b21 and o11                    | the gold frame lights once
+  244.81-  245.37 0.56 s in b22 after 'Right.'                  | the gauge, its print, the chip and its tie leave; the faint lines leave
+  248.90-  249.62 0.72 s in b22 after 'mix-up.'                 | the belief's dashes draw under it
+  250.85-  251.38 0.53 s in b22 after 'idea:'                   | the small slice's nine steps light, one by one
+  254.97-  255.38 0.41 s in b22 after 'voice,'                  | the small gold frame lights
+  257.90-  260.14 2.24 s between b22 and o12                    | the chapter card; the card's column comes out; six outlines step out of it; the column fades; "05 Voice types" lands
+  265.21-  265.77 0.56 s in b24 after 'voice:'                  | a light runs across the six outlines, low to high; the outline of Bass lights; "Bass" lands
+  266.93-  267.56 0.63 s in b24 after 'baritone,'               | the outline of Baritone lights
+  268.40-  268.85 0.45 s in b24 after 'alto,'                   | the outline of Alto lights
+  270.87-  271.19 0.32 s between b24 and band-notes             | six beads land at the bands' middles
+  274.19-  274.51 0.32 s between band-notes and b25             | the six bands, their names and the chip leave
+  276.51-  276.90 0.39 s in b25 after 'range.'                  | the bar's top and foot edges light; the pill scales 1.08; "Yes, the same type" lands
+  278.06-  278.48 0.42 s between b25 and predict3               | the pill scales 1.08
+  281.81-  282.39 0.58 s in b26 after 'always.'                 | the pills leave
+  286.01-  286.31 0.31 s in b26 after 'comfortable,'            | the bar's fill lights once
+  291.55-  292.25 0.70 s in b27 after 'soprano.'                | Singer B's bar lights
+  302.55-  303.19 0.65 s in b28 after 'box:'                    | each band's soft ends stretch and ease back, in turn
+  304.56-  305.17 0.62 s in b28 after 'overlap.'                | the stretches neighbours share shade, pair by pair
+  307.47-  309.90 2.43 s between b28 and b29                    | the six bands' soft ends light once; the chapter card; both hosts grow to 300; the guide's 25 lines draw; "Sing it" lands
+  311.01-  311.59 0.57 s in b29 after 'warm-up:'                | the guide's 25 lines draw; the hill draws along the lines, as the "ng" pair
+  316.74-  317.15 0.41 s in b30 after 'today?'                  | "Just listen along." lights
+  323.01-  323.61 0.60 s in b31 after 'uncomfortable,'          | each of six rings draws round over its own condition
+  327.24-  327.77 0.53 s in b31 after 'tired,'                  | each of six rings draws round over its own condition
+  331.85-  332.50 0.64 s in b31 after 'ill,'                    | each of six rings draws round over its own condition
+  333.38-  333.75 0.38 s in b31 after 'talking'                 | each of six rings draws round over its own condition; a ring fills, scales 1.2 and sends an echo ring
+  337.98-  338.40 0.42 s in b32 after 'along?'                  | a light glides the whole hill
+  340.37-  340.91 0.54 s between b32 and b34                    | (a ring timer, a leave or a camera move)
+  343.13-  343.51 0.38 s in b34 after 'sound,'                  | the "ng" tag scales 1.2
+  344.47-  345.31 0.84 s in b34 after '"sing".'                 | the note lands at the hill's start, with a squash
+  347.36-  347.82 0.46 s in b34 after 'note,'                   | the head shows the glide, silent: up, level, and back down
+  351.75-  352.19 0.44 s in b34 after 'down,'                   | the head shows the glide, silent: up, level, and back down
+  355.56-  356.04 0.48 s between o13a and b33                   | the two rings scale 1.2
+  358.70-  359.10 0.39 s in b33 after 'slides,'                 | a light glides the whole hill
+  360.29-  360.77 0.48 s between b33 and o13b                   | (a ring timer, a leave or a camera move)
+  363.04-  363.41 0.37 s between o13b and b35                   | the small hill's line jumps at its break
+  365.69-  366.21 0.52 s in b35 after 'register,'               | the small hill is traced again, through its break
+  370.24-  370.69 0.46 s between b35 and b36                    | "Stop immediately if anything feels uncom" lands
+  374.17-  374.61 0.44 s between b36 and b37                    | the head lights at the hill's start
+  375.72-  376.14 0.42 s between b37 and model-merc             | Merc breathes in
+  382.14-  382.46 0.32 s between model-merc and o13c            | Merc's path lights behind the head; it settles
+  384.46-  384.93 0.46 s between o13c and model-tavi            | Tavi breathes in
+  390.93-  391.25 0.32 s between model-tavi and b38             | Tavi's path lights behind the head; it settles
+  393.71-  394.11 0.40 s in b38 after 'easiest.'                | a light runs the hill once
+  406.73-  407.21 0.48 s in b39 after 'feel?'                   | the outline of "Easy" draws; "Easy" lands
+  410.23-  410.55 0.32 s between b39 and feel                   | a soft light passes over the four answers
+  420.83-  421.29 0.45 s in b42a after 'weeks,'                 | the reading line glides under each line as it is said
+  421.95-  422.56 0.61 s in b42a after 'doctor'                 | the reading line glides under each line as it is said
+  423.04-  423.63 0.59 s in b42a after 'GP'                     | the reading line glides under each line as it is said
+  426.58-  427.31 0.73 s in b42a after 'specialist).'           | the reading line glides under each line as it is said
+  431.43-  431.93 0.50 s in b42a after 'hard,'                  | the reading line glides under each line as it is said
+  437.57-  437.91 0.34 s in b41 after 'gentle:'                 | the line's place opens under the capsule
+  439.61-  440.05 0.44 s between b41 and b40                    | (a ring timer, a leave or a camera move)
+  441.01-  441.62 0.61 s in b40 after 'workable?'               | "Workable" fills
+  450.59-  451.83 1.24 s between b40b and b43                   | the hill fades; the guide's lines rise to 24 %; the lines glide left into the recap chart
+  452.48-  452.99 0.50 s between b43 and b44                    | the lines glide left into the recap chart
+  455.29-  455.73 0.44 s between b44 and q1                     | (a ring timer, a leave or a camera move)
+  460.95-  461.49 0.54 s between b45 and b46                    | a light runs the hill
+  464.90-  465.48 0.58 s in b46 after 'range.'                  | a light runs up the column's lines
+  467.23-  467.55 0.32 s between b46 and q2                     | (a ring timer, a leave or a camera move)
+  470.64-  471.10 0.46 s in b47 after 'really:'                 | its beads come up, one by one, and their thread
+  477.72-  478.26 0.54 s in b48 after 'range.'                  | the bar's foot edge lights; its top edge lights
+  479.94-  480.37 0.42 s between b48 and q3                     | (a ring timer, a leave or a camera move)
+  484.87-  485.30 0.43 s in b49 after 'always:'                 | the bar splits into two
+  489.05-  489.67 0.62 s between b49 and break                  | everything leaves, in turn; Merc hops twice across the floor
+  495.06-  495.65 0.58 s in b53 after 'today?'                  | the rest card's outline lights once
+  496.63-  497.26 0.63 s in b53 after 'today.'                  | a line of the rest card lights; a rule draws under "Rest today"
+  501.21-  501.85 0.64 s between b53 and b50                    | the practise card's panel draws
+  503.81-  504.32 0.52 s in b50 after 'workable?'               | the practise card's outline lights once; a line of the practise card lights
+  504.56-  504.99 0.42 s in b50 after 'Practise'                | the rule under the title draws; a line of the practise card lights
+  511.56-  512.03 0.47 s in b50 after 'note,'                   | the glyph's five dots light, one by one
+  517.99-  518.37 0.38 s in b51 after 'semitones:'              | "today’s measurement," lights
+  520.60-  521.08 0.49 s in b51 after 'score.'                  | the glyph's hill lights
+  524.37-  524.91 0.54 s in b52 after 'browser:'                | the address lights, part by part; its underline draws along under it
+  528.38-  528.70 0.32 s between b52 and card                   | its underline draws along under it
+  533.91-  534.35 0.43 s in b55 after 'speed.'                  | "Only the claps move." lights
+  540.17-  540.64 0.48 s in o15 after '4'                       | the dashed dots on beat 4 scale 1.2
+  541.91-  543.24 1.32 s between o15 and end                    | the claps on beat 1 scale 1.2; the claps on beat 3 scale 1.2; the row's "?" scales 1.2; the grid shrinks toward the end card

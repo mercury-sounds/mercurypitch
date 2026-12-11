@@ -1,0 +1,14 @@
+# S1, 7.9 to 11.1: still runs with the hosts masked (LEAD-ANSWERS 152, 1)
+# review/critic-scenes-B-01/work/stills.py (full size, grey; each frame against the one 0.1 s before; a pixel changes by more than 10)
+# with S1's hosts masked (x > 1100, y > 560: both at Right), DUMP of lab/s01-cold-open/draft-30fps.mp4; a frame is still at 450 changed px or fewer
+# (S1's dust and grain: 263 to 411 changed px a frame over this window in the fix-01 draft, where nothing else moved)
+still   7.867 to   8.067  0.20 s, 0.20 s inside speech
+still   9.767 to   9.933  0.17 s, 0.17 s inside speech
+still  10.834 to  11.100  0.27 s, 0.19 s inside speech
+longest inside speech: 0.20 s
+at 600 px: longest inside speech: 0.25 s
+at 700 px: longest inside speech: 0.32 s
+the fix-01 draft at 450 px:
+still   7.867 to   8.233  0.37 s, 0.37 s inside speech
+still   8.334 to  11.100  2.77 s, 2.69 s inside speech
+longest inside speech: 2.69 s

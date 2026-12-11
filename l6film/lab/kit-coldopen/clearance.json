@@ -1,0 +1,51 @@
+{
+ "D": 3.9,
+ "windows": [
+  [
+   0,
+   0.7
+  ],
+  [
+   0.7,
+   3.9
+  ]
+ ],
+ "frames": 236,
+ "rows": [
+  {
+   "a": "\"Why can you start “Twinkle, Twinkle” on any note\" #13",
+   "b": "\"and it is still the same tune?\" #15",
+   "min": 11,
+   "at": 0.7,
+   "first": 11,
+   "last": null,
+   "w": [
+    0.7,
+    3.9
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [
+  {
+   "a": "\"Why can you start “Twinkle, Twinkle” on any note\" #13",
+   "b": "\"and it is still the same tune?\" #15",
+   "min": 11,
+   "at": 0.7,
+   "first": 11,
+   "last": null,
+   "w": [
+    0.7,
+    3.9
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "close": [],
+ "errors": []
+}

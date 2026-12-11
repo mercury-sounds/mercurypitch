@@ -1,0 +1,11 @@
+[heavy] slot 1: python3 -I tools/merc-joins.py
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-joins.py", line 112, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-joins.py", line 82, in main
+    roots = all(sa['root'][f - a['from']] == sb['root'][f - b['from']] for f in shared)
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-joins.py", line 82, in <genexpr>
+    roots = all(sa['root'][f - a['from']] == sb['root'][f - b['from']] for f in shared)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^
+IndexError: list index out of range

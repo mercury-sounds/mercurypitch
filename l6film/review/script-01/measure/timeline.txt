@@ -1,0 +1,112 @@
+  0:00.6-  0:00.6 gap 0.60 dur  0.00 open       MARK
+  0:00.6-  0:04.6 gap 0.00 dur  4.00 line-c     SOUND line-c
+  0:04.9-  0:08.9 gap 0.30 dur  4.01 b1         blue 10w   149wpm wav=4.01 | Now I'll move every single note up, by six semitones.
+  0:09.1-  0:12.7 gap 0.20 dur  3.54 o1         orange  9w   152wpm wav=3.54 | If every note changes, isn't it a different tune?
+  0:13.0-  0:21.2 gap 0.30 dur  8.24 b2         blue 23w   167wpm wav=8.24 | Let's change every one and listen. What will still match the version from C: some of the notes, or the gaps between them?
+  0:21.6-  0:23.6 gap 0.35 dur  2.00 predict    PAUSE
+  0:23.6-  0:25.0 gap 0.00 dur  1.40 lift       PAUSE
+  0:25.1-  0:29.1 gap 0.10 dur  4.00 line-fs    SOUND line-fs
+  0:29.4-  0:33.8 gap 0.35 dur  4.39 b3         blue 12w   164wpm wav=4.39 | The gaps. Not one note matches, but every gap is the same.
+  0:34.1-  0:40.0 gap 0.30 dur  5.95 o2         orange 17w   172wpm wav=5.95 | So why can you start "Twinkle, Twinkle" on any note and it is still the same tune?
+  0:40.4-  0:41.2 gap 0.40 dur  0.80 hook       PAUSE
+  0:41.6-  0:44.8 gap 0.40 dur  3.20 title      STING
+  0:45.2-  0:56.3 gap 0.40 dur 11.07 b4         blue 33w   179wpm wav=11.07 | By the end, you'll know what keeps a tune the same, tell a step from a leap, name a few intervals by tunes you know, and sing one phrase from two different notes.
+  0:56.9-  1:00.8 gap 0.60 dur  3.89 o3         orange 10w   154wpm wav=3.89 | From Lesson 4: in D major, which note is mee?
+  1:01.2-  1:03.0 gap 0.35 dur  1.80 q0         PAUSE
+  1:03.3-  1:08.9 gap 0.35 dur  5.55 b5         blue 17w   184wpm wav=5.55 | F sharp. Doh is D, ray is E, mee is F sharp. The names move with home.
+  1:09.6-  1:09.6 gap 0.70 dur  0.00 act1       MARK
+  1:11.8-  1:13.4 gap 2.20 dur  1.62 o4         orange  5w   186wpm wav=1.61 | What shape is a tune?
+  1:13.7-  1:21.5 gap 0.30 dur  7.84 b6         blue 18w   138wpm wav=7.84 | Here's that first line on a chart like MercuryPitch's: each note at its height, one row per semitone.
+  1:21.8-  1:24.9 gap 0.30 dur  3.13 b7         blue  8w   153wpm wav=3.13 | Listen again, and watch which way it goes.
+  1:25.3-  1:29.3 gap 0.35 dur  4.00 shape      SOUND line-c
+  1:29.6-  1:37.3 gap 0.35 dur  7.64 b8         blue 20w   157wpm wav=7.64 | Same, up, same, up, same, down. Which way a tune goes from each note to the next is its contour.
+  1:37.6-  1:43.9 gap 0.30 dur  6.28 o5         orange 19w   182wpm wav=6.28 | So the contour is the ups, the downs and the repeats: a shape I could draw with a finger?
+  1:44.2-  1:48.0 gap 0.30 dur  3.84 b9         blue 10w   156wpm wav=3.84 | Yes. Contour says which way. It doesn't say how far.
+  1:48.7-  1:48.7 gap 0.70 dur  0.00 act2       MARK
+  1:50.9-  1:53.2 gap 2.20 dur  2.33 o6         orange  7w   180wpm wav=2.33 | Then how far apart are the notes?
+  1:53.5-  2:00.6 gap 0.30 dur  7.07 b10        blue 16w   136wpm wav=7.07 | The distance between two notes is an interval. We'll count it in semitones: one row each.
+  2:01.0-  2:05.6 gap 0.35 dur  4.67 b11        blue 14w   180wpm wav=4.67 | Here are the tune's first two lines. How many big jumps do you hear?
+  2:06.0-  2:14.0 gap 0.35 dur  8.00 lines-c    SOUND lines-c
+  2:14.2-  2:15.7 gap 0.20 dur  1.50 q-jumps    PAUSE
+  2:16.0-  2:22.6 gap 0.35 dur  6.59 b12        blue 17w   155wpm wav=6.58 | One. From the first "twinkle" to the second, the tune leaps up seven semitones, C to G.
+  2:22.9-  2:24.5 gap 0.30 dur  1.55 fifth      SOUND fifth
+  2:24.8-  2:27.9 gap 0.35 dur  3.06 b13        blue  9w   176wpm wav=3.06 | On "little star" it steps down two, a tone.
+  2:28.2-  2:29.7 gap 0.30 dur  1.55 tone       SOUND tone
+  2:30.1-  2:32.7 gap 0.35 dur  2.67 b14        blue  7w   157wpm wav=2.67 | On "I wonder", just one, a semitone.
+  2:33.0-  2:34.6 gap 0.30 dur  1.55 semitone   SOUND semitone
+  2:34.9-  2:42.4 gap 0.35 dur  7.43 b15        blue 20w   162wpm wav=7.42 | A step goes to the next letter: in this tune, a semitone or a tone. Anything bigger is a leap.
+  2:43.1-  2:43.1 gap 0.70 dur  0.00 act3       MARK
+  2:45.3-  2:50.8 gap 2.20 dur  5.50 o7         orange 15w   163wpm wav=5.50 | What happens to those numbers if I slide the whole tune? Won't the gaps stretch?
+  2:51.1-  2:57.8 gap 0.30 dur  6.75 b16        blue 19w   169wpm wav=6.75 | Watch them. I lift the line off the chart, and slide it up four semitones, to start on E.
+  2:58.2-  3:02.2 gap 0.35 dur  4.00 line-e     SOUND line-e
+  3:02.5-  3:11.8 gap 0.35 dur  9.22 b17        blue 21w   137wpm wav=9.22 | Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A.
+  3:12.1-  3:16.1 gap 0.35 dur  4.00 line-a     SOUND line-a
+  3:16.4-  3:26.0 gap 0.35 dur  9.59 b18        blue 21w   131wpm wav=9.59 | That's transposing: moving a whole tune, every note by the same interval. It's why "Twinkle" was still "Twinkle" from F sharp.
+  3:26.3-  3:31.7 gap 0.30 dur  5.36 o8         orange 13w   145wpm wav=5.37 | The letters changed every time. Do the doh ray mee names change too?
+  3:32.0-  3:33.5 gap 0.30 dur  1.50 q-names    PAUSE
+  3:33.8-  3:40.7 gap 0.35 dur  6.84 b19        blue 19w   167wpm wav=6.84 | No. From any start, the first line is doh doh soh soh lah lah soh. Only the letters change.
+  3:41.4-  3:41.4 gap 0.70 dur  0.00 act4       MARK
+  3:43.6-  3:47.6 gap 2.20 dur  4.00 o9         orange 11w   165wpm wav=4.00 | So is it the ups and downs I remember: the contour?
+  3:47.9-  3:59.5 gap 0.30 dur 11.61 b20        blue 31w   160wpm wav=11.61 | Let's test that. This version keeps five of the seven notes, and every up and down. But it swaps the sizes of its two rises, the leap and the step up.
+  3:59.8-  4:03.6 gap 0.30 dur  3.79 b21        blue 10w   159wpm wav=3.79 | Here's the tune, then the swap. Is it still "Twinkle"?
+  4:03.9-  4:05.9 gap 0.35 dur  2.00 predict2   PAUSE
+  4:06.3-  4:14.9 gap 0.35 dur  8.60 compare    SOUND compare
+  4:15.2-  4:24.2 gap 0.35 dur  8.97 b22        blue 23w   154wpm wav=8.96 | It changes. Five notes match, and every up and down, but now the first rise is two semitones and the second is seven.
+  4:24.4-  4:27.4 gap 0.20 dur  3.04 b23        blue  8w   158wpm wav=3.04 | Two intervals changed, and so did the tune.
+  4:27.8-  4:39.5 gap 0.35 dur 11.75 b24        blue 25w   128wpm wav=11.76 | Same ups and downs, new sizes: in one study, people recognised familiar tunes changed that way less often than ones that kept the sizes too.
+  4:39.8-  4:47.9 gap 0.30 dur  8.06 o10        orange 21w   156wpm wav=8.06 | So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes?
+  4:48.2-  4:54.4 gap 0.30 dur  6.24 b25        blue 17w   163wpm wav=6.24 | That's a common mix-up. On a piano, a tune is a row of particular keys to press.
+  4:54.8-  5:00.7 gap 0.35 dur  5.87 b26        blue 17w   174wpm wav=5.87 | The better idea: a tune is a pattern of intervals, so it can start on any note.
+  5:01.4-  5:01.4 gap 0.70 dur  0.00 act5       MARK
+  5:03.6-  5:05.6 gap 2.20 dur  1.99 o11        orange  5w   151wpm wav=1.99 | Do the distances have names?
+  5:05.9-  5:16.7 gap 0.30 dur 10.87 b27        blue 25w   138wpm wav=10.87 | Musicians name an interval by counting letters, both ends included. C up to G: C, D, E, F, G. Five letters, so it's a fifth.
+  5:17.1-  5:24.4 gap 0.35 dur  7.28 b28        blue 19w   157wpm wav=7.28 | The number of semitones gives the rest of the name: a fifth of seven semitones is a perfect fifth.
+  5:24.6-  5:28.2 gap 0.30 dur  3.55 o12        orange 10w   169wpm wav=3.54 | How would I remember what a perfect fifth sounds like?
+  5:28.5-  5:36.8 gap 0.30 dur  8.35 b29        blue 21w   151wpm wav=8.35 | By a tune you know. A perfect fifth opens "Twinkle, Twinkle". Hear a leap, and ask which tune starts that way.
+  5:37.2-  5:42.8 gap 0.35 dur  5.58 b30        blue 15w   161wpm wav=5.58 | This tune opens with a different leap. Is it wider than a fifth, or narrower?
+  5:43.1-  5:47.1 gap 0.35 dur  4.00 auld       SOUND auld
+  5:47.3-  5:48.8 gap 0.20 dur  1.50 q-auld     PAUSE
+  5:49.2-  5:57.0 gap 0.35 dur  7.78 b31        blue 16w   123wpm wav=7.78 | Narrower. "Auld Lang Syne" opens C up to F: four letters, five semitones, a perfect fourth.
+  5:57.3-  5:58.8 gap 0.30 dur  1.55 fourth     SOUND fourth
+  5:59.1-  6:03.5 gap 0.30 dur  4.44 b32        blue 10w   135wpm wav=4.44 | And twelve semitones is an octave: Lesson 1's two A's.
+  6:03.8-  6:05.6 gap 0.30 dur  1.75 octave     SOUND octave
+  6:06.3-  6:06.3 gap 0.70 dur  0.00 sing       MARK
+  6:08.5-  6:13.2 gap 2.20 dur  4.67 b33        blue 11w   141wpm wav=4.67 | Your turn: one line of "Twinkle, Twinkle", from two different notes.
+  6:13.5-  6:17.3 gap 0.30 dur  3.87 b34        blue  8w   124wpm wav=3.87 | Sore, hoarse or unwell today? Just listen along.
+  6:17.7-  6:24.8 gap 0.35 dur  7.12 b35        blue 20w   169wpm wav=7.12 | Otherwise, sing with my note, or Tavi's, an octave up: on the words, on doh ray mee, or on ooh.
+  6:25.0-  6:27.2 gap 0.20 dur  2.23 b36        blue  5w   135wpm wav=2.23 | Sing at about speaking volume.
+  6:27.4-  6:30.9 gap 0.20 dur  3.51 b37        blue  6w   102wpm wav=3.52 | Stop immediately if anything feels uncomfortable.
+  6:31.3-  6:36.1 gap 0.35 dur  4.84 b38        blue 15w   186wpm wav=4.84 | We sing it first. Then one note to start you, and the line is yours.
+  6:36.7-  6:41.5 gap 0.60 dur  4.80 sing-d     SOUND sing-d
+  6:41.8-  6:42.8 gap 0.30 dur  1.00 count-d    SOUND count-d
+  6:42.8-  6:47.6 gap 0.00 dur  4.80 turn-d     PAUSE
+  6:48.2-  6:57.7 gap 0.60 dur  9.44 b39        blue 22w   140wpm wav=9.44 | How did that feel? Effortful? Keep it gentle: rest before you sing again. Uncomfortable? That's enough singing for today: rest your voice.
+  6:58.0-  7:05.8 gap 0.35 dur  7.82 b40        blue 18w   138wpm wav=7.82 | Easy or workable? That's one starting note. Now the same line from a new note, three semitones higher.
+  7:06.4-  7:11.2 gap 0.60 dur  4.80 sing-f     SOUND sing-f
+  7:11.5-  7:12.5 gap 0.30 dur  1.00 count-f    SOUND count-f
+  7:12.5-  7:17.3 gap 0.00 dur  4.80 turn-f     PAUSE
+  7:17.9-  7:21.9 gap 0.60 dur  3.97 b41        blue  9w   136wpm wav=3.97 | One tune, two starting notes: you just transposed it.
+  7:23.1-  7:23.1 gap 1.20 dur  0.00 recap      MARK
+  7:23.4-  7:24.3 gap 0.30 dur  0.90 b42        blue  2w   133wpm wav=0.91 | Quick check.
+  7:24.7-  7:29.5 gap 0.35 dur  4.84 b43        blue 14w   173wpm wav=4.84 | I sang the line from C, then from F sharp. What stayed the same?
+  7:29.9-  7:31.7 gap 0.35 dur  1.80 q1         PAUSE
+  7:32.0-  7:35.5 gap 0.30 dur  3.56 b44        blue  9w   152wpm wav=3.56 | The intervals between the notes: every one stayed put.
+  7:35.9-  7:40.1 gap 0.35 dur  4.23 b45        blue 13w   184wpm wav=4.23 | Listen. From the first note to the second: a step or a leap?
+  7:40.4-  7:41.9 gap 0.30 dur  1.55 fourth-q   SOUND fourth
+  7:42.1-  7:43.9 gap 0.20 dur  1.80 q2         PAUSE
+  7:44.2-  7:48.6 gap 0.30 dur  4.38 b46        blue 11w   151wpm wav=4.38 | A leap: five semitones up, a perfect fourth, like "Should auld".
+  7:49.0-  7:58.8 gap 0.35 dur  9.77 o13        orange 25w   153wpm wav=9.78 | A version keeps five of the seven notes and every up and down, but swaps the sizes of its two rises. Is it still "Twinkle"?
+  7:59.1-  8:00.9 gap 0.35 dur  1.80 q3         PAUSE
+  8:01.5-  8:08.2 gap 0.60 dur  6.70 b47        blue 16w   143wpm wav=6.70 | No: two intervals changed. The ups and downs aren't the whole tune; the sizes count too.
+  8:08.2-  8:10.1 gap 0.00 dur  1.90 break      PAUSE
+  8:10.4-  8:17.0 gap 0.30 dur  6.63 b48        blue 16w   145wpm wav=6.63 | Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back.
+  8:17.3-  8:28.1 gap 0.30 dur 10.77 b49        blue 24w   134wpm wav=10.78 | It wants each note in the octave it plays, so set your voice range in Settings first. Free: mercurypitch dot com slash pitch training.
+  8:28.6-  8:38.5 gap 0.50 dur  9.85 b50        blue 20w   122wpm wav=9.85 | Felt effortful or uncomfortable, or listened along today? Rest today. Interval Trainer will be here when your voice feels comfortable.
+  8:38.8-  8:46.5 gap 0.35 dur  7.69 b51        blue 22w   172wpm wav=7.69 | For your ear, Ear Lab's Leap plays two notes, going up or down, and you name the interval. It needs no singing.
+  8:46.5-  8:48.5 gap 0.00 dur  2.00 card       PAUSE
+  8:49.2-  8:49.2 gap 0.70 dur  0.00 next       MARK
+  8:49.4-  8:50.4 gap 0.20 dur  1.04 b52        blue  2w   115wpm wav=1.04 | Next time.
+  8:50.8-  8:53.7 gap 0.35 dur  2.90 b53        blue  8w   166wpm wav=2.90 | Books often give a voice type two octaves.
+  8:54.0-  8:58.0 gap 0.30 dur  3.97 o14        orange 11w   166wpm wav=3.96 | Why is your comfortable middle worth more than your highest note?
+  8:58.4-  9:04.4 gap 0.40 dur  6.00 end        STING
+total 544.56 9:04.6

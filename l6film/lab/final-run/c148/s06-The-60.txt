@@ -1,0 +1,2 @@
+[heavy] slot 1: node tools/clearance.mjs s06-far --windows=4.5-6.5 --fps=60
+s06-far: 121 frames over 2.00 of 58.07 s; 0 failures; 0 still pairs under 12 px; 0 pairs 12 to 13 px; lab/s06-far/CLEARANCE.md

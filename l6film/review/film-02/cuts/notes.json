@@ -1,0 +1,15 @@
+{
+ "01": "Holds: the same full-frame field on both sides, no hosts, no type (as draft-01).",
+ "02": "Holds: the bead in flight through the cut (centroid -8.00/+7.29 px, as draft-01), rows at P0, title type gone, no hosts.",
+ "03": "Holds, changed as call 141 asks: F0, the chart at P0 with the line on C, the promise's labels gone; Tavi at (1800, 840) and now Merc at (110, 840), both landed (his stand-in moves in his box: 1.26 at the cut, 0.63 and 0.84 either side; hosts not judged). S4's kicker starts in faintly at the top left. Draft-01's step in the top beads' shading at the cut is gone (new cells 10 -> 0).",
+ "04": "Holds: staircase on D, three stairs lit, the house, names and letters, heading and four chips; Corners (as draft-01).",
+ "05": "Holds: the chart at P1 with the line on C, six contour marks and every label the row names; Corners.",
+ "06": "Holds: two bands, chips, 'same', the specimen and its ladder, the tally (1 leap, 6 steps, 6 repeats); Small.",
+ "07": "Holds outside the hosts: P7, the three strips, Do-re-mi lit, transpose and its definition, 'the names move with home (Lesson 4)'; Small. Tavi's pass changes its eyes at the cut (1.39), as in draft-01; draft passes, not judged.",
+ "08": "Holds: the mix-up card complete (five rows, two miniatures, the keys); Small.",
+ "09": "Holds: P5c, the octave's pair (A3 Merc, A4 Tavi) with its measure, the board's three rows; Corners. Merc's box steps at the cut (0.60): his pass's own motion, as draft-01.",
+ "10": "Holds: F-turn both sides; nothing changes but the scene (the stop and doctor lines shimmer as the step before does, as draft-01).",
+ "11": "Holds, matched: the guide's empty rows on the same pixels ((0, 0), centroid +0.02/-0.01 px, luma 0.02); the doctor lines' fade ends on the cut (faint in S11's last frame).",
+ "12": "Holds: the two glyph beads in flight over the column's incoming rows, no cards, Merc right, Tavi at (1800, 840).",
+ "13": "Holds: the column in flight; '2 octaves' fading; the hook faint in S13's last frame and gone in S14's first (as draft-01: it fades in place rather than leaving up); hosts at (1290, 840) and (1800, 840)."
+}

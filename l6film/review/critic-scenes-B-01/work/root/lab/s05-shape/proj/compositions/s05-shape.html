@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s05-shape" data-composition-id="s05-shape" data-start="0" data-duration="39.150" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s05-shape -->
+      <video id="s05-shape-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="39.170" data-media-start="0.050"></video>
+      <video id="s05-shape-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s05-merc.webm" data-start="0.000" data-duration="39.170" data-media-start="0.050"></video>
+      <video id="s05-shape-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="39.170" data-media-start="0.050"></video>
+      <video id="s05-shape-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s05-merc.webm" data-start="0.000" data-duration="39.170" data-media-start="0.050"></video>
+      <div class="scene" id="s05-shape-scene"></div>
+      <script>
+        ;(function () {
+          // S5, chapter 1, "What shape is a tune?" (STORYBOARD 5a to 5h; HANDOFFS § Chapter 1, § The recall,
+          // § The cuts S4 to S5 and S5 to S6). F0 throughout, the camera still: the chart's change of size is an
+          // object move. From the cut the recall's staircase stands on the chart's rows at P0 with its four words;
+          // it dims under the chapter card and sinks into the rows; the tune's line comes back on C; the chart grows
+          // to P1; the legends, the six contour marks as the line is sung, "contour", the trace, "how far?" and the
+          // leap's measure. Every time is a cue, a word or a duration.
+          const SID = 's05-shape'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, T = L.TUNE, P = L.prog, ST = L.STAIRS
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+
+          /* ---------------------------------------------------------------- anchors */
+          // 5a: the card over the dimmed staircase
+          const ACT = at('act1'), HIDE_D = 0.2                       // the stairs dim, the type and the chips hide
+          const CARD_IN = ACT + 0.22, CARD_OUT = at('o4') - 0.48      // out up fast, ended 0.1 s before the first line
+          // 5b: o4
+          const O4 = at('o4'), SINK_D = 0.5                          // the stairs sink into the rows
+          const LINE_IN = at('o4', 'start', 0.27), LINE_D = 0.8       // the line comes back on C, drawn left to right
+          // 5c: b6
+          const GROW = at('b6', 'start', 0.15), GROW_D = 1.2          // P0 to P1, landed on "on a chart"
+          const EACH = word('b6', 'each'), EACH_GAP = 0.1
+          const HEIGHT = word('b6', 'height'), ONE = word('b6', 'one')
+          const KICK_OUT = at('b6', 'end')
+          // 5d: b7
+          const RUN = word('b7', 'which')
+          // 5e: the line sung; 5f: b8 names each move
+          const SHAPE = at('shape')
+          const NAMED = [0, 1, 2, 3, 4, 5].map((i) => word('b8', i))   // "Same, up, same, up, same, down."
+          const CONTOUR = word('b8', 'contour')
+          // 5g: o5
+          const UPS = word('o5', 'ups'), DOWNS = word('o5', 'downs'), REPEATS = word('o5', 'repeats')
+          const TRACE = word('o5', 'a shape'), TRACE_END = word('o5', 'finger'), TRACE_OUT = 0.6
+          // 5h: b9
+          const WHICH = word('b9', 'which'), HOW = word('b9', 'how')
+
+          /* ---------------------------------------------------------------- the hosts at Corners */
+          const Hs = L.HOSTS.corners
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hs.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hs.tavi })
+
+          /* ---------------------------------------------------------------- the chart and Lesson 4's staircase on it */
+          const ch = L.tuneChart(world, { place: T.P.P0, rows: [0, 15], lines: { C: { rows: 'C' } } })
+          const gm = L.gapMeasure(ch.units, { ...L.gapMeasure.onChart(ch, { c: 1, kLo: 0, kHi: 7, notes: [[1, 0], [2, 7]] }), scale: T.P.P1.s })
+          const marks = ch.strip('marks', { at: 'gaps', base: T.STRIPS.P1.marks, size: 36, kind: 'marks', texts: ['same', 'up', 'same', 'up', 'same', 'down'] })
+          const st = L.stairs(world)
+          // "each note at its height": the beads' turn, low to high (by row, then left to right)
+          const ROWS = T.LINES.C
+          const RANK = ROWS.map((k, i) => ROWS.filter((kk, j) => kk < k || (kk === k && j < i)).length)
+
+          // chapter 1's legends (world px at P1: they land after the chart has, and leave before it moves again)
+          const arrow = L.arrow(world, { x1: 300, y1: 700, x2: 300, y2: 172, color: C.chrome, width: 2, head: 10 })
+          const higher = L.label(world, 'higher', { x: 319, y: 186, size: 30, fill: C.ink2 })
+          const bracket = L.bracket(world, { x1: 330, x2: 366, y: 344, vertical: true, dir: 'down', tick: 8, color: C.chrome, width: 2 })
+          const semi = L.label(world, 'one row = one semitone', { x: 360, y: 360, size: 34 })
+          // "contour", then "contour: which way": one text, its second part a span that lands on "which"
+          const contour = L.label(world, 'contour', { x: 360, y: 262, size: 64, family: 'serif' })
+          const tail = L.svg('tspan', { text: ': which way', 'fill-opacity': 0 }, contour.el)
+          const howFar = L.label(world, 'how far?', { x: 352, y: 580, size: 44 })
+
+          /* ---------------------------------------------------------------- frame-fixed: the recall's four words, the kicker, the card */
+          const W = ST.WORDS
+          const wordsKick = L.label(hud, W.kicker.text, { x: W.kicker.x, y: W.kicker.y, size: 30, family: 'mono', weight: 500, fill: C.ink2, tracking: 0.18, anchor: 'middle' })
+          const chips = L.chipRow(hud, W.chips, { centre: W.centre, y: W.y, gap: W.gap, size: W.size, h: W.h })
+          // as S4 leaves them: each chip lit while it was named (b5a), then parked dim, on S4's own curve
+          const CHIP_SAID = W.chips.map((w) => word('b5a', w)), CHIP_LIT = 0.5, CHIP_DIM = 0.4
+          const kicker = L.kicker(hud, '01 · THE SHAPE OF A TUNE')
+          const card = L.chapterCard(hud, { num: 1, title: 'The shape of a tune', baseline: 480, tIn: CARD_IN, tOut: CARD_OUT })
+
+          // For tools/clearance.mjs: the chapter card is full-frame type over the drawing dimmed to 25 % (STORYBOARD
+          // § Type, Chapter cards), not a label beside a mark; it is marked so that what the probe fails is the scene's
+          // alone (the unmarked run is lab/s05-shape/CLEARANCE-unmarked.md)
+          card.g.setAttribute('data-clear-skip', '')
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t)
+            dust(T0 + t)
+            merc(t); tavi(t)
+
+            // 5a: the staircase as S4 left it (three stairs and the house lit), dimmed to 25 % under the card with its
+            // names, letters and the four chips hidden; 5b: it sinks into the rows and is gone
+            const hide = P(t, ACT, HIDE_D, 'none')
+            const sink = P(t, O4, SINK_D, 'power2.inOut')
+            st.draw({ a: 1 - P(t, O4 + SINK_D - 0.2, 0.2, 'none'), dim: hide, rise: () => 1 - sink, lit: (n) => (n < 3 ? 1 : 0), letters: { E: 1, Fs: 1 }, D: 1, house: { a: 1, lit: 1 } })
+            // the kit hides the staircase's type over the first fifth of its dim (0.04 s here); the board's fade is
+            // 0.2 s, linear, so the scene sets the type's alpha itself over the whole dim
+            const typeA = (1 - hide).toFixed(3)
+            st.stairs.forEach((s) => s.name.setAttribute('opacity', typeA))
+            st.E.draw({ a: 1 - hide }); st.Fs.draw({ a: 1 - hide }); st.D.draw({ a: 1 - hide })
+            st.house.setAttribute('opacity', typeA)
+            wordsKick.draw({ a: 1 - hide })
+            chips.draw((i) => ({ alpha: 1 - hide, lit: 1 - P(t, CHIP_SAID[i] + CHIP_LIT, CHIP_DIM, 'none') }))
+            card.draw(t)
+            kicker.draw(t, O4, KICK_OUT)
+
+            // the chart: P0 to P1 (an object move); the line back on C; sung, named, lit along, traced
+            const on = T.onsets(SHAPE)
+            const tracing = t >= TRACE
+            ch.draw({
+              place: T.lerp(T.P.P0, T.P.P1, P(t, GROW, GROW_D, 'power2.inOut')),
+              lines: {
+                C: {
+                  a: t >= LINE_IN ? 1 : 0,
+                  draw: P(t, LINE_IN, LINE_D, 'sine.inOut'),
+                  beads: (i) => ({ lit: T.litAt(t, ...on[i]), scale: L.pulse(t, [EACH + EACH_GAP * RANK[i]], 'bead') }),
+                  segs: (g) => ({ ink: L.light(t, [NAMED[g - 1]], 0.3, 0.4) }),
+                  run: L.run(t, RUN, 0.6),
+                  trace: tracing ? { u: P(t, TRACE, TRACE_END - TRACE, 'sine.inOut'), a: P(t, TRACE, 0.1, 'none') * (1 - P(t, TRACE_END, TRACE_OUT, 'power2.in')) } : null,
+                },
+              },
+            })
+            // 5e: a mark under each move as its second note sounds; 5f: each lights to ink as it is named; 5g: her words
+            marks.draw({
+              item: (i) => ({
+                a: P(t, on[i + 1][0], 0.2, 'none'),
+                lit: P(t, NAMED[i], 0.3, 'none'),
+                scale: L.pulse(t, [i === 1 || i === 3 ? UPS : i === 5 ? DOWNS : REPEATS], 'chip'),
+              }),
+            })
+
+            // 5c: the legends
+            arrow.draw(P(t, HEIGHT, 0.5, 'power2.out'), 1)
+            higher.life(t, HEIGHT, null)
+            bracket.draw(P(t, ONE, 0.3, 'power2.out'), 1)
+            semi.life(t, ONE, null)
+            // 5f: "contour"; 5h: it grows to "contour: which way", then "how far?" and the leap's measure, nothing on it
+            contour.life(t, CONTOUR, null)
+            tail.setAttribute('fill-opacity', P(t, WHICH, 0.2, 'none').toFixed(3))
+            howFar.life(t, HOW, null)
+            gm.draw({ draw: P(t, HOW, 0.7, 'power2.out'), rows: () => 0 })
+          }
+          L.clock(tl, D, draw)
+          // the first draw runs before the fonts are in, and a seek to the time the timeline already stands at draws
+          // nothing: draw again once they are (the strips and marks measure their type as they draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          // for the lab's probe (lab/s05-shape/probe.mjs): the scene's objects and anchors
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { ch, gm, marks, st, arrow, higher, bracket, semi, contour, howFar, wordsKick, chips, kicker, card, at: { ACT, CARD_IN, CARD_OUT, O4, LINE_IN, LINE_D, GROW, GROW_D, EACH, HEIGHT, ONE, RUN, SHAPE, NAMED, CONTOUR, UPS, DOWNS, REPEATS, TRACE, TRACE_END, WHICH, HOW, D } }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

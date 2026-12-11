@@ -1,0 +1,7 @@
+1504 frames 340.9-391.0; baseline 841 px; runs over baseline + 40 px:
+  355.67-356.03  peak 4319 px
+  358.13-358.87  peak 771 px
+  374.50-374.90  peak 4315 px
+  375.23-376.10  peak 88 px
+  376.17-382.50  peak 5053 px
+  384.00-391.00  peak 5653 px

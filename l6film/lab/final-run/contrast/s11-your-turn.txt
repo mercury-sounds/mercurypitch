@@ -1,0 +1,3 @@
+s11-your-turn: contrast 105 of 105 pass at 2.10,7.00,20.45,25.37,27.01; 0 findings
+s11-your-turn: contrast 109 of 109 pass at 29.41,30.41,35.27,45.22,53.99; 0 findings
+s11-your-turn: contrast 52 of 52 pass at 59.47,60.89; 0 findings

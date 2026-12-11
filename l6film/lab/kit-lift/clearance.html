@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/lift.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the lift (L.TUNE.lift; HANDOFFS § The tune chart, the lift; STORYBOARD 1f, signature 1; 7e, 7h,
+         signature 2). Two slides at their board lengths, the hosts left out:
+           0.0 to 3.2  S1 at F-lift (1.2x): the line on C with its seven arrows, Tavi's dashed copy six rows up and
+                       its "?". The lift from 0.60 (board 22.72), made with light (LEAD-ANSWERS 69): off 0.60 to 0.85
+                       (the line rises 10 units, 12 px, off its rows so the ghost fading in shows under it; the line
+                       and beads brighten 15 %; the rows dim to 40 %), travel 0.85 to 1.65 (six rows, power2.inOut,
+                       216 px on screen, held 12 px off), settle 1.65 to 2.00 (set down into the copy, the light
+                       going, the rows back); the copy's dashed outlines vanish under the beads that fill them 1.58
+                       to 1.78 (board 23.70 to 23.90). Rest to 3.2.
+           3.2 to 8.0  S7 at F0, the tall chart at P7: up four with the hover at its film length (off 3.40 to 3.65, the
+                       rows to 40 % and back to 70 % by 3.90 for the hover and the slide, LEAD-ANSWERS 93;
+                       hovering 3.65 to 5.62, a rigid 5-unit sine bob on a 1.2 s cycle with a 3-unit sway across, as 180.65 to 182.62; travel
+                       5.62 to 6.62; settle 6.62 to 6.97); the seven letters flip over left to right (0.05 s apart)
+                       and the six numbers light gold as it lands (6.97).
+         The probe samples every 1/60 s of both slides: the seven bead centres keep their offsets to the pixel, no
+         bead is lit or scaled, and the line lands on the copy's pixels. -->
+    <div id="kit-lift" data-composition-id="kit-lift" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-lift-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-lift', D = 8
+          const C = L.C, T = L.TUNE, P = T.P
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: false })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const cam = L.frameRig(room, { from: 'F-lift' })
+          const CUT = 3.2
+          cam.to(CUT, 0.001, 'F0')
+          const arrows = T.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 6 }))
+          const s1 = L.tuneChart(world, { place: P.S1, rows: [0, 15], lines: { ghost: { rows: 'C', style: 'ghost' }, copy: { rows: 'Fs', style: 'dashed' }, line: { rows: 'C' } }, q: {}, arrows })
+          const p7 = L.tuneChart(world, { place: P.P7, rows: [-3, 13], lines: { ghost: { rows: 'C', style: 'ghost' }, line: { rows: 'C' } } })
+          const N = T.GAPS(T.LINES.C).map(T.gapText)
+          const letters = p7.strip('letters', { base: T.STRIPS.P7.letters, texts: T.LETTERS.C })
+          const nums = p7.strip('num', { at: 'gaps', base: T.STRIPS.P7.gaps, texts: N })
+          const LIFT1 = { at: 0.6, n: 6, travel: 0.8 }
+          const LIFT2 = { at: 3.4, n: 4, travel: 1.0, travelAt: 5.62, breathe: true, count: 0.7 }
+          const LAND2 = 6.97
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t)
+            dust(t)
+            if (t < CUT) {
+              note.textContent = 'kit-lift: signature 1 at F-lift, the lift from 0.60 with light (off 0.25: up 10 units, 15 % brighter, rows 40 %)'
+              const lf = T.lift(t, LIFT1)
+              s1.draw({ lines: { ghost: { a: lf.ghostA }, copy: { a: 1 - L.prog(t, 1.58, 0.2, 'none'), segDraw: () => 0 }, line: { lift: lf } }, arrows: () => 1, q: { a: 1 } })
+              p7.draw({ a: 0 }); letters.draw({ a: 0 }); nums.draw({ a: 0 })
+            } else {
+              note.textContent = 'kit-lift: signature 2 at P7, up four with the hover (a 5-unit bob); the letters flip over, the numbers light gold'
+              s1.draw({ a: 0 })
+              const lf = T.lift(t, LIFT2)
+              p7.draw({ lines: { ghost: { a: lf.ghostA }, line: { lift: lf } } })
+              const turn = (i) => L.prog(t, LAND2 + 0.05 * i, 0.2, 'none')
+              letters.draw({ from: T.LETTERS.C, texts: T.LETTERS.E, item: (i) => ({ u: turn(i) }) })
+              nums.draw({ item: () => ({ gold: L.prog(t, LAND2, 0.2, 'none') * (1 - L.prog(t, LAND2 + 0.4, 0.2, 'none')) }) })
+            }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 3.2], [3.2, 8]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          const R = (el) => el.getBoundingClientRect()
+          const cen = (el) => { const r = R(el); return [r.x + r.width / 2, r.y + r.height / 2] }
+          const centres = (ch) => ch.lines.line.beads.map((b) => cen(b.b.core))
+          const rigid = (ch, t0, t1) => {
+            const ref = (tl.seek(t0, false), centres(ch))
+            const off = ref.map((p) => [p[0] - ref[0][0], p[1] - ref[0][1]])
+            let worst = 0, lit = 0, scaled = 0, frames = 0
+            for (let s = t0; s <= t1 + 1e-6; s += 1 / 60) {
+              tl.seek(s, false)
+              const c = centres(ch)
+              c.forEach((p, i) => { worst = Math.max(worst, Math.hypot(p[0] - c[0][0] - off[i][0], p[1] - c[0][1] - off[i][1])) })
+              ch.lines.line.beads.forEach((b) => { lit = Math.max(lit, Number(b.halo.getAttribute('opacity'))); const tr = b.g.getAttribute('transform') || ''; if (/scale/.test(tr)) scaled++ })
+              frames++
+            }
+            return { worst, lit, scaled, frames }
+          }
+          const glowOf = (ch) => { const f = ch.lines.line.g.getAttribute('filter'); return f ? +document.querySelector(f.slice(4, -1) + ' feFuncR').getAttribute('slope') : 1 }
+          const rowA = (ch) => +ch.units.querySelector('.rows > g:nth-child(5)').getAttribute('opacity')
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 0.85, 1.25, 2.1, 4.0, 7.5],
+            check(t) {
+              if (t === 0.5) {
+                const r = rigid(s1, 0.6, 2.0)
+                tl.seek(0.5, false)
+                return [{ name: `lift 1: the seven centres keep their offsets over ${r.frames} frames (worst, px)`, got: r.worst, want: 0, tol: 0.05 },
+                  { name: 'no bead lit during the slide', got: r.lit, want: 0, tol: 0 }, { name: 'no bead scaled during the slide', got: r.scaled, want: 0, tol: 0 },
+                  { name: 'at rest: bead 1 at F-lift (320, 790)', got: cen(s1.lines.line.beads[0].b.core)[1], want: 790 }]
+              }
+              if (t === 0.85) {
+                return [{ name: 'off ends: the line up 10 units off its rows (12 px at 1.2x): bead 1 at y 778', got: cen(s1.lines.line.beads[0].b.core)[1], want: 778, tol: 0.05 },
+                  { name: 'the line and its beads brightened 15 % (the light\'s sRGB gain)', got: glowOf(s1), want: 1.15, tol: 0.0005 },
+                  { name: 'the rows dimmed to 40 %', got: rowA(s1), want: 0.4, tol: 0.005 },
+                  { name: 'the ghost in, under the lifted line', got: +s1.lines.ghost.g.getAttribute('opacity'), want: 1, tol: 0.001 },
+                  { name: 'no shadow drawn (the lift is light)', got: s1.g.querySelectorAll('.line-shadow, .shadow').length, want: 0, tol: 0 }]
+              }
+              if (t === 1.25) return [{ name: 'mid-travel: bead 1 half way, held 12 px off (790 - 108 - 12)', got: cen(s1.lines.line.beads[0].b.core)[1], want: 790 - 108 - 12, tol: 0.05 }, { name: 'still 15 % brighter', got: glowOf(s1), want: 1.15, tol: 0.0005 }]
+              if (t === 2.1) {
+                const c = centres(s1), want = s1.lines.copy.beads.map((b) => cen(b.dashed))
+                const err = Math.max(...c.map((p, i) => Math.hypot(p[0] - want[i][0], p[1] - want[i][1])))
+                return [{ name: 'set down exactly into the dashed copy (worst bead centre, px)', got: err, want: 0, tol: 0.5 },
+                  { name: 'bead 1 at F-lift (320, 574)', got: c[0][0] + c[0][1] * 1000, want: 320 + 574 * 1000, tol: 1 },
+                  { name: '216 px on screen', got: 790 - c[0][1], want: 216 },
+                  { name: 'the light gone (no filter)', got: s1.lines.line.g.getAttribute('filter') || 'none', want: 'none' },
+                  { name: 'the rows back to 100 %', got: rowA(s1), want: 1, tol: 0.001 },
+                  { name: 'the copy gone under the beads', got: +s1.lines.copy.g.getAttribute('opacity'), want: 0, tol: 0.001 },
+                  { name: 'the "?" stays', got: +s1.q.getAttribute('opacity'), want: 1, tol: 0.001 }]
+              }
+              if (t === 4.0) {
+                const r = rigid(p7, 3.4, LAND2)
+                // the hover: bead 1's y every 1/60 s from the off's end to the travel's start
+                const ps = [], all = []
+                for (let i = 0; 3.65 + i / 60 <= 5.95 + 1e-9; i++) { tl.seek(3.65 + i / 60, false); const c = cen(p7.lines.line.beads[0].b.core); all.push(c); if (3.65 + i / 60 <= 5.62 + 1e-9) ps.push(c) }
+                tl.seek(4.0, false)
+                const ys = ps.map((p) => p[1]), xs = ps.map((p) => p[0])
+                const rest = 430 + 120 - 10                  // on C lifted 10 units: (C at 550) - 10
+                const steps = ps.slice(1).map((p, i) => Math.hypot(p[0] - ps[i][0], p[1] - ps[i][1]))
+                let run = 0, still = 0
+                for (const d of steps) { run = d < 0.05 ? run + 1 : 0; still = Math.max(still, run) }
+                // measure.py's hold: a 0.1 s sample (6 frames) that moves nothing. The least the bead moves over any
+                // 0.1 s from the bob's ease-in (3.95) through the hand-over to the travel (5.62) and on to 5.95
+                let least = 1e9
+                for (let i = 18; i + 6 < all.length; i++) least = Math.min(least, Math.hypot(all[i + 6][0] - all[i][0], all[i + 6][1] - all[i][1]))
+                // S7's rows (LEAD-ANSWERS 93): 40 % only at the off's end, back to 70 % for the hover and the slide
+                const rowsAt = (s) => (tl.seek(s, false), rowA(p7))
+                const rw = [rowsAt(3.65), rowsAt(3.9), rowsAt(5.0), rowsAt(6.2)]
+                tl.seek(4.0, false)
+                return [{ name: 'S7 rows: 40 % at the off\'s end (3.65), 70 % from 3.90 through the hover and the travel (3.90, 5.00, 6.20)', got: rw.map((v) => v.toFixed(3)).join(' '), want: '0.400 0.700 0.700 0.700', pass: Math.abs(rw[0] - 0.4) < 0.005 && rw.slice(1).every((v) => Math.abs(v - 0.7) < 0.005) },
+                  { name: `lift 2 (P7, up four): offsets kept over ${r.frames} frames (worst, px)`, got: r.worst, want: 0, tol: 0.05 },
+                  { name: 'no bead lit', got: r.lit, want: 0, tol: 0 }, { name: 'no bead scaled', got: r.scaled, want: 0, tol: 0 },
+                  { name: 'hovering 10 units off its rows, bobbing: bead 1 y least and most (5-unit sine)', got: `${Math.min(...ys).toFixed(2)} to ${Math.max(...ys).toFixed(2)}`, want: `${rest - 5} to ${rest + 5}`, pass: Math.min(...ys) >= rest - 5.01 && Math.max(...ys) <= rest + 5.01 && Math.max(...ys) - Math.min(...ys) > 8 },
+                  { name: 'the hover never holds: its longest run of 1/60 s steps under 0.05 px (of ' + steps.length + ' steps)', got: still, want: 'under 6 (0.1 s)', pass: still < 6 },
+                  { name: '... the sway across: bead 1 x least and most (3 units, 1.5 each way of x 360)', got: `${Math.min(...xs).toFixed(2)} to ${Math.max(...xs).toFixed(2)}`, want: '358.50 to 361.50', pass: Math.min(...xs) >= 358.49 && Math.max(...xs) <= 361.51 && Math.max(...xs) - Math.min(...xs) > 2.8 },
+                  { name: '... and the least it moves over any 0.1 s of the bob and its hand-over to the travel, 3.95 to 5.95 (px at 1920 wide; measure.py compares frames 0.1 s apart at 320 wide)', got: +least.toFixed(3), want: '>= 0.7', pass: least >= 0.7 }]
+              }
+              const c = centres(p7)
+              return [{ name: 'landed on E: bead 1 (360, 430)', got: c[0][1], want: 430 }, { name: 'bead 5 (1000, 160)', got: c[4][1], want: 160 },
+                { name: 'the letters turned over: 5 is C♯', got: letters.items[4].A.textContent, want: 'C♯' },
+                { name: 'one face each (the flip)', got: letters.items.filter((x) => +x.B.getAttribute('opacity') > 0).length, want: 0, tol: 0 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

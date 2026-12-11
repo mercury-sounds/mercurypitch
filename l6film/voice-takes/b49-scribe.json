@@ -1,0 +1,6 @@
+{"line": "b49", "take": "l6film/voice-takes/takes/b49.mp3", "take_session": "pdsWA1iIaQQxDtDYhSy8",
+ "check": "ElevenLabs Speech to Text, eleven_scribe_v1, flow 6dCDMBgOn9xuQpzkQprF, node cweG58EHlN4ajj1TSc1A, session NFZvWhJQxhSsZsULz6pc, generation zwYuvSWUkn8qNEAXb4jB, 0 credits (estimate node sBd6G4K54UQmOrYquujK, nothing run)",
+ "script": "Free: mercurypitch dot com slash pitch training.",
+ "heard": "Free: mercurypitch dot com slash pitch training.",
+ "words": [["Free:", 0, 0.56], ["mercurypitch", 0.62, 1.6], ["dot", 1.68, 1.92], ["com", 2.06, 2.48], ["slash", 2.613, 3.28], ["pitch", 3.4, 4.0], ["training.", 4.053, 4.56]],
+ "words_check_wav2vec2": "THREE MERCURY PITCH GOD COME SLASH PITCH TRAINING (greedy CTC, no dictionary; support -0.39, 6th lowest of 58 Merc lines, weakest word dot -2.21)"}

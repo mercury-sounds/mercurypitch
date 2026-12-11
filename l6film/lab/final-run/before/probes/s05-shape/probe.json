@@ -1,0 +1,424 @@
+{
+ "out": [
+  {
+   "name": "first frame (S4 to S5): the chart's rows at P0, x 340 to 1500, y 145 to 625, sixteen",
+   "got": "340.0, 1500.0, 145.0, 625.0, 16.0",
+   "want": "340.0, 1500.0, 145.0, 625.0, 16.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame: the eight stairs' treads y 535 - 30 h",
+   "got": "535.0, 475.0, 415.0, 385.0, 325.0, 265.0, 205.0, 175.0",
+   "want": "535.0, 475.0, 415.0, 385.0, 325.0, 265.0, 205.0, 175.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame: the stairs' columns x 500 + 120 n, 112 wide, down to y 611",
+   "got": "444.0, 556.0, 611.0, 564.0, 676.0, 611.0, 684.0, 796.0, 611.0, 804.0, 916.0, 611.0, 924.0, 1036.0, 611.0, 1044.0, 1156.0, 611.0, 1164.0, 1276.0, 611.0, 1284.0, 1396.0, 611.0",
+   "want": "444.0, 556.0, 611.0, 564.0, 676.0, 611.0, 684.0, 796.0, 611.0, 804.0, 916.0, 611.0, 924.0, 1036.0, 611.0, 1044.0, 1156.0, 611.0, 1164.0, 1276.0, 611.0, 1284.0, 1396.0, 611.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "first frame: the names centred in their stairs, baseline 598",
+   "got": "500.0, 598.0, 620.0, 598.0, 740.0, 598.0, 860.0, 598.0, 980.0, 598.0, 1100.0, 598.0, 1220.0, 598.0, 1340.0, 598.0",
+   "want": "500.0, 598.0, 620.0, 598.0, 740.0, 598.0, 860.0, 598.0, 980.0, 598.0, 1100.0, 598.0, 1220.0, 598.0, 1340.0, 598.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame: \"E\" over stair 2 (620, 459), \"F♯\" over stair 3 (740, 399), \"D\" right-aligned x 448, baseline 521",
+   "got": "620.0, 459.0, 740.0, 399.0, 448.0, 521.0",
+   "want": "620.0, 459.0, 740.0, 399.0, 448.0, 521.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "first frame: the house x 472 to 528, y 469 to 521",
+   "got": "473.5, 526.5, 470.5, 519.5",
+   "want": "472.0, 528.0, 469.0, 521.0",
+   "tol": 2.5,
+   "pass": true
+  },
+  {
+   "name": "first frame: three stairs lit, the house lit, every name and letter up",
+   "got": "1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0",
+   "want": "1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "first frame: \"FOUR WORDS YOU'LL MEET\" centred x 920, baseline 676",
+   "got": "917.3, 676.0",
+   "want": "920.0, 676.0",
+   "tol": 3,
+   "pass": true
+  },
+  {
+   "name": "first frame: the four chips x 566 to 747, 771 to 885, 909 to 1023, 1047 to 1274, centred y 726",
+   "got": "565.8, 746.8, 726.0, 770.8, 884.6, 726.0, 908.6, 1023.0, 726.0, 1047.0, 1274.2, 726.0",
+   "want": "566.0, 747.0, 726.0, 771.0, 885.0, 726.0, 909.0, 1023.0, 726.0, 1047.0, 1274.0, 726.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "5a: names, chips and blocks a quarter, half and three quarters through the 0.2 s (alpha; the blocks to 25 %)",
+   "got": "0.75, 0.75, 0.81, 0.50, 0.50, 0.63, 0.25, 0.25, 0.44",
+   "want": "0.75, 0.75, 0.81, 0.50, 0.50, 0.63, 0.25, 0.25, 0.44",
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "name": "5a: under the card the stairs' strokes (stair 5's rim and tread) at 10 % of their own alpha, the blocks at 25 %, the rows at 25 % (LEAD-ANSWERS 114)",
+   "got": "0.10, 0.10, 0.25, 0.25",
+   "want": "0.10, 0.10, 0.25, 0.25",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "5a: under the card the three lit blocks' fills (block, light) at 10 %, the unlit blocks at 25 % (LEAD-ANSWERS 121)",
+   "got": "0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.25",
+   "want": "0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.25",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "5a: the lit blocks' light, the most through the card (dim's end to the card gone, every 0.05 s)",
+   "got": "0.10",
+   "want": "0.10",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "5a: the treads of stairs 2, 3 and 4 (they cross the title), the most while the card stands; each as the card has gone (LEAD-ANSWERS 121)",
+   "got": "0.0, 0.10, 0.10, 0.10",
+   "want": "0.0, 0.10, 0.10, 0.10",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "5b: the line back on C at P0: the seven beads' centres",
+   "got": "420.0, 610.0, 580.0, 610.0, 740.0, 400.0, 900.0, 400.0, 1060.0, 340.0, 1220.0, 340.0, 1380.0, 400.0",
+   "want": "420.0, 610.0, 580.0, 610.0, 740.0, 400.0, 900.0, 400.0, 1060.0, 340.0, 1220.0, 340.0, 1380.0, 400.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "5b: the line back on C at P0: bead radius",
+   "got": "20.0",
+   "want": "20.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "5c: landed at P1 (GROW + 1.2 s): the seven beads' centres",
+   "got": "360.0, 708.0, 552.0, 708.0, 744.0, 456.0, 936.0, 456.0, 1128.0, 384.0, 1320.0, 384.0, 1512.0, 456.0",
+   "want": "360.0, 708.0, 552.0, 708.0, 744.0, 456.0, 936.0, 456.0, 1128.0, 384.0, 1320.0, 384.0, 1512.0, 456.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "5c: landed at P1 (GROW + 1.2 s): bead radius",
+   "got": "24.0",
+   "want": "24.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "5e: the six marks first show 0.5, 1.0 ... 3.0 s into the tune",
+   "got": "0.51, 1.01, 1.51, 2.01, 2.51, 3.01",
+   "want": "0.50, 1.0, 1.50, 2.0, 2.50, 3.0",
+   "tol": 0.02,
+   "pass": true
+  },
+  {
+   "name": "5 camera, the slow push: a frame before it lands (s), and the far glows', staves', mid's, bokeh's and floor's scale there",
+   "got": "1.03, 1.00, 1.01, 1.03, 1.05, 1.05",
+   "want": "1.03, 1.00, 1.01, 1.03, 1.05, 1.04",
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "name": "5 camera, the slow push: the frame's corners' speed at its steady part (least, largest, px/s; LEAD-ANSWERS 141 asks 2 to 3 % over 83 to 99, which 115's 8 px/s cannot meet: reported)",
+   "got": "2.2, 2.3",
+   "want": "reported",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "5 camera, its return: a frame before it lands (s), and the far glows', staves', mid's, bokeh's and floor's scale there",
+   "got": "1.00, 1.0, 1.0, 1.0, 1.0, 1.0",
+   "want": "1.0, 1.00, 1.00, 1.00, 1.00, 1.00",
+   "tol": 0.0005,
+   "pass": true
+  },
+  {
+   "name": "5 camera, its return: the frame's corners' speed at its steady part (least, largest, px/s; LEAD-ANSWERS 141 asks 2 to 3 % over 83 to 99, which 115's 8 px/s cannot meet: reported)",
+   "got": "8.4, 8.6",
+   "want": "reported",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "5 camera: at F0 again as the trace starts, to the cut",
+   "got": "1.0, 0.0, 0.0",
+   "want": "1.0, 0.0, 0.0",
+   "tol": 0.000001,
+   "pass": true
+  },
+  {
+   "name": "5f: a mark stands at ink-2 until it is named, then at ink",
+   "got": "#a8b3bf then #e6edf3",
+   "want": "#a8b3bf then #e6edf3",
+   "tol": "",
+   "pass": true
+  },
+  {
+   "name": "no bead lit outside the tune (shape, 4.0 s, and its last note's 0.3 s fall)",
+   "got": "0.0",
+   "want": "0.0",
+   "tol": 0.001,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the chart at P1: the seven beads' centres",
+   "got": "360.0, 708.0, 552.0, 708.0, 744.0, 456.0, 936.0, 456.0, 1128.0, 384.0, 1320.0, 384.0, 1512.0, 456.0",
+   "want": "360.0, 708.0, 552.0, 708.0, 744.0, 456.0, 936.0, 456.0, 1128.0, 384.0, 1320.0, 384.0, 1512.0, 456.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the chart at P1: bead radius",
+   "got": "24.0",
+   "want": "24.0",
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): rows x 264 to 1656, y 150 to 726, sixteen",
+   "got": "264.0, 1656.0, 150.0, 726.0, 16.0",
+   "want": "264.0, 1656.0, 150.0, 726.0, 16.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the six marks, glyph and word centred on x 456 ... 1416",
+   "got": "456.8, 648.8, 840.8, 1032.8, 1224.8, 1416.8",
+   "want": "456.0, 648.0, 840.0, 1032.0, 1224.0, 1416.0",
+   "tol": 2.5,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the marks' baseline 772",
+   "got": "772.0, 772.0, 772.0, 772.0, 772.0, 772.0",
+   "want": "772.0, 772.0, 772.0, 772.0, 772.0, 772.0",
+   "tol": 1,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): \"contour: which way\" x 360 to 819, baseline 262",
+   "got": "360.0, 819.7, 262.0",
+   "want": "360.0, 819.4, 262.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): \"higher\" x 319 to 407, baseline 186",
+   "got": "319.0, 406.8, 186.0",
+   "want": "319.0, 406.8, 186.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): \"one row = one semitone\" x 360 to 719, baseline 360",
+   "got": "360.0, 719.0, 360.0",
+   "want": "360.0, 719.0, 360.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): \"how far?\" x 359 to 523, baseline 580, 41 px (LEAD-ANSWERS 116)",
+   "got": "359.0, 523.2, 580.0, 41.0",
+   "want": "359.0, 523.2, 580.0, 41.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the leap's measure x 552, y 684 to 456; its hairline to x 720",
+   "got": "552.0, 684.0, 456.0, 720.0",
+   "want": "552.0, 684.0, 456.0, 720.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the \"higher\" arrow x 300, y 700 to 172",
+   "got": "300.0, 700.0, 172.0",
+   "want": "300.0, 701.0, 171.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame (S5 to S6): the one-row bracket x 344, y 330 to 366",
+   "got": "343.0, 331.0, 365.0",
+   "want": "344.0, 330.0, 366.0",
+   "tol": 2,
+   "pass": true
+  },
+  {
+   "name": "last frame: every mark at ink, the leap's measure with no number and no row lit",
+   "got": "1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0",
+   "want": "1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0",
+   "tol": 0.001,
+   "pass": true
+  }
+ ],
+ "carried": {
+  "last": {
+   "beads": [
+    [
+     360.0000305175781,
+     708.0000610351562,
+     24
+    ],
+    [
+     552,
+     708.0000610351562,
+     24
+    ],
+    [
+     744.0000610351562,
+     456.0000305175781,
+     24
+    ],
+    [
+     936.0000610351562,
+     456.0000305175781,
+     24
+    ],
+    [
+     1128,
+     384.0000305175781,
+     24
+    ],
+    [
+     1320,
+     384.0000305175781,
+     24
+    ],
+    [
+     1512.0001220703125,
+     456.0000305175781,
+     24
+    ]
+   ],
+   "marks": [
+    [
+     427.2010192871094,
+     772
+    ],
+    [
+     643.031005859375,
+     772
+    ],
+    [
+     811.2009887695312,
+     772
+    ],
+    [
+     1027.031005859375,
+     772
+    ],
+    [
+     1195.200927734375,
+     772
+    ],
+    [
+     1386.531005859375,
+     772
+    ]
+   ],
+   "contour": [
+    360.0010070800781,
+    819.654052734375,
+    262
+   ],
+   "higher": [
+    319.0010070800781,
+    186
+   ],
+   "semi": [
+    360.0010070800781,
+    360
+   ],
+   "howFar": [
+    359.0010070800781,
+    580
+   ],
+   "measure": [
+    552,
+    456.0000305175781,
+    684.0000610351562
+   ],
+   "rows": [
+    264.0000305175781,
+    1656.0001525878906,
+    150.00001525878906,
+    726.0000610351562,
+    16
+   ]
+  }
+ },
+ "anchors": {
+  "ACT": 0.14999999999999147,
+  "CARD_IN": 0.36999999999999145,
+  "CARD_OUT": 1.8699999999999943,
+  "CARD_GO_D": 0.38,
+  "CROSSING": [
+   1,
+   2,
+   3
+  ],
+  "O4": 2.3499999999999943,
+  "LINE_IN": 2.6199999999999903,
+  "LINE_D": 0.8,
+  "GROW": 4.415000000000006,
+  "GROW_D": 1.2,
+  "SWEEP": 5.842999999999989,
+  "SWEEP_GAP": 0.1,
+  "FROM": 25.348,
+  "STRETCH_GAP": 0.23733333333333206,
+  "EACH": 8.375,
+  "HEIGHT": 9.466999999999999,
+  "ONE": 10.259999999999991,
+  "RUN": 14.200000000000003,
+  "SHAPE": 15.884999999999991,
+  "NAMED": [
+   20.254999999999995,
+   20.810000000000002,
+   21.069999999999993,
+   21.804999999999993,
+   22.075000000000003,
+   22.772999999999996
+  ],
+  "CONTOUR": 27.223,
+  "UPS": 29.503,
+  "DOWNS": 30.328000000000003,
+  "REPEATS": 31.177999999999997,
+  "TRACE": 32.46499999999999,
+  "TRACE_END": 33.878,
+  "WHICH": 36.10499999999999,
+  "HOW": 37.80499999999999,
+  "PUSH": 12.405000000000001,
+  "PUSH_END": 27.879999999999995,
+  "BACK": 28.200000000000003,
+  "BACK_END": 32.46499999999999,
+  "F_SHAPE": {
+   "s": 1.03,
+   "ox": -28.800000000000068,
+   "oy": -13.800000000000011
+  },
+  "D": 39.15
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "D": 9.6,
+ "windows": [
+  [
+   0,
+   1.4
+  ],
+  [
+   1.4,
+   3.4
+  ],
+  [
+   3.4,
+   4.9
+  ],
+  [
+   4.9,
+   6.4
+  ],
+  [
+   6.4,
+   7.6
+  ],
+  [
+   7.6,
+   9.6
+  ]
+ ],
+ "frames": 582,
+ "rows": [
+  {
+   "a": "\"+7\" #24",
+   "b": "\"you\" #17",
+   "min": 12,
+   "at": 6.932888888888889,
+   "first": null,
+   "last": null,
+   "w": [
+    6.4,
+    7.6
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"+7\" #24",
+   "b": "\"you\" #17",
+   "min": 12,
+   "at": 6.932888888888889,
+   "first": null,
+   "last": null,
+   "w": [
+    6.4,
+    7.6
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

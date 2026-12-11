@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.056,
+ "words": [
+  {
+   "w": "On",
+   "t": 0.02,
+   "e": 0.18
+  },
+  {
+   "w": "\"I",
+   "t": 0.255,
+   "e": 0.355
+  },
+  {
+   "w": "wonder\",",
+   "t": 0.405,
+   "e": 0.815
+  },
+  {
+   "w": "just",
+   "t": 1.01,
+   "e": 1.305
+  },
+  {
+   "w": "one,",
+   "t": 1.355,
+   "e": 1.66
+  },
+  {
+   "w": "a",
+   "t": 1.73,
+   "e": 1.78
+  },
+  {
+   "w": "semitone.",
+   "t": 1.88,
+   "e": 2.65
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s12-recap/draft-30fps.mp4: 792 samples, masked holds total 5.1 s of 79.1 s
+   77.50- 78.20 (film  528.86- 529.56)  0.7 s pause : 
+  runs >=0.4 s inside a line: 0.0 s
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s12-recap/draft-30fps.mp4: 792 samples, masked holds total 8.2 s of 79.1 s
+   77.10- 78.50 (film  528.46- 529.86)  1.4 s pause : 
+  runs >=0.4 s inside a line: 0.0 s
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s13-next/draft-30fps.mp4: 127 samples, masked holds total 1.6 s of 12.6 s
+  runs >=0.4 s inside a line: 0.0 s
+clip /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s14-end/draft-30fps.mp4: 62 samples, masked holds total 0.4 s of 6.1 s
+  runs >=0.4 s inside a line: 0.0 s

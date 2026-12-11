@@ -1,0 +1,2 @@
+s07-slide: contrast 85 of 85 pass at 20.57,26.33,34.21,36.76,39.66; 0 findings
+s07-slide: contrast 45 of 45 pass at 51.90,57.35; 0 findings

@@ -1,0 +1,13 @@
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, beginframe, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=linux)
+[initSession:beginframe] warmup loop started (1ms)
+[initSession:beginframe] page.goto start (1ms)
+[HyperFrames] render runtime fps {"canonicalFps":60,"source":"render-options","rawFpsSource":"render-options","rawFps":60}
+[initSession:beginframe] page.goto complete (541ms)
+[initSession:beginframe] GSAP proxy flush complete (645ms)
+[initSession:beginframe] pollHfReady complete (650ms)
+[initSession:beginframe] pollSubCompositionTimelines complete (ready) (658ms)
+[initSession:beginframe] applyVideoMetadataHints complete (658ms)
+[initSession:beginframe] media + fonts + tailwind ready (766ms)
+[initSession:beginframe] static-frame dedup: disabled (capture mode beginframe, not screenshot) (2527ms)
+CHUNK {"outputPath":"/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/renders/pieces/piece-005.tmp.mp4","outputKind":"file","framesEncoded":1800,"sha256":"f70dfd4d35ad0608889f2e9bd56a2b6127ab1d28138a56d43f745e5123231a23","durationMs":284452,"planHashMs":2880,"sessionBootMs":2964,"captureStageMs":239681,"encodeStageMs":38847,"workers":1,"captureMode":"beginframe","perfPath":"/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/renders/pieces/piece-005.tmp.mp4.perf.json"}
+chunk done in 285.3 s

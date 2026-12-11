@@ -1,0 +1,36 @@
+higher         2
+      b40 | Easy or workable? That's one starting note. Now the same line from a new note, three semitones higher.
+      b48 | Practise it. Interval Trainer plays two notes, the second always higher, then you sing them back.
+mix-up         1
+      b25 | That's a common mix-up. On a piano, a tune is a row of particular keys to press.
+every          12
+      b1 | Now I'll move every single note up, by six semitones.
+      o1 | If every note changes, isn't it a different tune?
+      b2 | Let's change every one and listen. What will still match the version from C: some of the notes, or the gaps between them?
+      b3 | The gaps. Not one note matches, but every gap is the same.
+      b17 | Every note moved by the same four semitones, so every interval stayed the same. Now down seven, to start on A.
+      b18 | That's transposing: moving a whole tune, every note by the same interval. It's why "Twinkle" was still "Twinkle" from F sharp.
+      o8 | The letters changed every time. Do the doh ray mee names change too?
+      b20 | Let's test that. This version keeps five of the seven notes, and every up and down. But it swaps the sizes of its two rises, the leap and the step up.
+      b22 | It changes. Five notes match, and every up and down, but now the first rise is two semitones and the second is seven.
+      o10 | So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes?
+      b44 | The intervals between the notes: every one stayed put.
+      o13 | A version keeps five of the seven notes and every up and down, but swaps the sizes of its two rises. Is it still "Twinkle"?
+--- Tavi lines
+o1 | If every note changes, isn't it a different tune? | ends ? True
+o2 | So why can you start "Twinkle, Twinkle" on any note and it is still the same tune? | ends ? True
+o3 | From Lesson 4: in D major, which note is mee? | ends ? True
+o4 | What shape is a tune? | ends ? True
+o5 | So the contour is the ups, the downs and the repeats: a shape I could draw with a finger? | ends ? True
+o6 | Then how far apart are the notes? | ends ? True
+o7 | What happens to those numbers if I slide the whole tune? Won't the gaps stretch? | ends ? True
+o8 | The letters changed every time. Do the doh ray mee names change too? | ends ? True
+o9 | So is it the ups and downs I remember: the contour? | ends ? True
+o10 | So changing every note kept the tune, and keeping most of them lost it. A tune isn't a list of notes? | ends ? True
+o11 | Do the distances have names? | ends ? True
+o12 | How would I remember what a perfect fifth sounds like? | ends ? True
+o13 | A version keeps five of the seven notes and every up and down, but swaps the sizes of its two rises. Is it still "Twinkle"? | ends ? True
+o14 | Why is your comfortable middle worth more than your highest note? | ends ? True
+[('line-c', 'line-c', 4.0), ('line-fs', 'line-fs', 4.0), ('shape', 'line-c', 4.0), ('lines-c', 'lines-c', 8.0), ('fifth', 'fifth', 1.55), ('tone', 'tone', 1.55), ('semitone', 'semitone', 1.55), ('line-e', 'line-e', 4.0), ('line-a', 'line-a', 4.0), ('compare', 'compare', 8.6), ('auld', 'auld', 4.0), ('fourth', 'fourth', 1.55), ('octave', 'octave', 1.75), ('sing-d', 'sing-d', 4.8), ('count-d', 'count-d', 1.0), ('sing-f', 'sing-f', 4.8), ('count-f', 'count-f', 1.0), ('fourth-q', 'fourth', 1.55)]
+{'sound', 'text', 'dur', 'id', 'who', 'facts', 'gap', 'type'}
+[]

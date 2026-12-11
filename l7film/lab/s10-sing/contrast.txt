@@ -1,0 +1,31 @@
+[heavy] slot 2: npx --yes hyperframes@0.8.97 check lab/s10-sing/proj --at=0.30,1.47,2.17,2.60,5.50
+◆  Checking proj
+[hyperframes] media proxy pre-resolve: 2/2 ready, 0 failed (1754ms)
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+Lint
+  ⚠ duplicate_media_discovery_risk: Detected 2 matching video entries with the same source/start/duration.
+    /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/s10-sing/proj/compositions/s10-sing.html [data-composition-id] t=0s
+    Fix: Avoid duplicated media nodes that can be discovered twice during compilation.
+  0 error(s), 1 warning(s), 0 info(s)
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 5 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ✗ div > div > div > div:nth-of-type(10) > div:nth-of-type(3) > svg > g > g > text 1.13:1 (need 3:1, t=0.3s)
+    Try rgb(97,97,97); source compositions/s10-sing.html
+  ✗ div > div > div > div:nth-of-type(10) > div:nth-of-type(3) > svg > g > g > text 1.13:1 (need 3:1, t=1.47s)
+    Try rgb(97,97,97); source compositions/s10-sing.html
+  2 error(s), 0 warning(s), 0 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check failed

@@ -1,0 +1,71 @@
+{
+ "D": 11,
+ "windows": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3.2
+  ],
+  [
+   3.2,
+   4.5
+  ],
+  [
+   4.5,
+   5.5
+  ],
+  [
+   5.5,
+   10
+  ],
+  [
+   10,
+   11
+  ]
+ ],
+ "frames": 667,
+ "rows": [
+  {
+   "a": "\"do = D3 · Merc\" #8",
+   "b": "\"do = D4 · Tavi\" #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"do = D3 · Merc\" #8",
+   "b": "\"do = D4 · Tavi\" #9",
+   "min": 12,
+   "at": 0,
+   "first": 12,
+   "last": 12,
+   "w": [
+    0,
+    1
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

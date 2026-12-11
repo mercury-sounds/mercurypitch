@@ -1,0 +1,9 @@
+[heavy] slot 1: python3 -I tools/merc-roots.py
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-roots.py", line 71, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-roots.py", line 51, in main
+    assert side['from'] == c['from'] and side['to'] == c['to'] and side['fps'] == fps, c['id']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: m-blue-s12

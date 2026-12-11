@@ -1,0 +1,924 @@
+# Light runs along a path, frame by frame (60 fps render, group E fix pass 01)
+
+the hill (RUNH): first lit 460.983 (tail 0.000), last lit 461.883 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+the frame round the slice (SLICE): first lit 473.493 (tail 0.017), last lit 474.110 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+the bar's foot edge (RANGE3): first lit 477.143 (tail 0.048), last lit 477.660 (head 0.990); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+the bar's top edge (TOPL): first lit 477.750 (tail 0.006), last lit 478.767 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+the bar's outline (TYPE): first lit 479.657 (tail 0.000), last lit 480.407 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+bracket A (SOUNDS): first lit 487.707 (tail -0.014), last lit 488.123 (head 0.949); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+bracket B (SOUNDS): first lit 487.707 (tail -0.009), last lit 488.140 (head 0.991); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+round the rest card, large (TODAY1): first lit 494.593 (tail 0.000), last lit 494.993 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+round the practise card (IT50): first lit 505.007 (tail 0.000), last lit 505.740 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+along the title rule (RULER): first lit 506.243 (tail 0.000), last lit 507.610 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+round the practise card (MIDDLE): first lit 514.107 (tail 0.000), last lit 514.857 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+along the title rule (RANGE5): first lit 514.713 (tail 0.000), last lit 515.313 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+round the practise card (IT51): first lit 515.687 (tail 0.000), last lit 516.437 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+along the title rule (RULEL): first lit 518.083 (tail 0.000), last lit 519.400 (head 0.994); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+
+## the hill (RUNH): film 460.95 to 461.90
+  460.917  -
+  460.933  -
+  460.950  -
+  460.967  -
+  460.983  tail 0.000  head 0.034  px   223  largest gap 0.001
+  461.000  tail 0.000  head 0.055  px   547  largest gap 0.000
+  461.017  tail 0.000  head 0.076  px  1158  largest gap 0.000
+  461.033  tail 0.000  head 0.099  px  1789  largest gap 0.000
+  461.050  tail 0.000  head 0.120  px  2260  largest gap 0.000
+  461.067  tail 0.000  head 0.140  px  2645  largest gap 0.000
+  461.083  tail 0.000  head 0.160  px  3018  largest gap 0.000
+  461.100  tail 0.009  head 0.183  px  3100  largest gap 0.002
+  461.117  tail 0.027  head 0.201  px  3117  largest gap 0.000
+  461.133  tail 0.049  head 0.222  px  3095  largest gap 0.001
+  461.150  tail 0.069  head 0.243  px  3104  largest gap 0.000
+  461.167  tail 0.090  head 0.263  px  3106  largest gap 0.000
+  461.183  tail 0.110  head 0.283  px  3102  largest gap 0.000
+  461.200  tail 0.130  head 0.303  px  3105  largest gap 0.000
+  461.217  tail 0.150  head 0.323  px  3105  largest gap 0.001
+  461.233  tail 0.171  head 0.344  px  3101  largest gap 0.000
+  461.250  tail 0.191  head 0.365  px  3111  largest gap 0.001
+  461.267  tail 0.212  head 0.384  px  3118  largest gap 0.000
+  461.283  tail 0.232  head 0.406  px  3110  largest gap 0.001
+  461.300  tail 0.252  head 0.425  px  3119  largest gap 0.001
+  461.317  tail 0.272  head 0.446  px  3128  largest gap 0.001
+  461.333  tail 0.293  head 0.466  px  3131  largest gap 0.000
+  461.350  tail 0.314  head 0.485  px  3131  largest gap 0.001
+  461.367  tail 0.334  head 0.506  px  3141  largest gap 0.001
+  461.383  tail 0.354  head 0.526  px  3131  largest gap 0.001
+  461.400  tail 0.374  head 0.547  px  3141  largest gap 0.001
+  461.417  tail 0.395  head 0.568  px  3135  largest gap 0.001
+  461.433  tail 0.415  head 0.588  px  3134  largest gap 0.001
+  461.450  tail 0.436  head 0.608  px  3117  largest gap 0.001
+  461.467  tail 0.456  head 0.629  px  3113  largest gap 0.001
+  461.483  tail 0.477  head 0.649  px  3118  largest gap 0.001
+  461.500  tail 0.497  head 0.669  px  3102  largest gap 0.001
+  461.517  tail 0.517  head 0.690  px  3085  largest gap 0.001
+  461.533  tail 0.537  head 0.710  px  3094  largest gap 0.000
+  461.550  tail 0.557  head 0.731  px  3094  largest gap 0.001
+  461.567  tail 0.578  head 0.751  px  3080  largest gap 0.000
+  461.583  tail 0.598  head 0.772  px  3085  largest gap 0.001
+  461.600  tail 0.618  head 0.791  px  3075  largest gap 0.001
+  461.617  tail 0.639  head 0.812  px  3085  largest gap 0.000
+  461.633  tail 0.660  head 0.832  px  3087  largest gap 0.000
+  461.650  tail 0.679  head 0.853  px  3102  largest gap 0.000
+  461.667  tail 0.700  head 0.873  px  3085  largest gap 0.000
+  461.683  tail 0.720  head 0.893  px  3052  largest gap 0.000
+  461.700  tail 0.740  head 0.913  px  3018  largest gap 0.000
+  461.717  tail 0.761  head 0.933  px  2919  largest gap 0.001
+  461.733  tail 0.780  head 0.954  px  2864  largest gap 0.001
+  461.750  tail 0.802  head 0.974  px  2707  largest gap 0.001
+  461.767  tail 0.823  head 0.994  px  2464  largest gap 0.001
+  461.783  tail 0.812  head 1.000  px  2087  largest gap 0.027
+  461.800  tail 0.864  head 1.000  px  1551  largest gap 0.001
+  461.817  tail 0.886  head 1.000  px  1077  largest gap 0.001
+  461.833  tail 0.905  head 1.000  px   747  largest gap 0.002
+  461.850  tail 0.925  head 1.000  px   449  largest gap 0.002
+  461.867  tail 0.949  head 1.000  px   192  largest gap 0.001
+  461.883  tail 0.969  head 0.999  px    79  largest gap 0.002
+  461.900  -  (14 px of noise)
+  461.917  -  (14 px of noise)
+  461.933  -  (14 px of noise)
+  461.950  -  (14 px of noise)
+  461.967  -  (15 px of noise)
+  461.983  -  (15 px of noise)
+  462.000  -  (15 px of noise)
+  462.017  -  (15 px of noise)
+  462.033  -  (10 px of noise)
+  462.050  -
+the hill (RUNH): first lit 460.983 (tail 0.000), last lit 461.883 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## the frame round the slice (SLICE): film 473.46 to 474.16
+  473.427  -
+  473.443  -
+  473.460  -
+  473.477  -
+  473.493  tail 0.017  head 0.043  px    16  largest gap 0.013
+  473.510  tail 0.000  head 0.077  px   129  largest gap 0.001
+  473.527  tail -0.002  head 0.104  px   182  largest gap 0.001
+  473.543  tail -0.001  head 0.136  px   499  largest gap 0.001
+  473.560  tail -0.002  head 0.163  px   812  largest gap 0.001
+  473.577  tail -0.005  head 0.192  px   984  largest gap 0.004
+  473.593  tail 0.017  head 0.223  px  1044  largest gap 0.001
+  473.610  tail 0.045  head 0.252  px  1093  largest gap 0.001
+  473.627  tail 0.074  head 0.280  px  1068  largest gap 0.001
+  473.643  tail 0.103  head 0.307  px  1084  largest gap 0.001
+  473.660  tail 0.131  head 0.338  px  1124  largest gap 0.001
+  473.677  tail 0.159  head 0.366  px  1158  largest gap 0.001
+  473.693  tail 0.188  head 0.394  px  1195  largest gap 0.001
+  473.710  tail 0.215  head 0.423  px  1247  largest gap 0.001
+  473.727  tail 0.244  head 0.451  px  1256  largest gap 0.001
+  473.743  tail 0.273  head 0.479  px  1295  largest gap 0.001
+  473.760  tail 0.301  head 0.507  px  1289  largest gap 0.001
+  473.777  tail 0.330  head 0.538  px  1215  largest gap 0.001
+  473.793  tail 0.357  head 0.567  px  1114  largest gap 0.001
+  473.810  tail 0.388  head 0.595  px  1018  largest gap 0.001
+  473.827  tail 0.417  head 0.624  px   936  largest gap 0.001
+  473.843  tail 0.444  head 0.651  px   852  largest gap 0.001
+  473.860  tail 0.473  head 0.681  px   760  largest gap 0.001
+  473.877  tail 0.501  head 0.707  px   711  largest gap 0.001
+  473.893  tail 0.532  head 0.738  px   715  largest gap 0.001
+  473.910  tail 0.561  head 0.765  px   723  largest gap 0.001
+  473.927  tail 0.588  head 0.795  px   773  largest gap 0.001
+  473.943  tail 0.617  head 0.823  px   717  largest gap 0.001
+  473.960  tail 0.647  head 0.851  px   782  largest gap 0.002
+  473.977  tail 0.676  head 0.878  px   724  largest gap 0.002
+  473.993  tail 0.704  head 0.906  px   643  largest gap 0.002
+  474.010  tail 0.732  head 0.935  px   548  largest gap 0.001
+  474.027  tail 0.762  head 0.963  px   506  largest gap 0.001
+  474.043  tail 0.791  head 0.991  px   470  largest gap 0.001
+  474.060  tail 0.820  head 1.000  px   376  largest gap 0.008
+  474.077  tail 0.849  head 1.000  px   142  largest gap 0.009
+  474.093  tail 0.881  head 1.000  px   114  largest gap 0.009
+  474.110  tail 0.909  head 1.000  px    88  largest gap 0.009
+  474.127  tail 0.981  head 0.991  px    10  largest gap 0.005
+  474.143  tail 0.988  head 0.991  px     8  largest gap 0.001
+  474.160  -
+  474.177  -
+  474.193  -
+  474.210  -
+  474.227  -
+  474.243  -
+  474.260  -
+  474.277  -
+  474.293  -
+  474.310  -
+the frame round the slice (SLICE): first lit 473.493 (tail 0.017), last lit 474.110 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## the bar's foot edge (RANGE3): film 477.11 to 477.71
+  477.077  -
+  477.093  -
+  477.110  -
+  477.127  -
+  477.143  tail 0.048  head 0.052  px    32  largest gap 0.002
+  477.160  tail 0.002  head 0.104  px   104  largest gap 0.002
+  477.177  tail 0.000  head 0.138  px   293  largest gap 0.002
+  477.193  tail 0.000  head 0.179  px   708  largest gap 0.002
+  477.210  tail 0.000  head 0.215  px  1121  largest gap 0.002
+  477.227  tail 0.000  head 0.252  px  1326  largest gap 0.002
+  477.243  tail 0.000  head 0.288  px  1515  largest gap 0.002
+  477.260  tail 0.010  head 0.323  px  1607  largest gap 0.002
+  477.277  tail 0.046  head 0.360  px  1608  largest gap 0.002
+  477.293  tail 0.083  head 0.396  px  1609  largest gap 0.002
+  477.310  tail 0.119  head 0.431  px  1599  largest gap 0.002
+  477.327  tail 0.154  head 0.469  px  1612  largest gap 0.002
+  477.343  tail 0.192  head 0.506  px  1615  largest gap 0.002
+  477.360  tail 0.227  head 0.542  px  1619  largest gap 0.002
+  477.377  tail 0.263  head 0.577  px  1609  largest gap 0.002
+  477.393  tail 0.298  head 0.613  px  1612  largest gap 0.002
+  477.410  tail 0.335  head 0.650  px  1613  largest gap 0.002
+  477.427  tail 0.371  head 0.687  px  1618  largest gap 0.002
+  477.443  tail 0.408  head 0.723  px  1616  largest gap 0.002
+  477.460  tail 0.442  head 0.758  px  1614  largest gap 0.002
+  477.477  tail 0.479  head 0.794  px  1612  largest gap 0.002
+  477.493  tail 0.515  head 0.831  px  1611  largest gap 0.002
+  477.510  tail 0.552  head 0.867  px  1565  largest gap 0.002
+  477.527  tail 0.588  head 0.902  px  1168  largest gap 0.002
+  477.543  tail 0.625  head 0.938  px  1004  largest gap 0.002
+  477.560  tail 0.662  head 0.975  px   644  largest gap 0.002
+  477.577  tail 0.698  head 0.998  px   503  largest gap 0.002
+  477.593  tail 0.737  head 0.998  px   285  largest gap 0.002
+  477.610  tail 0.773  head 0.998  px   245  largest gap 0.002
+  477.627  tail 0.810  head 0.994  px   196  largest gap 0.002
+  477.643  tail 0.844  head 0.990  px   157  largest gap 0.002
+  477.660  tail 0.900  head 0.990  px    97  largest gap 0.002
+  477.677  -
+  477.693  -
+  477.710  -
+  477.727  -
+  477.743  -
+  477.760  -
+  477.777  -
+  477.793  -
+  477.810  -
+  477.827  -
+  477.843  -
+  477.860  -
+the bar's foot edge (RANGE3): first lit 477.143 (tail 0.048), last lit 477.660 (head 0.990); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## the bar's top edge (TOPL): film 477.70 to 478.85
+  477.667  -
+  477.683  -
+  477.700  -
+  477.717  -
+  477.733  -
+  477.750  tail 0.006  head 0.042  px    43  largest gap 0.002
+  477.767  tail 0.000  head 0.067  px   111  largest gap 0.002
+  477.783  tail 0.000  head 0.087  px   225  largest gap 0.002
+  477.800  tail 0.000  head 0.106  px   550  largest gap 0.002
+  477.817  tail 0.000  head 0.127  px   666  largest gap 0.002
+  477.833  tail 0.000  head 0.146  px   768  largest gap 0.002
+  477.850  tail 0.000  head 0.163  px   862  largest gap 0.002
+  477.867  tail 0.000  head 0.183  px   962  largest gap 0.002
+  477.883  tail 0.000  head 0.202  px  1063  largest gap 0.002
+  477.900  tail 0.000  head 0.221  px  1163  largest gap 0.002
+  477.917  tail 0.000  head 0.240  px  1263  largest gap 0.002
+  477.933  tail 0.000  head 0.260  px  1350  largest gap 0.002
+  477.950  tail 0.000  head 0.279  px  1450  largest gap 0.002
+  477.967  tail 0.000  head 0.298  px  1550  largest gap 0.002
+  477.983  tail 0.000  head 0.315  px  1605  largest gap 0.002
+  478.000  tail 0.019  head 0.335  px  1614  largest gap 0.002
+  478.017  tail 0.038  head 0.354  px  1616  largest gap 0.002
+  478.033  tail 0.058  head 0.373  px  1613  largest gap 0.002
+  478.050  tail 0.077  head 0.392  px  1616  largest gap 0.002
+  478.067  tail 0.096  head 0.410  px  1613  largest gap 0.002
+  478.083  tail 0.115  head 0.429  px  1613  largest gap 0.002
+  478.100  tail 0.133  head 0.448  px  1619  largest gap 0.002
+  478.117  tail 0.152  head 0.467  px  1618  largest gap 0.002
+  478.133  tail 0.171  head 0.485  px  1607  largest gap 0.002
+  478.150  tail 0.190  head 0.504  px  1615  largest gap 0.002
+  478.167  tail 0.210  head 0.523  px  1613  largest gap 0.002
+  478.183  tail 0.229  head 0.542  px  1613  largest gap 0.002
+  478.200  tail 0.248  head 0.560  px  1610  largest gap 0.002
+  478.217  tail 0.265  head 0.579  px  1619  largest gap 0.002
+  478.233  tail 0.285  head 0.598  px  1613  largest gap 0.002
+  478.250  tail 0.304  head 0.615  px  1604  largest gap 0.002
+  478.267  tail 0.323  head 0.635  px  1605  largest gap 0.002
+  478.283  tail 0.342  head 0.656  px  1607  largest gap 0.002
+  478.300  tail 0.360  head 0.675  px  1617  largest gap 0.002
+  478.317  tail 0.377  head 0.694  px  1614  largest gap 0.002
+  478.333  tail 0.396  head 0.712  px  1605  largest gap 0.002
+  478.350  tail 0.417  head 0.731  px  1611  largest gap 0.002
+  478.367  tail 0.433  head 0.750  px  1618  largest gap 0.002
+  478.383  tail 0.454  head 0.767  px  1618  largest gap 0.002
+  478.400  tail 0.473  head 0.787  px  1616  largest gap 0.002
+  478.417  tail 0.492  head 0.806  px  1617  largest gap 0.002
+  478.433  tail 0.510  head 0.825  px  1617  largest gap 0.002
+  478.450  tail 0.529  head 0.844  px  1617  largest gap 0.002
+  478.467  tail 0.548  head 0.863  px  1617  largest gap 0.002
+  478.483  tail 0.565  head 0.883  px  1617  largest gap 0.002
+  478.500  tail 0.585  head 0.898  px  1611  largest gap 0.002
+  478.517  tail 0.606  head 0.917  px  1611  largest gap 0.002
+  478.533  tail 0.625  head 0.937  px  1605  largest gap 0.002
+  478.550  tail 0.642  head 0.956  px  1610  largest gap 0.002
+  478.567  tail 0.662  head 0.975  px  1610  largest gap 0.002
+  478.583  tail 0.681  head 0.994  px  1607  largest gap 0.002
+  478.600  tail 0.698  head 1.000  px  1564  largest gap 0.002
+  478.617  tail 0.717  head 1.000  px  1464  largest gap 0.002
+  478.633  tail 0.737  head 1.000  px  1363  largest gap 0.002
+  478.650  tail 0.758  head 1.000  px  1265  largest gap 0.002
+  478.667  tail 0.773  head 1.000  px  1157  largest gap 0.002
+  478.683  tail 0.792  head 1.000  px   701  largest gap 0.002
+  478.700  tail 0.813  head 1.000  px   604  largest gap 0.002
+  478.717  tail 0.833  head 1.000  px   513  largest gap 0.002
+  478.733  tail 0.850  head 1.000  px   190  largest gap 0.004
+  478.750  tail 0.873  head 1.000  px   143  largest gap 0.002
+  478.767  tail 0.896  head 1.000  px   113  largest gap 0.002
+  478.783  tail 0.917  head 0.998  px    51  largest gap 0.040
+  478.800  tail 0.996  head 0.998  px    22  largest gap 0.002
+  478.817  -
+  478.833  -
+  478.850  -
+  478.867  -
+  478.883  -
+  478.900  -
+  478.917  -
+  478.933  -
+  478.950  -
+  478.967  -
+  478.983  -
+  479.000  -
+the bar's top edge (TOPL): first lit 477.750 (tail 0.006), last lit 478.767 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## the bar's outline (TYPE): film 479.64 to 480.44
+  479.607  -
+  479.623  -
+  479.640  -
+  479.657  tail 0.000  head 0.029  px    62  largest gap 0.000
+  479.673  tail 0.000  head 0.054  px   216  largest gap 0.000
+  479.690  tail -0.001  head 0.078  px   482  largest gap 0.000
+  479.707  tail -0.002  head 0.104  px  1100  largest gap 0.000
+  479.723  tail -0.002  head 0.128  px  2305  largest gap 0.000
+  479.740  tail -0.002  head 0.151  px  2753  largest gap 0.000
+  479.757  tail 0.011  head 0.176  px  2957  largest gap 0.000
+  479.773  tail 0.036  head 0.200  px  2952  largest gap 0.000
+  479.790  tail 0.060  head 0.224  px  2948  largest gap 0.000
+  479.807  tail 0.084  head 0.248  px  2951  largest gap 0.000
+  479.823  tail 0.108  head 0.272  px  2921  largest gap 0.000
+  479.840  tail 0.133  head 0.297  px  2894  largest gap 0.000
+  479.857  tail 0.156  head 0.321  px  2870  largest gap 0.000
+  479.873  tail 0.181  head 0.345  px  2854  largest gap 0.000
+  479.890  tail 0.204  head 0.369  px  2831  largest gap 0.000
+  479.907  tail 0.229  head 0.393  px  2799  largest gap 0.000
+  479.923  tail 0.254  head 0.418  px  2756  largest gap 0.000
+  479.940  tail 0.277  head 0.442  px  2792  largest gap 0.000
+  479.957  tail 0.302  head 0.466  px  2794  largest gap 0.000
+  479.973  tail 0.326  head 0.490  px  2800  largest gap 0.000
+  479.990  tail 0.350  head 0.514  px  2813  largest gap 0.000
+  480.007  tail 0.374  head 0.539  px  2837  largest gap 0.000
+  480.023  tail 0.398  head 0.563  px  2860  largest gap 0.000
+  480.040  tail 0.422  head 0.587  px  2914  largest gap 0.000
+  480.057  tail 0.447  head 0.612  px  2927  largest gap 0.000
+  480.073  tail 0.471  head 0.635  px  2941  largest gap 0.000
+  480.090  tail 0.495  head 0.660  px  2952  largest gap 0.000
+  480.107  tail 0.519  head 0.684  px  2955  largest gap 0.000
+  480.123  tail 0.544  head 0.707  px  2949  largest gap 0.000
+  480.140  tail 0.568  head 0.732  px  2945  largest gap 0.000
+  480.157  tail 0.592  head 0.757  px  2942  largest gap 0.001
+  480.173  tail 0.616  head 0.780  px  2932  largest gap 0.000
+  480.190  tail 0.640  head 0.805  px  2921  largest gap 0.000
+  480.207  tail 0.665  head 0.829  px  2842  largest gap 0.000
+  480.223  tail 0.689  head 0.853  px  2591  largest gap 0.001
+  480.240  tail 0.713  head 0.877  px  2371  largest gap 0.000
+  480.257  tail 0.738  head 0.901  px  1885  largest gap 0.000
+  480.273  tail 0.762  head 0.926  px  1414  largest gap 0.000
+  480.290  tail 0.786  head 0.948  px  1085  largest gap 0.000
+  480.307  tail 0.811  head 0.973  px   991  largest gap 0.001
+  480.323  tail 0.835  head 1.000  px   732  largest gap 0.003
+  480.340  tail 0.859  head 1.000  px   595  largest gap 0.000
+  480.357  tail 0.884  head 1.000  px   364  largest gap 0.000
+  480.373  tail 0.907  head 1.000  px   213  largest gap 0.000
+  480.390  tail 0.933  head 1.000  px   144  largest gap 0.001
+  480.407  tail 0.956  head 1.000  px    86  largest gap 0.002
+  480.423  -  (5 px of noise)
+  480.440  -
+  480.457  -
+  480.473  -
+  480.490  -
+  480.507  -
+  480.523  -
+  480.540  -
+  480.557  -
+  480.573  -
+  480.590  -
+the bar's outline (TYPE): first lit 479.657 (tail 0.000), last lit 480.407 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## bracket A (SOUNDS): film 487.64 to 488.24
+  487.607  -
+  487.623  -
+  487.640  -
+  487.657  -
+  487.673  -
+  487.690  -
+  487.707  tail -0.014  head 0.139  px   154  largest gap 0.028
+  487.723  tail -0.014  head 0.190  px   385  largest gap 0.005
+  487.740  tail -0.019  head 0.227  px   497  largest gap 0.005
+  487.757  tail -0.019  head 0.264  px   577  largest gap 0.005
+  487.773  tail -0.019  head 0.301  px   657  largest gap 0.005
+  487.790  tail 0.014  head 0.338  px   694  largest gap 0.005
+  487.807  tail 0.046  head 0.375  px   695  largest gap 0.005
+  487.823  tail 0.083  head 0.407  px   689  largest gap 0.005
+  487.840  tail 0.120  head 0.444  px   687  largest gap 0.005
+  487.857  tail 0.153  head 0.481  px   697  largest gap 0.005
+  487.873  tail 0.190  head 0.519  px   697  largest gap 0.005
+  487.890  tail 0.227  head 0.551  px   690  largest gap 0.005
+  487.907  tail 0.264  head 0.588  px   691  largest gap 0.005
+  487.923  tail 0.301  head 0.625  px   688  largest gap 0.005
+  487.940  tail 0.333  head 0.662  px   689  largest gap 0.005
+  487.957  tail 0.370  head 0.699  px   690  largest gap 0.005
+  487.973  tail 0.407  head 0.736  px   691  largest gap 0.005
+  487.990  tail 0.444  head 0.773  px   691  largest gap 0.005
+  488.007  tail 0.481  head 0.806  px   689  largest gap 0.005
+  488.023  tail 0.514  head 0.838  px   677  largest gap 0.005
+  488.040  tail 0.551  head 0.875  px   676  largest gap 0.005
+  488.057  tail 0.588  head 0.917  px   670  largest gap 0.005
+  488.073  tail 0.625  head 0.954  px   667  largest gap 0.005
+  488.090  tail 0.662  head 0.968  px   289  largest gap 0.009
+  488.107  tail 0.704  head 0.972  px   239  largest gap 0.019
+  488.123  tail 0.884  head 0.949  px    70  largest gap 0.009
+  488.140  -  (13 px of noise)
+  488.157  -
+  488.173  -
+  488.190  -
+  488.207  -
+  488.223  -
+  488.240  -
+  488.257  -
+  488.273  -
+  488.290  -
+  488.307  -
+  488.323  -
+  488.340  -
+  488.357  -
+  488.373  -
+  488.390  -
+bracket A (SOUNDS): first lit 487.707 (tail -0.014), last lit 488.123 (head 0.949); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## bracket B (SOUNDS): film 487.64 to 488.24
+  487.607  -
+  487.623  -
+  487.640  -
+  487.657  -
+  487.673  -
+  487.690  -  (36 px of noise)
+  487.707  tail -0.009  head 0.144  px   136  largest gap 0.009
+  487.723  tail -0.014  head 0.194  px   399  largest gap 0.005
+  487.740  tail -0.014  head 0.222  px   487  largest gap 0.005
+  487.757  tail -0.014  head 0.259  px   565  largest gap 0.005
+  487.773  tail -0.014  head 0.296  px   643  largest gap 0.005
+  487.790  tail 0.009  head 0.333  px   688  largest gap 0.005
+  487.807  tail 0.046  head 0.370  px   688  largest gap 0.005
+  487.823  tail 0.083  head 0.407  px   692  largest gap 0.005
+  487.840  tail 0.120  head 0.444  px   690  largest gap 0.005
+  487.857  tail 0.153  head 0.477  px   687  largest gap 0.005
+  487.873  tail 0.190  head 0.519  px   689  largest gap 0.005
+  487.890  tail 0.227  head 0.551  px   680  largest gap 0.005
+  487.907  tail 0.264  head 0.588  px   689  largest gap 0.005
+  487.923  tail 0.301  head 0.625  px   693  largest gap 0.005
+  487.940  tail 0.329  head 0.662  px   697  largest gap 0.005
+  487.957  tail 0.370  head 0.699  px   694  largest gap 0.005
+  487.973  tail 0.407  head 0.731  px   688  largest gap 0.005
+  487.990  tail 0.440  head 0.769  px   694  largest gap 0.005
+  488.007  tail 0.477  head 0.806  px   696  largest gap 0.005
+  488.023  tail 0.514  head 0.838  px   684  largest gap 0.005
+  488.040  tail 0.551  head 0.875  px   673  largest gap 0.005
+  488.057  tail 0.588  head 0.912  px   543  largest gap 0.005
+  488.073  tail 0.625  head 0.940  px   486  largest gap 0.005
+  488.090  tail 0.662  head 0.977  px   301  largest gap 0.005
+  488.107  tail 0.699  head 0.991  px   261  largest gap 0.005
+  488.123  tail 0.745  head 0.991  px   169  largest gap 0.009
+  488.140  tail 0.847  head 0.991  px   106  largest gap 0.005
+  488.157  -  (6 px of noise)
+  488.173  -
+  488.190  -
+  488.207  -
+  488.223  -
+  488.240  -
+  488.257  -
+  488.273  -
+  488.290  -
+  488.307  -
+  488.323  -
+  488.340  -
+  488.357  -
+  488.373  -
+  488.390  -
+bracket B (SOUNDS): first lit 487.707 (tail -0.009), last lit 488.140 (head 0.991); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## round the rest card, large (TODAY1): film 494.56 to 495.06
+  494.527  -
+  494.543  -
+  494.560  -
+  494.577  -
+  494.593  tail 0.000  head 0.078  px   440  largest gap 0.000
+  494.610  tail -0.001  head 0.116  px   879  largest gap 0.000
+  494.627  tail -0.003  head 0.156  px  3146  largest gap 0.000
+  494.643  tail 0.031  head 0.196  px  5467  largest gap 0.000
+  494.660  tail 0.069  head 0.234  px  5513  largest gap 0.000
+  494.677  tail 0.108  head 0.273  px  5515  largest gap 0.000
+  494.693  tail 0.147  head 0.311  px  5518  largest gap 0.000
+  494.710  tail 0.186  head 0.350  px  5457  largest gap 0.000
+  494.727  tail 0.224  head 0.389  px  5461  largest gap 0.000
+  494.743  tail 0.263  head 0.427  px  5459  largest gap 0.000
+  494.760  tail 0.301  head 0.466  px  5460  largest gap 0.000
+  494.777  tail 0.340  head 0.505  px  5433  largest gap 0.000
+  494.793  tail 0.379  head 0.543  px  5454  largest gap 0.000
+  494.810  tail 0.417  head 0.582  px  5461  largest gap 0.000
+  494.827  tail 0.456  head 0.621  px  5448  largest gap 0.000
+  494.843  tail 0.495  head 0.659  px  5355  largest gap 0.000
+  494.860  tail 0.534  head 0.698  px  5210  largest gap 0.000
+  494.877  tail 0.573  head 0.737  px  4945  largest gap 0.000
+  494.893  tail 0.611  head 0.775  px  3940  largest gap 0.000
+  494.910  tail 0.650  head 0.814  px  2560  largest gap 0.000
+  494.927  tail 0.690  head 0.851  px   970  largest gap 0.000
+  494.943  tail 0.728  head 0.890  px   925  largest gap 0.001
+  494.960  tail 0.766  head 0.929  px   885  largest gap 0.002
+  494.977  tail 0.805  head 0.967  px   868  largest gap 0.002
+  494.993  tail 0.844  head 0.999  px   567  largest gap 0.002
+  495.010  tail 0.985  head 0.999  px    16  largest gap 0.003
+  495.027  -
+  495.043  -
+  495.060  -
+  495.077  -
+  495.093  -
+  495.110  -
+  495.127  -
+  495.143  tail 0.339  head 0.339  px     5  largest gap 0.001
+  495.160  -
+  495.177  -  (4 px of noise)
+  495.193  -  (4 px of noise)
+  495.210  -
+round the rest card, large (TODAY1): first lit 494.593 (tail 0.000), last lit 494.993 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## round the practise card (IT50): film 504.99 to 505.79
+  504.957  -
+  504.973  -
+  504.990  -
+  505.007  tail 0.000  head 0.036  px   234  largest gap 0.000
+  505.023  tail -0.001  head 0.061  px   779  largest gap 0.000
+  505.040  tail -0.001  head 0.086  px  1263  largest gap 0.001
+  505.057  tail -0.001  head 0.110  px  3134  largest gap 0.000
+  505.073  tail -0.001  head 0.134  px  4279  largest gap 0.000
+  505.090  tail -0.001  head 0.158  px  5067  largest gap 0.000
+  505.107  tail 0.019  head 0.182  px  5167  largest gap 0.000
+  505.123  tail 0.044  head 0.206  px  5164  largest gap 0.000
+  505.140  tail 0.068  head 0.231  px  5163  largest gap 0.000
+  505.157  tail 0.092  head 0.255  px  5165  largest gap 0.000
+  505.173  tail 0.116  head 0.279  px  5161  largest gap 0.000
+  505.190  tail 0.141  head 0.303  px  5161  largest gap 0.000
+  505.207  tail 0.165  head 0.328  px  5159  largest gap 0.000
+  505.223  tail 0.189  head 0.352  px  5158  largest gap 0.000
+  505.240  tail 0.213  head 0.376  px  5156  largest gap 0.000
+  505.257  tail 0.237  head 0.400  px  5155  largest gap 0.000
+  505.273  tail 0.261  head 0.424  px  5159  largest gap 0.000
+  505.290  tail 0.286  head 0.448  px  5161  largest gap 0.000
+  505.307  tail 0.310  head 0.472  px  5163  largest gap 0.000
+  505.323  tail 0.334  head 0.497  px  5160  largest gap 0.000
+  505.340  tail 0.358  head 0.521  px  5138  largest gap 0.000
+  505.357  tail 0.382  head 0.545  px  5138  largest gap 0.000
+  505.373  tail 0.406  head 0.569  px  5143  largest gap 0.000
+  505.390  tail 0.430  head 0.594  px  5138  largest gap 0.000
+  505.407  tail 0.455  head 0.618  px  5141  largest gap 0.000
+  505.423  tail 0.479  head 0.642  px  5140  largest gap 0.000
+  505.440  tail 0.503  head 0.666  px  5160  largest gap 0.000
+  505.457  tail 0.528  head 0.690  px  5166  largest gap 0.000
+  505.473  tail 0.552  head 0.714  px  5164  largest gap 0.000
+  505.490  tail 0.576  head 0.738  px  5165  largest gap 0.000
+  505.507  tail 0.600  head 0.762  px  5161  largest gap 0.000
+  505.523  tail 0.624  head 0.787  px  5148  largest gap 0.000
+  505.540  tail 0.648  head 0.811  px  5152  largest gap 0.000
+  505.557  tail 0.673  head 0.835  px  4994  largest gap 0.000
+  505.573  tail 0.697  head 0.859  px  4951  largest gap 0.000
+  505.590  tail 0.721  head 0.883  px  5028  largest gap 0.000
+  505.607  tail 0.745  head 0.908  px  4574  largest gap 0.000
+  505.623  tail 0.769  head 0.931  px  3264  largest gap 0.000
+  505.640  tail 0.794  head 0.956  px  2675  largest gap 0.000
+  505.657  tail 0.818  head 0.980  px  2329  largest gap 0.000
+  505.673  tail 0.843  head 1.000  px  2015  largest gap 0.000
+  505.690  tail 0.867  head 1.000  px  1694  largest gap 0.000
+  505.707  tail 0.891  head 1.000  px  1139  largest gap 0.000
+  505.723  tail 0.915  head 1.000  px   640  largest gap 0.000
+  505.740  tail 0.940  head 1.000  px   233  largest gap 0.000
+  505.757  tail 0.993  head 0.999  px     9  largest gap 0.002
+  505.773  -
+  505.790  -
+  505.807  -
+  505.823  -
+  505.840  -
+  505.857  -
+  505.873  -
+  505.890  -
+  505.907  -
+  505.923  -
+  505.940  -
+round the practise card (IT50): first lit 505.007 (tail 0.000), last lit 505.740 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## along the title rule (RULER): film 506.21 to 507.66
+  506.177  -
+  506.193  -
+  506.210  -
+  506.227  -
+  506.243  tail 0.000  head 0.004  px    10  largest gap 0.004
+  506.260  tail 0.000  head 0.043  px    92  largest gap 0.002
+  506.277  tail 0.000  head 0.060  px   219  largest gap 0.001
+  506.293  tail 0.000  head 0.075  px   613  largest gap 0.001
+  506.310  tail 0.000  head 0.089  px   757  largest gap 0.001
+  506.327  tail 0.000  head 0.104  px   877  largest gap 0.001
+  506.343  tail 0.000  head 0.119  px   993  largest gap 0.001
+  506.360  tail 0.000  head 0.133  px  1113  largest gap 0.001
+  506.377  tail 0.000  head 0.148  px  1233  largest gap 0.001
+  506.393  tail 0.000  head 0.163  px  1353  largest gap 0.001
+  506.410  tail 0.000  head 0.176  px  1465  largest gap 0.001
+  506.427  tail 0.000  head 0.191  px  1585  largest gap 0.001
+  506.443  tail 0.000  head 0.205  px  1703  largest gap 0.001
+  506.460  tail 0.000  head 0.219  px  1814  largest gap 0.001
+  506.477  tail 0.000  head 0.233  px  1938  largest gap 0.001
+  506.493  tail 0.000  head 0.248  px  2058  largest gap 0.001
+  506.510  tail 0.002  head 0.262  px  2100  largest gap 0.001
+  506.527  tail 0.017  head 0.278  px  2104  largest gap 0.001
+  506.543  tail 0.032  head 0.291  px  2104  largest gap 0.001
+  506.560  tail 0.046  head 0.306  px  2100  largest gap 0.001
+  506.577  tail 0.061  head 0.320  px  2100  largest gap 0.001
+  506.593  tail 0.076  head 0.335  px  2107  largest gap 0.001
+  506.610  tail 0.090  head 0.348  px  2097  largest gap 0.001
+  506.627  tail 0.104  head 0.363  px  2107  largest gap 0.001
+  506.643  tail 0.119  head 0.378  px  2105  largest gap 0.001
+  506.660  tail 0.133  head 0.392  px  2107  largest gap 0.001
+  506.677  tail 0.148  head 0.406  px  2101  largest gap 0.001
+  506.693  tail 0.163  head 0.421  px  2101  largest gap 0.001
+  506.710  tail 0.176  head 0.435  px  2111  largest gap 0.001
+  506.727  tail 0.191  head 0.450  px  2107  largest gap 0.001
+  506.743  tail 0.205  head 0.465  px  2107  largest gap 0.001
+  506.760  tail 0.220  head 0.478  px  2097  largest gap 0.001
+  506.777  tail 0.233  head 0.491  px  2100  largest gap 0.001
+  506.793  tail 0.248  head 0.507  px  2100  largest gap 0.001
+  506.810  tail 0.263  head 0.522  px  2100  largest gap 0.001
+  506.827  tail 0.278  head 0.535  px  2090  largest gap 0.001
+  506.843  tail 0.291  head 0.550  px  2095  largest gap 0.001
+  506.860  tail 0.306  head 0.564  px  2093  largest gap 0.001
+  506.877  tail 0.320  head 0.578  px  2093  largest gap 0.001
+  506.893  tail 0.334  head 0.593  px  2103  largest gap 0.001
+  506.910  tail 0.348  head 0.606  px  2097  largest gap 0.001
+  506.927  tail 0.363  head 0.621  px  2097  largest gap 0.001
+  506.943  tail 0.378  head 0.636  px  2097  largest gap 0.001
+  506.960  tail 0.391  head 0.650  px  2107  largest gap 0.001
+  506.977  tail 0.406  head 0.664  px  2098  largest gap 0.001
+  506.993  tail 0.421  head 0.678  px  2098  largest gap 0.001
+  507.010  tail 0.435  head 0.693  px  2098  largest gap 0.001
+  507.027  tail 0.449  head 0.708  px  2100  largest gap 0.001
+  507.043  tail 0.463  head 0.722  px  2101  largest gap 0.001
+  507.060  tail 0.478  head 0.736  px  2101  largest gap 0.001
+  507.077  tail 0.493  head 0.752  px  2101  largest gap 0.001
+  507.093  tail 0.506  head 0.765  px  2101  largest gap 0.001
+  507.110  tail 0.521  head 0.779  px  2099  largest gap 0.001
+  507.127  tail 0.535  head 0.793  px  2099  largest gap 0.001
+  507.143  tail 0.550  head 0.808  px  2095  largest gap 0.001
+  507.160  tail 0.565  head 0.823  px  2091  largest gap 0.001
+  507.177  tail 0.578  head 0.837  px  2101  largest gap 0.001
+  507.193  tail 0.593  head 0.851  px  2099  largest gap 0.001
+  507.210  tail 0.608  head 0.867  px  2099  largest gap 0.001
+  507.227  tail 0.621  head 0.881  px  2109  largest gap 0.001
+  507.243  tail 0.636  head 0.895  px  2099  largest gap 0.001
+  507.260  tail 0.650  head 0.910  px  2099  largest gap 0.001
+  507.277  tail 0.665  head 0.923  px  2099  largest gap 0.001
+  507.293  tail 0.678  head 0.939  px  2106  largest gap 0.001
+  507.310  tail 0.693  head 0.954  px  2106  largest gap 0.001
+  507.327  tail 0.708  head 0.967  px  2104  largest gap 0.001
+  507.343  tail 0.721  head 0.982  px  2098  largest gap 0.001
+  507.360  tail 0.736  head 0.995  px  2095  largest gap 0.001
+  507.377  tail 0.751  head 1.000  px  2057  largest gap 0.001
+  507.393  tail 0.764  head 1.000  px  1947  largest gap 0.001
+  507.410  tail 0.780  head 1.000  px  1822  largest gap 0.001
+  507.427  tail 0.795  head 1.000  px  1702  largest gap 0.001
+  507.443  tail 0.808  head 1.000  px  1584  largest gap 0.001
+  507.460  tail 0.823  head 1.000  px  1461  largest gap 0.001
+  507.477  tail 0.839  head 1.000  px   993  largest gap 0.001
+  507.493  tail 0.852  head 1.000  px   889  largest gap 0.001
+  507.510  tail 0.867  head 1.000  px   676  largest gap 0.001
+  507.527  tail 0.881  head 1.000  px   416  largest gap 0.001
+  507.543  tail 0.897  head 1.000  px   338  largest gap 0.001
+  507.560  tail 0.913  head 1.000  px   176  largest gap 0.001
+  507.577  tail 0.928  head 1.000  px   131  largest gap 0.002
+  507.593  tail 0.943  head 1.000  px   100  largest gap 0.002
+  507.610  tail 0.977  head 1.000  px    39  largest gap 0.005
+  507.627  -
+  507.643  -
+  507.660  -
+  507.677  -
+  507.693  -
+  507.710  -
+  507.727  -
+  507.743  -
+  507.760  -
+  507.777  -
+  507.793  -
+  507.810  -
+along the title rule (RULER): first lit 506.243 (tail 0.000), last lit 507.610 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## round the practise card (MIDDLE): film 514.09 to 514.89
+  514.057  -
+  514.073  -
+  514.090  -
+  514.107  tail 0.000  head 0.036  px   234  largest gap 0.000
+  514.123  tail -0.001  head 0.061  px   781  largest gap 0.000
+  514.140  tail -0.001  head 0.086  px  1457  largest gap 0.001
+  514.157  tail -0.001  head 0.110  px  3126  largest gap 0.000
+  514.173  tail -0.001  head 0.134  px  4294  largest gap 0.000
+  514.190  tail -0.002  head 0.158  px  5075  largest gap 0.000
+  514.207  tail 0.019  head 0.182  px  5167  largest gap 0.000
+  514.223  tail 0.044  head 0.206  px  5167  largest gap 0.000
+  514.240  tail 0.068  head 0.231  px  5165  largest gap 0.000
+  514.257  tail 0.092  head 0.255  px  5167  largest gap 0.000
+  514.273  tail 0.116  head 0.279  px  5153  largest gap 0.000
+  514.290  tail 0.141  head 0.303  px  5149  largest gap 0.000
+  514.307  tail 0.165  head 0.328  px  5150  largest gap 0.000
+  514.323  tail 0.189  head 0.352  px  5149  largest gap 0.000
+  514.340  tail 0.213  head 0.376  px  5148  largest gap 0.000
+  514.357  tail 0.237  head 0.400  px  5148  largest gap 0.000
+  514.373  tail 0.261  head 0.424  px  5153  largest gap 0.000
+  514.390  tail 0.286  head 0.448  px  5164  largest gap 0.000
+  514.407  tail 0.310  head 0.472  px  5167  largest gap 0.000
+  514.423  tail 0.334  head 0.497  px  5151  largest gap 0.000
+  514.440  tail 0.358  head 0.521  px  5140  largest gap 0.000
+  514.457  tail 0.382  head 0.545  px  5140  largest gap 0.000
+  514.473  tail 0.406  head 0.569  px  5142  largest gap 0.000
+  514.490  tail 0.430  head 0.593  px  5138  largest gap 0.000
+  514.507  tail 0.455  head 0.618  px  5141  largest gap 0.000
+  514.523  tail 0.479  head 0.642  px  5132  largest gap 0.000
+  514.540  tail 0.503  head 0.666  px  5158  largest gap 0.000
+  514.557  tail 0.528  head 0.690  px  5157  largest gap 0.000
+  514.573  tail 0.552  head 0.714  px  5162  largest gap 0.000
+  514.590  tail 0.576  head 0.738  px  5162  largest gap 0.000
+  514.607  tail 0.600  head 0.762  px  5164  largest gap 0.000
+  514.623  tail 0.624  head 0.787  px  5142  largest gap 0.000
+  514.640  tail 0.648  head 0.811  px  5144  largest gap 0.000
+  514.657  tail 0.673  head 0.835  px  5130  largest gap 0.000
+  514.673  tail 0.697  head 0.859  px  5061  largest gap 0.000
+  514.690  tail 0.721  head 0.884  px  5051  largest gap 0.000
+  514.707  tail 0.745  head 0.908  px  4534  largest gap 0.000
+  514.723  tail 0.770  head 0.931  px  4063  largest gap 0.000
+  514.740  tail 0.794  head 0.956  px  2333  largest gap 0.001
+  514.757  tail 0.818  head 0.980  px  2080  largest gap 0.000
+  514.773  tail 0.843  head 1.000  px  2013  largest gap 0.000
+  514.790  tail 0.867  head 1.000  px  1696  largest gap 0.000
+  514.807  tail 0.891  head 1.000  px  1151  largest gap 0.000
+  514.823  tail 0.915  head 1.000  px   756  largest gap 0.000
+  514.840  tail 0.940  head 1.000  px   256  largest gap 0.000
+  514.857  tail 0.982  head 0.999  px    61  largest gap 0.001
+  514.873  -
+  514.890  -
+  514.907  -
+  514.923  -
+  514.940  -
+  514.957  -
+  514.973  -
+  514.990  -
+  515.007  -
+  515.023  -
+  515.040  -
+round the practise card (MIDDLE): first lit 514.107 (tail 0.000), last lit 514.857 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## along the title rule (RANGE5): film 514.68 to 515.38
+  514.647  -
+  514.663  -
+  514.680  -
+  514.697  -
+  514.713  tail 0.000  head 0.002  px     8  largest gap 0.002
+  514.730  tail 0.000  head 0.075  px   128  largest gap 0.001
+  514.747  tail 0.000  head 0.104  px   382  largest gap 0.001
+  514.763  tail 0.000  head 0.138  px   682  largest gap 0.001
+  514.780  tail 0.000  head 0.167  px  1365  largest gap 0.001
+  514.797  tail 0.000  head 0.197  px  1641  largest gap 0.001
+  514.813  tail 0.000  head 0.227  px  1891  largest gap 0.001
+  514.830  tail 0.000  head 0.257  px  2105  largest gap 0.001
+  514.847  tail 0.027  head 0.286  px  2093  largest gap 0.001
+  514.863  tail 0.056  head 0.317  px  2103  largest gap 0.001
+  514.880  tail 0.087  head 0.346  px  2094  largest gap 0.001
+  514.897  tail 0.116  head 0.375  px  2094  largest gap 0.001
+  514.913  tail 0.145  head 0.406  px  2104  largest gap 0.001
+  514.930  tail 0.175  head 0.435  px  2104  largest gap 0.001
+  514.947  tail 0.205  head 0.466  px  2103  largest gap 0.001
+  514.963  tail 0.235  head 0.495  px  2103  largest gap 0.001
+  514.980  tail 0.264  head 0.524  px  2103  largest gap 0.001
+  514.997  tail 0.295  head 0.555  px  2103  largest gap 0.001
+  515.013  tail 0.324  head 0.583  px  2101  largest gap 0.001
+  515.030  tail 0.355  head 0.615  px  2101  largest gap 0.001
+  515.047  tail 0.384  head 0.643  px  2102  largest gap 0.001
+  515.063  tail 0.413  head 0.674  px  2102  largest gap 0.001
+  515.080  tail 0.444  head 0.703  px  2102  largest gap 0.001
+  515.097  tail 0.473  head 0.733  px  2102  largest gap 0.001
+  515.113  tail 0.504  head 0.763  px  2096  largest gap 0.001
+  515.130  tail 0.533  head 0.793  px  2101  largest gap 0.001
+  515.147  tail 0.562  head 0.823  px  2095  largest gap 0.001
+  515.163  tail 0.593  head 0.851  px  2085  largest gap 0.001
+  515.180  tail 0.625  head 0.881  px  1726  largest gap 0.001
+  515.197  tail 0.653  head 0.911  px  1678  largest gap 0.001
+  515.213  tail 0.685  head 0.940  px  1509  largest gap 0.001
+  515.230  tail 0.713  head 0.969  px  1226  largest gap 0.001
+  515.247  tail 0.741  head 0.999  px  1055  largest gap 0.001
+  515.263  tail 0.773  head 1.000  px   689  largest gap 0.001
+  515.280  tail 0.802  head 1.000  px   379  largest gap 0.001
+  515.297  tail 0.836  head 1.000  px   316  largest gap 0.001
+  515.313  tail 0.864  head 1.000  px   106  largest gap 0.079
+  515.330  -  (6 px of noise)
+  515.347  -  (6 px of noise)
+  515.363  -
+  515.380  -
+  515.397  -
+  515.413  -
+  515.430  -
+  515.447  -
+  515.463  -
+  515.480  -
+  515.497  -
+  515.513  -
+  515.530  -
+along the title rule (RANGE5): first lit 514.713 (tail 0.000), last lit 515.313 (head 1.000); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## round the practise card (IT51): film 515.67 to 516.47
+  515.637  -
+  515.653  -
+  515.670  -
+  515.687  tail 0.000  head 0.027  px   166  largest gap 0.000
+  515.703  tail -0.000  head 0.051  px   558  largest gap 0.000
+  515.720  tail -0.001  head 0.075  px  1010  largest gap 0.000
+  515.737  tail -0.001  head 0.100  px  2586  largest gap 0.000
+  515.753  tail -0.001  head 0.125  px  3923  largest gap 0.000
+  515.770  tail -0.001  head 0.149  px  4757  largest gap 0.000
+  515.787  tail 0.010  head 0.173  px  5172  largest gap 0.000
+  515.803  tail 0.035  head 0.197  px  5166  largest gap 0.000
+  515.820  tail 0.058  head 0.221  px  5162  largest gap 0.000
+  515.837  tail 0.083  head 0.245  px  5163  largest gap 0.000
+  515.853  tail 0.107  head 0.269  px  5156  largest gap 0.000
+  515.870  tail 0.131  head 0.294  px  5143  largest gap 0.000
+  515.887  tail 0.155  head 0.318  px  5139  largest gap 0.000
+  515.903  tail 0.179  head 0.342  px  5140  largest gap 0.000
+  515.920  tail 0.203  head 0.366  px  5139  largest gap 0.000
+  515.937  tail 0.228  head 0.390  px  5140  largest gap 0.000
+  515.953  tail 0.252  head 0.414  px  5143  largest gap 0.000
+  515.970  tail 0.276  head 0.439  px  5166  largest gap 0.000
+  515.987  tail 0.300  head 0.463  px  5163  largest gap 0.000
+  516.003  tail 0.324  head 0.487  px  5164  largest gap 0.000
+  516.020  tail 0.349  head 0.511  px  5145  largest gap 0.000
+  516.037  tail 0.372  head 0.535  px  5147  largest gap 0.000
+  516.053  tail 0.397  head 0.560  px  5149  largest gap 0.000
+  516.070  tail 0.420  head 0.584  px  5148  largest gap 0.000
+  516.087  tail 0.445  head 0.608  px  5148  largest gap 0.000
+  516.103  tail 0.469  head 0.632  px  5146  largest gap 0.000
+  516.120  tail 0.493  head 0.656  px  5150  largest gap 0.000
+  516.137  tail 0.518  head 0.680  px  5161  largest gap 0.000
+  516.153  tail 0.541  head 0.705  px  5161  largest gap 0.001
+  516.170  tail 0.566  head 0.729  px  5164  largest gap 0.000
+  516.187  tail 0.590  head 0.753  px  5168  largest gap 0.000
+  516.203  tail 0.615  head 0.777  px  5147  largest gap 0.000
+  516.220  tail 0.639  head 0.801  px  5138  largest gap 0.000
+  516.237  tail 0.663  head 0.825  px  5134  largest gap 0.000
+  516.253  tail 0.687  head 0.849  px  5113  largest gap 0.000
+  516.270  tail 0.711  head 0.874  px  4833  largest gap 0.000
+  516.287  tail 0.735  head 0.898  px  4242  largest gap 0.000
+  516.303  tail 0.760  head 0.922  px  3959  largest gap 0.000
+  516.320  tail 0.784  head 0.946  px  3135  largest gap 0.000
+  516.337  tail 0.808  head 0.970  px  2740  largest gap 0.000
+  516.353  tail 0.833  head 0.994  px  2055  largest gap 0.000
+  516.370  tail 0.856  head 1.000  px  1630  largest gap 0.001
+  516.387  tail 0.881  head 1.000  px  1343  largest gap 0.000
+  516.403  tail 0.906  head 1.000  px   677  largest gap 0.000
+  516.420  tail 0.930  head 1.000  px   458  largest gap 0.000
+  516.437  tail 0.957  head 0.999  px    96  largest gap 0.011
+  516.453  -
+  516.470  -
+  516.487  -
+  516.503  -
+  516.520  -
+  516.537  -
+  516.553  -
+  516.570  -
+  516.587  -
+  516.603  -
+  516.620  -
+round the practise card (IT51): first lit 515.687 (tail 0.000), last lit 516.437 (head 0.999); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS
+## along the title rule (RULEL): film 518.05 to 519.45
+  518.017  -
+  518.033  -
+  518.050  -
+  518.067  -
+  518.083  tail 0.000  head 0.001  px     6  largest gap 0.001
+  518.100  tail 0.000  head 0.042  px    92  largest gap 0.001
+  518.117  tail 0.000  head 0.060  px   274  largest gap 0.001
+  518.133  tail 0.000  head 0.077  px   532  largest gap 0.001
+  518.150  tail 0.000  head 0.092  px   780  largest gap 0.001
+  518.167  tail 0.000  head 0.106  px   900  largest gap 0.001
+  518.183  tail 0.000  head 0.121  px  1020  largest gap 0.001
+  518.200  tail 0.000  head 0.136  px  1144  largest gap 0.001
+  518.217  tail 0.000  head 0.150  px  1264  largest gap 0.001
+  518.233  tail 0.000  head 0.165  px  1385  largest gap 0.001
+  518.250  tail 0.000  head 0.180  px  1505  largest gap 0.001
+  518.267  tail 0.000  head 0.196  px  1635  largest gap 0.001
+  518.283  tail 0.000  head 0.210  px  1755  largest gap 0.001
+  518.300  tail 0.000  head 0.225  px  1875  largest gap 0.001
+  518.317  tail 0.000  head 0.240  px  1995  largest gap 0.001
+  518.333  tail 0.000  head 0.254  px  2103  largest gap 0.001
+  518.350  tail 0.010  head 0.270  px  2103  largest gap 0.001
+  518.367  tail 0.024  head 0.285  px  2101  largest gap 0.001
+  518.383  tail 0.040  head 0.300  px  2101  largest gap 0.001
+  518.400  tail 0.056  head 0.315  px  2107  largest gap 0.001
+  518.417  tail 0.071  head 0.330  px  2100  largest gap 0.001
+  518.433  tail 0.086  head 0.346  px  2106  largest gap 0.001
+  518.450  tail 0.100  head 0.359  px  2106  largest gap 0.001
+  518.467  tail 0.115  head 0.375  px  2100  largest gap 0.001
+  518.483  tail 0.130  head 0.390  px  2098  largest gap 0.001
+  518.500  tail 0.145  head 0.403  px  2088  largest gap 0.001
+  518.517  tail 0.160  head 0.419  px  2098  largest gap 0.001
+  518.533  tail 0.175  head 0.435  px  2098  largest gap 0.001
+  518.550  tail 0.189  head 0.450  px  2100  largest gap 0.001
+  518.567  tail 0.205  head 0.463  px  2090  largest gap 0.001
+  518.583  tail 0.220  head 0.479  px  2090  largest gap 0.001
+  518.600  tail 0.235  head 0.494  px  2090  largest gap 0.001
+  518.617  tail 0.249  head 0.507  px  2093  largest gap 0.001
+  518.633  tail 0.264  head 0.523  px  2093  largest gap 0.001
+  518.650  tail 0.279  head 0.538  px  2094  largest gap 0.001
+  518.667  tail 0.293  head 0.551  px  2094  largest gap 0.001
+  518.683  tail 0.309  head 0.568  px  2089  largest gap 0.001
+  518.700  tail 0.324  head 0.583  px  2096  largest gap 0.001
+  518.717  tail 0.339  head 0.598  px  2096  largest gap 0.001
+  518.733  tail 0.353  head 0.612  px  2096  largest gap 0.001
+  518.750  tail 0.369  head 0.627  px  2088  largest gap 0.001
+  518.767  tail 0.383  head 0.642  px  2098  largest gap 0.001
+  518.783  tail 0.397  head 0.656  px  2098  largest gap 0.001
+  518.800  tail 0.413  head 0.671  px  2098  largest gap 0.001
+  518.817  tail 0.428  head 0.686  px  2096  largest gap 0.001
+  518.833  tail 0.443  head 0.702  px  2102  largest gap 0.001
+  518.850  tail 0.457  head 0.715  px  2102  largest gap 0.001
+  518.867  tail 0.472  head 0.731  px  2105  largest gap 0.001
+  518.883  tail 0.487  head 0.747  px  2107  largest gap 0.001
+  518.900  tail 0.501  head 0.762  px  2107  largest gap 0.001
+  518.917  tail 0.517  head 0.776  px  2097  largest gap 0.001
+  518.933  tail 0.532  head 0.791  px  2097  largest gap 0.001
+  518.950  tail 0.546  head 0.807  px  2107  largest gap 0.001
+  518.967  tail 0.561  head 0.822  px  2108  largest gap 0.001
+  518.983  tail 0.576  head 0.836  px  2108  largest gap 0.001
+  519.000  tail 0.592  head 0.851  px  2098  largest gap 0.001
+  519.017  tail 0.606  head 0.866  px  2098  largest gap 0.001
+  519.033  tail 0.621  head 0.880  px  2099  largest gap 0.001
+  519.050  tail 0.636  head 0.895  px  2099  largest gap 0.001
+  519.067  tail 0.650  head 0.911  px  2109  largest gap 0.001
+  519.083  tail 0.666  head 0.925  px  2099  largest gap 0.001
+  519.100  tail 0.681  head 0.940  px  2099  largest gap 0.001
+  519.117  tail 0.696  head 0.955  px  2099  largest gap 0.001
+  519.133  tail 0.710  head 0.969  px  2099  largest gap 0.001
+  519.150  tail 0.725  head 0.985  px  2105  largest gap 0.001
+  519.167  tail 0.741  head 0.999  px  2093  largest gap 0.001
+  519.183  tail 0.756  head 1.000  px  2016  largest gap 0.001
+  519.200  tail 0.770  head 1.000  px  1894  largest gap 0.001
+  519.217  tail 0.785  head 1.000  px  1774  largest gap 0.001
+  519.233  tail 0.801  head 1.000  px  1641  largest gap 0.001
+  519.250  tail 0.815  head 1.000  px  1520  largest gap 0.001
+  519.267  tail 0.830  head 1.000  px  1137  largest gap 0.001
+  519.283  tail 0.846  head 1.000  px   830  largest gap 0.001
+  519.300  tail 0.861  head 1.000  px   704  largest gap 0.001
+  519.317  tail 0.877  head 1.000  px   445  largest gap 0.001
+  519.333  tail 0.892  head 1.000  px   364  largest gap 0.001
+  519.350  tail 0.908  head 1.000  px   194  largest gap 0.001
+  519.367  tail 0.922  head 1.000  px   141  largest gap 0.001
+  519.383  tail 0.941  head 0.999  px    98  largest gap 0.001
+  519.400  tail 0.957  head 0.994  px    66  largest gap 0.001
+  519.417  -
+  519.433  -
+  519.450  -
+  519.467  -
+  519.483  -
+  519.500  -
+  519.517  -
+  519.533  -
+  519.550  -
+  519.567  -
+  519.583  -
+  519.600  -
+along the title rule (RULEL): first lit 518.083 (tail 0.000), last lit 519.400 (head 0.994); two stretches at once: no; head standing still on the path: 0 frames, going back: 0; PASS

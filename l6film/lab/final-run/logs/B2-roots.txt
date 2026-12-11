@@ -1,0 +1,28 @@
+[heavy] slot 1: python3 -I tools/merc-roots.py
+m-blue-s03        85 frames  x +0.0000 to +0.0000  y +0.0000 to +0.2219  x at rest throughout
+m-blue-s04      1414 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s05      2428 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s06      3487 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s07      3754 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s08      4019 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s09      4089 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s10      1969 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s11      3682 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s12      4604 frames  x -0.0043 to +0.3800  y +0.0000 to +0.2016  x moves on 103 frames, film 514.250 to 516.067
+m-blue-s13       602 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-blue-s14       375 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s03      85 frames  x +0.0000 to +0.0000  y +0.0000 to +0.2219  x at rest throughout
+m-orange-s04    1414 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s05    2428 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s06    3487 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s07    3754 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s08    4019 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s09    4089 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s10    1969 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s11    3682 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s12    4604 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s13     602 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m-orange-s14     375 frames  x -0.0043 to +0.3800  y +0.0000 to +0.2014  x moves on 71 frames, film 556.083 to 557.250
+m01-blue        2498 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+m01-orange      2498 frames  x +0.0000 to +0.0000  y +0.0000 to +0.0000  x at rest throughout
+assets/merc/roots.js: 26 chunks, 389 KB

@@ -1,0 +1,47 @@
+{
+ "D": 58.07,
+ "windows": [
+  [
+   0,
+   58.07
+  ]
+ ],
+ "frames": 3485,
+ "rows": [
+  {
+   "a": "\"+7\" #39",
+   "b": "\"you\" #29",
+   "min": 12,
+   "at": 48.636125143513205,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"+7\" #39",
+   "b": "\"you\" #29",
+   "min": 12,
+   "at": 48.636125143513205,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    58.07
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

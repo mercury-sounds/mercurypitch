@@ -1,0 +1,3 @@
+193 landings; the closest are 0.40 s apart; 25 pairs under 0.60 s
+104 rows; 202 word-keyed times checked against tools/board-cues.json
+0 failures

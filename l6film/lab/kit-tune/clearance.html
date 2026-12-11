@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for lab/kit-src/tune.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <!-- Kit lab: the tune chart (tune.js; HANDOFFS § World, The tune chart, § The cold open to § The recap). One
+         still a place, every place the board names, each with the states and strips it carries there, in screen
+         px at F0:
+           0.5  S1 {1, 0, 0}: frame 0 (seven chrome beads, no line; the dashed copy six rows up and its "?")
+           1.5  S1: the states: the line drawn, bead 1 lit blue, bead 4 lit orange (with their halos), the ghost
+                on C and the moved line on F♯, gold pairs 2 and 4, segment 6 to ink, the seven arrows
+           2.5  P0 {1, 0, -135}: the promise's line
+           3.5  P1 {1.2, -144, -186}: the line and its six contour marks (36 px, baseline 772)
+           4.5  BAND1 and BAND2 {0.75}: both lines, their syllables (30 px) and thirteen numbers (48 px)
+           5.5  P7 {1, -60, -195}, seventeen rows: the line on E over the ghost on C, the letters E E B B C♯ C♯ B
+                (713), the names (767) and the six numbers gold (814)
+           6.5  P8 {1, -60, -105}: the line on C, the swapped copy (rings r 30, two dashed beads, its "?"), the
+                marks (702), the numbers (758), the swap's "+2" and "+7" (808)
+           7.5  P5a {1.15, -133, -299}: ten rows x 120 to 1730 (chart x 220 to 1620), the line on C
+           8.5  P5c {1, 40, -350}: thirteen rows (k -3 to 9), x 380 to 1660, no line
+           9.5  PR {1.12, -70.8, -163.6}: the line on C and its copy on F♯, gold segments
+          10.5  MINI1 and MINI2 {0.396}: the ghost on C and the line on F♯; the line on C and the dashed copy
+          11.5  the turnover of the letters (7e): each letter a flip (LEAD-ANSWERS 70), staggered so one still shows
+                every phase: letter 1 turned (E, at its 1.2 pulse), 2 opening, 3 shut, 4 to 7 the old letter closing -->
+    <div id="kit-tune" data-composition-id="kit-tune" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-tune-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-tune', D = 12
+          const C = L.C, T = L.TUNE, P = T.P
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, {})
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const note = L.text(hud, '', { x: 24, y: 1060, size: 20, family: 'mono', weight: 500, fill: C.ink2, opacity: 1 })
+          const mk = (place, rows, lines, opts = {}) => L.tuneChart(world, { place, rows, lines, ...opts })
+          const arrows = T.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 6 }))
+          const s1 = mk(P.S1, [0, 15], { C: { rows: 'C' }, copy: { rows: 'Fs', style: 'dashed' }, ghost: { rows: 'C', style: 'ghost' }, moved: { rows: 'C' } }, { q: {}, arrows })
+          const p0 = mk(P.P0, [0, 15], { C: { rows: 'C' } })
+          const p1 = mk(P.P1, [0, 15], { C: { rows: 'C' } })
+          const b1 = mk(P.BAND1, [0, 9], { C: { rows: 'C' } }), b2 = mk(P.BAND2, [0, 9], { l2: { rows: 'l2' } })
+          const p7 = mk(P.P7, [-3, 13], { ghost: { rows: 'C', style: 'ghost' }, E: { rows: 'E' } })
+          const p8 = mk(P.P8, [0, 15], { C: { rows: 'C' }, sw: { rows: 'sw', style: 'swap' } }, { q: { x: 1426, y: 557 } })
+          const p5a = mk(P.P5a, [0, 9], { C: { rows: 'C' } }, { x0: 220, x1: 1620 })
+          const p5c = mk(P.P5c, [-3, 9], {}, { x1: 1620 })
+          const pr = mk(P.PR, [0, 15], { C: { rows: 'C' }, Fs: { rows: 'Fs' } })
+          const m1 = mk(P.MINI1, [0, 15], { ghost: { rows: 'C', style: 'ghost' }, Fs: { rows: 'Fs' } })
+          const m2 = mk(P.MINI2, [0, 9], { C: { rows: 'C' }, sw: { rows: 'sw', style: 'dashed' } })
+          const N1 = T.GAPS(T.LINES.C).map(T.gapText).concat([T.gapText(T.LINES.l2[0] - T.LINES.C[6])])
+          const N2 = T.GAPS(T.LINES.l2).map(T.gapText)
+          const SB = T.STRIPS.BANDS
+          const strips = {
+            marks1: p1.strip('marks', { at: 'gaps', base: T.STRIPS.P1.marks, size: 36, kind: 'marks', texts: ['same', 'up', 'same', 'up', 'same', 'down'] }),
+            syl1: b1.strip('syl', { base: SB.syl1, size: 30, weight: 500, fill: C.ink2, texts: T.SYL1 }),
+            syl2: b2.strip('syl', { base: SB.syl2, size: 30, weight: 500, fill: C.ink2, texts: T.SYL2 }),
+            num1: b1.strip('num', { at: 'gaps', base: SB.gaps1, texts: N1, cols: [0, 1, 2, 3, 4, 5, 6] }),
+            num2: b2.strip('num', { at: 'gaps', base: SB.gaps2, texts: N2 }),
+            let7: p7.strip('letters', { base: T.STRIPS.P7.letters, texts: T.LETTERS.E }),
+            names7: p7.strip('names', { base: T.STRIPS.P7.names, texts: T.NAMES }),
+            num7: p7.strip('num', { at: 'gaps', base: T.STRIPS.P7.gaps, texts: N1.slice(0, 6) }),
+            marks8: p8.strip('marks', { at: 'gaps', base: T.STRIPS.P8.marks, size: 36, kind: 'marks', texts: ['same', 'up', 'same', 'up', 'same', 'down'] }),
+            num8: p8.strip('num', { at: 'gaps', base: T.STRIPS.P8.gaps, texts: N1.slice(0, 6) }),
+            swap8: p8.strip('swap', { at: 'gaps', base: T.STRIPS.P8.swap, fill: C.ink2, texts: ['+2', '+7'], cols: [1, 3] }),
+          }
+          const swapLines = [1, 3].map((c) => L.svg('line', { x1: P.P8.s * (T.X(c) + 80) + P.P8.dx - 28, x2: P.P8.s * (T.X(c) + 80) + P.P8.dx + 28, y1: T.STRIPS.P8.swapLine, y2: T.STRIPS.P8.swapLine, stroke: L.GUESS.stroke, 'stroke-width': 3, 'stroke-dasharray': L.GUESS.dash, opacity: 0 }, world))
+          const charts = [s1, p0, p1, b1, b2, p7, p8, p5a, p5c, pr, m1, m2]
+          const NOTES = ['frame 0 at S1 {1, 0, 0}', 'S1: lit blue and orange, ghost, gold pairs, ink, arrows', 'P0 {1, 0, -135}', 'P1 {1.2, -144, -186}: contour marks', 'BAND1 and BAND2 {0.75}: syllables and numbers', 'P7: letters, names, numbers gold', 'P8: the swapped copy, marks, numbers, swap numbers', 'P5a {1.15}: rows x 120 to 1730', 'P5c: thirteen rows', 'PR {1.12}: the recap chart', 'MINI1 and MINI2 {0.396}', 'P7: the letters turning over, C to E (u 0.5); letter 1 at its pulse peak']
+          const hide = () => { for (const c of charts) c.draw({ a: 0 }); for (const s of Object.values(strips)) s.draw({ a: 0 }); swapLines.forEach((l) => l.setAttribute('opacity', 0)) }
+          const show = (i) => i === 0 ? 0 : i
+          let seg = 0
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            seg = Math.min(11, Math.floor(t))
+            note.textContent = 'kit-tune: ' + NOTES[seg] + ' (screen px at F0)'
+            hide()
+            const none = () => 0
+            if (seg === 0) s1.draw({ lines: { C: { segDraw: none }, copy: { segDraw: none } }, q: { a: 1 } })
+            if (seg === 1) s1.draw({ lines: { ghost: { segs: (g) => ({ gold: g === 2 || g === 4 ? 1 : 0 }) }, moved: { dy: 6, beads: (i) => ({ lit: i === 0 || i === 3 ? 1 : 0, color: i === 3 ? 'orange' : 'blue' }), segs: (g) => ({ gold: g === 2 || g === 4 ? 1 : 0, ink: g === 6 ? 1 : 0 }) } }, arrows: () => 1, q: { a: 1 } })
+            if (seg === 2) p0.draw({ lines: { C: {} } })
+            if (seg === 3) { p1.draw({ lines: { C: {} } }); strips.marks1.draw({ item: (i) => ({ lit: i < 3 ? 1 : 0 }) }) }
+            if (seg === 4) { b1.draw({ lines: { C: {} } }); b2.draw({ lines: { l2: {} } }); strips.syl1.draw({}); strips.syl2.draw({}); strips.num1.draw({}); strips.num2.draw({}) }
+            if (seg === 5 || seg === 11) {
+              p7.draw({ lines: { ghost: {}, E: {} } })
+              if (seg === 5) strips.let7.draw({})
+              else strips.let7.draw({ from: T.LETTERS.C, texts: T.LETTERS.E, item: (i) => ({ u: [1, 0.75, 0.5, 0.35, 0.25, 0.15, 0.05][i], scale: i === 0 ? 1.2 : 1 }) })
+              strips.names7.draw({}); strips.num7.draw({ item: () => ({ gold: seg === 5 ? 1 : 0 }) })
+            }
+            if (seg === 6) { p8.draw({ lines: { C: {}, sw: {} }, q: { a: 1 } }); strips.marks8.draw({}); strips.num8.draw({}); strips.swap8.draw({}); swapLines.forEach((l) => l.setAttribute('opacity', 1)) }
+            if (seg === 7) p5a.draw({ lines: { C: {} } })
+            if (seg === 8) p5c.draw({})
+            if (seg === 9) pr.draw({ lines: { C: { segs: (g) => ({ gold: 1 }) }, Fs: { segs: (g) => ({ gold: 1 }) } } })
+            if (seg === 10) { m1.draw({ lines: { ghost: {}, Fs: {} } }); m2.draw({ lines: { C: {}, sw: {} } }) }
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12]] }       // one a segment, every lab second (LEAD-ANSWERS 90): a lab's cut between segments is not a move
+
+          // the probe: the DOM's own boxes (screen px) against HANDOFFS
+          const R = (el) => el.getBoundingClientRect()
+          const cen = (el) => { const r = R(el); return [r.x + r.width / 2, r.y + r.height / 2] }
+          const beadAt = (ch, lid, i) => cen(ch.lines[lid].beads[i].b.core)
+          const beadR = (ch, lid, i) => R(ch.lines[lid].beads[i].b.core).width / 2
+          const rowsBox = (ch, k0, k1) => {
+            let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9
+            for (const g of ch.units.querySelectorAll('.rows > g')) {
+              if (Number(g.getAttribute('opacity')) <= 0) continue
+              const r = R(g.firstChild)
+              x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom)
+            }
+            return { x0, x1, y0, y1 }
+          }
+          const beadRows = (name, ch, lid, want, r) => want.flatMap(([x, y], i) => [{ name: `${name}: bead ${i + 1} x`, got: beadAt(ch, lid, i)[0], want: x }, { name: `${name}: bead ${i + 1} y`, got: beadAt(ch, lid, i)[1], want: y }]).concat(r ? [{ name: `${name}: bead r`, got: beadR(ch, lid, 0), want: r, tol: 0.5 }] : [])
+          const stripRows = (name, s, xs, base) => s.items.flatMap((it, i) => {
+            const el = it.A || it.word
+            const b = el.getBBox()
+            return [{ name: `${name} ${i + 1} "${el.textContent}": centre x`, got: it.box ? it.box.cx : b.x + b.width / 2, want: xs[i] }, { name: `${name} ${i + 1}: baseline`, got: +el.getAttribute('y'), want: base, tol: 0.01 }]
+          })
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            times: [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5],
+            check(t) {
+              if (t === 0.5) {
+                const rb = rowsBox(s1)
+                return [...beadRows('frame 0', s1, 'C', [[420, 745], [580, 745], [740, 535], [900, 535], [1060, 475], [1220, 475], [1380, 535]], 20),
+                  { name: 'frame 0: rows x 340 to 1500 (left)', got: rb.x0, want: 340 }, { name: 'rows right', got: rb.x1, want: 1500 }, { name: 'rows top 280', got: rb.y0, want: 280 }, { name: 'rows foot 760', got: rb.y1, want: 760 },
+                  ...[[420, 565], [580, 565], [740, 355], [900, 355], [1060, 295], [1220, 295], [1380, 355]].flatMap(([x, y], i) => [{ name: `copy ${i + 1} centre`, got: cen(s1.lines.copy.beads[i].dashed)[0] + 1000 * cen(s1.lines.copy.beads[i].dashed)[1], want: x + 1000 * y, tol: 2 }]),
+                  { name: 'no joining line at frame 0 (segment 1 has no path)', got: s1.lines.C.segs[0].chrome.getAttribute('d') || 'none', want: 'none' },
+                  { name: '"?" x 1430', got: +s1.q.getAttribute('x'), want: 1430, tol: 0.01 }, { name: '"?" baseline 375', got: +s1.q.getAttribute('y'), want: 375, tol: 0.01 }]
+              }
+              if (t === 1.5) {
+                const b = s1.lines.moved.beads[0], h = R(b.halo)
+                return [{ name: 'lit bead 1 on F♯ at (420, 565)', got: beadAt(s1, 'moved', 0)[1], want: 565 },
+                  { name: 'lit halo reaches 12 px past the bead (r 32)', got: h.width / 2, want: 32, tol: 0.5 },
+                  { name: 'lit blue', got: b.halo.getAttribute('fill'), want: C.blue },
+                  { name: 'bead 4 lit orange', got: s1.lines.moved.beads[3].halo.getAttribute('fill'), want: C.orange },
+                  { name: 'gold segment 2: 5 units, glow 10 at 30 %', got: s1.lines.moved.segs[1].gold.getAttribute('stroke-width') + '/' + s1.lines.moved.segs[1].goldGlow.getAttribute('stroke-width') + '/' + s1.lines.moved.segs[1].goldGlow.getAttribute('stroke-opacity'), want: '5/10/0.3' },
+                  { name: 'ghost bead: 2-unit chrome ring at 35 %', got: s1.lines.ghost.beads[0].ghost.getAttribute('stroke-width') + '/' + s1.lines.ghost.beads[0].ghost.getAttribute('stroke-opacity'), want: '2/0.35' },
+                  { name: 'arrow 1 from (420, 721) to (420, 591)', got: s1.arrows[0].el.shaft.getAttribute('d'), want: 'M420.00 721.00L420.00 591.00' }]
+              }
+              if (t === 2.5) return beadRows('P0', p0, 'C', [[420, 610], [580, 610], [740, 400], [900, 400], [1060, 340], [1220, 340], [1380, 400]], 20)
+              if (t === 3.5) {
+                const rb = rowsBox(p1)
+                return [...beadRows('P1', p1, 'C', [[360, 708], [552, 708], [744, 456], [936, 456], [1128, 384], [1320, 384], [1512, 456]], 24),
+                  { name: 'P1 rows x 264', got: rb.x0, want: 264 }, { name: 'P1 rows to x 1656', got: rb.x1, want: 1656 }, { name: 'P1 rows y 150', got: rb.y0, want: 150 }, { name: 'P1 rows to y 726', got: rb.y1, want: 726 },
+                  ...stripRows('mark', strips.marks1, [456, 648, 840, 1032, 1224, 1416], 772)]
+              }
+              if (t === 4.5) {
+                const r1 = rowsBox(b1), r2 = rowsBox(b2)
+                return [...beadRows('band 1', b1, 'C', [[290, 353.75], [410, 353.75], [530, 196.25], [650, 196.25], [770, 151.25], [890, 151.25], [1010, 196.25]], 15),
+                  ...beadRows('band 2', b2, 'l2', [[290, 595.25], [410, 595.25], [530, 617.75], [650, 617.75], [770, 662.75], [890, 662.75], [1010, 707.75]]),
+                  { name: 'band 1 rows x 230', got: r1.x0, want: 230 }, { name: 'to 1100', got: r1.x1, want: 1100 }, { name: 'y 140', got: r1.y0, want: 140 }, { name: 'to 365', got: r1.y1, want: 365 },
+                  { name: 'band 2 rows y 494', got: r2.y0, want: 494 }, { name: 'to 719', got: r2.y1, want: 719 },
+                  ...stripRows('syllable 1', strips.syl1, [290, 410, 530, 650, 770, 890, 1010], 414), ...stripRows('number 1', strips.num1, [350, 470, 590, 710, 830, 950, 1070], 466),
+                  ...stripRows('number 2', strips.num2, [350, 470, 590, 710, 830, 950], 820), { name: 'a fall is a true minus (U+2212)', got: strips.num1.items[5].A.textContent.charCodeAt(0), want: 0x2212 }]
+              }
+              if (t === 5.5) {
+                const rb = rowsBox(p7)
+                return [...beadRows('P7 on E (C + 120 up)', p7, 'E', [[360, 430], [520, 430], [680, 220], [840, 220], [1000, 160], [1160, 160], [1320, 220]], 20),
+                  ...beadRows('P7 ghost on C', p7, 'ghost', [[360, 550], [520, 550], [680, 340], [840, 340], [1000, 280], [1160, 280], [1320, 340]]),
+                  { name: 'P7 rows x 280', got: rb.x0, want: 280 }, { name: 'to 1440', got: rb.x1, want: 1440 }, { name: 'y 145', got: rb.y0, want: 145 }, { name: 'to 655', got: rb.y1, want: 655 },
+                  ...stripRows('letter', strips.let7, [360, 520, 680, 840, 1000, 1160, 1320], 713), ...stripRows('name', strips.names7, [360, 520, 680, 840, 1000, 1160, 1320], 767), ...stripRows('number', strips.num7, [440, 600, 760, 920, 1080, 1240], 814),
+                  { name: 'the numbers gold', got: strips.num7.items[0].A.getAttribute('fill'), want: L.mixHex(C.ink, C.gold, 1) }]
+              }
+              if (t === 6.5) {
+                const rb = rowsBox(p8)
+                return [...beadRows('P8 on C', p8, 'C', [[360, 640], [520, 640], [680, 430], [840, 430], [1000, 370], [1160, 370], [1320, 430]], 20),
+                  { name: 'swap: dashed bead 3 at (680, 580)', got: cen(p8.lines.sw.beads[2].dashed)[1], want: 580 }, { name: 'dashed bead 4 x 840', got: cen(p8.lines.sw.beads[3].dashed)[0], want: 840 },
+                  { name: 'swap: ring 1 r 30', got: R(p8.lines.sw.beads[0].ring).width / 2, want: 30, tol: 0.5 },
+                  { name: 'P8 rows y 175', got: rb.y0, want: 175 }, { name: 'to 655', got: rb.y1, want: 655 },
+                  ...stripRows('mark', strips.marks8, [440, 600, 760, 920, 1080, 1240], 702), ...stripRows('number', strips.num8, [440, 600, 760, 920, 1080, 1240], 758), ...stripRows('swap', strips.swap8, [600, 920], 808),
+                  { name: '"?" at x 1366, baseline 452 (world)', got: R(p8.q).left, want: 1366, tol: 3 }]
+              }
+              if (t === 7.5) {
+                const rb = rowsBox(p5a)
+                return [...beadRows('P5a', p5a, 'C', [[350, 557.75], [534, 557.75], [718, 316.25], [902, 316.25], [1086, 247.25], [1270, 247.25], [1454, 316.25]], 23),
+                  { name: 'P5a rows x 120', got: rb.x0, want: 120 }, { name: 'to 1730', got: rb.x1, want: 1730 }, { name: 'y 230', got: rb.y0, want: 230 }, { name: 'to 575', got: rb.y1, want: 575 }]
+              }
+              if (t === 8.5) { const rb = rowsBox(p5c); return [{ name: 'P5c rows x 380', got: rb.x0, want: 380 }, { name: 'to 1660', got: rb.x1, want: 1660 }, { name: 'y 110', got: rb.y0, want: 110 }, { name: 'to 500', got: rb.y1, want: 500 }] }
+              if (t === 9.5) {
+                const rb = rowsBox(pr)
+                return [...beadRows('PR on C', pr, 'C', [[399.6, 670.8], [578.8, 670.8], [758, 435.6], [937.2, 435.6], [1116.4, 368.4], [1295.6, 368.4], [1474.8, 435.6]], 22.4),
+                  { name: 'PR: F♯ 201.6 higher', got: beadAt(pr, 'Fs', 0)[1], want: 670.8 - 201.6 },
+                  { name: 'PR rows x 310', got: rb.x0, want: 310 }, { name: 'to 1609', got: rb.x1, want: 1609.2 }, { name: 'y 150', got: rb.y0, want: 150 }, { name: 'to 687.6', got: rb.y1, want: 687.6 }]
+              }
+              if (t === 11.5) {
+                // the flip: never both faces of a letter drawn; the shown face scaled 1 - 2u (old) or 2u - 1 (new) in y
+                const it = strips.let7.items
+                const both = it.filter((x) => +x.A.getAttribute('opacity') > 0 && +x.B.getAttribute('opacity') > 0).length
+                const ky = it.map((x) => { const f = +x.A.getAttribute('opacity') > 0 ? x.A : +x.B.getAttribute('opacity') > 0 ? x.B : null; if (!f) return '0'; const m = (f.getAttribute('transform') || '').match(/scale\(1 ([\d.]+)\)/); return (m ? +m[1] : 1).toFixed(2) + (f === x.A ? x.A.textContent : x.B.textContent) })
+                return [{ name: 'the turnover: letters with both faces drawn', got: both, want: 0, tol: 0 },
+                  { name: 'each letter\'s shown face and its scaleY (u 1, 0.75, 0.5, 0.35, 0.25, 0.15, 0.05)', got: ky.join(' '), want: '1.00E 0.50E 0 0.30G 0.50A 0.70A 0.90G', pass: ky.join(' ') === '1.00E 0.50E 0 0.30G 0.50A 0.70A 0.90G' }]
+              }
+              const r1 = rowsBox(m1), r2 = rowsBox(m2)
+              return [{ name: 'MINI1 x 1180', got: r1.x0, want: 1180 }, { name: 'to 1640', got: r1.x1, want: 1640 }, { name: 'y 150', got: r1.y0, want: 150 }, { name: 'to 340', got: r1.y1, want: 340 },
+                { name: 'MINI2 y 366', got: r2.y0, want: 366 }, { name: 'to 485', got: r2.y1, want: 485 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

@@ -1,0 +1,498 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" /><style>      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+ body{margin:0;background:#0d1117}</style></head><body><div id="root">
+    <div id="s11-your-turn" data-composition-id="s11-your-turn" data-start="0" data-duration="58.430" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s11-your-turn -->
+      <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="58.458" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="58.458" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="58.458" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="58.458" data-media-start="0.050"></video>
+      <div class="scene" id="s11-your-turn-scene"></div>
+      <script>
+        ;(function () {
+          // S11, the turn (STORYBOARD 11a to 11j; HANDOFFS § The guide and the turn, § The cuts S10 to S11 and S11 to
+          // S12). F-turn throughout, the camera still. From the cut the guide stands with the hosts' amber path from D,
+          // its names and the voices' lines, "Nothing listens", and the closed block on the left, as S10 leaves them.
+          // The hosts sing the line, then do; the amber goes and the sweep crosses the plain guide on the viewer's line,
+          // its counter on each onset; nothing listens. The feel block asks how it felt, the doctor lines stand at full
+          // size through `rest` with the reading mark; the block comes back, the voices' lines change to F and the path
+          // slides up three rows; the second version; the question again; the label and the chip; the marks fade and the
+          // doctor lines go into the matched cut on the guide's empty rows. Every time is a cue, a word or a duration.
+          // Group D's fix round (LEAD-ANSWERS 129): the camera pushes in to F-sing (1.5x) over each sung line and pulls
+          // back to F-turn for each feel block, the room's layers parting at their own rates; the closed block is a
+          // narrow strip with a marker on the current status line; the capsules light as filled chips; the doctor lines
+          // light line by line as the reading mark passes; each block hands to the next with no empty frame; the rows'
+          // lines rise to 24 % into the matched cut.
+          // Group D's polish (LEAD-ANSWERS 133, 134): each block swap is a wipe by lines, top to bottom, every line leaving or
+          // landing by its alpha, never two lines within 12 px shown together; asked again, the doctor lines
+          // glide up into the room "either way" left; "Your turn." glides down 20 px with the second push to F-sing, off
+          // the lifted path's "la"; the reading mark is a soft band the full width of the lines.
+          const SID = 's11-your-turn'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, T = L.TUNE, G = L.GUIDE, TU = L.TURN, P = L.prog, lerp = L.lerp, f2 = L.f2, clamp = L.clamp
+          const CL = TU.CLOSED, FE = TU.FEEL
+
+          /* ---------------------------------------------------------------- anchors */
+          // 11a to 11c: the first version, from D
+          const SING_D = at('sing-d'), SING_D_END = at('sing-d', 'end')
+          const COUNT_D = at('count-d'), COUNT_D_END = at('count-d', 'end')
+          const TURN_D = at('turn-d'), TURN_D_END = at('turn-d', 'end')
+          const DO_LEN = 0.8                                             // the count-in's do (FACTS 82; STORYBOARD 11b)
+          const AMBER_OUT = 0.2, AMBER_IN = 0.3, LIST_OUT = 0.3          // the amber goes in the 0.2 s after do; back over 0.3 s
+          // 11d: b39
+          const Q1 = word('b39', 'How'), FEEL1 = word('b39', 'feel'), EFF1 = word('b39', 'Effortful'), REST1 = word('b39', 'rest')
+          const UNC1 = word('b39', 'Uncomfortable'), ENOUGH1 = word('b39', 'enough'), EITHER = word('b39', 'Either')
+          // the stop line and the small doctor lines give way to the doctor lines at full size from 401.50 (the wipe below)
+          const DOCF1 = word('b39', 'Uncomfortable', 'start', 0.085)
+          // LEAD-ANSWERS 134 (withdrawing 133.2's overlap): each block swap is a wipe by lines, top to bottom over 0.4 s.
+          // Each outgoing line (or mark) leaves by its alpha (0.1 s, linear, no rise: a rising line would cross the slot
+          // above it) as the wipe reaches its ink's top; each incoming line lands by its alpha (0.15 s, linear; 100) once
+          // the wipe has reached it and every outgoing line or mark within 12 px of its ink has fallen under 8 % (0.092 s
+          // into its fade), so no two lines within 12 px stand above 8 % together. The schedule is worked out from the
+          // ink boxes (the board's model, L.measure) once the fonts are in: `wipes`, below
+          const WIPE = 0.4, W_OUT = 0.1, W_IN = 0.15, W_GONE = 0.092, W_GAP = 12
+          // 11e: rest: the reading mark glides 408.79 to 412.19 (88 px a second) and rests on the last line
+          const REST = at('rest'), REST_END = at('rest', 'end')
+          // LEAD-ANSWERS 141 (item 5): the doctor lines stand alone through `rest`, as the BRIEF says ("at full size, alone,
+          // for 4 s"). Everything else clears to the room as b39 ends (the feel block, the guide and its lines: 0.3 s,
+          // linear, gone by `rest`; the room and the hosts stay), and through `rest` the lines glide to the frame's centre
+          // at their full size (0.6 s, power2.inOut), growing to 1.02 as they go and settling back to 1 until they glide
+          // back. The reading band is gone (it replaced 133's band there): the lines light to ink as they go, and their
+          // two underlines draw once they stand. They glide back in the pause's last 0.6 s (0.5 s), and the block comes
+          // back round them from 0.1 s before its end (0.3 s), before "Easy" lights; the wipe of 134 then takes it at
+          // "note." Nothing that moves crosses anything standing: each move runs over an empty frame
+          const ALONE_IN = 0.6, ALONE_OUT = 0.5, CLEAR_D = 0.3, ALONE_S = 1.02, UNDER_GAP = 0.5
+          const CLEAR0 = at('b39', 'end'), BACK0 = REST_END - ALONE_IN, CLEAR1 = BACK0 + ALONE_OUT
+          // 11f: b40
+          const EASY = word('b40', 'Easy'), ONE = word('b40', 'one')
+          // the feel block and the full-size doctor lines give way to the turn's block from "note." (416.00, the wipe), so
+          // the second version's drawing takes over once every outgoing line is gone (416.50)
+          const LEAVE = word('b40', 'note')
+          const SECOND = LEAVE + WIPE + W_OUT
+          const RESTING = word('b40', 'Now'), SWAPF = word('b40', 'the'), PLUS3 = word('b40', 'version')
+          const LIFT = word('b40', 'from')                               // the path slides up three rows (landed 419.31)
+          // 11g: the second version, from F
+          const SING_F = at('sing-f'), SING_F_END = at('sing-f', 'end')
+          const COUNT_F = at('count-f'), COUNT_F_END = at('count-f', 'end')
+          const TURN_F = at('turn-f'), TURN_F_END = at('turn-f', 'end')
+          // 11h, 11i: b40a, feel
+          const Q2 = word('b40a', 'How'), FEEL2 = word('b40a', 'feel'), EFF2 = word('b40a', 'Effortful'), UNC2 = word('b40a', 'uncomfortable')
+          const DOCF2 = word('b40a', 'uncomfortable', 'start', 0.45)
+          // 133 (11h): asked again there is no "either way", so once the full-size doctor lines have landed they glide up
+          // 42 px (0.6 s, power2.inOut) and close the 68 px gap it leaves under the answers (26 px left, ink to ink)
+          // (134: the glide starts as the wipe's last line has landed: GLIDE0, set with the wipes' schedule)
+          const GLIDE = 42, GLIDE_D = 0.6
+          // 133 (11g): at F-sing the path, lifted three rows, brings "la" level with "Your turn.": the title glides down
+          // 20 px with the push to F-sing (the push's own time and ease), so the two stand on baselines 47 px apart; its
+          // ink stays 26 px over the status list's
+          const TITLE_DOWN = 20
+          const UL1 = at('feel', 'start', 0.2), UL2 = UL1 + 0.7, UL_D = 0.6  // the underlines again in `feel`
+          // 11j: b41, then the matched cut on recap
+          const ONE_TUNE = word('b41', 'One'), CHIP = word('b41', "that's")
+          const MARKS_OUT = CHIP + 1.8, MARKS_D = 0.3                    // the marks of the turn (the chip stands 1.8 s)
+          const DOC_OUT = D - 0.35                                       // the doctor lines into the cut, linear
+          // 129.5: from 442.10 the rows' 1 px lines rise to 24 % (2.0:1 on the ground), so the rows carry visibly across
+          // the matched cut (HANDOFFS § The cuts, S11 to S12)
+          const ROW_LINE = 0.06, ROW_LINE_CUT = 0.24
+          // 129.2: the camera pushes in to F-sing over each sung line (the guide and its lines 1141 x 741 px, 59 % of the
+          // width and 83 % of the height above the caption band) and pulls back to F-turn as the turn's list leaves, for
+          // each feel block; it is back at F-turn from 431.84, before 11j. F-sing: 1.5x, the counter's "7" 5 px inside
+          // the margin (x 1800), "Nothing listens" 21 px over the floor's 12 px, the guide's left name 23 px right of
+          // the strip (x 636)
+          const FSING = { s: 1.5, ox: -650, oy: -170 }
+          const PULL_D = 0.8
+          const PULL1 = TURN_D_END + LIST_OUT, PULL2 = TURN_F_END + LIST_OUT
+          // the closed block's stop line and small doctor lines make room for "Resting? Just listen" (43 px) as they are
+          // needed: under the first feel block's answers (as the list leaves) and as the line lands (the 0.4 s before
+          // "Now"), so no hole stands for a line not yet said (129, small ones)
+          const STEP_D = 0.4, ROOM1 = PULL1, ROOM2 = RESTING - STEP_D
+
+          /* ---------------------------------------------------------------- the room, the camera, the hosts */
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F-turn' })
+          cam.to(SING_D, SING_D_END - SING_D, FSING, 'sine.inOut').to(PULL1, PULL_D, 'F-turn', 'power2.inOut')
+          cam.to(SING_F, SING_F_END - SING_F, FSING, 'sine.inOut').to(PULL2, PULL_D, 'F-turn', 'power2.inOut')
+          const tlay = L.typeLayer(room, { max: 1.5 })                   // rastered at F-sing's 1.5x
+          // local (LEAD-ANSWERS 129, item 3), as S10: the room's layers part at their own rates, carried move by move from
+          // where S10's push left them (the far glows k 0.15, the staves 0.5, the bokeh and the dust the kit's 1.6, the
+          // floor 1.5 about its horizon); the last pull hands back the kit's own F-turn (the staves 0.25, the glows and
+          // the floor at rest), which S12's L.roomCut takes over at the cut
+          const K_TURN = { back: 0.15, far: 0.5, under: 1.6, near: 1.6, floor: 1.5 }
+          const K_REST = { back: 0, far: 0.25, under: 1.6, near: 1.6, floor: 0 }
+          const layerRig = (from, k0, moves) => {
+            const img = (v, k, fl) => ({ a: 1 + (v.s - 1) * k, e: k * v.ox, f: fl ? -L.ROOM.FLOOR_Y * (v.s - 1) * k : k * v.oy })
+            const els = { back: room.back, far: room.far, under: room.under, near: room.near, floor: room.floorLayer }
+            for (const el of Object.values(els)) el.style.transformOrigin = '0 0'
+            const v0 = L.frameOf(from)
+            const at = (t, name) => {
+              const fl = name === 'floor'
+              let M = img(v0, k0[name], fl)
+              for (const m of moves) {
+                if (t <= m.at) continue
+                const u = P(t, m.at, m.dur, m.ease), T = img(L.frameOf(m.to), m.k[name], fl)
+                M = { a: M.a + (T.a - M.a) * u, e: M.e + (T.e - M.e) * u, f: M.f + (T.f - M.f) * u }
+              }
+              return M
+            }
+            return {
+              at,
+              apply(t) {
+                for (const [name, el] of Object.entries(els)) {
+                  const M = at(t, name)
+                  el.style.transform = `matrix(${M.a.toFixed(5)}, 0, 0, ${M.a.toFixed(5)}, ${M.e.toFixed(2)}, ${M.f.toFixed(2)})`
+                }
+              },
+            }
+          }
+          const layers = layerRig('F-turn', K_TURN, [
+            { at: SING_D, dur: SING_D_END - SING_D, to: FSING, ease: 'sine.inOut', k: K_TURN },
+            { at: PULL1, dur: PULL_D, to: 'F-turn', ease: 'power2.inOut', k: K_TURN },
+            { at: SING_F, dur: SING_F_END - SING_F, to: FSING, ease: 'sine.inOut', k: K_TURN },
+            { at: PULL2, dur: PULL_D, to: 'F-turn', ease: 'power2.inOut', k: K_REST },
+          ])
+          const Hc = L.HOSTS.corners
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hc.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hc.tavi })
+
+          /* ---------------------------------------------------------------- world: the guide */
+          const gd = L.guide(world, { typeLayer: tlay })
+          const typeTexts = [...tlay.g.querySelectorAll('text')]
+          // local (as S10): the do row lit amber with the count-in's do, an amber fill over the row, under the path
+          const doRow = L.svg('rect', { x: G.ROWS.x0, width: G.ROWS.x1 - G.ROWS.x0, height: G.ROWS.h, fill: C.amber, 'fill-opacity': 0.18, opacity: 0 })
+          gd.g.insertBefore(doRow, gd.path.g)
+
+          /* ---------------------------------------------------------------- frame-fixed: the closed block */
+          // "Your turn." at 96 px, as S10 sets it (129.2)
+          const TITLE_SIZE = 96
+          const title = L.label(hud, CL.title.text, { x: CL.title.x, y: CL.title.y, size: TITLE_SIZE, family: 'serif' })
+          const status = L.para(hud, CL.status.lines, CL.status)
+          // 129.8: the current status line carries a marker, an ink dot r 6 at x 238 on the line's cap middle, gliding to
+          // the next line as it lights (0.3 s)
+          const MK = { x: 238, r: 6, up: 11 }
+          const marker = L.svg('circle', { cx: MK.x, cy: CL.status.y - MK.up, r: MK.r, fill: C.ink, opacity: 0 }, L.stageOf(hud))
+          const resting = L.label(hud, CL.resting.text, { x: CL.resting.x, y: CL.resting.y, size: CL.resting.size })
+          // the closed block's narrow strip, as S10 leaves it (x 260 to 636; 129.2): the stop line in three lines, the small
+          // doctor lines in seven, each in its own composited layer, at their first-version places (dy 0); they step
+          // down ROOM px to the second version's
+          const NSTOP = ['Stop immediately', 'if anything feels', 'uncomfortable.']
+          const NDOC = ['If hoarseness or discomfort', 'lasts more than a couple of', 'weeks, see a doctor (a GP or', 'an ear, nose and throat', 'specialist). If it’s very painful,', 'or breathing or swallowing is', 'hard, get help straight away.']
+          const ROOM = CL.status.pitch
+          const stopF = L.floatStage(hud), docSF = L.floatStage(hud)
+          const stop = L.para(stopF.svg, NSTOP, { ...CL.stop, y: CL.stop.y - ROOM })
+          const docS = L.para(docSF.svg, NDOC, { ...CL.doctorSmall, y: CL.stop.y + 2 * CL.stop.pitch + (CL.doctorSmall.y - CL.stop.y - CL.stop.pitch) - ROOM })
+
+          /* ---------------------------------------------------------------- frame-fixed: the feel block */
+          // the feel block in a composited layer of its own (LEAD-ANSWERS 77), its items leaving line by line in the wipe
+          // from 416.00 (134), and back for the second asking
+          const feelF = L.floatStage(hud)
+          const fs = feelF.svg
+          const q = L.label(fs, FE.question.text, { x: FE.question.x, y: FE.question.y, size: FE.question.size, family: 'serif' })
+          const K = FE.capsule
+          // 129.6: the capsules at about the chip's inner margin (13.5 px, the kit's 24) and their lines 14 px after them (the
+          // kit's 16), so "enough singing for today" ends at x 838 (the board's model), 41.0 px left of the guide's
+          // nearest name at F-turn ("fa"; "re" in the second version, 43.4; rendered ink 40.6)
+          const CAP_PAD = 13.5, LINE_GAP = 14
+          const caps = FE.capsules.map((c) => L.pill(fs, c.text, { x: c.x ?? 260, y: c.y, size: K.size, h: K.h, pad: CAP_PAD }))
+          L.afterFonts(() => caps[1].place(caps[0].x1 + K.gap))
+          const capLines = FE.lines.map((ln) => ({ ln, lab: L.label(fs, ln.text, { x: 0, y: L.capBase(FE.capsules[ln.after].y, ln.size, 'outfit', ln.weight), size: ln.size, weight: ln.weight }) }))
+          L.afterFonts(() => capLines.forEach(({ ln, lab }) => lab.el.setAttribute('x', (caps[ln.after].x1 + LINE_GAP).toFixed(2))))
+          // 129.7: "either way" is the instruction: 32 px, and 24 px or more over the doctor lines
+          const EITHER_SIZE = 32
+          const EITHER_Y = FE.either.y + 1                               // 455: 12.8 px under the Uncomfortable capsule's stroke
+          const either = L.label(fs, FE.either.text, { x: FE.either.x, y: EITHER_Y, size: EITHER_SIZE })
+          const br = L.bracket(fs, { x1: FE.either.bracket.y0, x2: FE.either.bracket.y1, y: FE.either.bracket.x, vertical: true, dir: 'up', tick: 8, color: C.chrome, width: 2 })
+          // the full-size doctor lines and their reading mark 14 px lower than the kit's (baselines 516 to 816; 128 took
+          // them 2 px lower, 129.7 another 12): "either way" at 32 px (its ink to y 461.9) stands 24.9 px over their first
+          // line's ink (y 486.9, the board's model); the last line's ink ends at y 824.4, 15.6 px over the floor's 840
+          const DOC_DY = 14, DF = FE.doctorFull, RD = TU.READING
+          // the full-size doctor lines, their reading mark and its underlines in a layer of their own: they land and leave
+          // line by line in the wipes (134), and asked again glide up 42 px (133)
+          const docFF = L.floatStage(hud)
+          const docF = L.para(docFF.svg, DF.lines, { ...DF, y: DF.y + DOC_DY })
+          // each paragraph is one text with its own leading (STORYBOARD § Type, Clearances): one unit for the probe
+          for (const [p, own] of [[stop, 'stop'], [docS, 'doctor-small'], [docF, 'doctor-full']]) p.g.setAttribute('data-own', own)
+          const rm = L.readingMark(docFF.svg, {
+            y0: RD.y0 + DOC_DY, y1: RD.y1 + DOC_DY,
+            underlines: [[2, 'see a doctor'], [6, 'get help straight away.']].map(([line, text]) => ({ line, text, x: DF.x, base: DF.y + DOC_DY + line * DF.pitch, size: DF.size, family: DF.family })),
+          })
+          // 133 (11e): the kit's mark drawn as a soft band the full width of the lines (16 px past their widest ink each
+          // side), a line high (50 px, centred on the line's ink: 7.5 px over the kit's mark), chrome at 10 % (about 133's
+          // 8 %: at 8 % it stands 14.9 luma levels over the ground, under measure.py's 16, so its travel read as a hold;
+          // at 10 %, 18.6), its edges feathered 1.5 px; it travels down the lines as they light, as the kit's mark does
+          const BAND = { pad: 16, h: DF.pitch, up: 7.5, rx: 14, alpha: 0.1, blur: 1.5 }
+          const bandSoft = L.svg('filter', { id: SID + '-band-soft', x: '-5%', y: '-40%', width: '110%', height: '180%' }, docFF.svg)
+          L.svg('feGaussianBlur', { stdDeviation: BAND.blur }, bandSoft)
+          Object.entries({ x: DF.x - BAND.pad, height: BAND.h, rx: BAND.rx, fill: C.chrome, 'fill-opacity': BAND.alpha, filter: `url(#${SID}-band-soft)` }).forEach(([k, v]) => rm.bar.setAttribute(k, v))
+          L.afterFonts(() => {
+            const w = Math.max(...DF.lines.map((s) => L.measure(s, { size: DF.size, family: DF.family, weight: 400 }).end))
+            rm.bar.setAttribute('width', (w + 2 * BAND.pad).toFixed(2))
+          })
+
+          // 134: the wipes' schedule. Every item is a box on screen (the HUD's px, the layers at their places for the swap):
+          // a line by its ink (the board's model, L.measure, as tools/clearance.mjs reads it), a capsule by its outline,
+          // the bracket by its box, an underline with its line. The wipe's front runs from the outgoing items' top to the
+          // lowest item's bottom in WIPE s; an outgoing item starts to leave as the front reaches its top, an incoming one
+          // lands as the front reaches its top and every outgoing item within W_GAP of it is under 8 %
+          const inkBox = (el, dy = 0) => {
+            const ty = el.__type || { family: 'outfit', weight: 600 }, size = parseFloat(el.style.fontSize) || 30
+            const m = L.measure(el.textContent, { size, family: ty.family, weight: ty.weight })
+            const x = Number(el.getAttribute('x')), y = Number(el.getAttribute('y')) + dy
+            return [x + m.left, y - m.top, x + m.right, y + m.bot]
+          }
+          const grow = (b, d) => [b[0] - d, b[1] - d, b[2] + d, b[3] + d]
+          const near = (a, b) => Math.max(a[0] - b[2], b[0] - a[2]) < W_GAP && Math.max(a[1] - b[3], b[1] - a[3]) < W_GAP
+          const plan = (outs, ins) => {
+            const Y0 = Math.min(...outs.map((x) => x.b[1])), Y1 = Math.max(...outs.map((x) => x.b[3]), ...ins.map((x) => x.b[3]))
+            const front = (y) => Math.max(0, (WIPE * (y - Y0)) / (Y1 - Y0))
+            const o = {}, n = {}
+            for (const x of outs) o[x.k] = front(x.b[1])
+            for (const x of ins) n[x.k] = Math.max(front(x.b[1]), ...outs.filter((y) => near(y.b, x.b)).map((y) => o[y.k] + W_GONE))
+            return { o, n, Y0, Y1, outs, ins, end: Math.max(...Object.values(n)) + W_IN, outEnd: Math.max(...Object.values(o)) + W_OUT }
+          }
+          // 141 (item 5): the doctor lines' block (its ink, the board's model) and the move that centres it in the frame
+          const DOC_C = [0, 0]
+          L.afterFonts(() => {
+            const m = DF.lines.map((s) => L.measure(s, { size: DF.size, family: DF.family, weight: 400 }))
+            const x0 = DF.x + Math.min(...m.map((q) => q.left)), x1 = DF.x + Math.max(...m.map((q) => q.right))
+            const y0 = DF.y + DOC_DY - m[0].top, y1 = DF.y + DOC_DY + 6 * DF.pitch + m[6].bot
+            DOC_C[0] = 960 - (x0 + x1) / 2; DOC_C[1] = 540 - (y0 + y1) / 2
+            docFF.div.style.transformOrigin = `${f2((x0 + x1) / 2)}px ${f2((y0 + y1) / 2)}px`
+          })
+          const docUnder = { 2: 'see a doctor', 6: 'get help straight away.' }
+          const docBox = (el, i) => { const b = inkBox(el); return docUnder[i] ? [b[0], b[1], Math.max(b[2], DF.x + L.measure(docUnder[i], { size: DF.size, family: DF.family, weight: 400 }).end), DF.y + DOC_DY + i * DF.pitch + RD.under + 1] : b }
+          // W1: the stop line and the small doctor lines (their second-version places, ROOM down) give way to the full-size
+          // doctor lines (401.50, and again 434.00, the same places); W2: the feel block and the full-size doctor lines give
+          // way to the turn's block (416.00), the stop line and the small doctor lines landing over their step down (both
+          // places, ROOM apart)
+          let W1 = null, W2 = null, GLIDE0 = DOCF2 + 0.8
+          const planWipes = () => {
+            const sOut = [...stop.els.map((el, i) => ({ k: 'stop' + i, b: inkBox(el, ROOM) })), ...docS.els.map((el, i) => ({ k: 'docS' + i, b: inkBox(el, ROOM) }))]
+            const dIn = docF.els.map((el, i) => ({ k: 'doc' + i, b: docBox(el, i) }))
+            W1 = plan(sOut, dIn)
+            const fOut = [{ k: 'q', b: inkBox(q.el) }, ...caps.map((c, i) => ({ k: 'cap' + i, b: grow([c.x0, c.y - c.h / 2, c.x1, c.y + c.h / 2], 1) })),
+              ...capLines.map(({ lab }, i) => ({ k: 'line' + i, b: inkBox(lab.el) })), { k: 'either', b: inkBox(either.el) },
+              { k: 'br', b: [FE.either.bracket.x - 9, FE.either.bracket.y0 - 1, FE.either.bracket.x + 9, FE.either.bracket.y1 + 1] }, ...dIn]
+            const both = (el) => { const a = inkBox(el), b = inkBox(el, ROOM); return [Math.min(a[0], b[0]), a[1], Math.max(a[2], b[2]), b[3]] }
+            const bIn = [{ k: 'title', b: inkBox(title.el) }, ...status.els.map((el, i) => ({ k: 'status' + i, b: inkBox(el) })),
+              ...stop.els.map((el, i) => ({ k: 'stop' + i, b: both(el) })), ...docS.els.map((el, i) => ({ k: 'docS' + i, b: both(el) }))]
+            W2 = plan(fOut, bIn)
+            GLIDE0 = DOCF2 + W1.end                                       // 11h's glide on the last line's landing
+            probe.wipes = { W1, W2, GLIDE0 }
+          }
+          const wOut = (W, k, t, t0) => 1 - P(t, t0 + W.o[k], W_OUT, 'none')
+          const wIn = (W, k, t, t0) => P(t, t0 + W.n[k], W_IN, 'none')
+
+          // LEAD-ANSWERS 120: a mark at alpha 0 is out of the paint (display: none) while it is out
+          const paint = (el) => { const o = el.getAttribute('opacity'); if (o === null || Number(o) > 0.0005) el.removeAttribute('display'); else el.setAttribute('display', 'none') }
+          const fadeIn = (t, t0, d = 0.2) => P(t, t0, d, 'none')
+          const out = (t, t0, d = 0.3) => 1 - P(t, t0, d, 'none')
+          const said = (t, t0) => P(t, t0, 0.3, 'none')                  // a status line lighting to ink, 0.3 s linear
+          // a sung line's notes on the guide: 0.6 s apart from its cue, the last held to the cue's end (L.GUIDE.ONSET)
+          const notes = (t0, t1) => G.PATH.rows.map((_, b) => [t0 + G.ONSET * b, b < 6 ? t0 + G.ONSET * (b + 1) : t1])
+          const singD = notes(SING_D, SING_D_END), singF = notes(SING_F, SING_F_END)
+          // the status list: the current one ink, the others ink-2 (STORYBOARD § Type, Lines not yet said)
+          const current = (t, s0, c0, u0) => [said(t, s0) * (1 - said(t, c0)), said(t, c0) * (1 - said(t, u0)), said(t, u0)]
+          // the sweep: parked at the guide's left edge from the count-in, then across at an even pace for the line
+          const sweepOf = (t, c0, u0, u1) => ({ a: fadeIn(t, c0) * out(t, u1), x: G.SWEEP.x0 + G.SPEED * clamp(t - u0, 0, u1 - u0) })
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t)
+            layers.apply(t)
+            tlay.draw(t, cam)
+            // as S10 (LEAD-ANSWERS 128): a dx under 0.01 px naming the camera's scale lays the type out again whenever the
+            // scale changes, so after every push and pull the type stands laid out for its own frame's scale, whatever
+            // frame was rendered before
+            const kq = (Math.round(cam.scale(t, 'mid') * 1e4) * 1e-7).toFixed(7)
+            for (const el of typeTexts) if (el.getAttribute('dx') !== kq) el.setAttribute('dx', kq)
+            dust(T0 + t)
+            const boxes = { merc: merc(t), tavi: tavi(t) }
+            const second = t >= SECOND                                     // the second version and its asking
+
+            /* the guide */
+            const lf = L.TUNE.lift(t, { at: LIFT, n: 3, travel: 0.6, off: 0.2, settle: 0.2, quick: true })
+            const marks = out(t, MARKS_OUT, MARKS_D)
+            // the amber goes in the 0.2 s after the count-in's do and comes back as the viewer's line ends
+            const amber = clamp(1 - P(t, COUNT_D_END - AMBER_OUT, AMBER_OUT, 'none') + P(t, TURN_D_END, AMBER_IN, 'none') - P(t, COUNT_F_END - AMBER_OUT, AMBER_OUT, 'none') + P(t, TURN_F_END, AMBER_IN, 'none'))
+            const doLit = Math.max(T.litAt(t, COUNT_D, COUNT_D + DO_LEN), T.litAt(t, COUNT_F, COUNT_F + DO_LEN))
+            const fill = (b) => Math.max(T.litAt(t, ...singD[b]), T.litAt(t, ...singF[b]), b === 0 ? doLit : 0)
+            const sw = second ? sweepOf(t, COUNT_F, TURN_F, TURN_F_END) : sweepOf(t, COUNT_D, TURN_D, TURN_D_END)
+            const turn0 = second ? TURN_F : TURN_D
+            const ghostA = t < ONE_TUNE ? lf.ghostA * out(t, SING_F) : fadeIn(t, ONE_TUNE, 0.3) * marks
+            // 129.6: the names dim to ink-2 while a feel block is up
+            const feelUp = second ? said(t, Q2) : said(t, Q1) * (1 - said(t, LEAVE))
+            const la = marks
+            gd.draw({
+              rowsA: lf.rows,
+              path: { a: marks, j0: 0, dy: lf.dy, glow: lf.glow, amber, fill, bright: L.lit(t, ONE) },
+              ghost: { a: ghostA, j0: 0 },
+              names: { a: marks, j0: 0, dy: lf.dy, lit: () => 1 - feelUp },
+              sweep: { a: sw.a, x: sw.x },
+              counter: { a: sw.a, text: G.counterAt(t, turn0), x: sw.x },
+              lines: {
+                a: la, mercA: 1, taviA: 1, octaveA: 1, plusA: fadeIn(t, PLUS3), swap: { u: 0 },
+                nothing: { a: out(t, TURN_F_END) }, one: { a: fadeIn(t, ONE_TUNE) * marks },
+              },
+              chip: { a: fadeIn(t, CHIP) * marks, lit: 1 },
+            })
+            // local: the switch to F in sequence, as L.swap (LEAD-ANSWERS 85): the guide's own `swap` draws the old and the
+            // new lines at once. By the alphas alone (LEAD-ANSWERS 100): sliding 12 px, the old D3 line would pass 9.3 px
+            // under the path's do bars and the new F4 line 8.0 px over "Nothing listens"
+            const [o, n] = L.swap(t, SWAPF, 0, '', '')
+            for (const [A, B] of [[gd.lines.mercA, gd.lines.mercB], [gd.lines.taviA, gd.lines.taviB]]) {
+              A.setAttribute('opacity', (la * o.a).toFixed(3)); A.removeAttribute('transform')
+              B.setAttribute('opacity', (la * n.a).toFixed(3)); B.removeAttribute('transform')
+            }
+            const doJ = second ? 3 : 0
+            doRow.setAttribute('y', f2(G.ROWS.y(doJ) - G.ROWS.h / 2))
+            doRow.setAttribute('opacity', (amber * doLit).toFixed(3))
+            // 129.5: the rows' lines rise to 24 % from 442.10 into the matched cut
+            const lineOp = (ROW_LINE + (ROW_LINE_CUT - ROW_LINE) * P(t, MARKS_OUT, MARKS_D, 'none')).toFixed(4)
+            for (const r of gd.rows) if (r.line.getAttribute('fill-opacity') !== lineOp) r.line.setAttribute('fill-opacity', lineOp)
+            // the kit pass (LEAD-ANSWERS 133): as they rise, the lines come onto whole pixel rows, 1 px high, the rows
+            // S12 starts on (L.RECAP.CUT_ROWS), so each reads at its 24 % on both sides of the cut; F-turn holds here
+            {
+              const w = P(t, MARKS_OUT, MARKS_D, 'none'), M = cam.matrix(t)
+              gd.rows.forEach((r, j) => {
+                const y = Number(r.line.getAttribute('y'))
+                r.line.setAttribute('y', lerp(y, (L.RECAP.CUT_ROWS[j] - M.f) / M.a, w).toFixed(4))
+                r.line.setAttribute('height', lerp(1, 1 / M.a, w).toFixed(4))
+              })
+            }
+            paint(gd.path.g); paint(gd.ghostPath.g); paint(doRow)
+
+            /* the closed block: the title, the status list, the stop line and the small doctor lines */
+            const sw1 = L.swap(t, Q1, 0, '', ''), sw2 = L.swap(t, Q2, 0, '', '')
+            // the turn's block comes back line by line in the wipe from 416.00 (134), each line by its alpha alone
+            const back2 = t >= LEAVE
+            const ib = (k) => (back2 ? wIn(W2, k, t, LEAVE) : 1)
+            const tA = back2 ? ib('title') * sw2[0].a : sw1[0].a
+            const tDy = back2 ? TITLE_DOWN * P(t, SING_F, SING_F_END - SING_F, 'sine.inOut') + sw2[0].dy : sw1[0].dy
+            title.draw({ a: tA, dy: tDy })
+            const lit = back2 ? current(t, SING_F, COUNT_F, TURN_F) : current(t, SING_D, COUNT_D, TURN_D)
+            const statusA = back2 ? out(t, TURN_F_END, LIST_OUT) : out(t, TURN_D_END, LIST_OUT)
+            status.draw({ a: statusA, lit: (i) => lit[i], lineA: (i) => ib('status' + i) })
+            const [s0, c0, u0] = back2 ? [SING_F, COUNT_F, TURN_F] : [SING_D, COUNT_D, TURN_D]
+            const mIdx = P(t, c0, 0.3, 'power2.inOut') + P(t, u0, 0.3, 'power2.inOut')
+            marker.setAttribute('cy', f2(CL.status.y - MK.up + CL.status.pitch * mIdx))
+            marker.setAttribute('opacity', (statusA * said(t, s0)).toFixed(3))
+            resting.draw({ a: fadeIn(t, RESTING) * out(t, TURN_F_END, LIST_OUT) })
+            // the stop line and the small doctor lines leave line by line in the wipe at 401.50 (and 434.00), by their alpha
+            // alone, no rise (134; the stop line's rise would pass the Uncomfortable capsule within 12 px: 100)
+            const replS = back2 ? DOCF2 : DOCF1
+            const sLine = (k) => ib(k) * wOut(W1, k, t, replS)
+            const sDy = ROOM * (back2 ? P(t, ROOM2, STEP_D, 'power2.inOut') : P(t, ROOM1, STEP_D, 'power2.inOut'))
+            const stA = stop.els.map((_, i) => sLine('stop' + i)), dsA = docS.els.map((_, i) => sLine('docS' + i))
+            stop.draw({ a: 1, lineA: (i) => stA[i] }); docS.draw({ a: 1, lineA: (i) => dsA[i] })
+            stopF.place({ a: Math.max(...stA) > 0 ? 1 : 0, dy: sDy }); docSF.place({ a: Math.max(...dsA) > 0 ? 1 : 0, dy: sDy })
+
+            /* the feel block (with the full-size doctor lines, in its own layer) */
+            // the first asking's items leave line by line in the wipe from 416.00 (134), by their alpha alone, no rise
+            const ob = (k) => (second ? 1 : wOut(W2, k, t, LEAVE))
+            // 141 (item 5): the feel block, the guide and its lines clear to the room through `rest`
+            const clearA = second ? 0 : P(t, CLEAR0, CLEAR_D, 'none') * (1 - P(t, CLEAR1, CLEAR_D, 'none'))
+            feelF.place({ a: 1 - clearA, dy: 0 })
+            room.mid.style.opacity = (1 - clearA).toFixed(3); tlay.div.style.opacity = (1 - clearA).toFixed(3)
+            const qs = second ? sw2[1] : sw1[1]
+            q.draw({ a: qs.a * (second ? marks : ob('q')), dy: qs.dy })
+            const capA = second ? fadeIn(t, FEEL2) * marks : fadeIn(t, FEEL1)
+            // the capsules' lights: Effortful, then Uncomfortable (the other back to its stroke), then Easy and Workable;
+            // asked again, Effortful and Uncomfortable both
+            const capLit = second
+              ? [0, 0, said(t, EFF2), said(t, UNC2)]
+              : [said(t, EASY), said(t, EASY), said(t, EFF1) * (1 - said(t, UNC1)), said(t, UNC1) * (1 - said(t, EASY))]
+            // 129.8: a lit capsule fills as a chip: chrome at 90 % behind ground-coloured type (11:1). The type switches from
+            // ink to ground where the fill is half lit, so it never stands at its own fill's grey (3.9:1 or more throughout)
+            caps.forEach((c, i) => {
+              const lt = clamp(capLit[i])
+              c.draw({ alpha: capA * ob('cap' + i), lit: lt })
+              c.box.setAttribute('fill', L.mixHex(C.ground, C.chrome, 0.9 * lt))
+              c.box.setAttribute('fill-opacity', (0.7 + 0.3 * lt).toFixed(3))
+              c.el.setAttribute('fill', lt < 0.5 ? C.ink : C.ground)
+            })
+            capLines[0].lab.draw({ a: second ? fadeIn(t, EFF2) * marks : fadeIn(t, REST1) * ob('line0') })
+            capLines[1].lab.draw({ a: second ? fadeIn(t, UNC2) * marks : fadeIn(t, ENOUGH1) * ob('line1') })
+            const eA = second ? 0 : fadeIn(t, EITHER)
+            either.draw({ a: eA * ob('either') }); br.draw(P(t, EITHER, 0.4, 'power2.out'), eA * ob('br'))
+            // the full-size doctor lines land line by line in the wipe (134), by their alpha alone; asked again, once the last
+            // has landed, they glide up 42 px into the room "either way" left (133, 11h)
+            const replF = second ? DOCF2 : DOCF1
+            const dfA = docF.els.map((_, i) => wIn(W1, 'doc' + i, t, replF) * ob('doc' + i))
+            const fDy = second ? -GLIDE * P(t, GLIDE0, GLIDE_D, 'power2.inOut') : 0
+            // 129.9: the first time, each line lights from ink-2 to ink as the reading mark reaches it (0.3 s); asked again,
+            // they come back read (ink)
+            // 141 (item 5): the first time they light to ink together as they go to the centre (the band is gone); asked
+            // again, they come back read (ink)
+            docF.draw({ a: 1, lit: (i) => (second ? 1 : said(t, REST)), lineA: (i) => dfA[i] })
+            const alone = second ? 0 : P(t, REST, ALONE_IN, 'power2.inOut') * (1 - P(t, BACK0, ALONE_OUT, 'power2.inOut'))
+            const sc = second ? 1 : 1 + (ALONE_S - 1) * P(t, REST, ALONE_IN, 'power2.inOut') * (1 - P(t, REST + ALONE_IN, BACK0 - REST - ALONE_IN, 'sine.inOut'))
+            docFF.place({ a: (second ? out(t, DOC_OUT, 0.35) : 1) * (Math.max(...dfA) > 0 ? 1 : 0), dx: alone * DOC_C[0], dy: fDy + alone * DOC_C[1], scale: sc })
+            // while they scale, their layer is drawn with the frame (not composited) and laid out again for its scale (128),
+            // so a frame does not depend on the frames seeked before
+            const wcD = Math.abs(sc - 1) > 1e-6 ? 'auto' : 'transform, opacity'
+            if (docFF.div.style.willChange !== wcD) docFF.div.style.willChange = wcD
+            const kD = (Math.round(sc * 1e4) * 1e-7).toFixed(7)
+            for (const el of docF.els) if (el.getAttribute('dx') !== kD) el.setAttribute('dx', kD)
+            rm.g.setAttribute('opacity', '0')                               // 141: the reading band is gone
+            if (second) rm.underlines(t, [UL1, UL2], 1)
+            else if (t >= LEAVE) rm.lines.forEach((u) => u.el.draw(1, ob('doc' + u.line)))   // each with its line in the wipe
+            else rm.underlines(t, [REST + ALONE_IN, REST + ALONE_IN + UNDER_GAP], 1)        // once the lines stand alone
+            for (const el of [title.el, status.g, marker, resting.el, stop.g, docS.g, q.el, either.el, docF.g, rm.g, br.g]) paint(el)
+            caps.forEach((c) => paint(c.g)); capLines.forEach(({ lab }) => paint(lab.el))
+            for (const F of [feelF, docFF, stopF, docSF]) F.div.style.display = Number(F.div.style.opacity || 0) > 0.0005 ? '' : 'none'
+
+            probe.boxes = boxes
+          }
+          const probe = {
+            DOC_C, ALONE_IN, ALONE_OUT, CLEAR_D, ALONE_S, CLEAR0, BACK0, CLEAR1, gd, title, status, marker, resting, stop, docS, stopF, docSF, docFF, feelF, q, caps, capLines, either, br, docF, rm, cam, layers, tlay, doRow, FSING,
+            at: { SING_D, SING_D_END, COUNT_D, TURN_D, TURN_D_END, PULL1, Q1, FEEL1, EFF1, REST1, UNC1, DOCF1, ENOUGH1, EITHER, REST, REST_END, EASY, ONE, LEAVE, SECOND, ROOM2, RESTING, SWAPF, PLUS3, LIFT, SING_F, SING_F_END, COUNT_F, TURN_F, TURN_F_END, PULL2, Q2, FEEL2, EFF2, UNC2, DOCF2, UL1, UL2, ONE_TUNE, CHIP, MARKS_OUT, DOC_OUT, D },
+            boxes: {},
+          }
+          planWipes()
+          L.afterFonts(planWipes)                                         // the schedule from the fonts' own ink
+          L.clock(tl, D, draw)
+          // the first draw runs before the fonts are in, and a seek to the time the timeline already stands at draws
+          // nothing: draw again once they are
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+        })()
+      </script>
+    </div>
+  </div></body></html>

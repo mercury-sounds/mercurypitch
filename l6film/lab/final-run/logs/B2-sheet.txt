@@ -1,0 +1,11 @@
+[heavy] slot 1: python3 -I tools/merc-sheet.py
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-sheet.py", line 38, in <module>
+    SOLE = _mp.sole_line()   # merc/PASSES.md's feet line, measured on the dumped frames
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-passes.py", line 72, in sole_line
+    fb = feet() if fb is None else fb
+         ~~~~^^
+  File "/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/tools/merc-passes.py", line 59, in feet
+    if not s or s['root'][int(f) - s['from']] != [0, 0]:
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range

@@ -1,0 +1,30 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60/1",
+            "duration": "562.116667",
+            "nb_read_frames": "33727"
+        },
+        {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "r_frame_rate": "0/0",
+            "duration": "562.105000",
+            "nb_read_frames": "26349"
+        }
+    ],
+    "format": {
+        "duration": "562.116667",
+        "size": "190485729"
+    }
+}

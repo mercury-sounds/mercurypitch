@@ -1,0 +1,5 @@
+[heavy] slot 2: node tools/clearance.mjs s06-far
+s06-far: 3485 frames over 58.07 of 58.07 s; 2 failures; 0 still pairs under 12 px; 1 pairs 12 to 13 px; lab/s06-far/CLEARANCE.md
+  FAIL motion "02 · HOW FAR: INTERVALS" #13 | circle in bead < specimen-copies #14 10.1 px at 5.017 (first -, last -)
+  FAIL motion "02 · HOW FAR: INTERVALS" #13 | circle in bead < specimen-copies #15 10.1 px at 5.017 (first -, last -)
+  12-13 "+7" #41 | "you" #31 12.0 px at 48.636

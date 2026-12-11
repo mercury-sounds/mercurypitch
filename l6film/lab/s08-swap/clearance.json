@@ -1,0 +1,107 @@
+{
+ "D": 66.94,
+ "windows": [
+  [
+   0,
+   66.94
+  ]
+ ],
+ "frames": 4017,
+ "rows": [
+  {
+   "a": "\"Do-re-mi\" #27",
+   "b": "line in names-switch #28",
+   "min": 12.2,
+   "at": 0,
+   "first": 12.2,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"+2\" #32",
+   "b": "\"up\" #39",
+   "min": 12.155,
+   "at": 9.40093625498008,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"a fair guess: most notes did match\" #52",
+   "b": "rect in pill #53",
+   "min": 12,
+   "at": 31.38645916334661,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"a fair guess: most notes did match\" #52",
+   "b": "rect in pill #53",
+   "min": 12,
+   "at": 31.38645916334661,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"+2\" #32",
+   "b": "\"up\" #39",
+   "min": 12.155,
+   "at": 9.40093625498008,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Do-re-mi\" #27",
+   "b": "line in names-switch #28",
+   "min": 12.2,
+   "at": 0,
+   "first": 12.2,
+   "last": null,
+   "w": [
+    0,
+    66.94
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

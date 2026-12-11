@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the guide (guide.js L.guide, L.GUIDE.silent, .headA; recap.js L.RECAP.CUT, .toCut, .glide; frames.js
+         F-turn, F-sing, L.roomCut, L.typeLayer at 1.5x; HANDOFFS § The guide and the turn, § The cuts S11 to S12;
+         STORYBOARD 10b to 11n, 12a; KIT-HYGIENE 2, 3, 4, 7, 9, 10). Lab seconds; the board's times in brackets:
+           0.0 to 1.8    the 25 lines draw left to right (309.40 to 311.20); 1.1 the title (310.49)
+           1.7 to 3.5    the head comes up at the hill's start, draws Merc's hill behind it as the amber pair
+                         (2.0 to 3.2), fades at its end (311.09 to 312.89)                 still 3.3 = 10b
+           3.9           the "ng" tag (313.25)                                             still 4.4 = 10e
+           5.0 to 6.4    the push F0 to F-turn (340.91 to 342.31); 6.7 the tag's name scales 1.2; 7.6 "as in “sing”"
+           8.6 to 17.0   the head comes up chrome, shows the glide in silence (11.7 to 16.28) and fades at the
+                         hill's end; three labels land                                     still 17.6 = 11a
+           18.6 to 20.6  her second question, the small hill with its break, the register line   still 20.2 = 11c
+           21.0 to 25.3  Merc's model at twice its speed here: the head amber, the pair lit behind it, "Merc: lower"
+           25.6 to 30.3  Tavi's hill draws; THE HEAD comes up at her hill's start (it never travelled between the
+                         two), her model, "Tavi: an octave up"                             still 30.6 = 11f
+           31.0 to 31.6  the two fade into the viewer's chrome pair, six lines over Merc's; the head comes up chrome
+           31.6 to 32.8  the push F-turn to F-sing (391.85 to 393.05); 32.9 "notice where it feels easiest"   still 33.6
+           34.0 to 40.0  THE VIEWER'S WINDOW: the head sweeps the pair at the siren's own 6 s (200 px a second on
+                         screen), between its two lines                                    still 37.0
+           40.0 to 42.0  it rests on the hill's last point and fades; 42.0 to 43.2 the pull to F-turn, the guide going
+           43.6 to 44.0  the guide back at F-turn with the viewer's hill (444.40 to 444.80)     still 44.5 = 11n
+           44.8 to 45.3  the hill fades; the lines rise to 24 % onto the cut's whole pixel rows (450.70 to 451.20)
+           45.5 (THE MATCHED CUT, here a lab cut to F0 with L.roomCut)  the same rows on the same pixels; from 45.54
+                         the lines glide to the recap chart's field (1.2 s)                still 47.0
+           46.8          kit lab only (KIT-HYGIENE 4): Merc's hill drawn on the glided lines, mapped with them
+           47.6 (a lab cut back to the guide's own place)  kit lab only (KIT-HYGIENE 2 and 3): a lit row on the
+                         line n 7, and a voice's label switching text by L.swap's rule, alphas only: proved by
+                         numbers, with no still (fix round 01, LEAD-ANSWERS 116: a lit row is Lesson 6's; this
+                         film's guide has no band and no lit row, so "Merc: lower" never stands on one)
+         Tavi's body box at Corners is the guide's keep-out throughout: its lines fade round her at F-turn and F-sing. -->
+    <div id="kit-guide" data-composition-id="kit-guide" data-start="0" data-duration="49.6" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-guide-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-guide', D = 49.6
+          const C = L.C, P = L.prog, G = L.GUIDE, R = L.RECAP, LB = G.LABELS
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const cut = L.roomCut(room, { from: 'F-turn', at: 45.5 })
+          const world = L.stage(room.mid), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(5.0, 1.4, 'F-turn').to(31.6, 1.2, 'F-sing').to(42.0, 1.2, 'F-turn').to(45.5, 0.001, 'F0')
+          const types = L.typeLayer(room, { max: 1.5 })
+          const gd = L.guide(world, { typeLayer: types })
+          const title = L.label(hud, L.TURN.TITLE.text, { x: L.TURN.TITLE.x, y: L.TURN.TITLE.y, size: L.TURN.TITLE.size, family: 'serif', float: true })
+          const asIn = L.label(types.g, LB.asIn.text, { x: LB.asIn.x, y: LB.asIn.y, size: LB.asIn.size, fill: C.ink2 })
+          const three = LB.hill.map((o) => L.label(types.g, o.text, { x: o.x, y: o.y, size: o.size, anchor: o.anchor || 'start' }))
+          const q2 = L.beliefRow(types.g, { text: LB.q2.text, x: LB.q2.x, y: LB.q2.y, size: LB.q2.size, underline: 14, q: false, check: false })
+          const reg = L.label(types.g, LB.register.parts.join(''), { x: LB.register.x, y: LB.register.y, size: LB.register.size })
+          const regLit = reg.parts(LB.register.parts)
+          const notice = L.label(types.g, LB.notice.text, { x: LB.notice.x, y: LB.notice.y, size: LB.notice.size, anchor: 'middle' })
+          const note = L.labNote(hud)
+          L.B(gd.el.hills.merc, 'hill *', 'mean'); L.B(gd.el.hills.tavi, "Tavi's hill *", 'mean'); L.B(gd.el.hills.viewer, "the viewer's hill *", 'mean')
+          L.B(gd.el.sample, 'the "ng" sample', 'mean'); L.B(gd.el.tagText, 'ng', 'type'); L.B(gd.el.small, 'the small hill')
+          L.B(gd.el.voice.merc.a, 'Merc: lower', 'type'); L.B(gd.el.voice.merc.dot, 'blue dot', 'c'); L.B(gd.el.voice.tavi.a, 'Tavi: an octave up', 'type'); L.B(gd.el.voice.tavi.dot, 'orange dot', 'c')
+          L.B(title.el, 'warm-up: one gentle siren', 'type'); three.forEach((l, i) => L.B(l.el, LB.hill[i].text, 'type'))
+          L.B(q2.label.el, 'voice flips?', 'type'); L.B(q2.line, 'her dashes'); L.B(reg.el, 'a change of register · every voice has them', 'type')
+          const tavi = L.mercBox(1800, 840, 300)
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); cut.draw(t, t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t), after = t >= 45.5
+            note.textContent = `kit-guide  ${t.toFixed(2)} s  scale ${cam.scale(t).toFixed(3)}`
+            // the guide leaves with the pull and comes back at F-turn; the lines rise onto the cut's rows; then the glide
+            const gone = P(t, 42.0, 1.2, 'none') - P(t, 43.6, 0.4, 'none')
+            const toCut = P(t, 44.8, 0.5, 'none'), gl = P(t, 45.54, 1.2, 'power2.inOut')
+            const lab = t >= 47.6
+            const rect = lab ? null : after ? R.glide(gl) : toCut > 0 ? R.toCut(toCut) : null
+            const mT = (t - 22.0) * 2, tT = (t - 27.0) * 2, vT = t - 34.0
+            // 11g's merge: the two hosts' pairs fade over its 0.6 s; their labels and dots leave in its first 0.2 s, before
+            // the viewer's pair comes up through "Tavi: an octave up" (31.2 to 31.6)
+            const merge = P(t, 31.0, 0.6, 'none'), labOut = P(t, 31.0, 0.2, 'none'), vin = P(t, 31.2, 0.4, 'none')
+            const mapped = P(t, 46.8, 0.2, 'none') * (lab ? 0 : 1)
+            let head = null
+            if (t < 3.6) head = { j0: 2, ts: Math.max(0, (t - 2.0) * 5), a: G.headA(t, 1.7, 3.2) }
+            else if (t >= 8.6 && t < 17.1) head = { j0: 2, ts: G.silent(t, 11.7), a: G.headA(t, 8.6, 16.7, { dIn: 0.6 }) }
+            else if (t >= 21.0 && t < 25.4) head = { j0: 2, ts: Math.max(0, Math.min(6, mT)), color: C.amber, lit: 1, a: G.headA(t, 21.0, 25.0, { dIn: 0.5 }) }
+            else if (t >= 26.5 && t < 30.4) head = { j0: 14, ts: Math.max(0, Math.min(6, tT)), color: C.amber, lit: 1, a: G.headA(t, 26.5, 30.0) }
+            else if (t >= 31.3 && t < 42.1) head = { j0: 8, ts: Math.max(0, Math.min(6, vT)), a: G.headA(t, 31.3, 40.0, { dOut: 2.0 }) }
+            gd.draw({
+              a: 1, px, keep: [cam.worldBox(tavi, t)], rect,
+              lines: { a: 1 - gone, draw: P(t, 0, 1.8, 'none'), alpha: rect ? rect.alpha : lab ? R.FIELD.a : G.LINE.a },
+              litRow: lab ? { j: 7, a: P(t, 47.6, 0.2, 'none') } : null,
+              hills: {
+                merc: { a: (t >= 2.0 ? 1 : 0) * (1 - merge) + mapped + (lab ? P(t, 47.6, 0.2, 'none') : 0), upto: t < 3.2 ? (t - 2.0) * 5 : 6, lit: t >= 21.0 && t < 25.3 ? Math.max(0, mT) : null },
+                tavi: { a: P(t, 25.6, 0.01, 'none') * (1 - merge), upto: (t - 25.6) * 7.5, lit: t >= 26.5 && t < 30.3 ? Math.max(0, tT) : null },
+                viewer: { a: vin * (1 - gone) * (1 - toCut) },
+              },
+              head, tag: { a: P(t, 3.9, 0.2, 'none') * (1 - P(t, 42.3, 0.3, 'none')), scale: L.pulse(t, [6.7], 'label') },
+              small: { a: P(t, 18.8, 0.01, 'none') * (1 - P(t, 20.6, 0.2, 'none')), draw: P(t, 18.8, 0.8, 'power2.inOut') },
+              labels: { merc: P(t, 21.2, 0.2, 'none') * (1 - labOut) + (lab ? P(t, 47.6, 0.2, 'none') : 0), tavi: P(t, 26.0, 0.2, 'none') * (1 - labOut),
+                swap: lab ? { t, t0: 48.6, to: { merc: 'Merc: low' } } : null },
+            })
+            title.draw(L.fade(t, 1.1, 4.7, { upFast: true }))
+            asIn.draw({ a: P(t, 7.6, 0.2, 'none') * (1 - P(t, 8.9, 0.2, 'none')) })
+            three.forEach((l, i) => l.draw(L.fade(t, [10.3, 12.7, 15.0][i], 18.0, { upFast: true })))
+            q2.draw({ a: P(t, 18.6, 0.2, 'none') * (1 - P(t, 20.6, 0.2, 'none')), line: P(t, 18.6, 0.4, 'none') })
+            reg.draw({ a: P(t, 19.4, 0.2, 'none') * (1 - P(t, 20.6, 0.2, 'none')) }); regLit((i) => P(t, 19.6 + 0.3 * i, 0.3, 'none'))
+            notice.draw({ a: P(t, 32.9, 0.2, 'none') * (1 - P(t, 42.3, 0.3, 'none')) })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 45.5], [45.5, 47.6], [47.6, 49.6]] }
+          const RC = (el) => el.getBoundingClientRect()
+          const cen = (el) => { const r = RC(el); return [r.x + r.width / 2, r.y + r.height / 2] }
+          const lineY = (j) => RC(gd.el.lines[j]).y
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.9 }, { t: 2.6 }, { t: 3.3, board: '10b 312.9' }, { t: 4.4, board: '10e 339.5' }, { t: 14.0 }, { t: 17.6, board: '11a 353.5' }, { t: 20.2, board: '11c 370.0' }, { t: 23.5 }, { t: 26.6 }, { t: 30.6, board: '11f 390.9' },
+              { t: 33.6 }, { t: 37.0 }, { t: 41.0 }, { t: 44.5, board: '11n 450.5' }, { t: 45.4 }, { t: 45.52 }, { t: 46.1 }, { t: 47.3 }],
+            seek: [[17.6, 4.4, 9.0], [33.6, 20.2, 30.6], [37.0, 23.5, 33.6], [44.5, 37.0, 42.6], [47.3, 44.5, 45.52]],
+            clip: [{ from: 24.6, len: 3.4 }, { from: 34.0, len: 3.2 }], contrast: [4.4, 17.6, 20.2, 30.6, 33.6],
+            times: [26.2, 26.6, 37.0, 45.4, 45.52, 47.3, 48.3, 48.68, 49.2],
+            check(t) {
+              if (t === 26.2) return [{ name: 'between hills the head does not travel: it is out of the paint (Merc\'s model ended at 25.3; Tavi\'s head comes up from 26.5)', got: gd.g.querySelector('.note-bead').getAttribute('visibility'), want: 'hidden' }]
+              if (t === 26.6) { const c = cen(gd.el.head), w = cam.map(900, G.y(14), t); return [{ name: 'the head comes up at Tavi\'s hill\'s start, (900, 348) in the world: x on screen', got: c[0], want: w[0], tol: 0.1 }, { name: 'y on screen', got: c[1], want: w[1], tol: 0.1 }] }
+              if (t === 37.0) {
+                const hl = gd.el.hills.viewer.map(RC), c = cen(gd.el.head), w = cam.map(...G.hill(8).at(3.0), t)
+                // the level top at 3.0 s: the pair's two lines are 8 px above and below the path (12 at F-sing), the head r 5 (7.5)
+                const up = Math.min(hl[0].y, hl[1].y), dn = Math.max(hl[0].y, hl[1].y)
+                return [{ name: 'F-sing, 3.0 s of the window: the head on the path (x on screen)', got: c[0], want: w[0], tol: 0.1 }, { name: 'and between the pair\'s two lines: its centre midway (y on screen)', got: c[1], want: (up + dn) / 2, tol: 0.1 },
+                  { name: 'the pair 27 px across on screen (two 2 px lines 8 px either side, at 1.5x): the gap between the two lines\' centres', got: dn - up, want: 24, tol: 0.1 },
+                  { name: 'the head\'s edge clear of each line by 2 world px (3 on screen): half the gap less the radius and half a line', got: (dn - up) / 2 - RC(gd.el.head).width / 2 - 1.5, want: 3, tol: 0.1 },
+                  { name: 'the head travels 200 px a second on screen (its x one second on)', got: cam.map(...G.hill(8).at(4.2), t)[0] - cam.map(...G.hill(8).at(3.2), t)[0], want: 200, tol: 0.1 }]
+              }
+              if (t === 45.4 || t === 45.52) {
+                const ys = gd.el.lines.map((el) => RC(el)), rows = R.CUT.rows
+                const off = Math.max(...ys.map((r, j) => Math.abs(r.y - rows[j])))
+                return [{ name: `the matched cut, ${t < 45.5 ? 'S11\'s side (F-turn)' : 'S12\'s side (F0)'}: each of the 25 lines on its whole pixel row (the largest distance of a line\'s top from its row)`, got: off, want: 0, tol: 0.02 },
+                  { name: 'each 1 px high', got: Math.max(...ys.map((r) => Math.abs(r.height - 1))), want: 0, tol: 0.02 }, { name: 'from x 840', got: ys[0].x, want: 840, tol: 0.05 }, { name: 'to x 1800', got: ys[0].right, want: 1800, tol: 0.05 },
+                  { name: 'at ink 24 %', got: Number(gd.el.lines[12].getAttribute('fill-opacity')), want: 0.24, tol: 0.001 },
+                  { name: 'the room\'s ghost layers carry data-clear-skip (KIT-HYGIENE 9)', got: Object.values(cut.ghost).filter((d) => d.hasAttribute('data-clear-skip')).length, want: 5, tol: 0 }]
+              }
+              if (t === 47.3) { const a = RC(gd.el.lines[0]), b = RC(gd.el.lines[24]); return [{ name: 'KIT-HYGIENE 4: Merc\'s hill mapped with the glided lines: its pair about the line n 2 of the recap\'s field at its foot (y 624), the mean of its two lines\' feet', got: (RC(gd.el.hills.merc[0]).bottom + RC(gd.el.hills.merc[1]).bottom) / 2, want: 624, tol: 0.6 },
+                { name: 'and about the line n 11 at its top (y 426)', got: (RC(gd.el.hills.merc[0]).y + RC(gd.el.hills.merc[1]).y) / 2, want: 426, tol: 0.6 },{ name: 'the glide done: the lines are the recap chart\'s field, x 580', got: a.x, want: 580, tol: 0.05 }, { name: 'to x 1660', got: a.right, want: 1660, tol: 0.05 },
+                { name: 'the foot line on y 668', got: a.y + 0.5, want: 668, tol: 0.05 }, { name: 'the top line on y 140', got: b.y + 0.5, want: 140, tol: 0.05 }, { name: 'at ink 12 %', got: Number(gd.el.lines[12].getAttribute('fill-opacity')), want: 0.12, tol: 0.001 }] }
+              const V = gd.el.voice.merc, oa = Number(V.a.getAttribute('opacity')), ob = Number(V.b.getAttribute('opacity'))
+              if (t === 48.3) { const lr = RC(gd.g.querySelector('rect[fill="' + C.amber + '"]')); return [{ name: 'KIT-HYGIENE 2: the lit row on the line n 7 (y 474), a line pitch high (18 px), under the hills: its top', got: lr.y, want: 465, tol: 0.05 }, { name: 'its height', got: lr.height, want: 18, tol: 0.05 },
+                { name: 'drawn before the hills in the guide\'s group (under them)', got: [...gd.g.children].indexOf(gd.g.querySelector('rect[fill="' + C.amber + '"]')) < [...gd.g.children].indexOf(gd.g.querySelector('.hill')), want: true }] }
+              if (t === 48.68) return [{ name: 'KIT-HYGIENE 3: mid-switch (0.08 s in), the old text going and the new one not yet drawn: alphas only', got: `${oa > 0 && oa < 1} ${ob === 0}`, want: 'true true' }, { name: 'no slide on either (no transform)', got: String(V.a.getAttribute('transform')) + ' ' + String(V.b.getAttribute('transform')), want: 'null null' }]
+              return [{ name: 'KIT-HYGIENE 3: the switch done: the new text alone', got: `${oa} ${ob} ${V.b.textContent}`, want: '0 1 Merc: low' }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>

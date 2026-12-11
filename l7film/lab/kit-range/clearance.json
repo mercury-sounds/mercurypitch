@@ -1,0 +1,41 @@
+{
+ "D": 16.2,
+ "windows": [
+  [
+   0,
+   16.2
+  ]
+ ],
+ "frames": 973,
+ "rows": [],
+ "own": [
+  {
+   "a": "\"range\" #6",
+   "b": "its own outline (rect in chip #7)",
+   "min": 12.85,
+   "at": 5.05,
+   "w": [
+    0,
+    16.2
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"illustration\" #8",
+   "b": "its own outline (rect in chip #9)",
+   "min": 12.9,
+   "at": 5.25,
+   "w": [
+    0,
+    16.2
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [],
+ "errors": []
+}

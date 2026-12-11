@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "at": 0,
+   "name": "cut S12 to S13: the two beads in flight on the same pixels (largest centre distance, px; radii)",
+   "got": "0.00; 14.0, 14.0",
+   "want": "<= 2",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the hosts the same (Merc at (1290, 840), Tavi at (1800, 840))",
+   "got": "{\"merc\":{\"x0\":1210.5,\"x1\":1369.5,\"y0\":648,\"y1\":840},\"tavi\":{\"x0\":1720.5,\"x1\":1879.5,\"y0\":648,\"y1\":840}} | {\"merc\":{\"x0\":1210.5,\"x1\":1369.5,\"y0\":648,\"y1\":840},\"tavi\":{\"x0\":1720.5,\"x1\":1879.5,\"y0\":648,\"y1\":840}}",
+   "want": "the same",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 0,
+   "name": "... the rows at S12's level (film-time curve from 514.60); no kicker yet",
+   "got": "0.987 0",
+   "want": "0.987 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2.0600000000000365,
+   "name": "13a: the carried beads landed at (480, 778) and (480, 514), r 14",
+   "got": "480.0, 778.0, 14.0, 480.0, 514.0, 14.0",
+   "want": "480.0, 778.0, 14.0, 480.0, 514.0, 14.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2.0600000000000365,
+   "name": "... the first octave's rows x 300 to 660, y 514 to 778",
+   "got": "300.0, 660.0, 514.0, 778.0",
+   "want": "300, 660, 514, 778",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2.0600000000000365,
+   "name": "... the bracket at x 684 from y 778 to 514",
+   "got": "684.0, 514.0, 778.0",
+   "want": "685, 514, 778",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "name": "\"an octave · 12\": x 704, baseline 658",
+   "got": "704.0, 658.0",
+   "want": "704.0, 658.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "name": "the tease line: x 780, baseline 330",
+   "got": "780.0, 330.0",
+   "want": "780.0, 330.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 2.0600000000000365,
+   "name": "... the tease line to x 1610",
+   "got": "1610.4",
+   "want": "1610",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 4.675000000000023,
+   "name": "13a: the second octave risen: rows y 250 to 514; its top bead at (480, 250); the bracket to y 250",
+   "got": "250.0, 514.0, 480.0, 250.0, 250.0",
+   "want": "250, 514, 480, 250, 250",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "name": "\"2 octaves\": x 704, baseline 526",
+   "got": "704.0, 526.0",
+   "want": "704.0, 526.0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 7.975000000000046,
+   "name": "13b: the middle half lit: rows 6 to 17 at full, the six at each end at 60 % (131)",
+   "got": "0.60 1.00 1.00",
+   "want": "0.60 1.00 1.00",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 7.975000000000046,
+   "name": "... the row lines at 24 % (131)",
+   "got": "0.24 0.24 0.24",
+   "want": "0.24 0.24 0.24",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 7.975000000000046,
+   "name": "... Lesson 7's hook x 780, baselines 330 and 410, to x 1463 and 1546",
+   "got": "780.0, 330.0, 1462.8, 410.0, 1544.5",
+   "want": "780, 330, 1463, 410, 1546",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 7.975000000000046,
+   "name": "... the top bead at the peak of its pulse, r 14 x 1.2",
+   "got": "16.8",
+   "want": "16.8",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 7.975000000000046,
+   "name": "... the tease line and kicker gone",
+   "got": "0 0",
+   "want": "0 0",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 9.66,
+   "name": "13b: the hook holds through \"note?\" and the beat after it, at full until the last 0.3 s",
+   "got": "1",
+   "want": "1",
+   "pass": true,
+   "tol": 2
+  },
+  {
+   "at": 9.98,
+   "name": "last frame: the hook gone; the column on L.COLUMN.shrink at film time (its scale)",
+   "got": "0 0.962",
+   "want": "gone, shrinking",
+   "pass": true,
+   "tol": 2
+  }
+ ],
+ "errors": []
+}

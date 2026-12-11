@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <div id="s01-cold-open" data-composition-id="s01-cold-open" data-start="0" data-duration="40.700" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s01-cold-open -->
+      <video id="s01-cold-open-m01-blue" data-merc="m01-blue" class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="40.083" data-media-start="0.017"></video>
+      <video id="s01-cold-open-m01-blue-refl" data-merc="m01-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-blue-merc.webm" data-start="0.000" data-duration="40.083" data-media-start="0.017"></video>
+      <video id="s01-cold-open-m01-orange" data-merc="m01-orange" class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="40.083" data-media-start="0.017"></video>
+      <video id="s01-cold-open-m01-orange-refl" data-merc="m01-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m01-orange-merc.webm" data-start="0.000" data-duration="40.083" data-media-start="0.017"></video>
+      <div class="scene" id="s01-cold-open-scene"></div>
+      <script>
+        ;(function () {
+          // S1, the cold open (STORYBOARD 1a to 1k; HANDOFFS § The cold open, § Carried from Lesson 5, § Framings F-lift
+          // and F-bead, § Camera moves, § The cuts S1 to S2). Frame 0 is Lesson 5's tease figure on its own pixels,
+          // finished: seven chrome beads, the dashed copy six rows up and its "?", the hosts in their corners. The
+          // tune draws its own line as Merc sings it; the arrows and "+6 semitones"; Tavi's guess; the push to F-lift
+          // and the predict's two pills and ring; the lift (signature 1: L.TUNE.lift, rigid, into the dashed copy,
+          // nobody speaking and nothing sounding); the tune sung from F sharp; the seven "≠" and the two statements;
+          // the hook in type; the six gold pairs; then the hosts slide out and the camera passes into the moved
+          // line's first bead (L.approach) to the full-frame field. Every time is a cue, a word or a duration.
+          const SID = 's01-cold-open'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, P = L.prog, TU = L.TUNE, TE = L.TEASE, H = L.HOSTS
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+
+          /* ---------------------------------------------------------------- anchors */
+          const BEFORE = -D                                             // standing since before the film's first frame
+          // 1a: the tune draws its own line
+          const ON_C = TU.onsets(at('line-c'))                          // [[on, off], ...] of the seven notes from C
+          const KICK_OUT = at('line-c', 'end', -0.2)                    // the kicker leaves as the line is whole
+          // 1b: b1
+          const MOVE = word('b1', 'move')                               // the seven arrows rise
+          const SIX = word('b1', 'six')                                 // "+6 semitones"
+          // 1c: o1
+          const EVERY = word('o1', 'every')                             // a light runs along the line
+          const DIFFERENT = word('o1', 'different')                     // her guess, in words
+          const TUNE_Q = word('o1', 'tune')                             // the copy's "?" scales once
+          // 1d: b2, the push and the predict's pills
+          const PUSH = word('b2', 0, 'start', 0.06), PUSH_D = 2.2       // L.MOVES: F0 to F-lift, landed before "What"
+          const C_RUN = word('b2', 'C')                                 // a light along the line on C
+          const SOME = word('b2', 'some')                               // pill 1
+          const NOTES = word('b2', 'notes')                             // the seven beads scale once
+          const THE_GAPS = word('b2', 'the gaps')                       // pill 2, on "the" before "gaps"
+          const GAPS = word('b2', 'gaps')                               // the six stretches of line brighten once
+          // 1e: the predict
+          const PREDICT = at('predict'), PREDICT_D = at('predict', 'end') - at('predict')
+          // 1f: the lift (signature 1): off, six rows up, settled as the pause ends
+          const LIFT = at('lift'), LIFT_END = at('lift', 'end'), OFF = 0.25, SETTLE = 0.35
+          const LIFT_SPEC = { at: LIFT, n: 6, off: OFF, settle: SETTLE, travel: LIFT_END - LIFT - OFF - SETTLE }
+          const FILL = LIFT_END - SETTLE - 0.07                         // the dashed outlines vanish under the beads that fill them
+          // 1g: the tune from F sharp
+          const ON_FS = TU.onsets(at('line-fs'))
+          // 1h: b3
+          const NOT = word('b3', 'Not')                                 // the seven "≠", left to right
+          const MATCHES = word('b3', 'matches')                         // "no note the same"
+          // 1i: o2, the hook
+          const PLUS6_OUT = at('o2')                                    // "+6 semitones" leaves up fast
+          const WHY = word('o2', 'why')                                 // the "?" scales once; the hook's first line
+          const CAN = word('o2', 'can')                                 // the "?" has become a sentence and leaves
+          const ANY = word('o2', 'any'), NOTE = word('o2', 'note')      // the two starting notes, one after the other
+          const AND = word('o2', 'and')                                 // the hook's second line
+          // 1j: b3a, the answer
+          const ANSWER = word('b3a', 'gaps')                            // the check, and the six gaps pair up in gold
+          const EVERY_GAP = word('b3a', 'every')                        // "every gap the same"
+          // 1k: the hook's pause (LEAD-ANSWERS 84: the exit is keyed from `hook`)
+          const HOOK = at('hook')                                       // the hosts slide out
+          const GONE = at('hook', 'start', 0.1)                         // the statements, the pills and their ring fade (0.3 s, linear)
+          const HOOK_OUT = at('hook', 'start', 0.15)                    // the hook's two lines leave up fast
+          const PASS = at('hook', 'start', 0.4)                         // the pass into the first bead; the rest goes under its light
+
+          /* ---------------------------------------------------------------- the camera: the push to F-lift */
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(PUSH, PUSH_D, 'F-lift', 'power2.inOut')
+
+          /* ---------------------------------------------------------------- the hosts at Corners (screen space) */
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm01-blue', tag: SID + '-m01-blue', ...H.corners.merc, glow: { rgb: H.GLOW.merc }, moves: H.slideOut(HOOK, 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm01-orange', tag: SID + '-m01-orange', ...H.corners.tavi, glow: { rgb: H.GLOW.tavi }, moves: H.slideOut(HOOK, 'tavi') })
+          // the pass into the first bead: its own layer over the hosts, and the camera's curve to F-bead
+          const ap = L.approach(room, cam, { at: PASS })
+
+          /* ---------------------------------------------------------------- the chart at { 1, 0, 0 } (world) */
+          // the ghost on C (from the lift), Tavi's dashed copy six rows up, the tune's line; the seven rails
+          const arrows = TU.LINES.C.map((k, c) => ({ c, k0: k, k1: k + 6 }))
+          const ch = L.tuneChart(world, { place: TU.P.S1, rows: TU.ROWSETS.sixteen, lines: { ghost: { rows: 'C', style: 'ghost' }, copy: { rows: 'Fs', style: 'dashed' }, line: { rows: 'C' } }, q: {}, arrows })
+          // every echo ring: each onset of both tunes, and the two first beads on "any note"
+          const RINGS = [...ON_C.map(([on], i) => ({ t: on, line: 'line', i })), ...ON_FS.slice(0, 6).map(([on], i) => ({ t: on, line: 'line', i })), { t: ANY, line: 'ghost', i: 0 }, { t: NOTE, line: 'line', i: 0 }]
+          // local: the moved line's seventh bead stands 60 px from the copy's "?" at F-lift, and the chart's ring, twice
+          // the bead's radius and 2.4 px wide there, comes 10.8 px from it; this one grows to 1.9 times, 2 px wide
+          const ring7 = L.echoRings(ch.units, { grow: 1.9 })
+          const RING7 = [{ t: ON_FS[6][0], x: TU.X(6), y: TU.Y(TU.LINES.Fs[6]), r: TU.R }]
+          // the seven "≠", each on its arrow's middle, on a plate (world; they land and leave at F-lift)
+          const NQ = TE.NEQ
+          const neq = TU.LINES.C.map((k, c) => {
+            const mid = (TU.Y(k) - 24 + TU.Y(k + 6) + 26) / 2
+            return L.label(world, NQ.text, { x: TU.X(c), y: mid + (L.METRICS.inter600.cap * NQ.size) / 2, size: NQ.size, family: NQ.family, weight: NQ.weight, anchor: 'middle', plate: NQ.plate })
+          })
+          // the statement slot (world): "no note the same", then "every gap the same" under it
+          const SL = TE.SLOT
+          const stA = L.label(world, SL.a, { x: SL.x, y: SL.y[0], size: SL.size })
+          const stB = L.label(world, SL.b, { x: SL.x, y: SL.y[1], size: SL.size })
+          // the world type that rides the push (1 to 1.2x): each in its own layer rastered at 1.2x, the layer's div
+          // carrying its alpha and its rise ("+6 semitones" leaves up fast; her guess fades as the lift begins)
+          const mkType = () => { const ty = L.typeLayer(room, { max: 1.2 }); ty.div.style.opacity = '0'; return ty }
+          const placeType = (ty, t, f) => {
+            const m = cam.matrix(t, 'mid'), k = m.a / ty.max
+            ty.div.style.transform = `matrix(${k.toFixed(6)}, 0, 0, ${k.toFixed(6)}, ${m.e.toFixed(3)}, ${(m.f + f.dy).toFixed(3)})`
+            ty.div.style.opacity = L.clamp(f.a).toFixed(3)
+          }
+          const tyPlus = mkType()
+          const plus6 = L.label(tyPlus.g, TE.PLUS6.text, { x: TE.PLUS6.x, y: TE.PLUS6.y, size: TE.PLUS6.size })
+          plus6.draw({ a: 1 })
+          const tyGuess = mkType()
+          const guess = L.beliefRow(tyGuess.g, { text: SL.guess.text, x: SL.x, y: SL.y[0], size: SL.size, underline: SL.guess.underlineY - SL.y[0], q: false, check: false })
+
+          /* ---------------------------------------------------------------- frame-fixed type */
+          const kicker = L.kicker(hud, TE.KICKER.text, { x: TE.KICKER.x, y: TE.KICKER.y })
+          const pill1 = L.pill(hud, 'Some of the notes', { x: 680, y: 646 })
+          const pill2 = L.pill(hud, 'The gaps between the notes', { x: 680, y: 716 })
+          const ring = L.ringTimer(hud, { after: pill1 })
+          // the hook: Lesson 5's own two lines, one text (the board's `text:hook`), each line in its own composited
+          // layer since it leaves up fast; the block is marked as one unit for tools/clearance.mjs
+          const hookBlock = L.el('div', { class: 'hook-block', 'data-own': 'hook', 'data-layout-allow-overflow': '' }, room.hud)
+          Object.assign(hookBlock.style, { position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px', pointerEvents: 'none' })
+          const hook = TE.HOOK.map((h) => L.label(hookBlock, h.text, { x: TE.hookX, y: h.y, size: TE.hookSize, family: 'serif', anchor: 'middle', float: true }))
+
+          const probe = { cam, ch, ap, neq, stA, stB, plus6, tyPlus, guess, tyGuess, kicker, pill1, pill2, ring, hook, boxes: {},
+            A: { D, ON_C, ON_FS, KICK_OUT, MOVE, SIX, EVERY, DIFFERENT, TUNE_Q, PUSH, PUSH_D, C_RUN, SOME, NOTES, THE_GAPS, GAPS, PREDICT, PREDICT_D, LIFT, LIFT_END, OFF, SETTLE, FILL, NOT, MATCHES, PLUS6_OUT, WHY, CAN, ANY, NOTE, AND, ANSWER, EVERY_GAP, HOOK, GONE, HOOK_OUT, PASS } }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = probe
+
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            dust(T)
+            probe.boxes = { merc: merc(t), tavi: tavi(t) }
+            room.setFloor(1 - P(t, HOOK, H.SLIDE.dur, H.SLIDE.ease))    // the floor leaves with the hosts
+
+            const lf = TU.lift(t, LIFT_SPEC)                            // 1f: the one lift, rigid
+            const gone = 1 - P(t, GONE, 0.3, 'none')                    // 1k: the statements, the pills and the ring
+            const under = 1 - P(t, PASS, 0.3, 'none')                   // 1k: the rest, under the bead's light
+            const gold = (g) => P(t, ANSWER + 0.1 * (g - 1), 0.2, 'none')   // 1j: pair after pair, and they stay
+            // 1e: the "?" breathes through the predict (an accent)
+            const breathe = 1 + 0.035 * Math.sin((2 * Math.PI * (t - PREDICT)) / 1.0) * L.env(t, PREDICT, 0.3, PREDICT_D - 0.6, 0.3)
+
+            ch.draw({
+              a: under, t, rings: RINGS,
+              lines: {
+                // the ghost where the line stood; its first bead scales on "any"
+                ghost: { a: lf.ghostA, segs: (g) => ({ gold: gold(g) }), beads: (i) => ({ scale: i === 0 ? L.pulse(t, [ANY], 'bead') : 1 }) },
+                // her dashed copy, beads only: gone under the beads that fill it
+                copy: { a: 1 - P(t, FILL, 0.2, 'none'), segDraw: () => 0 },
+                line: {
+                  lift: lf,
+                  // 1a: each stretch runs from its bead to the next while the note lasts, arriving on the next onset
+                  segDraw: (g) => P(t, ON_C[g - 1][0], TU.ONSET, 'sine.inOut'),
+                  segs: (g) => ({ ink: L.light(t, [GAPS]), gold: gold(g) }),
+                  run: L.run(t, EVERY) || L.run(t, C_RUN),
+                  beads: (i) => ({
+                    a: i === 0 && ap.on(t) ? 0 : 1,                     // the approach draws the first bead itself
+                    lit: Math.max(TU.litAt(t, ON_C[i][0], ON_C[i][1]), TU.litAt(t, ON_FS[i][0], ON_FS[i][1])),
+                    scale: Math.max(L.pulse(t, [NOTES], 'bead'), i === 0 ? L.pulse(t, [NOTE], 'bead') : 1),
+                  }),
+                },
+              },
+              arrows: (j) => P(t, MOVE + TE.ARROWS.gap * j, TE.ARROWS.dur, 'power2.out'),
+              q: { a: 1 - P(t, CAN, 0.3, 'none'), scale: L.pulse(t, [TUNE_Q, WHY], 'label') * breathe },
+            })
+
+            ring7.draw(t, RING7, cam.scale(t))
+
+            /* world type */
+            neq.forEach((n, c) => n.draw({ a: P(t, NOT + NQ.gap * c, 0.2, 'none') * under }))
+            stA.draw({ a: P(t, MATCHES, 0.2, 'none') * gone })
+            stB.draw({ a: P(t, EVERY_GAP, 0.2, 'none') * gone })
+            placeType(tyPlus, t, L.fade(t, SIX, PLUS6_OUT, { upFast: true }))
+            guess.draw({ a: 1, line: P(t, DIFFERENT, 0.4, 'power2.out') })
+            placeType(tyGuess, t, L.fade(t, DIFFERENT, LIFT))
+
+            /* frame-fixed type */
+            kicker.draw(t, BEFORE, KICK_OUT)
+            pill1.draw({ alpha: P(t, SOME, 0.2, 'none') * gone, scale: L.pulse(t, [SOME], 'pill'), dim: P(t, ANSWER, 0.3, 'none') })
+            pill2.draw({ alpha: P(t, THE_GAPS, 0.2, 'none') * gone, scale: L.pulse(t, [THE_GAPS], 'pill'), check: P(t, ANSWER, 0.3, 'power2.out') })
+            ring.draw(t, PREDICT, PREDICT_D)
+            if (t >= PREDICT) ring.g.setAttribute('opacity', gone.toFixed(3))   // it holds with its pills and fades with them
+            hook[0].life(t, WHY, HOOK_OUT, { upFast: true })
+            hook[1].life(t, AND, HOOK_OUT, { upFast: true })
+
+            /* 1k: the pass into the first bead, and the field to the cut */
+            ap.draw(t, T)
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+        })()
+      </script>
+    </div>
+  </body>
+</html>

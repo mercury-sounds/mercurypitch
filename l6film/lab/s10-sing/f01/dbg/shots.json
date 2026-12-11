@@ -1,0 +1,15 @@
+{
+ "errors": [],
+ "results": {
+  "19.000": {
+   "which": "Sore, hoarse or unwell today?",
+   "dx": null,
+   "chain": []
+  },
+  "27.000": {
+   "which": "Sore, hoarse or unwell today?",
+   "dx": null,
+   "chain": []
+  }
+ }
+}

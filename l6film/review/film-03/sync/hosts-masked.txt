@@ -1,0 +1,11 @@
+[heavy] slot 1: python3 -I /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6-draft03-bin/sync-hosts-masked.py renders/film-draft-03.mp4
+sing-d 2,9 onset 384.825 [all]: 153 px in x 1020-1695, y 240-630; light starts 384.8046 (-20.4 ms), rise 260 ms
+sing-d 2,9 onset 384.825 [hosts masked]: 153 px in x 1020-1695, y 240-630; light starts 384.8046 (-20.4 ms), rise 260 ms
+sing-d 6,13 onset 387.225 [all]: 295 px in x 900-1803, y 243-696; light starts 387.1942 (-30.8 ms), rise 202 ms
+sing-d 6,13 onset 387.225 [hosts masked]: 295 px in x 900-1803, y 243-696; light starts 387.1942 (-30.8 ms), rise 202 ms
+sing-d 4,11 onset 386.025 [all]: 224 px in x 972-1599, y 240-543; light starts 386.0258 (+0.8 ms), rise 146 ms
+sing-d 4,11 onset 386.025 [hosts masked]: 224 px in x 972-1599, y 240-543; light starts 386.0258 (+0.8 ms), rise 146 ms
+sing-d 5,12 onset 386.625 [all]: 240 px in x 930-1689, y 240-558; light starts 386.6173 (-7.7 ms), rise 211 ms
+sing-d 5,12 onset 386.625 [hosts masked]: 240 px in x 930-1689, y 240-558; light starts 386.6173 (-7.7 ms), rise 211 ms
+swapped-q 1 onset 471.795 [all]: 338 px in x 66-1839, y 648-834; light starts 471.7854 (-9.6 ms), rise 249 ms
+swapped-q 1 onset 471.795 [hosts masked]: 214 px in x 372-423, y 648-690; light starts 471.8718 (+76.8 ms), rise 135 ms

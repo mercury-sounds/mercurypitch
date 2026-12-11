@@ -1,0 +1,197 @@
+{
+ "D": 76.685,
+ "windows": [
+  [
+   0,
+   76.685
+  ]
+ ],
+ "frames": 4602,
+ "rows": [
+  {
+   "a": "\"Rest today\" #46",
+   "b": "\"or “Just listen today”\" #45",
+   "min": 12.5,
+   "at": 59.60129537057161,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "\"For your ear · no singing\" #50",
+   "min": 12,
+   "at": 71.01821017170181,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in glyph #54",
+   "min": 12,
+   "at": 72.38490654205607,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"then tap Shape, then Leap\" #56",
+   "b": "rect #51",
+   "min": 12,
+   "at": 72.81824929363182,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in bead #58",
+   "min": 12,
+   "at": 75.76831341012823,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in bead #59",
+   "min": 12,
+   "at": 75.76831341012823,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "\"For your ear · no singing\" #50",
+   "min": 12,
+   "at": 71.01821017170181,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in glyph #54",
+   "min": 12,
+   "at": 72.38490654205607,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"then tap Shape, then Leap\" #56",
+   "b": "rect #51",
+   "min": 12,
+   "at": 72.81824929363182,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in bead #58",
+   "min": 12,
+   "at": 75.76831341012823,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Ear Lab’s Leap\" #52",
+   "b": "circle in bead #59",
+   "min": 12,
+   "at": 75.76831341012823,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  },
+  {
+   "a": "\"Rest today\" #46",
+   "b": "\"or “Just listen today”\" #45",
+   "min": 12.5,
+   "at": 59.60129537057161,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    76.685
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

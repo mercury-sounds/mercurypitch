@@ -1,0 +1,6 @@
+137 landings; the closest are 0.40 s apart; 7 pairs under 0.60 s
+93 rows; 243 word-keyed times checked against tools/board-cues.json
+8 short camera moves; no landing inside one
+the most words standing outside the cards: 20, at 57.13
+137 silences of 0.3 s or more outside the pauses; 0 holds left, 0.0 s in all
+0 failures

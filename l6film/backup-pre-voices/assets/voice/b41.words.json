@@ -1,0 +1,41 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.077,
+ "words": [
+  {
+   "w": "One",
+   "t": 0.02,
+   "e": 0.288
+  },
+  {
+   "w": "tune,",
+   "t": 0.363,
+   "e": 0.763
+  },
+  {
+   "w": "two",
+   "t": 0.863,
+   "e": 1.062
+  },
+  {
+   "w": "starting",
+   "t": 1.113,
+   "e": 1.488
+  },
+  {
+   "w": "notes:",
+   "t": 1.538,
+   "e": 1.84
+  },
+  {
+   "w": "that's",
+   "t": 2.355,
+   "e": 2.538
+  },
+  {
+   "w": "transposing.",
+   "t": 2.587,
+   "e": 3.63
+  }
+ ]
+}

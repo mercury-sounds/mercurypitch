@@ -1,0 +1,360 @@
+<!doctype html>
+<!-- The probe's harness for compositions/s06-far.html (lab/s05-shape/probe.mjs): the kit, the fonts, the scene. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/tune.js"></script>
+<script src="/assets/lib/gap.js"></script>
+<script src="/assets/lib/stairs.js"></script>
+<script src="/assets/lib/specimen.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/board.js"></script>
+<script src="/assets/lib/tease.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s06-far" data-composition-id="s06-far" data-start="0" data-duration="58.070" data-width="1920" data-height="1080">
+      <!-- the passes, static (trap 4), timed by python3 tools/merc-tags.py s06-far -->
+      <video id="s06-far-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="58.080" data-media-start="0.025"></video>
+      <video id="s06-far-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s06-merc.webm" data-start="0.000" data-duration="58.080" data-media-start="0.025"></video>
+      <video id="s06-far-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="58.080" data-media-start="0.025"></video>
+      <video id="s06-far-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s06-merc.webm" data-start="0.000" data-duration="58.080" data-media-start="0.025"></video>
+      <div class="scene" id="s06-far-scene"></div>
+      <script>
+        ;(function () {
+          // S6, chapter 2, "How far apart are the notes?" (STORYBOARD 6a to 6i; HANDOFFS § Chapter 2, § The cuts S5 to
+          // S6 and S6 to S7; DECISIONS 148 to 151, 180). From the cut chapter 1's chart stands at P1 with its legends;
+          // it dims under the card, shrinks to band 1 (an object move) while band 2's rows and the specimen's fade in;
+          // the specimen measures three gaps, each number landing large and then travelling to its gap, seen the whole
+          // way (L.SPECIMEN.travel); the thirteen numbers in the board's order; the letters, the three words, the tally.
+          // The camera moves once: the slow push to F-two over the listen, and its return on "One.". Every time is a
+          // cue, a word or a duration.
+          const SID = 's06-far'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const C = L.C, T = L.TUNE, P = L.prog, SP = L.SPECIMEN, lerp = L.lerp
+
+          const root = document.getElementById(SID + '-scene')
+          const room = L.room(root, { floor: true })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const types = L.typeLayer(room, { max: 1.12 })              // the syllables ride the 12 % push: rastered at their largest
+
+          /* ---------------------------------------------------------------- anchors */
+          // a sung pair (FACTS 82): 0.6 s, 0.15 s of quiet, 0.8 s; a line of the tune: six crotchets and a minim
+          const PAIR = { first: 0.6, quiet: 0.15, second: 0.8 }
+          const pairOn = (t0) => [[t0, t0 + PAIR.first], [t0 + PAIR.first + PAIR.quiet, t0 + PAIR.first + PAIR.quiet + PAIR.second]]
+          const LINE_LEN = 6 * T.ONSET + T.LAST
+          const GROW_D = 0.6
+          // LEAD-ANSWERS 114: under the card the drawing's strokes (the line, its beads) stand at 10 % and its rows at 25 %
+          const STROKE_DIM = 0.1, ROW_DIM = 0.25
+          // 6a: the card over the dimmed chart
+          const ACT = at('act2'), HIDE_D = 0.2
+          const CARD_IN = ACT + 0.22, CARD_OUT = at('o6') - 0.48
+          // 6b: o6: the chart shrinks to band 1; band 2's rows and the specimen's fade in as it clears their places
+          const O6 = at('o6')
+          const SHRINK = at('o6', 'start', 0.02), SHRINK_D = 1.2
+          const PLACES = SHRINK + SHRINK_D / 2, PLACES_D = SHRINK_D / 2
+          // 6c: b10
+          const GROW1 = word('b10', 'The')                              // LEAD-ANSWERS 148: on b10's first word (0.02 s after the line's start), so no 60 fps frame shows the leap pair's copies within 12 px of the kicker as they cross its row (continuously they pass 5.6 px from its end)
+          const INTERVAL = word('b10', 'interval'), COUNT = word('b10', 'count'), ONE_ROW = word('b10', 'one')
+          const KICK_OUT = at('b10', 'end')
+          const OUT1 = at('b10', 'end', 0.02), OUT1_D = 0.3
+          // 6d: b11
+          const SYL = word('b11', "tune's"), TWO = word('b11', 'two'), ASK = word('b11', 'How')
+          // the second line draws for as long as the sentence leaves it: its last syllable in 0.4 s before the question
+          const LINE2_D = L.clamp(ASK - TWO - 0.4, 0.8, 1.3)
+          // 6e: the listen and its pause
+          const LC = at('lines-c'), LC_END = at('lines-c', 'end')
+          const QJ = at('q-jumps'), QJ_END = at('q-jumps', 'end')
+          // 6f: b12, fifth
+          const PULL = at('b12'), PULL_D = 1.2
+          const ONE = word('b12', 'One'), TWINKLE = word('b12', 'twinkle'), SECOND = word('b12', 'second')
+          const GROW2 = word('b12', 'the tune')
+          const ANS_OUT = GROW2 - 0.51                                // gone 0.21 s before the pair's copies pass its place
+          const LEAPS = word('b12', 'leaps'), SEVEN = word('b12', 'seven'), C_TO_G = word('b12', 'C')
+          const FIFTH = at('fifth')
+          // 6g: b13, tone
+          const TRAVEL1 = at('b13')
+          const GROW_T = word('b13', 'star'), STEPS = word('b13', 'steps'), TWO_N = word('b13', 'two'), TONE_W = word('b13', 'tone')
+          const TONE = at('tone')
+          // 6h: b14, semitone
+          const TRAVEL2 = at('b14')
+          const GROW_S = word('b14', 'wonder'), JUST = word('b14', 'just'), ONE_N = word('b14', 'one'), SEMI_W = word('b14', 'semitone')
+          const FOUR = at('b14', 'end'), RUN_GAP = 0.03               // strip 1's other four, in one run
+          const SEMI = at('semitone')
+          const TRAVEL3 = pairOn(SEMI)[1][0] + 0.03                   // under the sound's second note
+          const TRAVEL3_D = 0.8                                       // LEAD-ANSWERS 116: "-1"'s long route takes 0.8 s
+          const SIX = TRAVEL3 + TRAVEL3_D + 0.05                      // the other six, behind "-1"
+          // 6i: b15
+          const STEP = word('b15', 'step'), NEXT = word('b15', 'next'), SEMI_OUT = NEXT - 0.2
+          const SAME = word('b15', 'tone'), TALLY = word('b15', 'tone', 'start', 0.47)
+          const LADDER = word('b15', 'Anything'), GROW3 = LADDER - GROW_D, PAIR_OUT = GROW3 - 0.22
+          const LEAP_W = word('b15', 'a leap')
+
+          // push-and-return 1 (L.MOVES): the slow push over the listen, the pull on "One.". LEAD-ANSWERS 115: F-two is
+          // 1.12 about the two bands' centre, world (665, 429.5) (the rows x 230 to 1100, y 140 to 719), so the frame's
+          // corners travel more than 8 px a second; still a slow push (real parallax, no change of light), as the
+          // kit's 6 % one was, so `slow` says so (12 % is past L.SLOW_SCALE's 10 %)
+          const F_TWO = { s: 1.12, ox: 665 * (1 - 1.12), oy: 429.5 * (1 - 1.12) }
+          cam.to(LC, LC_END - LC, F_TWO, L.steady(LC_END - LC), { slow: true })
+          cam.to(PULL, PULL_D, 'F0', 'power2.inOut')
+          // the kit pass (LEAD-ANSWERS 124, 132): the room's near layer showed no parallax you could see under this slow
+          // push (the bokeh 2 to 6 levels over the ground), so the push and its return part the room's layers at the
+          // rates S10 and S11 use: the far glows k 0.15, the staves 0.5, the bokeh and the dust 1.6, the floor 1.5 about
+          // its horizon (the kit leaves it in screen space with the hosts, so its line stays at y 840 and its sheen and
+          // ends spread). Only over the two moves; at F0 every layer is the kit's
+          const K_TWO = { back: 0.15, far: 0.5, under: 1.6, near: 1.6, floor: 1.5 }
+          const layerRig = (k, moves) => {
+            const img = (v, kk, fl) => ({ a: 1 + (v.s - 1) * kk, e: kk * v.ox, f: fl ? -L.ROOM.FLOOR_Y * (v.s - 1) * kk : kk * v.oy })
+            const els = { back: room.back, far: room.far, under: room.under, near: room.near, floor: room.floorLayer }
+            const rigT0 = moves[0].at, rigT1 = moves[moves.length - 1].at + moves[moves.length - 1].dur
+            return {
+              apply(t) {
+                const on = t > rigT0 && t < rigT1
+                for (const [name, el] of Object.entries(els)) {
+                  if (!on) { if (name === 'back' || name === 'floor') { el.style.transform = ''; el.style.transformOrigin = '' } continue }
+                  const fl = name === 'floor'
+                  let M = img(L.frameOf('F0'), k[name], fl)
+                  for (const m of moves) {
+                    if (t <= m.at) continue
+                    const u = P(t, m.at, m.dur, m.ease), T = img(L.frameOf(m.to), k[name], fl)
+                    M = { a: M.a + (T.a - M.a) * u, e: M.e + (T.e - M.e) * u, f: M.f + (T.f - M.f) * u }
+                  }
+                  el.style.transformOrigin = '0 0'
+                  el.style.transform = `matrix(${M.a.toFixed(5)}, 0, 0, ${M.a.toFixed(5)}, ${M.e.toFixed(2)}, ${M.f.toFixed(2)})`
+                }
+              },
+            }
+          }
+          const layers = layerRig(K_TWO, [
+            { at: LC, dur: LC_END - LC, to: F_TWO, ease: L.steady(LC_END - LC) },
+            { at: PULL, dur: PULL_D, to: 'F0', ease: 'power2.inOut' },
+          ])
+
+          /* ---------------------------------------------------------------- the hosts: Corners, to Small on o6 */
+          const Hs = L.HOSTS.corners
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...Hs.merc, moves: L.HOSTS.toPlace(O6, 'small', 'merc') })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...Hs.tavi, moves: L.HOSTS.toPlace(O6, 'small', 'tavi') })
+
+          /* ---------------------------------------------------------------- the chart (chapter 1's, becoming band 1), band 2, the specimen */
+          const b1 = L.tuneChart(world, { place: T.P.P1, rows: [0, 15], lines: { C: { rows: 'C' } } })
+          const gm = L.gapMeasure(b1.units, { ...L.gapMeasure.onChart(b1, { c: 1, kLo: 0, kHi: 7, notes: [[1, 0], [2, 7]] }), scale: T.P.P1.s })
+          const marks = b1.strip('marks', { at: 'gaps', base: T.STRIPS.P1.marks, size: 36, kind: 'marks', texts: ['same', 'up', 'same', 'up', 'same', 'down'] })
+          const b2 = L.tuneChart(world, { place: T.P.BAND2, rows: [0, 9], lines: { l2: { rows: 'l2' } } })
+          const link = L.bandLink(world)
+          const SB = T.STRIPS.BANDS
+          const syl1 = b1.strip('syl', { base: SB.syl1, size: 30, weight: 500, fill: C.ink2, texts: T.SYL1 })
+          const syl2 = b2.strip('syl', { base: SB.syl2, size: 30, weight: 500, fill: C.ink2, texts: T.SYL2 })
+          const N1 = [...T.GAPS(T.LINES.C).map(T.gapText), T.gapText(T.LINES.l2[0] - T.LINES.C[6])], N2 = T.GAPS(T.LINES.l2).map(T.gapText)
+          const g1 = b1.strip('gaps', { at: 'gaps', base: SB.gaps1, texts: N1 }), g2 = b2.strip('gaps', { at: 'gaps', base: SB.gaps2, texts: N2 })
+          types.g.appendChild(syl1.g); types.g.appendChild(syl2.g)   // world type on screen through the push
+          const sp = L.specimen(world)
+          // LEAD-ANSWERS 116: a pair's copies pass under band 2's beads and line (the E copy of "I won-der" runs along its
+          // own level through bead 4): the two copies are drawn in a group under band 2
+          const copies = L.svg('g', { class: 'specimen-copies' }, world)
+          world.insertBefore(copies, b2.g)
+          for (const B of sp.beads) copies.appendChild(B.g)
+
+          // chapter 1's legends, as S5 leaves them: hidden under the card, and they leave from hidden
+          const arrow = L.arrow(world, { x1: 300, y1: 700, x2: 300, y2: 172, color: C.chrome, width: 2, head: 10 })
+          const higher = L.label(world, 'higher', { x: 319, y: 186, size: 30, fill: C.ink2 })
+          const bracket = L.bracket(world, { x1: 330, x2: 366, y: 344, vertical: true, dir: 'down', tick: 8, color: C.chrome, width: 2 })
+          const semi = L.label(world, 'one row = one semitone', { x: 360, y: 360, size: 34 })
+          const contour = L.label(world, 'contour', { x: 360, y: 262, size: 64, family: 'serif' })
+          L.svg('tspan', { text: ': which way' }, contour.el)
+          const howFar = L.label(world, 'how far?', { x: 359, y: 580, size: 41 })   // as S5 leaves it (LEAD-ANSWERS 116)
+
+          // chapter 2's words on the drawing (world)
+          const chip = L.chip(world, SP.CHIP.text, { x: SP.CHIP.x, y: SP.CHIP.y, size: SP.CHIP.size })
+          const def = L.label(world, SP.CHIP.def.text, { x: SP.CHIP.def.x, y: L.capBase(SP.CHIP.y, 30), size: 30 })
+          const WD = SP.WORDS
+          const step = L.chip(world, WD.step.text, { x: WD.step.x, y: WD.step.y }), leap = L.chip(world, WD.leap.text, { x: WD.leap.x, y: WD.leap.y })
+          const same = L.label(world, WD.same.text, { x: WD.same.x, y: WD.same.y, size: 30, anchor: 'middle' })
+          const tally = L.label(world, SP.TALLY.text, { x: SP.TALLY.x, y: SP.TALLY.y, size: SP.TALLY.size })
+
+          /* ---------------------------------------------------------------- frame-fixed: the question, its ring, the kicker, the card */
+          // LEAD-ANSWERS 111: the question large in the specimen's middle (x 1180 to 1680, y 150 to 630: centre (1430, 390)),
+          // Instrument Serif italic 72, two lines centred on x 1430, baselines 340 and 422, its ring timer centred under
+          // it (1430, 473): the block from the first line's cap top (288) to the ring's outer edge (492.5) is centred on
+          // 390. It switches in place on "One." to the answer, two lines on the same baselines, which leaves up fast.
+          // Each is one block (data-own) of one text's two lines (LEAD-ANSWERS 101)
+          const QX = 1430, QB = [340, 422], QSIZE = 72
+          const qLines = (parent, lines, own) => {
+            const g = L.svg('g', { 'data-own': own, opacity: 0 }, parent)
+            lines.forEach((ln, i) => L.text(g, ln, { x: QX, y: QB[i], size: QSIZE, family: 'serif', anchor: 'middle', opacity: 1, overlap: true }))
+            return g
+          }
+          const qG = qLines(hud, ['How many', 'big jumps?'], 'question')
+          const ansF = L.floatStage(hud)
+          const ansG = qLines(ansF.svg, ['One', 'big jump'], 'answer')
+          ansG.setAttribute('opacity', '1')
+          // the kit pass (LEAD-ANSWERS 131, 136): the ring is r 24, so its centre goes 6 px lower (473 to 479) and its
+          // outer edge stays 15.8 px under the second line's descenders
+          const ring = L.ringTimer(hud, { x: QX, y: 479 })
+          const kicker = L.kicker(hud, '02 · HOW FAR: INTERVALS')
+          const card = L.chapterCard(hud, { num: 2, title: 'How far: intervals', baseline: 480, tIn: CARD_IN, tOut: CARD_OUT })
+
+          // For tools/clearance.mjs. Two things here are not marks against type by the board's own rules, and are marked
+          // so that what the probe fails is the scene's alone (the unmarked run is lab/s06-far/CLEARANCE-unmarked.md):
+          //   the chapter card: full-frame type over the drawing dimmed to 25 % (STORYBOARD § Type, Chapter cards);
+          //   a lit bead's halo: it ends 12 px past the bead's edge, and the bead itself stays measured (§ Codes).
+          card.g.setAttribute('data-clear-skip', '')
+          for (const b of [...b1.lines.C.beads, ...b2.lines.l2.beads, ...sp.beads]) b.halo.setAttribute('data-clear-skip', '')
+
+          // the second line's syllables land as its line reaches each bead: the time the draw passes a share of its length
+          const reach = (f, t0, dur, ease) => { let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (L.ease(ease)(m) < f) lo = m; else hi = m } return t0 + dur * lo }
+          const L2 = T.LINES.l2.map((k, i) => [T.X(i), T.Y(k)])
+          const L2_LEN = L2.slice(1).map((p, i) => Math.hypot(p[0] - L2[i][0], p[1] - L2[i][1]))
+          const L2_TOTAL = L2_LEN.reduce((a, b) => a + b, 0)
+          const SYL2_AT = L2.map((_, i) => reach(L2_LEN.slice(0, i).reduce((a, b) => a + b, 0) / L2_TOTAL, TWO, LINE2_D, 'sine.inOut'))
+
+          // the pairs that stand in the specimen, in order: each grows out of its band and fades (or stays)
+          const STAGES = [
+            { pair: 'leap', grow: GROW1, out: OUT1, outD: OUT1_D },   // 6c
+            { pair: 'leap', grow: GROW2, out: TRAVEL1, outD: 0.2 },    // 6f
+            { pair: 'tone', grow: GROW_T, out: TRAVEL2, outD: 0.2 },   // 6g
+            { pair: 'semitone', grow: GROW_S, out: PAIR_OUT, outD: 0.2 },   // 6h, 6i
+            { pair: 'leap', grow: GROW3, out: null, outD: 0 },         // 6i, to the cut
+          ]
+          const TRAVELS = [['leap', TRAVEL1, SP.TRAVEL.dur], ['tone', TRAVEL2, SP.TRAVEL.dur], ['semitone', TRAVEL3, TRAVEL3_D]]
+          const FOUR_RANK = { 0: 0, 2: 1, 3: 2, 4: 3 }, SIX_RANK = { 0: 1, 2: 2, 3: 3, 4: 4, 5: 5 }
+          const on1 = T.onsets(LC), on2 = T.onsets(LC + LINE_LEN)
+          const fifth = pairOn(FIFTH), tone = pairOn(TONE), semit = pairOn(SEMI)
+
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            cam.apply(t)
+            layers.apply(t)
+            types.draw(t, cam)
+            dust(T0 + t)
+            merc(t); tavi(t)
+
+            // 6a: the chart dims to 25 % under the card and its labels hide; 6b: it comes back as it shrinks to band 1,
+            // its upper six rows fading
+            const hide = P(t, ACT, HIDE_D, 'none')
+            const shrunk = P(t, SHRINK, SHRINK_D, 'none')
+            const places = P(t, PLACES, PLACES_D, 'sine.inOut')
+            b1.draw({
+              place: T.lerp(T.P.P1, T.P.BAND1, P(t, SHRINK, SHRINK_D, 'power2.inOut')),
+              rows: { a: lerp(lerp(1, ROW_DIM, hide), 1, shrunk), rowA: (k) => (k > 9 ? 1 - shrunk : 1) },
+              lines: {
+                C: {
+                  a: lerp(lerp(1, STROKE_DIM, hide), 1, shrunk),
+                  beads: (i) => ({
+                    lit: Math.max(T.litAt(t, ...on1[i]), i === 1 ? T.litAt(t, ...fifth[0]) : i === 2 ? T.litAt(t, ...fifth[1]) : i === 5 ? T.litAt(t, ...tone[0]) : i === 6 ? T.litAt(t, ...tone[1]) : 0),
+                    scale: i === 1 || i === 2 ? L.pulse(t, [ONE], 'bead') : 1,
+                  }),
+                },
+              },
+            })
+            marks.draw({ a: 1 - hide })
+            arrow.draw(1, 1 - hide); higher.draw({ a: 1 - hide })
+            bracket.draw(1, 1 - hide); semi.draw({ a: 1 - hide })
+            contour.draw({ a: 1 - hide }); howFar.draw({ a: 1 - hide })
+            gm.draw({ a: 1 - hide, draw: 1, rows: () => 0 })
+            card.draw(t)
+            kicker.draw(t, O6, KICK_OUT)
+
+            // band 2: its rows from 6b; its line, its syllables and the 13th gap's link on "two" (6d)
+            b2.draw({
+              a: places,
+              lines: { l2: { a: t >= TWO ? 1 : 0, draw: P(t, TWO, LINE2_D, 'sine.inOut'), beads: (i) => ({ lit: Math.max(T.litAt(t, ...on2[i]), i === 1 ? T.litAt(t, ...semit[0]) : i === 2 ? T.litAt(t, ...semit[1]) : 0) }) } },
+            })
+            link.draw({ a: 1, draw: P(t, TWO, LINE2_D, 'sine.inOut') })
+            // 6f: "the first twinkle to the second": the syllables light once, two by two
+            syl1.draw({
+              a: P(t, SYL, 0.2, 'none'),
+              item: (i) => {
+                const k = i < 2 ? L.lit(t, [TWINKLE], { long: true }) : i < 4 ? L.lit(t, [SECOND], { long: true }) : 0
+                return k > 0 ? { fill: L.mixHex(C.ink2, C.ink, k) } : {}
+              },
+            })
+            syl2.draw({ item: (i) => ({ a: P(t, SYL2_AT[i], 0.2, 'none') }) })
+            // the thirteen numbers, in the board's order: each measured one once its move ends, the first line's other
+            // four as b14 ends, the last six behind "-1"
+            const arrived = (k) => (t >= TRAVELS[k][1] + TRAVELS[k][2] ? 1 : 0)
+            g1.draw({ item: (i) => ({ a: i === 1 ? arrived(0) : i === 5 ? arrived(1) : i === 6 ? P(t, SIX, 0.2, 'none') : P(t, FOUR + RUN_GAP * FOUR_RANK[i], 0.2, 'none') }) })
+            g2.draw({ item: (i) => ({ a: i === 1 ? arrived(2) : P(t, SIX + RUN_GAP * SIX_RANK[i], 0.2, 'none') }) })
+
+            // the specimen: which pair stands in it, and what of it shows
+            let k = -1
+            for (let j = 0; j < STAGES.length; j++) if (t >= STAGES[j].grow) k = j
+            const stage = k < 0 ? null : STAGES[k]
+            const pairA = !stage ? 0 : stage.out == null ? 1 : 1 - P(t, stage.out, stage.outD, 'none')
+            const tr = TRAVELS.find(([, t0, d]) => t >= t0 && t < t0 + d)
+            const lit = k === 1 ? fifth : k === 2 ? tone : k === 3 ? semit : null
+            sp.draw({
+              a: places,
+              rowsA: 1,                                                // LEAD-ANSWERS 111: the empty rows at 100 %, as band 2's
+              pair: stage ? stage.pair : null,
+              grow: stage ? P(t, stage.grow, GROW_D, 'power2.inOut') : 1,
+              beads: (i) => ({ a: pairA, lit: lit ? T.litAt(t, ...lit[i]) : 0 }),
+              measure: {
+                a: pairA,
+                draw: k === 0 ? P(t, COUNT, 0.7, 'power2.out') : k === 1 ? P(t, LEAPS, 0.5, 'power2.out') : k === 2 ? P(t, STEPS, 0.5, 'power2.out') : k === 3 ? P(t, JUST, 0.3, 'power2.out') : P(t, GROW3 + GROW_D / 2, 0.4, 'none'),
+                rows: k === 0 ? (j) => (j === 0 ? L.light(t, [ONE_ROW], 0.3, 0.3) : 0) : k === 1 ? L.gapMeasure.count(t, SEVEN, 7) : () => 0,
+              },
+              number: { a: k === 1 ? (t < TRAVEL1 ? P(t, SEVEN, 0.2, 'none') : 0) : k === 2 ? (t < TRAVEL2 ? P(t, TWO_N, 0.2, 'none') : 0) : k === 3 ? (t < TRAVEL3 ? P(t, ONE_N, 0.2, 'none') : 0) : 0 },
+              label: { a: k === 1 ? P(t, C_TO_G, 0.2, 'none') * pairA : k === 2 ? P(t, TONE_W, 0.2, 'none') * pairA : k === 3 ? P(t, SEMI_W, 0.2, 'none') * (1 - P(t, SEMI_OUT, 0.2, 'none')) : 0 },
+              ladder: k === 3 ? { a: P(t, NEXT, 0.2, 'none') * pairA, item: () => ({ lit: 1 }) } : k === 4 ? { a: P(t, LADDER, 0.2, 'none'), item: (i) => ({ lit: i >= 1 && i <= 3 ? 0 : 1 }) } : { a: 0 },
+              travel: tr ? { t, t0: tr[1], pair: tr[0], dur: tr[2] } : null,
+            })
+            copies.setAttribute('opacity', places.toFixed(3))
+
+            // 6c: the word, beside the thing it names; it leaves with the pair
+            const wordA = P(t, INTERVAL, 0.2, 'none') * (1 - P(t, OUT1, OUT1_D, 'none'))
+            chip.draw({ alpha: wordA, lit: 1 }); def.draw({ a: wordA })
+            // 6d to 6f: the question, its ring over the pause, its switch to the answer on "One.", which leaves up fast
+            const sw = L.swap(t, ONE, 0, 'question', 'answer')
+            L.place(qG, { a: P(t, ASK, 0.2, 'none') * sw[0].a, dy: sw[0].dy })
+            const out = L.fade(t, null, ANS_OUT, { upFast: true })
+            ansF.place({ a: sw[1].a * out.a, dy: sw[1].dy + out.dy })
+            ring.draw(t, QJ, QJ_END - QJ)
+            // 6i: the three words and the tally
+            step.draw({ alpha: P(t, STEP, 0.2, 'none'), lit: 1 })
+            same.draw({ a: P(t, SAME, 0.2, 'none') })
+            tally.draw({ a: P(t, TALLY, 0.2, 'none') })
+            leap.draw({ alpha: P(t, LEAP_W, 0.2, 'none'), lit: 1 })
+          }
+          L.clock(tl, D, draw)
+          // the first draw runs before the fonts are in, and a seek to the time the timeline already stands at draws
+          // nothing: draw again once they are (the strips and marks measure their type as they draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          // for the lab's probe (lab/s05-shape/probe.mjs): the scene's objects and anchors
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = {
+            cam, b1, b2, gm, marks, link, syl1, syl2, g1, g2, sp, copies, arrow, higher, bracket, semi, contour, howFar, chip, def, step, leap, same, tally, qG, ansG, ansF, ring, kicker, card,
+            Q: { x: QX, base: QB, size: QSIZE, ring: [QX, 473] }, F_TWO,
+            at: { ACT, O6, SHRINK, SHRINK_D, PLACES, GROW1, INTERVAL, COUNT, ONE_ROW, OUT1, SYL, TWO, LINE2_D, ASK, LC, LC_END, QJ, QJ_END, PULL, PULL_D, ONE, GROW2, ANS_OUT, LEAPS, SEVEN, C_TO_G, FIFTH, TRAVEL1, GROW_T, STEPS, TWO_N, TONE_W, TONE, TRAVEL2, GROW_S, JUST, ONE_N, SEMI_W, FOUR, SEMI, TRAVEL3, TRAVEL3_D, SIX, STEP, NEXT, SAME, TALLY, LADDER, GROW3, LEAP_W, GROW_D, D },
+          }
+        })()
+      </script>
+    </div>
+  </div></body></html>

@@ -1,0 +1,20 @@
+[heavy] slot 1: node tools/lab.mjs s06-far 4.80,4.95,5.02,5.10
+◆  Capturing 4 frames at [4.8s, 4.95s, 5.02s, 5.1s] from proj
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+   Fonts: 3 loaded, 3 unused
+
+◇  4 snapshots saved to /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/lab/s06-far/snap
+   /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/lab/s06-far/snap/frame-00-at-4.8s.png
+   /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/lab/s06-far/snap/frame-01-at-4.95s.png
+   /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/lab/s06-far/snap/frame-02-at-5.02s.png
+   /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l6film/lab/s06-far/snap/frame-03-at-5.1s.png
+   contact-sheet.jpg (grid view for AI review)
+
+  This project pins hyperframes@0.8.97 (latest 0.9.104).
+  Bump it: npx hyperframes@latest upgrade --project
+
+still lab/s06-far/still-4.80.png
+still lab/s06-far/still-4.95.png
+still lab/s06-far/still-5.02.png
+still lab/s06-far/still-5.10.png

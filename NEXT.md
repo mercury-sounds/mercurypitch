@@ -7204,3 +7204,32 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - Before launching, check both voice ids with creative_list_voices, which spends no credits,
     and create the flow "Find Your Pitch, Lesson 7 final voices".
   - Then grep that no placeholder is left, and launch a general-purpose agent on (model) at xhigh.
+
+## 11 Dec 07:01 UTC: OWNER: yes to L7's voices; the films go on branches
+- OWNER, verbatim: "Yes generate voice, ofc, then ping me to watch all 3 films, make sure films are
+  saved on branches on GitHub and link them here for me and then I can integrate easily later".
+- VOICES (yes given on 11 Dec):
+  - Checked first: the credits workspace has 50,560 credits left (17,225 of 67,785 used), and both
+    voice ids are in it: Merc Ivp5Jej5rXt8Jl5NLW1B and Tavi XYny48LKIm88HHO5LW6u.
+  - New flow "Find Your Pitch, Lesson 7 final voices": YmvpZYopfZwUxvEpeF4Q.
+  - briefs/l7-voices-generate.md is filled in (no placeholders left).
+  - Voice agent (builder) (general-purpose, (model), xhigh, background) runs 79 calls, one take
+    each, about 5,607 credits.
+  - NEXT, when it hands back: check the report. The import (from l6-voices-import.md) waits for the
+    kit pass, because it re-times the film.
+- FILMS ON BRANCHES, following feat/lesson-04-films (films only, Git LFS, never merged, commits as
+  Komediruzecki):
+  - $S/films/film-branch.sh <N> <poster t> <title> puts these on feat/lesson-0N-films:
+    - lesson-0N/film-final-60.mp4, the master;
+    - web/lesson-0N-1080p.mp4 and web/lesson-0N-720p.mp4: 30 fps, crf 20/21 slow, g 60, AAC
+      copied, faststart, made for the page's films.ts (R2 learn/0N/v1/);
+    - assets/: the VTT, the SRT, chapters.json and poster.jpg (the title card);
+    - a README with the sha256s and how to put it on the page.
+  - It verifies each LFS object with the batch API. Git LFS downloads worked at 06:55 (the batch API
+    gave an href).
+  - Running in background (b0iii7lph): L5 (poster 44.22) then L6 (poster 43.84). Logs:
+    $S/films/l5.log and l6.log.
+  - L7 goes on the same way once its final film exists.
+- push-notes now also backs up the L6 and L7 film sources (text only, the same filter as L5's:
+  2,419 and 616 files) and films/film-branch.sh.
+- The owner wants a ping to watch all three films once L7 is done, with the branch links.

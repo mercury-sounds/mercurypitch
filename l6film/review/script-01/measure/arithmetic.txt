@@ -1,0 +1,15 @@
+line1 [0, 7, 0, 2, 0, -2]
+both [0, 7, 0, 2, 0, -2, -2, 0, -1, 0, -2, 0, -2]
+leaps 1 steps 6 repeats 6
+fs [0, 7, 0, 2, 0, -2] start offset from C4 6 pcs shared with C-line []
+e [0, 7, 0, 2, 0, -2] start offset from C4 4 pcs shared with C-line []
+a [0, 7, 0, 2, 0, -2] start offset from C4 -3 pcs shared with C-line [9]
+d [0, 7, 0, 2, 0, -2] start offset from C4 -10 pcs shared with C-line [9]
+f [0, 7, 0, 2, 0, -2] start offset from C4 -7 pcs shared with C-line [0]
+swap [0, 2, 0, 7, 0, -2] start offset from C4 0 pcs shared with C-line [0, 7, 9]
+auld [5, 0, 0, 4, -2, -2, 2] start offset from C4 0 pcs shared with C-line [0, 7, 9]
+swap same positions [1, 2, 5, 6, 7]
+E4 down 7 -> 57 57
+F3-D3 3
+line dur 4.0 two lines 8.0 compare 8.6 sing 4.8 pair 1.55 octave 1.75
+auld dur 4.0

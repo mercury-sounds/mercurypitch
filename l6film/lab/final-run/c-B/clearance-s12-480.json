@@ -1,0 +1,47 @@
+{
+ "D": 76.685,
+ "windows": [
+  [
+   14.2,
+   14.8
+  ]
+ ],
+ "frames": 289,
+ "rows": [
+  {
+   "a": "\"+7\" #4",
+   "b": "path in line < lines < tune-units #12",
+   "min": 10.52,
+   "at": 14.499500000000001,
+   "first": null,
+   "last": null,
+   "w": [
+    14.2,
+    14.8
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  }
+ ],
+ "fails": [
+  {
+   "a": "\"+7\" #4",
+   "b": "path in line < lines < tune-units #12",
+   "min": 10.52,
+   "at": 14.499500000000001,
+   "first": null,
+   "last": null,
+   "w": [
+    14.2,
+    14.8
+   ],
+   "motion": true,
+   "arrives": false,
+   "fail": true
+  }
+ ],
+ "still": [],
+ "close": [],
+ "errors": []
+}

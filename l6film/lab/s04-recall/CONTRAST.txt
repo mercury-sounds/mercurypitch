@@ -1,0 +1,2 @@
+s04-recall: contrast 68 of 68 pass at 3.9,5.5,9.5,11.6,13.3; 0 findings; lint 0 errors, 3 warnings; layout 0 errors, 0 issues; runtime 0 errors
+s04-recall: contrast 17 of 17 pass at 16.5; 0 findings; lint 0 errors, 3 warnings; layout 0 errors, 0 issues; runtime 0 errors

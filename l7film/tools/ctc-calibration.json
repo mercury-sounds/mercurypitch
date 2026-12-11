@@ -1,0 +1,85 @@
+{
+ "model": "Xenova/wav2vec2-base-960h onnx/model_quantized.onnx",
+ "model_sha256": "cd5040c147381580ed73258143dd8e0c28e800a09e74ee42ee2b3e8cb4d760a3",
+ "reference": "assets/voice-kokoro/<id>.words.json (Kokoro phoneme times, onsets calibrated on the envelope)",
+ "takes": 71,
+ "words": 1034,
+ "lead": 0.5,
+ "between": 0.02,
+ "near_start": [
+  -0.03,
+  0.3
+ ],
+ "near_end": [
+  0.0,
+  0.3
+ ],
+ "start_lag": 0.035,
+ "end_lag": 0.005,
+ "placed_by_a_silence": {
+  "starts": 291,
+  "ends": 278
+ },
+ "as_aligned": {
+  "starts": {
+   "n": 1034,
+   "median": 0.04,
+   "median_abs": 0.04,
+   "p90_abs": 0.09,
+   "worst_abs": 0.295
+  },
+  "ends": {
+   "n": 1034,
+   "median": -0.01,
+   "median_abs": 0.03,
+   "p90_abs": 0.135,
+   "worst_abs": 0.532
+  }
+ },
+ "unplaced_as_aligned": {
+  "starts": {
+   "n": 743,
+   "median": 0.035,
+   "median_abs": 0.035,
+   "p90_abs": 0.075,
+   "worst_abs": 0.265
+  },
+  "ends": {
+   "n": 756,
+   "median": 0.005,
+   "median_abs": 0.025,
+   "p90_abs": 0.065,
+   "worst_abs": 0.298
+  }
+ },
+ "placed": {
+  "starts": {
+   "n": 1034,
+   "median": 0.0,
+   "median_abs": 0.01,
+   "p90_abs": 0.045,
+   "worst_abs": 0.238
+  },
+  "ends": {
+   "n": 1034,
+   "median": 0.0,
+   "median_abs": 0.015,
+   "p90_abs": 0.065,
+   "worst_abs": 0.465
+  },
+  "starts_at_a_silence": {
+   "n": 291,
+   "median": 0.0,
+   "median_abs": 0.0,
+   "p90_abs": 0.0,
+   "worst_abs": 0.2
+  },
+  "starts_elsewhere": {
+   "n": 743,
+   "median": -0.0,
+   "median_abs": 0.017,
+   "p90_abs": 0.048,
+   "worst_abs": 0.238
+  }
+ }
+}

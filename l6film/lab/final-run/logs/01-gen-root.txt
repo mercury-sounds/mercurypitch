@@ -1,0 +1,26 @@
+s01-cold-open         0.00 -   42.23  (42.23s)
+s02-title            42.23 -   45.84  ( 3.60s)
+s03-promise          45.84 -   55.60  ( 9.77s)
+s04-recall           55.60 -   79.12  (23.52s)
+s05-shape            79.12 -  119.55  (40.42s)
+s06-far             119.55 -  177.62  (58.07s)
+s07-slide           177.62 -  240.12  (62.50s)
+s08-swap            240.12 -  307.06  (66.94s)
+s09-names           307.06 -  375.15  (68.09s)
+s10-sing            375.15 -  407.92  (32.77s)
+s11-your-turn       407.92 -  469.24  (61.32s)
+s12-recap           469.24 -  543.57  (74.33s)
+s13-next            543.57 -  553.47  ( 9.90s)
+s14-end             553.47 -  559.67  ( 6.20s)
+data-duration updated: s01-cold-open 40.700 -> 42.235
+data-duration updated: s03-promise 9.470 -> 9.770
+data-duration updated: s04-recall 17.210 -> 23.515
+data-duration updated: s05-shape 39.150 -> 40.425
+data-duration updated: s06-far 54.365 -> 58.070
+data-duration updated: s07-slide 59.715 -> 62.505
+data-duration updated: s08-swap 68.615 -> 66.940
+data-duration updated: s09-names 60.810 -> 68.095
+data-duration updated: s10-sing 30.590 -> 32.765
+data-duration updated: s11-your-turn 58.430 -> 61.320
+data-duration updated: s12-recap 72.480 -> 74.325
+data-duration updated: s13-next 10.205 -> 9.905

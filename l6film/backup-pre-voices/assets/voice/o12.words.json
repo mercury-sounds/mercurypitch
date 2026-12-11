@@ -1,0 +1,56 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.041,
+ "words": [
+  {
+   "w": "How",
+   "t": 0.02,
+   "e": 0.325
+  },
+  {
+   "w": "would",
+   "t": 0.375,
+   "e": 0.45
+  },
+  {
+   "w": "I",
+   "t": 0.525,
+   "e": 0.65
+  },
+  {
+   "w": "remember",
+   "t": 0.725,
+   "e": 1.315
+  },
+  {
+   "w": "what",
+   "t": 1.46,
+   "e": 1.575
+  },
+  {
+   "w": "a",
+   "t": 1.575,
+   "e": 1.6
+  },
+  {
+   "w": "perfect",
+   "t": 1.675,
+   "e": 2.275
+  },
+  {
+   "w": "fifth",
+   "t": 2.35,
+   "e": 2.675
+  },
+  {
+   "w": "sounds",
+   "t": 2.75,
+   "e": 3.125
+  },
+  {
+   "w": "like?",
+   "t": 3.175,
+   "e": 3.4
+  }
+ ]
+}

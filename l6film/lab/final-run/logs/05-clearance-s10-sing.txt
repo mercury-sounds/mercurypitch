@@ -1,0 +1,11 @@
+[heavy] slot 2: node tools/clearance.mjs s10-sing
+s10-sing: 1967 frames over 32.77 of 32.77 s; 0 failures; 0 still pairs under 12 px; 9 pairs 12 to 13 px; lab/s10-sing/CLEARANCE.md
+  12-13 "Just listen along." #23 | "hurts or uncomfortable ·" #24 12.0 px at 12.199
+  12-13 "If hoarseness or discomfort lasts more" #28 | "talking or singing feels like hard work" #27 12.0 px at 12.899
+  12-13 "do = D3 · Merc" #34 | "do = D4 · Tavi" #36 12.0 px at 14.716
+  12-13 "on the words · on do-re-mi · on “ooh”" #38 | "talking or singing feels like hard work" #27 12.0 px at 16.749
+  12-13 "If hoarseness or discomfort lasts more" #28 | "on the words · on do-re-mi · on “ooh”" #38 12.0 px at 16.749
+  12-13 "at about speaking volume" #39 | "on the words · on do-re-mi · on “ooh”" #38 12.0 px at 22.049
+  12-13 "Stop immediately if anything" #40 | "at about speaking volume" #39 12.0 px at 23.815
+  12-13 "If hoarseness or discomfort lasts more" #28 | "feels uncomfortable." #41 12.0 px at 23.815
+  12-13 "Get ready" #53 | "Sing with the line" #54 12.0 px at 30.632

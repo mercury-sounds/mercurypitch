@@ -1,0 +1,31 @@
+{
+ "source": "kokoro phoneme durations, aligned to the script, onsets calibrated on the envelope",
+ "lag": 0.13,
+ "words": [
+  {
+   "w": "Sing",
+   "t": 0.02,
+   "e": 0.41
+  },
+  {
+   "w": "at",
+   "t": 0.485,
+   "e": 0.615
+  },
+  {
+   "w": "about",
+   "t": 0.64,
+   "e": 0.99
+  },
+  {
+   "w": "speaking",
+   "t": 0.99,
+   "e": 1.415
+  },
+  {
+   "w": "volume.",
+   "t": 1.465,
+   "e": 2.21
+  }
+ ]
+}

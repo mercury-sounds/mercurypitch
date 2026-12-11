@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <!-- Kit lab: the room and the camera (frames.js L.FRAMES, L.MOVES, L.RATES, L.ZOOM, the per-layer L.frameRig,
+         L.roomCut, L.typeLayer; hosts.js L.HOSTS.slideOutRight; HANDOFFS § Framings, § Camera moves, § Shared formulas;
+         STORYBOARD § Camera plan; KIT-HYGIENE 6, 9, 10). Every framing of the film at rest and every move at its own
+         length and ease, in the film's order, each on the drawing it is for. Lab seconds; the board's times in brackets:
+           0.5 to 1.8    push F0 to F-col, 1.3 s, power2.inOut (4.31)            the column at C0       still 2.0
+           2.2 to 3.4    pull to F0 (37.60); 3.5 to 4.1 THE HOSTS' SLIDE OUT to the right (45.305): stand-ins
+           4.4 to 10.4   slow zoom F0 to F-siren, L.steady(6) (80.445)           the chart at P1        still 10.5
+           10.7 to 11.9  pull (86.75)
+           12.3 to 18.3  slow zoom to F-listen, L.steady(6) (119.035)                                   still 18.4
+           18.6 to 19.8  pull (142.26)
+           20.2 to 27.2  slow zoom to F-climb, L.steady(7) (218.105)             the column at P4, the gauge   still 27.3
+           27.5 to 28.7  pull (226.54)
+           29.1 to 30.5  push F0 to F-turn, 1.4 s (340.91)                       the guide              still 30.7
+           30.9 to 32.1  push F-turn to F-sing, 1.2 s (391.85)                                          still 32.3
+           32.5 to 33.7  pull to F-turn (405.025)
+           34.0          the matched cut to F0 (451.36): L.roomCut crossfades the room, the lines on their rows  stills 33.9, 34.02, 34.5
+           34.8 to 41.0  slow zoom F0 to F-end, 3 %, sine.inOut, no layer parting (L.ZOOM) (543.235)   the grid, small   still 41.1
+         The hosts are stand-ins here (no pass is rendered yet): each host's body box as a thin outline in the room's
+         top layer, where L.mercGate puts the passes, so the page shows what no camera move may shift or scale. -->
+    <div id="kit-room" data-composition-id="kit-room" data-start="0" data-duration="41.4" data-width="1920" data-height="1080">
+      <div class="scene" id="kit-room-root"></div>
+      <script>
+        ;(function () {
+          const ID = 'kit-room', D = 41.4
+          const C = L.C, P = L.prog, H = L.HOSTS, R = L.RECAP, G = L.GUIDE, GR = L.GRID
+          const root = document.getElementById(ID + '-root')
+          const room = L.room(root, { floor: true })
+          const cut = L.roomCut(room, { from: 'F-turn', at: 34.0 })
+          const world = L.stage(room.mid), top = L.stage(room.top), hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          const MV = [[0.5, 1.3, 'F-col', 'power2.inOut'], [2.2, 1.2, 'F0', 'power2.inOut'], [4.4, 6, 'F-siren', L.steady(6)], [10.7, 1.2, 'F0', 'power2.inOut'], [12.3, 6, 'F-listen', L.steady(6)], [18.6, 1.2, 'F0', 'power2.inOut'],
+            [20.2, 7, 'F-climb', L.steady(7)], [27.5, 1.2, 'F0', 'power2.inOut'], [29.1, 1.4, 'F-turn', 'power2.inOut'], [30.9, 1.2, 'F-sing', 'power2.inOut'], [32.5, 1.2, 'F-turn', 'power2.inOut'], [34.0, 0.001, 'F0', 'none']]
+          for (const [at, dur, to, ease] of MV) cam.to(at, dur, to, ease)
+          cam.to(34.8, 6.2, 'F-end', 'sine.inOut', { rates: L.ZOOM })
+          const types = L.typeLayer(room, { max: 1.5 })
+          const ch = L.rangeChart(world, { typeLayer: types }), pg = L.pushGauge(world, { typeLayer: types }), gd = L.guide(world, { typeLayer: types }), gr = L.grid(world)
+          // the hosts' stand-ins: body boxes in the top layer (screen space)
+          const box = () => L.svg('rect', { fill: 'none', stroke: C.ink2, 'stroke-opacity': 0.5, 'stroke-width': 1, rx: 6, 'data-clear-skip': '' }, top)
+          const stand = { merc: box(), tavi: box() }
+          const note = L.labNote(hud)
+          const place = (t, who) => {
+            if (t < 4.2) return { x: H.slideRightX(t, 3.5, who), size: 300 }
+            const p = t < 12 || t >= 28.9 ? H.corners[who] : H.small[who]
+            return { x: p.x, size: p.size }
+          }
+          const tl = gsap.timeline({ paused: true })
+          L.clock(tl, D, (t) => {
+            cam.apply(t); cut.draw(t, t); types.draw(t, cam); dust(t)
+            const px = 1 / cam.scale(t), seg = t < 4.2 ? 'col' : t < 20.0 ? 'chart' : t < 28.9 ? 'climb' : t < 34.6 ? 'guide' : 'end'
+            const st = cam.state(t)
+            note.textContent = `kit-room  ${t.toFixed(2)} s  s ${st.s.toFixed(4)}  ox ${st.ox.toFixed(1)}  oy ${st.oy.toFixed(1)}  corner ${cam.corner(t).toFixed(1)} px/s`
+            const boxes = {}
+            for (const who of ['merc', 'tavi']) { const p = place(t, who), b = L.mercBox(p.x, 840, p.size); boxes[who] = b; const el = stand[who]; el.setAttribute('x', b.x0); el.setAttribute('y', b.y0); el.setAttribute('width', b.x1 - b.x0); el.setAttribute('height', b.y1 - b.y0) }
+            const keep = [cam.worldBox(boxes.merc, t), cam.worldBox(boxes.tavi, t)]
+            ch.draw({ a: seg === 'col' || seg === 'chart' || seg === 'climb' ? 1 : 0, place: seg === 'col' ? 'C0' : seg === 'chart' ? 'P1' : 'P4', px, keep,
+              column: { look: 1, band: 1, hatch: 1, words: 1, wordSize: seg === 'col' ? 48 / 1.3 : 48 }, field: seg === 'col' ? null : { x1: seg === 'chart' ? 1660 : 1420 }, zones: seg === 'chart' ? 1 : 0,
+              siren: seg === 'chart' ? { plain: { a: 1 } } : null })
+            pg.draw({ a: seg === 'climb' ? 1 : 0, bar: 1, fill: L.GAUGE.len(0), trace: { a: 1, k: 24 } })
+            const after = t >= 34.0
+            gd.draw({ a: seg === 'guide' ? 1 : 0, px, keep, rect: after ? R.glide(0) : null, lines: { alpha: after ? R.CUT.a : G.LINE.a }, hills: { viewer: { a: after ? 0 : 1 } }, tag: { a: after ? 0 : 1 } })
+            gr.draw({ a: seg === 'end' ? 1 : 0, place: GR.place(1), px, claps: () => ({ a: 1 }) })
+          })
+          window.__timelines = window.__timelines || {}
+          window.__timelines[ID] = tl
+          window.__clearance = window.__clearance || {}
+          window.__clearance[ID] = { windows: [[0, 4.2], [4.2, 20], [20, 28.9], [28.9, 34], [34, 34.6], [34.6, 41.4]] }
+          const RC = (el) => el.getBoundingClientRect()
+          const mat = (el) => { const m = new DOMMatrix(getComputedStyle(el).transform); return [m.a, m.e, m.f] }
+          const co = ch.column
+          const FR = L.FRAMES
+          // a push's slowest frame corner, as the board counts it: the nearest corner's distance from the still point,
+          // times the change of scale, over the move's length
+          const corner = (from, to, dur) => { const a = FR[from], b = FR[to]; const cx = -(b.ox - a.ox) / (b.s - a.s), cy = -(b.oy - a.oy) / (b.s - a.s); return (Math.min(...[[0, 0], [1920, 0], [0, 1080], [1920, 1080]].map(([x, y]) => Math.hypot(x - (a.s * cx + a.ox), y - (a.s * cy + a.oy)))) * (b.s / a.s - 1)) / dur }
+          const layers = (t, s, rates) => {
+            const want = { back: 1 + (s - 1) * rates.back, far: 1 + (s - 1) * rates.far, under: 1 + (s - 1) * rates.under, near: 1 + (s - 1) * rates.near, floor: 1 + (s - 1) * rates.floor }
+            const got = { back: mat(room.back)[0], far: mat(room.far)[0], under: mat(room.under)[0], near: mat(room.near)[0], floor: mat(room.floorLayer)[0] }
+            const fl = mat(room.floorLayer)
+            return [{ name: `the layers' scales at ${t} (s ${s}): back, far, under, near, floor`, got: Object.values(got).map((v) => v.toFixed(4)).join(' '), want: Object.values(want).map((v) => v.toFixed(4)).join(' ') },
+              { name: 'the floor about its horizon: its line stays on y 840', got: fl[0] * 840 + fl[2], want: 840, tol: 0.02 }]
+          }
+          window.__kitProbe = window.__kitProbe || {}
+          window.__kitProbe[ID] = {
+            stills: [{ t: 0.3 }, { t: 2.0 }, { t: 3.8 }, { t: 7.4 }, { t: 10.5 }, { t: 18.4 }, { t: 27.3 }, { t: 30.7 }, { t: 32.3 }, { t: 33.9 }, { t: 34.02 }, { t: 34.5 }, { t: 41.1 }],
+            seek: [[2.0, 0.3, 1.1], [10.5, 3.0, 7.4], [18.4, 10.5, 15.0], [27.3, 18.4, 24.0], [32.3, 27.3, 30.7], [34.5, 32.3, 34.1], [41.1, 34.5, 38.0]],
+            clip: { from: 0, len: 41.4 }, contrast: [2.0, 10.5, 27.3, 32.3],
+            times: [1.15, 2.0, 3.8, 4.15, 7.4, 10.5, 18.4, 27.3, 30.7, 32.3, 34.02, 38.0, 41.1],
+            check(t) {
+              const sides = () => co.el.sides.map(RC), tavi = RC(stand.tavi)
+              if (t === 1.15) return [{ name: 'the hosts are screen space: mid-push (F0 to F-col), Tavi\'s stand-in where it stood at rest, x 1720', got: tavi.x, want: 1720.5, tol: 0.6 }, { name: 'and 192 px tall on the floor (y 648 to 840)', got: `${tavi.y.toFixed(0)} ${tavi.bottom.toFixed(0)}`, want: '648 840' }]
+              if (t === 2.0) { const s = sides(); return [{ name: 'F-col: the column x 330', got: s[0].x, want: 330, tol: 0.6 }, { name: 'to x 798', got: s[1].x, want: 798, tol: 0.6 }, { name: 'y 127', got: s[0].y, want: 127, tol: 0.6 }, { name: 'to y 813', got: s[0].bottom, want: 813.4, tol: 0.6 },
+                { name: 'the slowest corner of the push to F-col, px a second (the board: 107)', got: corner('F0', 'F-col', 1.3), want: 107, tol: 1 }, ...layers(t, 1.3, L.RATES)] }
+              if (t === 3.8 || t === 4.15) { let least = 1e9; for (let k = 0; k <= 27; k++) { const tt = 3.5 + k / 60; least = Math.min(least, H.slideRightX(tt, 3.5, 'tavi') - H.slideRightX(tt, 3.5, 'merc')) }
+                return t === 3.8 ? [{ name: 'the slide out to the right, every 1/60 s of the 0.45 s Tavi takes: Merc never closer than 510 px to her (the least gap between their feet points; once she is out of frame he closes on her, off screen)', got: least, want: 510, tol: 0.001 }, { name: '0.3 s in: Tavi 360 x 0.667^3 px on (power2.in)', got: tavi.x - 1720.5, want: 360 * Math.pow(0.3 / 0.45, 3), tol: 0.6 }]
+                  : [{ name: 'both out of frame by the slide\'s end (0.60 s): Merc\'s box\'s left edge', got: RC(stand.merc).x, want: 2010.5, tol: 0.6 }, { name: 'Tavi\'s', got: tavi.x, want: 2080.5, tol: 0.6 }] }
+              if (t === 7.4) return [{ name: 'the slow zoom to F-siren on L.steady(6): half-way in time it is half-way in scale', got: cam.state(t).s, want: 1.03, tol: 0.0005 }, { name: 'and never stands still: the slowest frame corner then, px a second', got: cam.corner(t), want: 8.5, tol: 1 }]
+              if (t === 10.5) { const s = sides(); return [{ name: 'F-siren: the column x 336', got: s[0].x, want: 336, tol: 0.6 }, { name: 'to x 569', got: s[1].x, want: 569.2, tol: 0.6 }, { name: 'the field to x 1714', got: RC(ch.el.fieldLines[12]).right, want: 1714, tol: 0.6 }, { name: 'y 104', got: s[0].y, want: 104.2, tol: 0.6 }, { name: 'to y 664', got: s[0].bottom, want: 663.8, tol: 0.6 },
+                { name: 'the slowest corner of the push to F-siren (the board: 8.5)', got: corner('F0', 'F-siren', 6), want: 8.5, tol: 0.1 }, ...layers(t, 1.06, L.RATES)] }
+              if (t === 18.4) { const s = sides(); return [{ name: 'F-listen: the column x 342', got: s[0].x, want: 342, tol: 0.6 }, { name: 'to x 584', got: s[1].x, want: 584, tol: 0.6 }, { name: 'the field to x 1772', got: RC(ch.el.fieldLines[12]).right, want: 1772, tol: 0.6 }, { name: 'y 94 to 674: its top', got: s[0].y, want: 93.6, tol: 0.6 },
+                { name: 'the slowest corner (the board: 11.0)', got: corner('F0', 'F-listen', 6), want: 11.0, tol: 0.1 }, ...layers(t, 1.1, L.RATES)] }
+              if (t === 27.3) { const s = sides(), b = pg.el.bar.map(RC); return [{ name: 'F-climb: the column x 390', got: s[0].x, want: 389.6, tol: 0.6 }, { name: 'to x 692', got: s[1].x, want: 692, tol: 0.6 }, { name: 'y 209', got: s[0].y, want: 208.9, tol: 0.6 }, { name: 'to y 779', got: s[0].bottom, want: 779.1, tol: 0.6 },
+                { name: 'the gauge\'s bar x 714', got: b[0].x - 1.08, want: 713.6, tol: 0.6 }, { name: 'to x 1470', got: b[2].x + 1.08, want: 1469.6, tol: 0.6 }, { name: 'the slowest corner (the board: 10.7)', got: corner('F0', 'F-climb', 7), want: 10.7, tol: 0.1 }, ...layers(t, 1.08, L.RATES)] }
+              if (t === 30.7 || t === 32.3) { const a = RC(gd.el.lines[0]), b = RC(gd.el.lines[24]), F = t === 30.7 ? [840, 1800, 638.4, 120, 1.2, 'F-turn'] : [600, 1800, 744, 96, 1.5, 'F-sing']
+                return [{ name: `${F[5]}: the guide x ${F[0]}`, got: a.x, want: F[0], tol: 0.6 }, { name: `to x ${F[1]}`, got: a.right, want: F[1], tol: 0.6 }, { name: `its foot line y ${F[2]}`, got: a.y + a.height / 2, want: F[2], tol: 0.6 }, { name: `its top line y ${F[3]}`, got: b.y + b.height / 2, want: F[3], tol: 0.6 },
+                  { name: 'the slowest corner (the board: 118 and 51)', got: t === 30.7 ? corner('F0', 'F-turn', 1.4) : corner('F-turn', 'F-sing', 1.2), want: t === 30.7 ? 118 : 51, tol: 1 },
+                  { name: 'the "ng" tag\'s name on screen (px): 48 in the world', got: parseFloat(getComputedStyle(gd.el.tagText).fontSize) * gd.el.tagText.getScreenCTM().a, want: 48 * F[4], tol: 0.05 }, ...layers(t, F[4], L.RATES)] }
+              if (t === 34.02) return [{ name: 'the matched cut, 0.02 s in: the room\'s own layers and their ghosts cross (the ghost\'s alpha)', got: Number(cut.ghost.far.style.opacity), want: 1 - L.ease('power1.inOut')(0.02 / 0.3), tol: 0.002 },
+                { name: 'the ghost of the far layer stands at F-turn\'s far transform (scale 1.1)', got: mat(cut.ghost.far)[0], want: 1.1, tol: 0.0001 }, { name: 'the camera at F0', got: cam.scale(t), want: 1, tol: 0 }]
+              if (t === 38.0) return [{ name: 'the slow zoom to F-end, mid-way: no layer parts (back, far, under, near all at the world\'s scale; the floor still)', got: [room.back, room.far, room.under, room.near, room.floorLayer].map((el) => mat(el)[0].toFixed(4)).join(' '), want: [1, 1, 1, 1].map(() => cam.scale(t).toFixed(4)).join(' ') + ' 1.0000' }]
+              const o = RC(gr.el.outline)
+              return [{ name: 'F-end: the small grid 3 % closer about the frame\'s centre: x 1485.3', got: o.x, want: 1.03 * 1470 - 28.8, tol: 0.6 }, { name: 'to x 1744.9', got: o.right, want: 1.03 * 1722 - 28.8, tol: 0.6 }, { name: 'its lines still 1 px on screen', got: Number(gr.el.outline.getAttribute('stroke-width')) * 0.45 * 1.03, want: 1, tol: 0.001 }]
+            },
+          }
+        })()
+      </script>
+    </div>
+  </body>
+</html>
