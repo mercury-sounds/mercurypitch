@@ -17,7 +17,8 @@
 // failure this exists to prevent. The same goes for an MPL-2.0 package with
 // no repository to link (MPL 2.0, section 3.2(a)). The hand-kept ENTRIES
 // join when the bundle holds what they cover; the songs come from the
-// Karaoke examples manifest the build ships.
+// Karaoke examples manifest the build ships, and the app's own notice
+// (APP_NOTICE) carries the repository's LICENSE as its text.
 //
 // Texts are stored once and referenced by id, so the packages that share
 // one licence text with one copyright line cost one copy.
@@ -26,7 +27,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { APP_NOTICE, ENTRIES, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, OWN_CREDITS, SONG_LICENSES, } from '../third-party/entries.mjs'
+import { APP_NOTICE, ENTRIES, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, SONG_LICENSES, } from '../third-party/entries.mjs'
 
 /** The file's name, at the bundle root. */
 export const NOTICES_FILE = 'third-party-notices.json'
@@ -68,8 +69,7 @@ const FONTSOURCE = /^@fontsource(?:-variable)?\//
 /**
  * @typedef {object} Notices
  * @property {1} version
- * @property {Record<string, string>} [app]
- * @property {{ name: string, by?: string, license?: string, url?: string }[]} [credits]
+ * @property {Record<string, string>} [app]  APP_NOTICE, its `text` an id into `texts`
  * @property {NoticeEntry[]} entries
  * @property {Record<string, string>} texts
  */
@@ -191,8 +191,7 @@ export function ownTexts(dir) {
  * @param {typeof NPM_TEXTS} [input.npmTexts]
  * @param {typeof NATIVE_PACKAGES} [input.nativePackages]
  * @param {Song[]} [input.songs]
- * @param {typeof APP_NOTICE} [input.appNotice]
- * @param {typeof OWN_CREDITS} [input.ownCredits]
+ * @param {Partial<typeof APP_NOTICE>} [input.appNotice]
  * @returns {Notices}
  */
 export function buildNotices({
@@ -206,7 +205,6 @@ export function buildNotices({
   nativePackages = NATIVE_PACKAGES,
   songs = [],
   appNotice = APP_NOTICE,
-  ownCredits = OWN_CREDITS,
 }) {
   const { texts, add } = textStore()
   /** @param {string} path */
@@ -339,16 +337,18 @@ export function buildNotices({
       (a.version ?? '').localeCompare(b.version ?? '', 'en'),
   )
 
+  // The app's own notice, its empty parts left out: assert-bundle fails a
+  // notice that lacks one. Its license text is stored as the entries' are.
+  /** @type {Record<string, string>} */
   const app = Object.fromEntries(
     Object.entries(appNotice).filter(
       ([, value]) => typeof value === 'string' && value.trim() !== '',
     ),
   )
-  const credits = ownCredits.filter((credit) => credit.name.trim() !== '')
+  if (app.text !== undefined) app.text = handKept(app.text)
   return {
     version: 1,
     ...(Object.keys(app).length > 0 ? { app } : {}),
-    ...(credits.length > 0 ? { credits } : {}),
     entries: out,
     texts,
   }

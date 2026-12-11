@@ -8,8 +8,9 @@
 // shipped: the file is there and parses, every entry opens a text or (for
 // proprietary software) its terms, every MPL-2.0 entry links its source,
 // every shipped file that an entry in third-party/entries.mjs covers has
-// that entry, the owner's parts of the app's notice hold answers, not
-// stand-ins, no JS file holds a text of the list, and every text keeps its
+// that entry, the app's own notice is whole (every part, the AGPL version 3
+// or later, and its text in the list) and holds answers, not stand-ins, no
+// JS file holds a text of the list, and every text keeps its
 // words when the screen flows it (src/shell/settings/license-text.ts: a text
 // that would not is drawn as stored, and this keeps that from happening
 // unseen). Each check is { ok, label, fix }, the shape assert-bundle
@@ -34,6 +35,15 @@ const FILE = 'third-party-notices.json'
 
 /** What a stand-in for an owner's answer looks like. */
 const STAND_IN = /^\s*$|<[^>]*>|\{[^}]*\}|\bTODO\b|\bTBD\b|\bplaceholder\b/i
+
+/** The parts of the app's own notice, each a string (third-party/entries.mjs APP_NOTICE). */
+const APP_PARTS = ['name', 'holder', 'years', 'license', 'source', 'text']
+
+/**
+ * The app's license. The screen's GNU short notice says version 3 or any
+ * later version (src/shell/settings/licenses-list.ts), so the notice must too.
+ */
+const APP_LICENSE = 'AGPL-3.0-or-later'
 
 /** The shortest text, squashed, that the JS check looks for. */
 const MIN_PROBE = 100
@@ -138,6 +148,19 @@ export function noticesChecks(
     .filter(([, value]) => typeof value !== 'string' || STAND_IN.test(value))
     .map(([key]) => key)
 
+  const app = /** @type {Record<string, unknown>} */ (notices.app ?? {})
+  const appText = typeof app.text === 'string' ? texts[app.text] : undefined
+  const appMissing = [
+    ...APP_PARTS.filter(
+      (part) => typeof app[part] !== 'string' || app[part] === '',
+    ),
+    ...(app.license === APP_LICENSE ? [] : [`license ${APP_LICENSE}`]),
+    ...(typeof appText === 'string' &&
+    appText.includes('GNU AFFERO GENERAL PUBLIC LICENSE')
+      ? []
+      : ['the AGPL text in the list']),
+  ]
+
   const probes = Object.entries(texts)
     .map(([id, text]) => [id, typeof text === 'string' ? squash(text) : ''])
     .filter(([, probe]) => probe.length >= MIN_PROBE)
@@ -176,6 +199,11 @@ export function noticesChecks(
       ok: standIns.length === 0,
       label: "the app's own notice holds only answers",
       fix: `The app notice's ${standIns.join(', ')} ${standIns.length === 1 ? 'is' : 'are'} empty or a stand-in. A part the owner has not given stays out of APP_NOTICE in third-party/entries.mjs.`,
+    },
+    {
+      ok: appMissing.length === 0,
+      label: "the app's own notice is whole and opens the AGPL",
+      fix: `The app's notice lacks ${[...new Set(appMissing)].join(', ')}. APP_NOTICE in third-party/entries.mjs gives every part, and its \`text\` (the repository's LICENSE) is stored with the list's texts by scripts/third-party-notices.mjs.`,
     },
     {
       ok: reworded.length === 0,

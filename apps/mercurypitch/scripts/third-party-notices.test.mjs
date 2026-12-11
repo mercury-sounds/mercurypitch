@@ -65,6 +65,7 @@ function build(input) {
     entries: [],
     npmTexts: {},
     nativePackages: [],
+    appNotice: {},
     ...input,
   })
 }
@@ -367,16 +368,37 @@ describe('buildNotices', () => {
     ).toThrow(/CC BY-NC 4\.0/)
   })
 
-  it("leaves the owner's parts out until they arrive", () => {
-    const none = build({ appNotice: {}, ownCredits: [] })
-    expect(none).not.toHaveProperty('app')
-    expect(none).not.toHaveProperty('credits')
+  it("leaves an empty part of the app's notice out", () => {
+    expect(build({ appNotice: {} })).not.toHaveProperty('app')
     expect(
       build({ appNotice: { holder: '', years: '  ' } }),
     ).not.toHaveProperty('app')
     expect(build({ appNotice: { holder: 'Example Holder' } }).app).toEqual({
       holder: 'Example Holder',
     })
+  })
+
+  it("stores the app's license with the other texts and names it by its id", () => {
+    appFile('LICENSE', 'EXAMPLE PUBLIC LICENSE\r\nVersion 3\r\n\r\n')
+    const notices = build({
+      appNotice: {
+        name: 'Example App',
+        holder: 'Example Holder',
+        years: '2026',
+        license: 'AGPL-3.0-or-later',
+        source: 'example.com/example/app',
+        text: 'LICENSE',
+      },
+    })
+    expect(notices.app).toMatchObject({
+      name: 'Example App',
+      source: 'example.com/example/app',
+    })
+    expect(notices.app?.text).not.toBe('LICENSE')
+    expect(notices.texts[notices.app?.text ?? '']).toBe(
+      'EXAMPLE PUBLIC LICENSE\nVersion 3\n',
+    )
+    expect(notices).not.toHaveProperty('credits')
   })
 })
 
@@ -395,6 +417,7 @@ describe('thirdPartyNotices', () => {
       entries: [],
       npmTexts: {},
       nativePackages: [],
+      appNotice: {},
     })
 
     /** @type {{ worker?: { format?: string, plugins?: () => any[] } }} */

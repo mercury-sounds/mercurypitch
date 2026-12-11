@@ -41,7 +41,19 @@ const WHOLE = {
       terms: 'https://example.com/terms',
     },
   ],
-  texts: { t1: 'MIT License\n' },
+  app: {
+    name: 'Example App',
+    holder: 'Example Holder',
+    years: '2026',
+    license: 'AGPL-3.0-or-later',
+    source: 'example.com/example/app',
+    text: 't-agpl',
+  },
+  texts: {
+    t1: 'MIT License\n',
+    't-agpl':
+      'GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3, 19 November 2007\n',
+  },
 }
 
 /** @param {Parameters<typeof noticesChecks>[1]} [options] */
@@ -122,7 +134,7 @@ describe('noticesChecks', () => {
       'pass it on with this notice kept beside it, in source or compiled form.',
       '',
     ].join('\n')
-    write({ ...WHOLE, texts: { t1: wrapped } })
+    write({ ...WHOLE, texts: { ...WHOLE.texts, t1: wrapped } })
     expect(failed()).toEqual([])
     // A flow that drops a word, as a broken one would.
     const dropping = (/** @type {string} */ text) => text.replace(' work,', '')
@@ -136,13 +148,40 @@ describe('noticesChecks', () => {
     ).toMatch(/^t1: /)
   })
 
-  it("fails an owner's part that stands in for an answer", () => {
-    write({ ...WHOLE, app: { holder: '<owner>' } })
+  it("fails a part of the app's notice that stands in for an answer", () => {
+    write({ ...WHOLE, app: { ...WHOLE.app, holder: '<owner>' } })
     expect(failed()).toEqual(["the app's own notice holds only answers"])
-    write({ ...WHOLE, app: { years: '' } })
+    write({ ...WHOLE, app: { ...WHOLE.app, source: 'TODO' } })
     expect(failed()).toEqual(["the app's own notice holds only answers"])
-    write({ ...WHOLE, app: { holder: 'Example Holder' } })
+    write(WHOLE)
     expect(failed()).toEqual([])
+  })
+
+  it("fails an app's notice that lacks a part, or a license version 3 or later", () => {
+    const { years: _years, ...yearless } = WHOLE.app
+    write({ ...WHOLE, app: yearless })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
+    write({ ...WHOLE, app: undefined })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
+    write({ ...WHOLE, app: { ...WHOLE.app, license: 'GPL-3.0-or-later' } })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
+  })
+
+  it("fails an app's notice whose license text is not in the list", () => {
+    write({ ...WHOLE, app: { ...WHOLE.app, text: 't-missing' } })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
+    write({ ...WHOLE, app: { ...WHOLE.app, text: 't1' } })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
   })
 
   describe('the texts stay out of the JS', () => {
@@ -156,7 +195,7 @@ describe('noticesChecks', () => {
     ].join('\n')
     const LISTED = {
       ...WHOLE,
-      texts: { t1: LONG },
+      texts: { ...WHOLE.texts, t1: LONG },
     }
 
     it('passes JS that carries a short licence comment, not a whole text', () => {
