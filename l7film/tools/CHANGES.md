@@ -65,8 +65,9 @@ Working notes and logs: `$S/l7-voices/` (`NOTES.md`). Nothing in the film was wr
 - `assets/lib/lesson.js`: `L.room(root, { floor, bokehHold })` and `room.holdBokeh()`: a held disc keeps its rest
   level while the room's layer fades (S11's disc 19 behind the hill's apex).
 - `assets/lib/chart.js`: `MARKS.turn` at 1200/292, its pulse about 1120/252 (S5's place).
-- `assets/lib/tease.js`: the lockup's gradient tspan carries `color` and `data-contrast-as="#58a6ff"` for the
-  contrast check.
+- `assets/lib/grid.js` (the lockup Lesson 7 draws) and `assets/lib/tease.js` (Lesson 6's copy, not loaded here, kept
+  the same): the lockup's gradient tspan carries `color` and `data-contrast-as="#58a6ff"` for the contrast check
+  (S14 20/20; no pixel change).
 - Scenes: `s04-recall` "A higher note:" lights on "higher" (64.02); `s05-siren` the hill lights an 8 px core over a
   20 px halo at 0.32; `s06-sounds` the card's knockout from the kit, and the nose arrow at full and 2.2 times as
   wide while each light runs (its trace's halo 0.9); `s07-range` the card's knockout from the kit; `s11-your-turn`

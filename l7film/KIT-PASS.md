@@ -15,10 +15,10 @@ Work files: `$S/l7-kitpass/` (baseline, after, crops, logs). Kit and scene backu
       lab projects, which `lab.mjs` rewrites).
 - [x] Group 1 items, one by one (the table's Status column).
 - [x] After: the same stills, compared; every difference explained with a crop (140 stills, 66 differ; Log).
-- [ ] Checks on every touched scene; the film's checks once.
+- [x] Checks on every touched scene; the film's checks once (Log).
 - [x] Group 2: docs and board tools.
 - [x] Group 3: `KIT-HYGIENE.md`, Lesson 8's first step (items 15 to 23).
-- [ ] `tools/CHANGES.md` entry; hand back.
+- [x] `tools/CHANGES.md` entry (2026-12-11); hand back.
 
 ## The sorted list
 
@@ -35,7 +35,7 @@ Work files: `$S/l7-kitpass/` (baseline, after, crops, logs). Kit and scene backu
 | 1g | `L.plate`'s feather and seek history (165, 168) | Deterministic (S8 13.2: 5611 px; S11 20.40: 328 px) | done: the feather's mask replaced by rows (Log, after the restart) |
 | 1h | The hosts' end moves (143, 148) | Compare `L.HOSTS.endMoves` with Lesson 6's; say what differs before any change | done: no change (Log) |
 | 1i | `chart.js` `MARKS.turn` (158) | To S5's place (1200/292, pulse about 1120/252) so the chart lab page agrees | done (chart.js, lab/kit-src/chart.html, board.json; probe 75/75) |
-| 1j | The end card's lockup (169) | The gradient tspan marked for the contrast check | done (tease.js, `data-contrast-as`) |
+| 1j | The end card's lockup (169) | The gradient tspan marked for the contrast check | done (grid.js, the lockup Lesson 7 draws, and tease.js's copy; `data-contrast-as`; S14 contrast 20/20) |
 | 1k | Seek order on every scene (175) | Frames inside moves, direct vs after t - 0.1 and t - 1/60, before and after; `floatStage.place`'s pure `translate3d` | done (Log; S7's bead rims open) |
 
 ### 2. Docs and board tools now
@@ -200,3 +200,18 @@ Not this pass: `floorOff` in `merc-shots.py --final` (141, 148): the final run's
   error; each scene one console 404 (a resource the probe's server does not serve); S8's `checks.js` 53 rows, 10
   ok, 5 FAIL ("top dot (24) cx" at times that are not its fill's), S9's 10 rows of values. S8 and S9 run on the
   old kit give the same output line for line (`probe-old-s08.txt`, `-s09.txt`): none of it is the pass's.
+- Contrast (`contrast.sh`, `hyperframes check lab/<id>/proj` at five settled times; `contrast.txt`): S4 25/25, S5
+  40/40, S6 47/47, S7 30/30, S8 64/64, S10 34/34, S11 46/46 pass; each 0 errors, 1 or 2 lint warnings of the lab
+  project. S14 failed: "Pitch" still 1.2:1 at all five. 1j had marked tease.js's lockup, which Lesson 7 does not
+  load: the lockup it draws is grid.js's copy (`scripts.txt`). Marked there the same way (grid.js backed up in
+  `$S/l7-pre-kit/lib/`); S14 again: 20/20 pass, 0 errors, 1 lint warning (`duplicate_media_discovery_risk`, the
+  lab project's two host videos); S14's ten stills again equal after1's hashes (no pixel change).
+- Kit probe (`lab/kit-src/prove.sh chart probe`, the plate changed): 75/75, largest 0.45 px, 0 console messages.
+- Clearance is not run again after 1g's rows or the lockup's mark: `clearance.mjs` takes fill-only rects as ground (the
+  rows are fill-only rects inside the plate's own box), and a CSS colour on a tspan moves nothing. The fourteen
+  clearance runs above stand.
+- Cleanup: S8 to S14's lab projects restored from `$S/l7-pre-kit/projs/` (byte for byte; S1 to S7 had none, and
+  the pass left none); the scenes' own clips restored and checked; `/dev/shm/kitpass-*` cleared; the pass's
+  `clips-masked.csv` (holds.py writes it to the working directory) removed from P; `$S/l7-kitpass/` 137 MB
+  (the base and after stills that differ, their crops, logs, hashes, tools). KIT-HYGIENE gains the two `L.lockup`
+  copies under 23. Pass finished; handed back.

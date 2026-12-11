@@ -106,6 +106,10 @@
   }
 
   // Lesson 6's lockup (tease.js), as it was: assets/brand/lockup-horizontal.svg redrawn inline, wiped in from the left
+  // Lesson 7's kit pass (LEAD-ANSWERS 169): "Pitch" is filled with the spectrum gradient, which the contrast check
+  // cannot read (it falls back to the text's CSS color, black here, and read 1.22:1). Its tspan carries color: #58a6ff,
+  // the gradient's lowest-contrast stop (7.49:1 on the ground; the others 10.17 and 7.51), so the check reads it as
+  // one colour, honestly. CSS color does not paint SVG text: no pixel changes. tease.js's copy is marked the same
   L.lockup = (parent, { x = 120, y0 = 80, h = 100 } = {}) => {
     const id = L.uid('lockup')
     const k = h / 260
@@ -126,7 +130,7 @@
       <path d="M12,130 C54,86 86,86 130,130 S206,174 248,130" fill="none" stroke="url(#${id}-spectrum)" stroke-width="11" stroke-linecap="round"/>
       <ellipse cx="94" cy="69" rx="25" ry="12.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 94 69)"/></g>
       <circle cx="130" cy="130" r="118" fill="none" stroke="#c3ccd6" stroke-opacity="0.35" stroke-width="2"/>
-      <text x="292" y="172" style="font-family: 'Outfit'; font-size: 118px; font-weight: 600; letter-spacing: -2px;"><tspan fill="#e6edf3">Mercury</tspan><tspan fill="url(#${id}-spectrum)">Pitch</tspan></text>`
+      <text x="292" y="172" style="font-family: 'Outfit'; font-size: 118px; font-weight: 600; letter-spacing: -2px;"><tspan fill="#e6edf3">Mercury</tspan><tspan fill="url(#${id}-spectrum)" style="color: #58a6ff" data-contrast-as="#58a6ff">Pitch</tspan></text>`
     const W = 1180 * k
     return {
       g, w: W,

@@ -7286,4 +7286,20 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   negotiation failed; proceeding anyway" warning is benign (refs verified on origin after).
 - Links: https://github.com/mercurypitch/mercurypitch/tree/feat/lesson-05-films
          https://github.com/mercurypitch/mercurypitch/tree/feat/lesson-06-films
-- /dev/shm/films-{w,r}0{5,6} still hold the work copies (RAM): remove them once L7's branch is up.
+- Removed (mine, after the GitHub checks): /dev/shm/films-r05, films-r06, films-w05, films-w06 and films-probe (poster probe stills), 1.4 GB of RAM.
+
+## 11 Dec 07:37 UTC: kit pass accepted (177); the climb's kit bug (178) is being fixed
+- Kit pass (builder) handed back and is RETIRED. Call 177: accepted (6 kit files, S4 S5 S6
+  S7 S11, BUILD-GUIDE/HANDOFFS/STORYBOARD 4b 5f 6g; compared with $S/l7-pre-kit by cmp). Left open to
+  named steps: S7's bead-rim seek residual (no piece may start in S7 12.5-13.3 scene time, or prove
+  the join), S4's 0.7 s masked run in "note, what are your" (final run measures; director keys a
+  motion to "what" if >= 0.4 s), S8's five "top dot (24)" probe rows. $S/l7-kitpass (137 MB) and
+  $S/l7-pre-kit stay until delivery.
+- Call 178: the sound step found gauge.js:47 at(k) off by one (n 9 at 3.00 not 2.75; A4 at 6.75 not
+  6.5). Sound stays per FACTS 102; the kit is fixed: agent (builder) ((model), xhigh, brief
+  briefs/l7-fix-gauge.md). The sound agent was told (SendMessage): keep --let climb, report it,
+  rebuild after the fix without --let. When resuming the import for part 2, say mix.py runs WITHOUT
+  --let climb once the fix is accepted.
+- Agents now: sound (builder), gauge fix (builder); import (builder) idle
+  (waits for part 2).
+- TO ADD to briefs/l7-final-run.md before launch: the S7 piece-boundary rule and the S4 hold (177).

@@ -1,30 +1,31 @@
-"""Measure the film's sound against tools/facts-check.py's SOUNDS, the notes the scenes light
-(assets/audio/kit-sound.json), FACTS 83's bed and silences, and the series' level. Read-only: it reads
-cues.json, kit-sound.json, mix-report.json, the mixes and the stems, and writes only into --out.
+"""Measure Lesson 7's sound against tools/facts-check.py's SOUNDS, what the scenes draw (assets/audio/kit-sound.json),
+FACTS 103's bed and silences, and the series' level. Read-only: it reads cues.json, kit-sound.json, mix-report.json,
+the mixes and the stems, and writes only into --out.
 
   python tools/sound-measure.py --out review/sound-01 [--measure-py <skill>/scripts/measure.py]
 
-Writes <out>/SOUND.md (every table), <out>/sound.json (the same numbers) and <out>/tracks/<cue>.csv
-(each sound's pitch track: one row every 10 ms per note, the drawn cents, the measured, the error).
-With --measure-py it also writes <out>/music-fx.flac (the music-only mix plus the effects stem: the
-mix the effects are judged in), runs the skill's `measure.py audio` on it against music-only.wav
-into <out>/audio/, and deletes the FLAC again.
+Writes <out>/SOUND.md (every table), <out>/sound.json (the same numbers) and <out>/tracks/<cue>.csv (each sound's
+pitch track: one row every 10 ms of each voice or note, the drawn pitch, the measured, the error). With --measure-py
+it also writes <out>/music-fx.flac (the music-only mix plus the effects stem: the mix the effects are judged in),
+runs the skill's `measure.py audio` on it against music-only.wav into <out>/audio/, and deletes the FLAC again.
 
-How it measures. A sung note's pitch is the instantaneous frequency of its fundamental: the examples
-stem, cut to the note's own span (no other note of its voice sounds there), is band-passed round the
-note (full weight within 3 semitones, a raised-cosine taper to nothing at 4, in the frequency domain),
-made analytic, and the phase's slope read, averaged over 5 ms round each 10 ms mark, from 30 ms after
-the onset to 30 ms before the end. The drawn pitch is the note with the "ooh"'s vibrato as FACTS 81
-gives it (5.5 Hz, 14 cents, grown in from 0 over 0.35 s from the note's start); the error is the
-measured less the drawn, and its mean is the note's centre. The onset is where the fundamental's
-amplitude, fitted with a line between 20 and 80 per cent of its held level, starts from zero. The
-vibrato is fitted on every note of 0.6 s or more: c(t) = D min(1, t / G) sin(2 pi r t + phi) + c0, r
-and G by grid (0.01 Hz, 0.01 s), D, phi and c0 by least squares. Nothing here shares code with the
-mixer's synthesis: the drawn values come from FACTS 81's numbers and SOUNDS, the measured ones from
-the written files.
+How it measures a pitch. A voice's pitch is the instantaneous frequency of its fundamental along its drawn path (a
+held note is a path that stays put): the examples stem, cut to the voice's own span (a note's span for a tune or the
+six notes, the whole glide for a siren or the climb: no other voice sounds there), is turned down to 0 Hz by the
+path's own phase (the drawn pitch with no vibrato, integrated), low-passed (full weight to 30 Hz, a raised-cosine
+taper to nothing at 55 Hz, under the lowest second partial's 110 Hz offset), and the slope of its phase read,
+averaged over 5 ms round each 10 ms mark, from 30 ms after the start to 30 ms before the end. That is the measured
+offset from the path; the drawn offset is FACTS 101's vibrato (5.5 Hz, 14 cents, grown in from 0 over 0.35 s from
+the voice's start) for the "ooh", "ng" and trill, and nothing for the soft tone. The error is measured less drawn.
+A note's onset is where its fundamental's amplitude, fitted with a line between 20 and 80 per cent of its held level,
+starts from zero; a path's timing is its lag, the shift (0.1 ms steps, within 25 ms) that best fits the measured
+pitch to the drawn path on its moving parts; the climb's every move is timed where the measured pitch crosses the
+half-way between two notes, against SOUNDS's slide's middle. The vibrato is fitted on every voice or note of 0.6 s
+or more: c(t) = D min(1, t / G) sin(2 pi r t + phi) + c0, r and G by grid (0.01 Hz, 0.01 s), D, phi and c0 by least
+squares. Nothing here shares code with the mixer's synthesis: the drawn values come from FACTS 101's numbers and
+SOUNDS, the measured ones from the written files.
 
-Lesson 6 (tools/CHANGES.md, the sound step): rewritten. Lesson 5's measured its contours, gauge,
-starts, ticks and landings, which this film does not have.
+Lesson 7 (tools/CHANGES.md, the sound step): rewritten from Lesson 6's, which measured steady notes only.
 """
 import argparse, csv, importlib.util, json, os, subprocess
 import numpy as np
@@ -41,9 +42,11 @@ K = json.load(open(os.path.join(A, 'kit-sound.json')))
 REPORT = json.load(open(os.path.join(A, 'mix-report.json')))
 STEM = {n: os.path.join(A, 'stems', n + '.flac') for n in ('voice', 'examples', 'fx', 'bed', 'stings', 'floor')}
 FULL, MUSIC = os.path.join(A, 'full.wav'), os.path.join(A, 'music-only.wav')
-VIB = {'rate': 5.5, 'cents': 14.0, 'grow': 0.35}       # FACTS 81: what the "ooh"'s wave should measure
+VIB = {'rate': 5.5, 'cents': 14.0, 'grow': 0.35}       # FACTS 101: what the "ooh"'s wave should measure
 NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
 LONG = 0.6                     # a note this long or longer carries enough of its wave to fit
+TURNS = ('turn',)              # the viewer's turn (BRIEF § Audio: no line over it)
+EDGE = 0.03                    # seconds left out of a pitch track at each end of a voice (its attack and release)
 
 
 def facts():
@@ -54,11 +57,12 @@ def facts():
 
 
 def nm(m):
-    return NAMES[m % 12] + str(m // 12 - 1)
+    m = float(m)
+    return NAMES[int(round(m)) % 12] + str(int(round(m)) // 12 - 1) if abs(m - round(m)) < 1e-9 else f'{m:g}'
 
 
 def hz(m):
-    return 440.0 * 2 ** ((m - 69) / 12)
+    return 440.0 * 2 ** ((np.asarray(m, dtype=np.float64) - 69) / 12)
 
 
 def seg(path, a, b):
@@ -75,49 +79,61 @@ def db(v, floor=-200.0):
     return float(20 * np.log10(v)) if v > 10 ** (floor / 20) else floor
 
 
-def fundamental(x, base):
-    """The analytic signal of x round `base`: full weight within 3 semitones, a raised-cosine
-    taper to nothing at 4, so a neighbouring note's partial near the edge cannot ring into it."""
-    n = len(x)
-    X = np.fft.fft(x)
-    f = np.fft.fftfreq(n, 1 / SR)
-    with np.errstate(divide='ignore', invalid='ignore'):
-        semis = np.abs(12 * np.log2(np.where(f > 0, f, 1e-9) / base))
-    w = np.where(f > 0, 0.5 * (1 + np.cos(np.pi * np.clip(semis - 3, 0, 1))), 0.0)
-    return np.fft.ifft(2 * X * w)
 
 
-def drawn(t):
+def path_at(path, t):
+    p = np.asarray(path, dtype=np.float64)
+    return np.interp(t, p[:, 0], p[:, 1])
+
+
+def vib_drawn(t):
     return VIB['cents'] * np.minimum(1.0, t / VIB['grow']) * np.sin(2 * np.pi * VIB['rate'] * t)
 
 
-def note_track(t0, dur, midi):
-    """Rows (t from the onset, drawn cents, measured cents, error) every 10 ms of one note."""
-    x = seg(STEM['examples'], t0, t0 + dur)
-    z = fundamental(x, hz(midi))
-    f = np.gradient(np.unwrap(np.angle(z))) * SR / (2 * np.pi)
+def demod(x, path):
+    """The fundamental along `path` ([seconds, MIDI] from the segment's start): (offset cents at each sample,
+    amplitude at each sample). See the module's docstring."""
+    n = len(x)
+    t = np.arange(n) / SR
+    f0 = hz(path_at(path, t))
+    z = x * np.exp(-1j * 2 * np.pi * (np.cumsum(f0) - f0) / SR)
+    Z = np.fft.fft(z)
+    f = np.abs(np.fft.fftfreq(n, 1 / SR))
+    Z *= 0.5 * (1 + np.cos(np.pi * np.clip((f - 30) / 25, 0, 1)))
+    zl = np.fft.ifft(Z)
+    df = np.gradient(np.unwrap(np.angle(zl))) * SR / (2 * np.pi)
     with np.errstate(divide='ignore', invalid='ignore'):
-        cents = 1200 * np.log2(np.maximum(f, 1e-9) / hz(midi))
+        cents = 1200 * np.log2(np.maximum(f0 + df, 1e-9) / f0)
+    return cents, 2 * np.abs(zl)
+
+
+def track(t0, dur, path, vib):
+    """Rows (t from the voice's start, drawn MIDI, drawn offset cents, measured offset cents, error) every 10 ms,
+    and the amplitude envelope."""
+    x = seg(STEM['examples'], t0, t0 + dur)
+    cents, amp = demod(x, path)
     half = int(0.0025 * SR)
     rows = []
-    for k in range(3, int(np.floor((dur - 0.03) / HOP + 1e-9)) + 1):
+    for k in range(int(np.ceil(EDGE / HOP - 1e-9)), int(np.floor((dur - EDGE) / HOP + 1e-9)) + 1):
         t = k * HOP
         i = int(round(t * SR))
         m = float(np.mean(cents[max(0, i - half):i + half + 1]))
-        d = float(drawn(t))
-        rows.append((round(t, 3), d, m, m - d))
-    return rows
+        d = float(vib_drawn(t)) if vib else 0.0
+        rows.append((round(t, 3), float(path_at(path, t)), d, m, m - d))
+    return rows, amp
 
 
-def onset(t0, dur, midi):
-    """The note's measured onset on the film clock: its fundamental's rise, fitted with a line
-    between 20 and 80 per cent of its held level, extrapolated to zero."""
+def onset(t0, dur, path):
+    """A voice's measured onset on the film clock: its fundamental's rise, fitted with a line between 20 and 80 per
+    cent of its held level, extrapolated to zero."""
     pre = 0.25
     x = seg(STEM['examples'], t0 - pre, t0 + dur)
-    amp = np.abs(fundamental(x, hz(midi)))
+    p = np.asarray(path, dtype=np.float64).copy()
+    p[:, 0] += pre
+    p = np.vstack([[0.0, p[0, 1]], p])
+    _, amp = demod(x, p)
     t = np.arange(len(x)) / SR - pre
     held = float(np.median(amp[(t > 0.1) & (t < max(0.12, dur - 0.2))]))
-    # the quietest point within 60 ms of the expected onset, then the rise after it
     near = np.nonzero(np.abs(t) <= 0.06)[0]
     i0 = near[np.argmin(amp[near])]
     rise = np.arange(i0, len(amp))
@@ -128,10 +144,44 @@ def onset(t0, dur, midi):
     return t0 + (-b / a)
 
 
-def vibrato(rows):
-    """Fit D min(1, t/G) sin(2 pi r t + phi) + c0 to a note's measured cents: (r, D, G, residual)."""
+def lag(rows, path):
+    """The shift of the drawn path (seconds; + is the sound late) that best fits the measured pitch, on the samples
+    where the path moves (0.1 ms steps within 25 ms); None for a path that never moves."""
     t = np.array([r[0] for r in rows])
-    c = np.array([r[2] for r in rows])
+    meas = np.array([r[1] + (r[3] - r[2]) / 100 for r in rows])     # the measured pitch less the drawn vibrato, MIDI
+    slope = np.abs(np.gradient(path_at(path, t), t)) > 1e-6
+    if slope.sum() < 5:
+        return None
+    best = min(np.arange(-0.025, 0.02501, 0.0001), key=lambda d: float(np.sum((path_at(path, t[slope] - d) - meas[slope]) ** 2)))
+    return float(best)
+
+
+def crossings(rows, path):
+    """For each move of a stepping path (two points on one note, then a short slide to the next), the time the
+    measured pitch crosses half-way, against the slide's own middle: [(from, to, drawn, measured)]."""
+    t = np.array([r[0] for r in rows])
+    meas = np.array([r[1] + (r[3] - r[2]) / 100 for r in rows])
+    out = []
+    for (a, m0), (b, m1) in zip(path, path[1:]):
+        if m0 == m1 or b - a > 0.1:
+            continue
+        mid, half = (a + b) / 2, (m0 + m1) / 2
+        sel = (t > a - 0.06) & (t < b + 0.06)
+        tt, mm = t[sel], meas[sel] - half
+        k = np.nonzero(np.sign(mm[:-1]) != np.sign(mm[1:]))[0]
+        if not len(k):
+            out.append((m0, m1, mid, None))
+            continue
+        i = k[np.argmin(np.abs(tt[k] - mid))]
+        tc = tt[i] - mm[i] * (tt[i + 1] - tt[i]) / (mm[i + 1] - mm[i])
+        out.append((m0, m1, mid, float(tc)))
+    return out
+
+
+def vibrato(rows):
+    """Fit D min(1, t/G) sin(2 pi r t + phi) + c0 to a voice's measured offset: (r, D, G, residual)."""
+    t = np.array([r[0] for r in rows])
+    c = np.array([r[3] for r in rows])
     best = None
     for r in np.arange(5.0, 6.0001, 0.01):
         s, co = np.sin(2 * np.pi * r * t), np.cos(2 * np.pi * r * t)
@@ -146,38 +196,76 @@ def vibrato(rows):
     return r, D, G, float(np.sqrt(e / len(t)))
 
 
+def parts_of(path):
+    """A path's named parts for the table: a siren's rise, top and fall; the climb's notes; one part otherwise."""
+    p = path
+    if len(p) == 4 and p[0][1] == p[3][1] and p[1][1] == p[2][1] and p[1][1] != p[0][1]:
+        return [('rise', p[0][0], p[1][0]), ('top', p[1][0], p[2][0]), ('fall', p[2][0], p[3][0])]
+    if len(p) > 4:
+        out = []
+        for (a, m0), (b, m1) in zip(p, p[1:]):
+            if m0 == m1 and b > a:
+                out.append((nm(m0), a, b))
+        return out
+    return [('whole', p[0][0], p[-1][0])]
+
+
 def pitch_tables(F, out):
-    """Every note of every sound: its pitch against the drawn, its onset against SOUNDS's."""
-    notes, vib, per_sound = [], [], []
+    """Every voice of every sound: its pitch against the drawn, its timing against SOUNDS's."""
+    rows_all, vib, per_sound, moves = [], [], [], []
     os.makedirs(os.path.join(out, 'tracks'), exist_ok=True)
     for cue, c in sorted(((k, c) for k, c in C.items() if c['type'] == 'sound'), key=lambda kv: kv[1]['start']):
-        rows_out = []
-        sound_notes = []
-        for i, (v, m, at, d) in enumerate(F.SOUNDS[c['sound']]):
-            t0 = c['start'] + at
-            rows = note_track(t0, d, m)
-            err = np.array([r[3] for r in rows])
-            on = onset(t0, d, m)
-            rec = {'cue': cue, 'i': i + 1, 'voice': v, 'note': nm(m), 'midi': m, 'hz': round(hz(m), 2), 'onset': round(t0, 3),
-                   'measured_onset': round(on, 4), 'onset_ms': round((on - t0) * 1000, 2), 'max': float(np.abs(err).max()),
-                   'rms': float(np.sqrt(np.mean(err ** 2))), 'centre': float(np.mean(err)), 'len': d}
-            if d >= LONG - 1e-9:
-                r, D, G, res = vibrato(rows)
-                rec.update({'rate': r, 'depth': D, 'grow': G, 'fit_rms': res})
-                vib.append(rec)
-            notes.append(rec)
-            sound_notes.append(rec)
-            rows_out += [(i + 1, v, nm(m)) + r for r in rows]
+        csv_rows, recs = [], []
+        for vi, v in enumerate(F.SOUNDS[c['sound']]):
+            has_vib = v['timbre'] != 'soft'
+            if v['notes']:
+                units = [(f'{i + 1} {nm(m)}', at, d, [[0.0, m], [d, m]]) for i, (m, at, d) in enumerate(v['notes'])]
+            else:
+                units = [('voice', 0.0, v['path'][-1][0], v['path'])]
+            for label, at, d, path in units:
+                t0 = c['start'] + at
+                rows, _ = track(t0, d, path, has_vib)
+                err = np.array([r[4] for r in rows])
+                on = onset(t0, d, path)
+                rec = {'cue': cue, 'sound': c['sound'], 'voice': v['host'] or 'no host', 'timbre': v['timbre'], 'unit': label,
+                       'from': nm(path[0][1]), 'onset': round(t0, 3), 'measured_onset': round(on, 4), 'onset_ms': round((on - t0) * 1000, 2),
+                       'len': d, 'max': float(np.abs(err).max()), 'rms': float(np.sqrt(np.mean(err ** 2))), 'centre': float(np.mean(err)),
+                       'parts': []}
+                if not v['notes']:
+                    lg = lag(rows, path)
+                    rec['lag_ms'] = None if lg is None else round(lg * 1000, 2)
+                    tt = np.array([r[0] for r in rows])
+                    for name, a, b in parts_of(path):
+                        sel = (tt >= a) & (tt <= b)
+                        if sel.sum():
+                            rec['parts'].append({'part': name, 'from': a, 'to': b, 'max': float(np.abs(err[sel]).max()),
+                                                 'rms': float(np.sqrt(np.mean(err[sel] ** 2)))})
+                    if len(path) > 4:
+                        cr = crossings(rows, path)
+                        rec['moves'] = [{'from': nm(a), 'to': nm(b), 'drawn': round(mid, 4), 'measured': None if tc is None else round(tc, 4),
+                                         'ms': None if tc is None else round((tc - mid) * 1000, 2)} for a, b, mid, tc in cr]
+                        moves += [dict(m, cue=cue) for m in rec['moves']]
+                if has_vib and d >= LONG - 1e-9:
+                    r, D, G, res = vibrato(rows)
+                    rec.update({'rate': r, 'depth': D, 'grow': G, 'fit_rms': res})
+                    vib.append(rec)
+                elif not has_vib:
+                    rec['wave_cents'] = float(np.abs(np.array([r[3] for r in rows])).max())   # a tone with no vibrato: its largest wobble
+                recs.append(rec)
+                csv_rows += [(vi + 1, label) + r for r in rows]
         with open(os.path.join(out, 'tracks', cue + '.csv'), 'w', newline='') as fh:
             w = csv.writer(fh)
-            w.writerow(['note', 'voice', 'name', 't_s', 'drawn_cents', 'measured_cents', 'error_cents'])
-            for r in rows_out:
-                w.writerow(list(r[:3]) + [f'{r[3]:.2f}'] + [f'{x:.3f}' for x in r[4:]])
-        per_sound.append({'cue': cue, 'sound': c['sound'], 'start': c['start'], 'n': len(sound_notes),
-                          'max': max(n['max'] for n in sound_notes), 'rms': float(np.sqrt(np.mean([n['rms'] ** 2 for n in sound_notes]))),
-                          'centre': max(sound_notes, key=lambda n: abs(n['centre']))['centre'],
-                          'onset_ms': max(sound_notes, key=lambda n: abs(n['onset_ms']))['onset_ms']})
-    return notes, vib, per_sound
+            w.writerow(['voice', 'unit', 't_s', 'drawn_midi', 'drawn_offset_cents', 'measured_offset_cents', 'error_cents'])
+            for r in csv_rows:
+                w.writerow(list(r[:2]) + [f'{r[2]:.2f}', f'{r[3]:.4f}'] + [f'{x:.3f}' for x in r[4:]])
+        rows_all += recs
+        per_sound.append({'cue': cue, 'sound': c['sound'], 'start': c['start'], 'n': len(recs),
+                          'max': max(r['max'] for r in recs), 'rms': float(np.sqrt(np.mean([r['rms'] ** 2 for r in recs]))),
+                          'centre': max(recs, key=lambda r: abs(r['centre']))['centre'],
+                          'onset_ms': max(recs, key=lambda r: abs(r['onset_ms']))['onset_ms'],
+                          'lag_ms': next((r.get('lag_ms') for r in recs if r.get('lag_ms') is not None), None),
+                          'picture': REPORT['sounds'][cue]['picture']})
+    return rows_all, vib, per_sound, moves
 
 
 def ebur(path, mono=False):
@@ -200,7 +288,7 @@ def spans(kind):
 
 
 def bed_tables():
-    """The pad's windows against FACTS 83, the pad under the lines and sounds, and the twelve silences."""
+    """The pad's windows against FACTS 103, the pad under the lines and sounds, and the five silences."""
     pad = REPORT['pad']
     wins = REPORT['bed']
     rows = []
@@ -226,7 +314,7 @@ def bed_tables():
     for kind in ('line', 'sound'):
         under[kind] = max(db(float(np.abs(x[int(s * SR):int(e * SR)]).max())) if e > s else -200.0 for _, s, e in spans(kind))
     del x
-    # the twelve pauses that keep only the room tone: every other stem there, and the floor
+    # the five pauses that keep only the room tone: every other stem there, and the floor
     silences = []
     for k in pad['silent']:
         s, e = C[k]['start'], C[k]['end']
@@ -238,10 +326,12 @@ def bed_tables():
     return {'windows': rows, 'missing': missing, 'extra': extra, 'outside_peak': outside, 'under': under, 'silences': silences}
 
 
+
+
 def overlap_table():
-    """No line over a sound or a turn: on the cue sheet (mix-report) and in the voice stem."""
+    """No line over a sound or the viewer's turn: on the cue sheet (mix-report) and in the voice stem."""
     rows = []
-    for k, s, e in spans('sound') + [(k, C[k]['start'], C[k]['end']) for k in ('turn-d', 'turn-f')]:
+    for k, s, e in spans('sound') + [(k, C[k]['start'], C[k]['end']) for k in TURNS]:
         v = seg(STEM['voice'], s, e)
         rows.append({'cue': k, 'from': s, 'to': e, 'voice_peak': peak_rms(v)[0], **REPORT['gaps'].get(k, {})})
     return {'cue_sheet': REPORT['overlaps'], 'measured': rows}
@@ -358,53 +448,79 @@ def f1(v, d=1):
     return '-inf' if v is None or v <= -199 else f'{v:.{d}f}'
 
 
+
+
 def write_md(out, data):
-    L = ['# Sound 01: the sung examples, the bed, the effects and the mix', '',
+    L = ['# Sound 01: the sung examples, the bed, the effects and the mix (Lesson 7)', '',
          f'Measured by `tools/sound-measure.py` from `assets/audio/` ({REPORT["total"]} s). Every number below is read from the',
          'written files; nobody has listened yet.', '']
     ps = data['per_sound']
-    L += ['## 1. Pitch and onsets against `SOUNDS`', '',
-          'Per sound: the worst note. "Max" and "RMS" are the cents error against the drawn pitch (the note with FACTS 81\'s',
-          'vibrato), "centre" the worst note\'s mean error, "onset" the worst note\'s measured onset less `SOUNDS`\'s (ms). The',
-          'notes the scenes light are the same notes at the same onsets in every sound (`mix.py` stops otherwise).', '',
-          '| Cue | Sound | Starts | Notes | Max (cents) | RMS (cents) | Centre (cents) | Onset (ms) |',
-          '| --- | ----- | ------ | ----- | ----------- | ----------- | -------------- | ---------- |']
+    L += ['## 1. Pitch and timing against `SOUNDS`', '',
+          'Per sound, its worst voice or note. "Max" and "RMS" are the cents error of the measured pitch against the drawn one',
+          '(the note or path with FACTS 101\'s vibrato round it; the soft tone with none), "centre" the worst mean error, "onset" the',
+          'worst measured onset less `SOUNDS`\'s (ms), "lag" a path\'s best-fit shift against `SOUNDS`\'s path (ms, + late).', '',
+          '| Cue | Sound | Starts | Voices or notes | Max (cents) | RMS (cents) | Centre (cents) | Onset (ms) | Lag (ms) | Picture |',
+          '| --- | ----- | ------ | --------------- | ----------- | ----------- | -------------- | ---------- | -------- | ------- |']
     for r in ps:
-        L.append(f"| `{r['cue']}` | `{r['sound']}` | {r['start']:.3f} | {r['n']} | {r['max']:.2f} | {r['rms']:.2f} | {r['centre']:+.3f} | {r['onset_ms']:+.2f} |")
+        lg = '' if r['lag_ms'] is None else '%+.2f' % r['lag_ms']
+        L.append(f"| `{r['cue']}` | `{r['sound']}` | {r['start']:.3f} | {r['n']} | {r['max']:.2f} | {r['rms']:.2f} | {r['centre']:+.3f} | "
+                 f"{r['onset_ms']:+.2f} | {lg} | {r['picture']} |")
     nn = data['notes']
-    L += ['', f"All {len(nn)} notes: max error {max(n['max'] for n in nn):.2f} cents, RMS over all "
+    L += ['', f"All {len(nn)} voices and notes: max error {max(n['max'] for n in nn):.2f} cents, RMS over all "
           f"{np.sqrt(np.mean([n['rms'] ** 2 for n in nn])):.2f} cents, worst centre {max(abs(n['centre']) for n in nn):.3f} cents, "
-          f"onsets {min(n['onset_ms'] for n in nn):+.2f} to {max(n['onset_ms'] for n in nn):+.2f} ms. Every note, with its own numbers:", '',
-          '| Cue | # | Voice | Note | Hz | Onset (s) | Measured (s) | Onset (ms) | Max | RMS | Centre |',
-          '| --- | - | ----- | ---- | -- | --------- | ------------ | ---------- | --- | --- | ------ |']
+          f"onsets {min(n['onset_ms'] for n in nn):+.2f} to {max(n['onset_ms'] for n in nn):+.2f} ms. Each one:", '',
+          '| Cue | Voice | Timbre | Note or voice | From | Onset (s) | Measured (s) | Onset (ms) | Length (s) | Max | RMS | Centre | Lag (ms) |',
+          '| --- | ----- | ------ | ------------- | ---- | --------- | ------------ | ---------- | ---------- | --- | --- | ------ | -------- |']
     for n in nn:
-        L.append(f"| `{n['cue']}` | {n['i']} | {n['voice']} | {n['note']} | {n['hz']} | {n['onset']:.3f} | {n['measured_onset']:.4f} | "
-                 f"{n['onset_ms']:+.2f} | {n['max']:.2f} | {n['rms']:.2f} | {n['centre']:+.3f} |")
+        lg = n.get('lag_ms')
+        L.append(f"| `{n['cue']}` | {n['voice']} | {n['timbre']} | {n['unit']} | {n['from']} | {n['onset']:.3f} | {n['measured_onset']:.4f} | "
+                 f"{n['onset_ms']:+.2f} | {n['len']:g} | {n['max']:.2f} | {n['rms']:.2f} | {n['centre']:+.3f} | {'' if lg is None else '%+.2f' % lg} |")
+    paths = [n for n in nn if n['parts']]
+    if paths:
+        L += ['', 'Each glide by its parts (a siren\'s rise, top and fall; the climb\'s every held note), cents against the drawn:', '',
+              '| Cue | Part | From (s) | To (s) | Max | RMS |', '| --- | ---- | -------- | ------ | --- | --- |']
+        for n in paths:
+            for p in n['parts']:
+                L.append(f"| `{n['cue']}` | {p['part']} | {p['from']:g} | {p['to']:g} | {p['max']:.2f} | {p['rms']:.2f} |")
+    mv = data['moves']
+    if mv:
+        got = [m['ms'] for m in mv if m['ms'] is not None]
+        L += ['', f"The climb's {len(mv)} moves, each timed where the measured pitch crosses half-way between its two notes, against",
+              f"the middle of `SOUNDS`'s 0.02 s slide: {min(got):+.2f} to {max(got):+.2f} ms ({len(mv) - len(got)} not found).", '',
+              '| Move | Drawn middle (s) | Measured (s) | Off (ms) |', '| ---- | ---------------- | ------------ | -------- |']
+        for m in mv:
+            got_t = '' if m['measured'] is None else '%.4f' % m['measured']
+            got_ms = '' if m['ms'] is None else '%+.2f' % m['ms']
+            L.append(f"| {m['from']} to {m['to']} | {m['drawn']:.3f} | {got_t} | {got_ms} |")
     vb = data['vibrato']
     arr = lambda k: np.array([v[k] for v in vb])
+    soft = [n for n in nn if 'wave_cents' in n]
     L += ['', '## 2. The vibrato', '',
-          f'Fitted on the {len(vb)} notes of {LONG} s or more (FACTS 81: 5.5 Hz, 14 cents, grown in over 0.35 s).', '',
+          f'Fitted on every "ooh", "ng" or trill voice or note of {LONG} s or more (FACTS 101: 5.5 Hz, 14 cents, grown in over 0.35 s,',
+          'round the note or the path). The soft tone has none: its largest measured wobble is '
+          + (f"{max(n['wave_cents'] for n in soft):.2f} cents over its {len(soft)} notes." if soft else 'not measured.'), '',
           '| | Rate (Hz) | Depth (cents) | Grown in over (s) | Fit residual (cents RMS) |',
           '| - | --------- | ------------- | ----------------- | ------------------------ |',
-          f"| FACTS 81 | {VIB['rate']} | {VIB['cents']} | {VIB['grow']} | |",
+          f"| FACTS 101 | {VIB['rate']} | {VIB['cents']} | {VIB['grow']} | |",
           f"| median | {np.median(arr('rate')):.2f} | {np.median(arr('depth')):.2f} | {np.median(arr('grow')):.2f} | {np.median(arr('fit_rms')):.3f} |",
           f"| range | {arr('rate').min():.2f} to {arr('rate').max():.2f} | {arr('depth').min():.2f} to {arr('depth').max():.2f} | "
           f"{arr('grow').min():.2f} to {arr('grow').max():.2f} | {arr('fit_rms').min():.3f} to {arr('fit_rms').max():.3f} |", '',
-          '| Cue | # | Note | Length (s) | Rate | Depth | Grown in | Residual |', '| --- | - | ---- | ---------- | ---- | ----- | -------- | -------- |']
+          '| Cue | Voice | Timbre | Note or voice | Length (s) | Rate | Depth | Grown in | Residual |',
+          '| --- | ----- | ------ | ------------- | ---------- | ---- | ----- | -------- | -------- |']
     for v in vb:
-        L.append(f"| `{v['cue']}` | {v['i']} | {v['voice']} {v['note']} | {v['len']:g} | {v['rate']:.2f} | {v['depth']:.2f} | {v['grow']:.2f} | {v['fit_rms']:.3f} |")
+        L.append(f"| `{v['cue']}` | {v['voice']} | {v['timbre']} | {v['unit']} | {v['len']:g} | {v['rate']:.2f} | {v['depth']:.2f} | {v['grow']:.2f} | {v['fit_rms']:.3f} |")
     b = data['bed']
-    L += ['', '## 3. The pad\'s windows against FACTS 83, and the twelve silences', '',
-          f"The open fifth on C ({', '.join(REPORT['pad']['notes'])}: {', '.join(str(h) for h in REPORT['pad']['hz'])} Hz). "
-          f"FACTS 83's thirteen places with no window: {', '.join(b['missing']) or 'none'}; windows on anything else: "
-          f"{', '.join(b['extra']) or 'none'}. The pad's stem outside every window's swell peaks at {f1(b['outside_peak'])} dBFS; "
-          f"under the lines at {f1(b['under']['line'])} and under the sounds at {f1(b['under']['sound'])}.", '',
+    L += ['', '## 3. The pad\'s windows against FACTS 103, and the five silences', '',
+          f"The open fifth on E ({', '.join(REPORT['pad']['notes'])}: {', '.join(str(h) for h in REPORT['pad']['hz'])} Hz). "
+          f"FACTS 103's nineteen places (eight act transitions, eleven pauses) with no window: {', '.join(b['missing']) or 'none'}; "
+          f"windows on anything else: {', '.join(b['extra']) or 'none'}. The pad's stem outside every window's swell peaks at "
+          f"{f1(b['outside_peak'])} dBFS; under the lines at {f1(b['under']['line'])} and under the sounds at {f1(b['under']['sound'])}.", '',
           '| Holds | Sounds (from, to) | Full (from, to) | After | Before | Peak (dBFS) | RMS (dBFS) | Meets a line, sound or silence |',
           '| ----- | ----------------- | --------------- | ----- | ------ | ----------- | ---------- | ------------------------------ |']
     for w in b['windows']:
         L.append(f"| {', '.join(w['holds'])} | {w['sounds'][0]:.3f}, {w['sounds'][1]:.3f} | {w['full'][0]:.3f}, {w['full'][1]:.3f} | "
                  f"`{w['after']}` | `{w['before']}` | {f1(w['peak'])} | {f1(w['rms'])} | {', '.join(w['meets']) or 'none'} |")
-    L += ['', 'The twelve pauses that keep only the room tone: the peak of every other stem summed, the room tone\'s level, and',
+    L += ['', 'The five pauses that keep only the room tone: the peak of every other stem summed, the room tone\'s level, and',
           'full.wav there (and full.wav less the room tone, which differs from the other stems only by 24-bit rounding).', '',
           '| Pause | From | To | Other stems, peak (dBFS) | Room tone, RMS (dBFS) | full.wav, RMS (dBFS) | full less room tone, peak (dBFS) |',
           '| ----- | ---- | -- | ------------------------ | --------------------- | -------------------- | -------------------------------- |']
@@ -416,11 +532,12 @@ def write_md(out, data):
         L.append(f"| `{c['sting']}` | {c['first']:.3f} | {c['notes']} | {c['ring_end']:.3f} | {c['next_swell'] if c['next_swell'] is not None else 'none'} | "
                  f"{c['bed_starts'] if c['bed_starts'] is not None else 'none'} | {c['overlap']:.3f} |")
     o = data['overlaps']
-    L += ['', '## 5. No line over a sound or a turn', '',
-          f"On the cue sheet: {len(o['cue_sheet'])} lines overlap a sound or a turn"
+    L += ['', '## 5. No line over a sound or the viewer\'s turn', '',
+          f"On the cue sheet: {len(o['cue_sheet'])} lines overlap a sound or the turn"
           + (': ' + '; '.join(f"`{x['line']}` over `{x['sound']}` by {x['overlap']} s" for x in o['cue_sheet']) if o['cue_sheet'] else '') + '.',
-          'In the voice stem, its peak inside each sound and turn, and the quiet between the sound and the lines either side:', '',
-          '| Cue | From | To | Voice peak inside (dBFS) | After its line (s) | Before the next (s) |', '| --- | ---- | -- | ------------------------ | ------------------ | ------------------- |']
+          'In the voice stem, its peak inside each sound and the turn, and the line and the quiet either side:', '',
+          '| Cue | From | To | Voice peak inside (dBFS) | After the line (line, s) | Before the line (line, s) |',
+          '| --- | ---- | -- | ------------------------ | ------------------------ | ------------------------- |']
     for r in o['measured']:
         L.append(f"| `{r['cue']}` | {r['from']:.3f} | {r['to']:.3f} | {f1(r['voice_peak'])} | {r.get('after_line')} | {r.get('before_line')} |")
     lv, mx = data['levels'], data['mixes']
@@ -435,7 +552,7 @@ def write_md(out, data):
     L += ['', '## 7. The full mix', '',
           '| Mix | Integrated (LUFS) | Range (LU) | True peak (dBTP) | Sample peak (dBFS) | Clipped samples | Size (MB) |',
           '| --- | ----------------- | ---------- | ---------------- | ------------------ | --------------- | --------- |',
-          '| Lesson 5 final | -16.0 | 5.0 | -2.5 | | | |']
+          '| Lesson 6 final film (the brief) | -16.0 | | -2.7 | | | |']
     for k, m in mx.items():
         L.append(f"| {k} | {m['integrated']:.1f} | {m['range']:.1f} | {m['true_peak']:.1f} | {m['sample_peak']:.1f} | {m['clipped']} | {m['bytes'] / 1e6:.1f} |")
     if vl:
@@ -446,15 +563,18 @@ def write_md(out, data):
     wh = data['whooshes']
     L += ['', '## 8. The whooshes', '',
           f"`measure.py audio` (in `audio/`: music-only.wav with the fx stem, against music-only.wav) reads each whoosh against the",
-          f"music in its own band, and this film's music there is the room tone alone (the pad is three sines under 270 Hz), so it",
-          f"reads them 25 to 26 dB over it and flags every one \"over silence in its band: judge by ear\". As Lesson 5 judged its",
-          f"whooshes, then, against the narration: a line's loudest 50 ms reads {wh['narration_loudest']} dBFS RMS (median), "
-          f"{wh['narration_loudest_2_8k']} in 2 to 8 kHz.", '',
+          f"music in its own band; this film's music there is the room tone and, where a whoosh meets a pad window, the pad's three",
+          f"sines (E3, B3, E4, all under 330 Hz). Against the narration, as Lessons 5 and 6 judged them: a line's loudest 50 ms reads",
+          f"{wh['narration_loudest']} dBFS RMS (median), {wh['narration_loudest_2_8k']} in 2 to 8 kHz.", '',
           '| Whoosh | From, to | Peak at | Cut | Next line | Sample peak (dBFS) | Loudest 50 ms (dBFS) | Under the narration (dB) | In 2-8 kHz, under (dB) | Under 150 Hz | Over 6 kHz | Rise 10-90 % |',
           '| ------ | -------- | ------- | --- | --------- | ------------------ | -------------------- | ------------------------ | ---------------------- | ------------ | ---------- | ------------ |']
     for r in wh['rows']:
         L.append(f"| `{r['mark']}` | {r['from']:.3f} to {r['to']:.3f} | {r['peak_at']:.3f} | {r['cut']:.3f} | {r['next_line']:.3f} | {r['sample_peak']:.1f} | "
                  f"{r['loudest']:.1f} | {r['under_narration']} | {r['under_narration_2_8k']} | {r['below_150']} % | {r['above_6k']} % | {r['rise_ms']} ms |")
+    if REPORT.get('differences'):
+        L += ['', '## 9. Sounds whose picture differs (mixed with `--let`; the sound follows `SOUNDS`)', '']
+        for k, bad in REPORT['differences'].items():
+            L += [f'- `{k}`: ' + '; '.join(bad)]
     open(os.path.join(out, 'SOUND.md'), 'w').write('\n'.join(L) + '\n')
 
 
@@ -465,7 +585,7 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     F = facts()
-    notes, vib, per_sound = pitch_tables(F, args.out)
+    notes, vib, per_sound, moves = pitch_tables(F, args.out)
     bed = bed_tables()
     chimes = chime_table()
     ov = overlap_table()
@@ -473,12 +593,12 @@ def main():
     wh = whoosh_table()
     if args.measure_py:
         run_measure_py(args.measure_py, args.out)
-    data = {'notes': notes, 'vibrato': vib, 'per_sound': per_sound, 'bed': bed, 'chimes': chimes, 'overlaps': ov, 'levels': lv,
-            'mixes': mixes, 'residual': resid, 'whooshes': wh}
+    data = {'notes': notes, 'vibrato': vib, 'per_sound': per_sound, 'moves': moves, 'bed': bed, 'chimes': chimes, 'overlaps': ov,
+            'levels': lv, 'mixes': mixes, 'residual': resid, 'whooshes': wh}
     json.dump(data, open(os.path.join(args.out, 'sound.json'), 'w'), indent=1, default=float)
     write_md(args.out, data)
     nn = notes
-    print(f"sound-measure: {len(nn)} notes, max {max(n['max'] for n in nn):.2f} cents, onsets {min(n['onset_ms'] for n in nn):+.2f} to "
+    print(f"sound-measure: {len(nn)} voices and notes, max {max(n['max'] for n in nn):.2f} cents, onsets {min(n['onset_ms'] for n in nn):+.2f} to "
           f"{max(n['onset_ms'] for n in nn):+.2f} ms; vibrato {np.median([v['rate'] for v in vib]):.2f} Hz, {np.median([v['depth'] for v in vib]):.2f} cents, "
           f"{np.median([v['grow'] for v in vib]):.2f} s; full {mixes['full']['integrated']} LUFS, {mixes['full']['range']} LU, {mixes['full']['true_peak']} dBTP; "
           f"pad missing {bed['missing'] or 'none'}; {len(ov['cue_sheet'])} lines over a sound")

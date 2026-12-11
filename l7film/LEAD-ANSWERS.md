@@ -1808,3 +1808,50 @@ critic 02 is the stage's last (the owner's rule).
        - The rebuild sequence is the sound step's, from `review/sound-01/NOTES.md` once that step
          is accepted, with its new outputs added to the backup.
        - Part 2 starts when the kit pass and the sound step are both accepted.
+
+## Calls on the kit pass's hand-back (`KIT-PASS.md`), 11 December
+
+177. **The kit pass is accepted** (brief `$S/briefs/l7-kit-pass.md`; every Status line ticked).
+     - The lead compared the pass's backup (`$S/l7-pre-kit/`) with the film: it changed six kit files
+       (`chart.js`, `frames.js`, `grid.js`, `lesson.js`, `marks.js`, `tease.js`), five scenes (S4,
+       S5, S6, S7, S11) and BUILD-GUIDE, HANDOFFS and STORYBOARD (rows 4b, 5f, 6g), as
+       `tools/CHANGES.md` (11 December) says. Nothing else in the kit changed.
+     - **1a to 1k stand**, with their proofs: the card's knockout as a kit option (S6 and S7 on it);
+       the card and `floatStage` seek-safe (64 cases: 51 differing before, 2 after); `L.typeLayer`;
+       the weak lights; "A higher note:" on "higher"; the held disc in S11; the plate feather as rows
+       (seek history no longer changes it); `MARKS.turn`; the lockup's contrast mark in `grid.js`,
+       the copy this film draws (S14 20/20).
+     - **The regression comparison stands:** 66 of 140 stills differ, each traced to its item. 1g's
+       side effect, the type over a plate rasterised again without the mask (edge pixels only, the
+       glyphs' geometry unchanged), is accepted. S14's difference from its 4 December baseline is
+       not the pass: today's old and new kits agree to 0 px on all ten.
+     - **Clearance after 1g:** not run again, and that stands. The rows are fill-only background, and
+       nothing that clearance measures moved.
+     - **Left open, each to a named step:**
+       - **S7's bead-rim seek residual** (18 px at scene times 12.7 and 13.1): the final run's render
+         in pieces keeps a piece's first frame out of S7's 12.5 to 13.3, or proves that join.
+       - **S4's still run inside "note, what are your"** (0.7 s with the hosts masked; 0.6 s before
+         the pass): the final run measures it on the final clock. If it is still 0.4 s or more, the
+         director keys a motion to "what".
+       - **S8's probe, five rows of "top dot (24)"**, failing alike on the old kit: the final run's
+         probe step re-keys them or reports them as a finding.
+       - S11's 0.2 to 0.38 px x offset under its pushes: sub-pixel, it stands.
+     - KIT-HYGIENE.md items 15 to 23 are Lesson 8's first step.
+     - The kit pass agent is retired. Its work folder (`$S/l7-kitpass`, 137 MB) and backups
+       (`$S/l7-pre-kit`) stay until the film is delivered.
+     - **Next:** the sound step finishes; then the voice import's part 2 (call 176), then the final
+       run (`$S/briefs/l7-final-run.md`).
+
+## Calls during the sound step (`review/sound-01/NOTES.md`), 11 December
+
+178. **The climb's picture is 0.25 s late, and the kit is fixed to the facts.** The sound step's
+     kit check found that `assets/lib/gauge.js:47` (`L.GAUGE.climb`'s `at(k)`) holds n 8 for 1.0 s,
+     so n 9 leaves at 3.00 s and A4 at 6.75 s. FACTS 102, `facts-check.py`'s `climb_path` and the
+     file's own header say 2.75 and 6.5 (0.25 s a note, n 8 held 0.75 s, 0.5 s on A4). The lead
+     read the code: an off-by-one in `STEP * (k - 8)`, which should be `STEP * (k - 9)`.
+     - The sound stays as the facts give it. The picture comes to it: one kit line, fixed and
+       proved by a small step (`$S/briefs/l7-fix-gauge.md`). S8 is the only scene that draws the
+       climb.
+     - The sound step keeps `mix.py --let climb` until the fix lands, and names it in its
+       hand-back. After the fix, `mix.py` must pass its kit check without `--let`.
+     - S8's five failing probe rows (call 177) are probably this; the fix step finds out.

@@ -4,8 +4,8 @@ playing.
 
   python3 tools/captions.py
 
-Writes captions/lesson-06.en.srt, captions/lesson-06.en.vtt. Reads cues.json. What the voice
-spells for itself is written the way the picture writes it (FACTS 80). Limits, as in
+Writes captions/lesson-07.en.srt, captions/lesson-07.en.vtt. Reads cues.json. What the voice
+spells for itself is written the way the picture writes it (FACTS 100). Limits, as in
 the usual subtitle guides: at most 42 characters a line and two lines a caption, at
 most 20 characters a second, at least 5/6 s on screen, and 5 frames (60 fps) between
 captions. A caption may stay up into the silence after its line, and a sound
@@ -14,9 +14,9 @@ reading speed (a long sound's, a tenth of its length late: "[your ten seconds]" 
 "[tick: start]"); the speaker label is the host's name, "MERC:" or "TAVI:", only when the
 speaker changes (MERC-BIBLE § 8, item 1). The run prints the peak reading speed and warns on any breach.
 
-Lesson 6 (tools/CHANGES.md, the sound step): WORDS, KEEP, SOUNDS, QUIET and SUNG are this film's
-(STORYBOARD § Sounds and captions, FACTS 80); a sound, pause or sting with no entry stops the run, and so
-does an entry for a cue the sheet does not have. A sound's description is kept whole by KEEP as speech is.
+Lesson 7 (tools/CHANGES.md, the sound step): WORDS, KEEP, SOUNDS, QUIET and SUNG are this film's (STORYBOARD §
+Sounds and captions, FACTS 100 and 102); the output names are lesson-07's. The engine is Lesson 6's, unchanged: a
+sound, pause or sting with no entry stops the run, and so does an entry for a cue the sheet does not have.
 """
 import json, os, re
 
@@ -25,61 +25,49 @@ ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(ROOT, 'cues.json')))['cues']
 
 WORDS = [
-    # what the voice spells for itself, written as the picture writes it (FACTS 80; tools/script-draft.py,
-    # SAY, whose patterns these are), and the syllables of "Twinkle" as the page prints them
-    (r'\bmercurypitch dot com slash pitch training\b', 'mercurypitch.com/pitch-training'),
-    (r'\bF sharp\b', 'F♯'),
-    (r'\b[Dd]oh\b', lambda m: 'Do' if m.group(0)[0] == 'D' else 'do'),
-    (r'\bray\b', 're'), (r'\bmee\b', 'mi'), (r'\bsoh\b', 'so'), (r'\blah\b', 'la'),
-    (r'\bon ooh\b', 'on "ooh"'),
-    (r"\bA's\b", 'As'),
-    (r'"twinkle"', '"twin-kle"'), (r'"little star"', '"lit-tle star"'), (r'"I wonder"', '"I won-der"'),
-    # numbers are said as words and printed as figures (FACTS 80), as the picture counts them: "7 semitones",
-    # "5 letters"
-    (r'(?i)\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)( semitones?| letters)\b',
-     lambda m: str(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
-                   .index(m.group(1).lower()) + 1) + m.group(2)),
+    # what the voice spells for itself, written as captions and the picture write it (FACTS 100; tools/script-draft.py,
+    # SAY, whose patterns these are)
+    (r'\bmercurypitch dot com slash vocal range test\b', 'mercurypitch.com/vocal-range-test'),
+    (r'\btessitoora\b', 'tessitura'),
+    (r'\bmetso-soprano\b', 'mezzo-soprano'),
+    # numbers are said as words and printed as figures where they count something, as the picture counts them
+    # (FACTS 100): "2 octaves · 24 semitones", "9 of 24 semitones", "2 octaves: a guide", "1 range · 2 comfortable
+    # middles · 2 labels". Every other number stays a word, as the picture writes it ("one study", "one gentle siren")
+    (r'(?i)\btwo octaves\b', '2 octaves'),
+    (r'\btwenty-four semitones\b', '24 semitones'),
+    (r'\bnine semitones of twenty-four\b', '9 semitones of 24'),
+    (r'\bOne range, two comfortable middles, two labels\b', '1 range, 2 comfortable middles, 2 labels'),
 ]
 SPEAKER = {'blue': 'MERC', 'orange': 'TAVI'}
 # Words no caption may part: a title in quotation marks, and a speaker's label from its first
 # word. Inside the chunker their space is JOIN, a character no rule treats as a space.
-KEEP = ['"Twinkle, Twinkle"', '"Auld Lang Syne"', '"Should auld"', '"lit-tle star"', '"I won-der"']
+KEEP = ['"Twinkle, Twinkle"', '"A good singer has the widest range"']
 JOIN = '\ue000'
 WIDTH, CPS, MIN_ON, GAP, LEAD, LAG, SPEECH_LAG = 42, 20.0, 5 / 6, 5 / 60, 0.25, 0.3, 0.1
 SOUNDS = {
     # what each sound is, never what it means, so a predict or a question gives nothing away
     # (STORYBOARD § Sounds and captions, word for word), by cue
-    'line-c': '[Merc sings the first line of "Twinkle, Twinkle"]',
-    'line-fs': '[Merc sings the line again, from another note]',
-    'shape': '[Merc sings the first line again]',
-    'lines-c': '[Merc sings the first two lines]',
-    'fifth': '[two notes: C, then G]', 'fifth-2': '[two notes: C, then G]',
-    'tone': '[two notes: A, then G]',
-    'semitone': '[two notes: F, then E]',
-    'line-e': '[Merc sings the line from E]', 'line-a': '[Merc sings the line from A]',
-    'compare': '[Merc sings the tune, then the swapped version]',
-    'swapped': '[Merc sings the swapped version again]',
-    'auld': '[Merc sings the first line of another tune]',
-    'fourth-fifth': '[two notes, C then F; then C then G]',
-    'octave': '[Merc sings an A, 220 Hz; Tavi sings an A, 440 Hz]',
-    'sing-d': '[Merc and Tavi sing the line together, from D]',
-    'sing-f': '[Merc and Tavi sing the line together, from F]',
-    'count-d': '[one note to start: D]', 'count-f': '[one note to start: F]',
-    'turn-d': '[your turn: the line]', 'turn-f': '[your turn: the line]',
-    'fourth-q': '[two notes]',
-    'swapped-q': '[Merc sings a line]',
-    'predict': '[pause and predict]', 'predict2': '[pause and predict]',
-    'q0': '[think]', 'q1': '[think]', 'q2': '[think]', 'q3': '[think]', 'q-jumps': '[think]', 'q-slide': '[think]', 'q-auld': '[think]',
+    'twinkle-col': '[Merc sings the first line of "Twinkle, Twinkle"]',
+    'siren': '[Merc sings one long glide, up and back down]',
+    'siren-trill': '[Merc glides again, on a lip trill]',
+    'siren-ng': '[Merc glides again, on "ng"]',
+    'climb': '[a quiet note climbs, one step at a time]',
+    'band-notes': '[six soft notes, low to high]',
+    'model-merc': '[Merc glides up and back down, on "ng"]',
+    'model-tavi': '[Tavi glides up and back down, an octave higher]',
+    'turn': '[your turn: one gentle glide]',
+    'predict': '[pause and predict]', 'predict2': '[pause and predict]', 'predict3': '[pause and predict]',
+    'q0': '[think]', 'q-trill': '[think]', 'q1': '[think]', 'q2': '[think]', 'q3': '[think]',
+    'breathe': '[breathe in]',
     'title': '[chime]', 'end': '[chime]',
 }
 # events the picture holds, with no caption (STORYBOARD § Sounds and captions)
-QUIET = {'lift', 'hook', 'rest', 'feel', 'break', 'card'}
-# Who sings each sung sound (FACTS 82): the sound is that host's turn, so the next line names its
-# speaker when it is the other host. Both sing the sing-along and its count-in, Tavi ends `octave`, and
-# the viewer sings the turns: the line after each of those is always named.
-SUNG = {k: 'blue' for k in ('line-c', 'line-fs', 'shape', 'lines-c', 'fifth', 'tone', 'semitone', 'line-e', 'line-a', 'compare',
-                            'swapped', 'fifth-2', 'auld', 'fourth-fifth', 'fourth-q', 'swapped-q')}
-SUNG.update({'octave': 'orange', 'sing-d': None, 'count-d': None, 'turn-d': None, 'sing-f': None, 'count-f': None, 'turn-f': None})
+QUIET = {'hook', 'feel', 'rest', 'notice', 'break', 'card'}
+# Who sings each sung sound (FACTS 102): the sound is that host's turn, so the next line names its speaker when it is
+# the other host. The viewer sings the turn: the line after it is always named. The climb and the six soft notes
+# belong to no host (FACTS 102), so they leave the speaker as it was.
+SUNG = {k: 'blue' for k in ('twinkle-col', 'siren', 'siren-trill', 'siren-ng', 'model-merc')}
+SUNG.update({'model-tavi': 'orange', 'turn': None})
 
 
 def tidy(text):
@@ -372,10 +360,10 @@ def main():
     # cues are separated by one blank line and the file ends on a single newline, which is
     # what the repository's `git diff --check` accepts for the committed copies
     os.makedirs(os.path.join(ROOT, 'captions'), exist_ok=True)
-    with open(os.path.join(ROOT, 'captions/lesson-06.en.srt'), 'w') as f:
+    with open(os.path.join(ROOT, 'captions/lesson-07.en.srt'), 'w') as f:
         f.write('\n\n'.join(f'{i}\n{ts(a)} --> {ts(b)}\n' + '\n'.join(lines)
                             for i, (a, b, lines) in enumerate(fixed, 1)) + '\n')
-    with open(os.path.join(ROOT, 'captions/lesson-06.en.vtt'), 'w') as f:
+    with open(os.path.join(ROOT, 'captions/lesson-07.en.vtt'), 'w') as f:
         f.write('WEBVTT\n\n' + '\n\n'.join(f'{ts(a, ".")} --> {ts(b, ".")}\n' + '\n'.join(lines)
                                           for a, b, lines in fixed) + '\n')
     rates = sorted((chars(lines) / (b - a), a) for a, b, lines in fixed)

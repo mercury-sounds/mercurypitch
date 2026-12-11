@@ -5,8 +5,9 @@ chapter list) from the scene table, so chapters follow every re-time.
   python3 tools/chapters.py
 
 Each chapter starts where its first scene starts (assets/scenes.js: the cut, 0.15 s before an act
-mark), or on its cue (cues.json). Reads both; writes captions/chapters.json. Lesson 6 (tools/CHANGES.md,
-the sound step): this film's twelve chapters, and a check that YouTube will take them.
+mark), or on its cue (cues.json). Reads both; writes captions/chapters.json. Lesson 7 (tools/CHANGES.md,
+the sound step): this film's twelve chapters (STORYBOARD § Scene table), by scene id or cue; the engine and the
+check that YouTube will take them are Lesson 6's.
 """
 import json
 import os
@@ -18,17 +19,17 @@ SCENES = json.loads(re.search(r'window\.SCENES\s*=\s*(\{.*\})', open(os.path.joi
 CUES = json.load(open(os.path.join(ROOT, 'cues.json')))['cues']
 
 CHAPTERS = [  # STORYBOARD § Scene table, its YouTube chapters: each over 10 s; a chapter inside a scene names its cue
-    ('One tune, every note moved', 's01-cold-open'),
-    ('From Lesson 4', 's04-recall'),
-    ('The shape of a tune', 's05-shape'),          # act1
-    ('How far: intervals', 's06-far'),             # act2
-    ('Slide the whole tune', 's07-slide'),         # act3
-    ('Is it the ups and downs?', 's08-swap'),      # act4
-    ('Names for the distances', 's09-names'),      # act5
+    ('How much of two octaves?', 's01-cold-open'),  # the cold open, the title and the promise
+    ('From Lesson 3', 's04-recall'),               # act1: chapter 1's card, then the recall
+    ('What a siren does', 's05-siren'),
+    ('Lip trills and "ng"', 's06-sounds'),         # act2
+    ('How many notes?', 's07-range'),              # act3
+    ('Why the middle?', 's08-middle'),             # act4
+    ('Voice types', 's09-types'),                  # act5
     ('Sing it', 's10-sing'),                       # sing
     ('Your turn', 's11-your-turn'),
     ('Quick check', 's12-recap'),                  # recap
-    ('Practise it', 'cue:b48'),                    # "Practise it.", after the recap's clean break
+    ('Practise it', 'cue:b53'),                    # the rest card, then the practise card, after the recap's clean break
     ('Next time', 's13-next'),                     # next
 ]
 MIN_LEN = 10.0                # YouTube's shortest chapter

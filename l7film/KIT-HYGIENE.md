@@ -233,3 +233,7 @@ inside the moves, the probe, `tools/clearance.mjs` and the kit page's `lab/kit-s
   alpha, crisp-edged. Any other mask in the kit over something that is painted again in part can differ by a level
   or two with seek history the same way (BUILD-GUIDE § No new masks lists the series' older ones); prove each on
   a frame where a neighbour inside its box changes.
+- `L.lockup` has two copies: `tease.js` (Lesson 6's, not in Lesson 7's `scripts.txt`) and `grid.js` (Lesson 7's,
+  "as it was"). The kit pass marked "Pitch" for the contrast check in both; the first fix went into the unloaded
+  one and S14's check kept failing until `grid.js` was marked. Keep one `L.lockup` (in `tease.js` or a `brand.js`),
+  loaded by every film that draws the end card.
