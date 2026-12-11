@@ -262,12 +262,27 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
       icon: <SingMic />,
       content: (
         <div class={styles.guideSection}>
-          <p class={styles.guideText}>
-            The <strong>Sing</strong> tab finds a song in{' '}
-            <em>your own library</em> from your voice. Every song you separate
-            is fingerprinted from its vocal stem, so humming the chorus is
-            enough to pull it back up.
-          </p>
+          {/* What this view can find: the fingerprints a separation makes
+              from the vocal, while the indexing setting is on, on both
+              builds. On the phone, the room's Find by singing also
+              fingerprints every song with notes once it listens
+              (mercury-sing-engine.ts), and the studio is reached from the
+              room, so the phone's words name the gear and both ways in. */}
+          {IS_NATIVE_BUILD ? (
+            <p class={styles.guideText}>
+              <strong>Sing</strong> finds one of your songs from your voice.
+              Open it from the studio's gear, under View. It knows each song you
+              separate here while getting songs ready is on, and each song with
+              notes once the room's Find by singing has listened.
+            </p>
+          ) : (
+            <p class={styles.guideText}>
+              The <strong>Sing</strong> tab finds a song in{' '}
+              <em>your own library</em> from your voice. With indexing on, each
+              song you separate is fingerprinted from its vocal stem, so humming
+              the chorus is enough to pull it back up.
+            </p>
+          )}
           <div class={styles.quickSteps}>
             <div class={styles.step}>
               <div class={styles.stepNumber}>1</div>
@@ -306,7 +321,7 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
           {IS_NATIVE_BUILD ? (
             <p class={styles.guideTip}>
               <strong>Getting songs ready is a setting.</strong> More &rarr;
-              Settings &rarr; Karaoke &rarr; Find by singing decides whether new
+              Settings &rarr; Karaoke &rarr; Mercury Sing decides whether new
               songs are made ready to find.
             </p>
           ) : (

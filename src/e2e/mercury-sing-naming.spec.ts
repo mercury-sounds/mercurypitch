@@ -71,6 +71,9 @@ test.describe('Mercury Sing on the web', () => {
     expect(shown).toContain('Settings → Karaoke → Mercury Sing')
     expect(shown).toContain('Tap the microphone')
     expect(shown).toContain(
+      'With indexing on, each song you separate is fingerprinted from its vocal stem',
+    )
+    expect(shown).toContain(
       'Say “Mercury sing” with voice control on, and a full-screen listener opens from any tab of the app or from the Karaoke Night stage.',
     )
   })
