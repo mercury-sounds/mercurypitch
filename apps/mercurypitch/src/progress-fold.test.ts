@@ -1,14 +1,15 @@
 // ============================================================
-// The native Progress page folds out of a store build: a source guard
+// The native Progress page, one row of the table from leaving: a source guard
 // ============================================================
 //
 // As community-fold.test.ts holds Community, for the Progress tab's own page
-// (NATIVE_PROGRESS). The PR gate builds only the dev target, which carries
-// the page, so nothing there would notice a store build that carried it
-// too. The built bundle is asked by assert-bundle.mjs (KARAOKE_STAGE_2)
-// when a store build is made; this file asks the sources on every run.
+// (NATIVE_PROGRESS). The page is on in both columns of store-contents.mjs,
+// so every bundle PR Gate builds carries it and assert-bundle.mjs
+// (KARAOKE_STAGE_2) can only find it there. A fold that stopped working
+// would show only in a build with the row turned off; this file asks the
+// sources on every run.
 //
-//   - The switch is its own constant, folded from KARAOKE_IMPORT.
+//   - The switch is its own constant, compiled in from its row of the table.
 //   - It is read in a ternary or a plain conditional, never a <Show>: only
 //     a ternary folds, and a <Show> keeps both arms in every bundle.
 //   - The page is reached only through a lazy import behind it, which the

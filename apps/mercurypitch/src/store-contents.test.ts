@@ -76,7 +76,7 @@ describe('the contents a native build carries', () => {
     }
   })
 
-  it('take the store contents when a test build names them', () => {
+  it('take the store contents when a build on the dev worker names them', () => {
     expect(contentsOf(DEV, { [CONTENTS_ENV]: 'store' }).contents).toBe('store')
     // An empty value is nothing at all, as an empty worker switch is.
     expect(contentsOf(PRODUCTION, { [CONTENTS_ENV]: ' ' }).contents).toBe(
