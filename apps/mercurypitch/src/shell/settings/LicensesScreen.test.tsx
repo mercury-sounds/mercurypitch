@@ -94,6 +94,15 @@ const NOTICES = {
       texts: ['t-ofl'],
     },
     {
+      id: 'npm:@fontsource-variable/example-serif@5.3.0',
+      group: 'fonts',
+      name: 'Example Serif',
+      package: '@fontsource-variable/example-serif',
+      version: '5.3.0',
+      license: 'OFL-1.1',
+      texts: ['t-ofl'],
+    },
+    {
       id: 'model:example',
       group: 'models',
       name: 'An example model',
@@ -282,6 +291,18 @@ describe('Licenses and credits', () => {
     expect(row('model:example')?.textContent).toContain('An Example Lab · MIT')
     expect(row('song:1')?.textContent).toContain(
       'An Example Artist · CC BY 4.0',
+    )
+  })
+
+  it('names a font by its family, with the package it comes in on the line under it', async () => {
+    await openList()
+    const font = row('npm:@fontsource-variable/example-serif@5.3.0')
+
+    expect(
+      font?.querySelector('.mp-set-row__label')?.firstChild?.textContent,
+    ).toBe('Example Serif')
+    expect(font?.querySelector('.mp-set-row__sub')?.textContent).toBe(
+      '@fontsource-variable/example-serif · 5.3.0 · OFL-1.1',
     )
   })
 

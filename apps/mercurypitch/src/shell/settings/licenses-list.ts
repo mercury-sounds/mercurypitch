@@ -45,6 +45,8 @@ export interface NoticeEntry {
   readonly id: string
   readonly group: NoticeGroupId
   readonly name: string
+  /** The npm package, where the name is not it: a font's family names it. */
+  readonly package?: string
   readonly version?: string
   readonly by?: string
   /** An SPDX id, or a LicenseRef with its name in `licenseName`. */
@@ -170,9 +172,17 @@ export function groupsFor(
   })).filter((group) => group.entries.length > 0)
 }
 
-/** The line under an entry's name: who made it, which version, which license. */
+/**
+ * The line under an entry's name: who made it, the package it comes in when
+ * the name is not that (a font's family), which version, which license.
+ */
 export function entryFacts(entry: NoticeEntry): string {
-  return [entry.by, entry.version, entry.licenseName ?? entry.license]
+  return [
+    entry.by,
+    entry.package,
+    entry.version,
+    entry.licenseName ?? entry.license,
+  ]
     .filter((part): part is string => part !== undefined && part !== '')
     .join(' · ')
 }
