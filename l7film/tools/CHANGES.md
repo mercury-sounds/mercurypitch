@@ -30,6 +30,27 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-11 (Lesson 7, the final voices, part 1: the aligner's calibration checked; brief `briefs/l7-voices-import.md`)
+
+Working notes and logs: `$S/l7-voices/` (`NOTES.md`). Nothing in the film was written but this entry.
+
+- **The scratch takes.** `assets/voice/` (what the film plays today) and `assets/voice-kokoro/` (tts.py's output,
+  which `import.py` reads as the scratch take and `ctc_align.py --calibrate` as the reference) each hold the 79 lines'
+  Kokoro takes, `<id>.wav`, `.env.json` and `.words.json`: 237 files each, byte for byte equal. `voice-kokoro/` also
+  holds `_lines.json`, tts.py's record of each line's text, voice and speed. Every word file's words equal
+  `script.json`'s line (1,032 words), and `voice-takes/batch.json`'s 79 texts equal `script.json`'s.
+- **`tools/ctc-calibration.json`: unchanged.** Its constants, +35.0 ms (starts) and +5.0 ms (ends), are Lesson 5's
+  measurement (71 takes, 1,034 words), which Lesson 6 re-measured on its own takes and kept (sha256 cf10003e... in all
+  three films; the tool table in the pre-production entry calls them Lesson 6's takes: they are Lesson 5's). Checked on
+  this film's 79 Kokoro takes, 1,032 words (`$S/l7-voices/work/calib_l7.py`, adapted from Lesson 6's; result
+  `$S/l7-voices/calibration-l7.json`, log `calib.log`): this film's own constants come out at +35.0 ms and +7.0 ms,
+  0 and 2 ms from the file's, under the 10 ms that would call for `ctc_align.py --calibrate`. Placed with the file's
+  constants: starts median error 0 ms, |error| median 10 ms, 90th percentile 47 ms (worst 210 ms, b6 "folds"); ends
+  median 0 ms, |error| median 17 ms, 90th percentile 67 ms (worst 535 ms). With this film's own, the same to the ms
+  (ends 90th percentile 66.9 against 66.8). A silence places 297 starts and 278 ends; as aligned, before placing, starts
+  are 40 ms late at the median (90th percentile 100 ms). Lesson 6 met 10 and 45 ms (starts), 15 and 70 ms (ends).
+- Regenerate: nothing.
+
 ## 2026-12-11 (Lesson 7, the kit pass: LEAD-ANSWERS 143 to 175's kit items; `KIT-PASS.md`)
 
 - `assets/lib/marks.js`: `floatStage.place` composites the layer only while it moves, with a 0.01 degree turn

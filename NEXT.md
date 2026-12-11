@@ -7250,3 +7250,21 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - L7 sound agent: (builder) (general-purpose, (model), xhigh, background), brief
   briefs/l7-sound.md, progress in l7film/review/sound-01/NOTES.md. Kit pass (builder) is
   still on its film checks (root check, clips, probes, contrast running at 07:05).
+- L7 voice import agent: (builder) ((model), xhigh, background), brief briefs/l7-voices-import.md.
+  Part 1 only (calibration on L7's scratch takes; notes in $S/l7-voices/NOTES.md), then it hands back
+  and waits. Resume it with SendMessage for Part 2 ONLY after the kit pass and the sound step are
+  accepted (Part 2 re-times cues.json, runs gen-root.py IN PLACE: scene lengths only, proven by diff).
+  Three film agents now (kit pass, sound, import): the limit.
+- Plan after the import (draft): the hosts' final passes on the new clock FIRST (L6's final-run Part A,
+  60 fps final profile, floorOff, the passes list), then film draft 01 (30 fps) with the final hosts and
+  voices, critic F-01, fixes, critic F-02 (the owner's two review turns at most), polish, the final
+  render at 60 fps in pieces + deliverables, film-branch.sh 7, then the one ping with all three links.
+- briefs/l7-final-run.md WRITTEN (not launched): Part A the hosts' final passes at 60 fps on the final
+  clock (merc-shots.py --final adapted from L6's profile; the passes' list as items 1 to 9 with call
+  numbers: floorOff 141; Merc idle through o1/o2 150.8/156.1; faces + sparkles off the S2/S3 cut
+  150.6/152/159; Tavi's blink >= 0.2 s off the S3/S4 cut 156.5; Tavi's two S1 turns, eyes up-left on
+  the top bead 150.12-13/156.6; Tavi's six S10 looks, first on the ring's fill with both eyes open,
+  all turning her head 164/170; 60 fps 172; sung breath; holds). Part B the 60 fps film in pieces =
+  film-draft-01 (L6's render-pieces.sh/finish-film.sh copied), keep pieces + per-piece scene hashes.
+  Part C re-render only changed pieces after the critic fixes, then the deliverables. Launch after the
+  import's Part 2 is accepted (agent count: kit pass and sound must be done by then).

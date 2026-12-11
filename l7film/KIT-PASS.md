@@ -185,3 +185,18 @@ Not this pass: `floorOff` in `merc-shots.py --final` (141, 148): the final run's
   fourteen; `board-geom.py --tight` 64 stills, 72 moves and pulses, 0 failures (least 12.0 px); `board-sweep.py`
   141 landings, 0 failures. Root check, clips (restarted once for the seven windows after S4 0), probes, contrast:
   running.
+- Clips (`clips.sh`, 30 fps, each changed window; the first run and its restart each stopped after one window
+  because the lab render read the loop's input: fixed with `< /dev/null`, the other six then ran; the scenes' own
+  clips restored and checked byte for byte). The critic's holds (hosts masked), total / runs of 0.4 s or more
+  inside a line: S4 0 +2 0.1 s / 0; S4 4.0 +2 1.0 s / 0.7 s (64.64 to 65.34 in b6, "note, what are your"); S5 15.0
+  +16 2.0 s of 15.9 / 0; S6 0 +2 0.1 / 0; S6 28.5 +1.5 0.0 / 0; S6 46.0 +3 0.2 / 0; S7 0 +2 0.1 / 0; S11 0 +1.8
+  0.3 / 0. No final hold anywhere. measure.py (hosts in): at most 0.4 s inside the film, longest 0.1 s in every
+  window. S4's run checked on the old kit (the same clip from `oldproj`): 1.0 s in all and 0.6 s at 64.64 to
+  65.24, so the run was there before; 1e makes it 0.1 s longer (before, "A higher note:" lit with "what" from 65.06
+  and the two together passed the threshold at 65.24; now it lit at 64.02). Not fixed: the line holds still
+  between "higher" and "what" with the hosts masked; the hosts move through it.
+- Root check: 0 errors, 0 warnings, 1 info (S13's practise card's two lines at 530.17, as before); contrast 55/55.
+- Probe (`probe-all.sh`, `lab/s08-middle/probe.mjs` on all fourteen at the regression times; `probe.txt`): no page
+  error; each scene one console 404 (a resource the probe's server does not serve); S8's `checks.js` 53 rows, 10
+  ok, 5 FAIL ("top dot (24) cx" at times that are not its fill's), S9's 10 rows of values. S8 and S9 run on the
+  old kit give the same output line for line (`probe-old-s08.txt`, `-s09.txt`): none of it is the pass's.
