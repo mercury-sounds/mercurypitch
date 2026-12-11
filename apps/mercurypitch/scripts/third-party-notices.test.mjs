@@ -120,6 +120,72 @@ describe('buildNotices', () => {
     expect(texts).toEqual(['Apache License\n', 'Both\nCopyright Example\n'])
   })
 
+  it("names a font by its own family, as its @fontsource package's metadata gives it", () => {
+    const OFL = 'Copyright Example Type\n\nSIL OPEN FONT LICENSE Version 1.1\n'
+    const variable = pkg(
+      '@fontsource-variable/example-serif',
+      '5.3.0',
+      { license: 'OFL-1.1' },
+      {
+        LICENSE: OFL,
+        'metadata.json': JSON.stringify({
+          id: 'example-serif',
+          family: 'Example Serif',
+        }),
+      },
+    )
+    const fixed = pkg(
+      '@fontsource/example-mono',
+      '5.1.0',
+      { license: 'OFL-1.1' },
+      {
+        LICENSE: OFL,
+        'metadata.json': JSON.stringify({ family: 'Example Mono' }),
+      },
+    )
+    const unnamed = pkg(
+      '@fontsource-variable/example-unnamed',
+      '1.0.0',
+      { license: 'OFL-1.1' },
+      { LICENSE: OFL },
+    )
+    const library = pkg(
+      'example-lib',
+      '1.0.0',
+      { license: 'MIT' },
+      {
+        LICENSE: MIT,
+        'metadata.json': JSON.stringify({ family: 'Not a font' }),
+      },
+    )
+    const notices = build({ moduleIds: [variable, fixed, unnamed, library] })
+
+    expect(
+      entry(notices, 'npm:@fontsource-variable/example-serif@5.3.0'),
+    ).toMatchObject({
+      group: 'fonts',
+      name: 'Example Serif',
+      package: '@fontsource-variable/example-serif',
+      version: '5.3.0',
+    })
+    expect(entry(notices, 'npm:@fontsource/example-mono@5.1.0')).toMatchObject({
+      name: 'Example Mono',
+      package: '@fontsource/example-mono',
+    })
+    // No family to read: the package's own name, as before.
+    const bare = entry(
+      notices,
+      'npm:@fontsource-variable/example-unnamed@1.0.0',
+    )
+    expect(bare?.name).toBe('@fontsource-variable/example-unnamed')
+    expect(bare).not.toHaveProperty('package')
+    // Only a @fontsource package names a font this way.
+    expect(entry(notices, 'npm:example-lib@1.0.0')?.name).toBe('example-lib')
+    expect(entry(notices, 'npm:example-lib@1.0.0')).not.toHaveProperty(
+      'package',
+    )
+  })
+
   it('stores a text two packages share once', () => {
     const one = pkg('one', '1.0.0', { license: 'MIT' }, { LICENSE: MIT })
     const two = pkg('two', '1.0.0', { license: 'MIT' }, { 'LICENSE.md': MIT })

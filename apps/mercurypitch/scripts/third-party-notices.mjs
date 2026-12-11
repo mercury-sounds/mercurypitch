@@ -40,6 +40,9 @@ const REPO_DIR = resolve(APP_DIR, '../..')
 /** A package's own licence and notice files, by name. */
 const TEXT_FILE = /^(licen[cs]e|copying|notice|copyrightnotice)([.\-_].*)?$/i
 
+/** The packages Fontsource publishes a font in, one font each. */
+const FONTSOURCE = /^@fontsource(?:-variable)?\//
+
 /** @typedef {import('../third-party/entries.mjs').Entry} Entry */
 /** @typedef {import('../third-party/entries.mjs').Group} Group */
 
@@ -48,6 +51,7 @@ const TEXT_FILE = /^(licen[cs]e|copying|notice|copyrightnotice)([.\-_].*)?$/i
  * @property {string} id
  * @property {Group} group
  * @property {string} name
+ * @property {string} [package]  the npm package, when `name` is not it: a font's family
  * @property {string} [version]
  * @property {string} [by]
  * @property {string} license
@@ -116,10 +120,17 @@ function repositoryUrl(repository) {
 }
 
 /**
- * One copy of each text, under a short hash of it. Line endings and
- * trailing blank lines are evened out first: two copies of one licence that
- * differ only there are the same text.
+ * A text as the list stores it: line endings and trailing blank lines
+ * evened out, so two copies of one licence that differ only there are the
+ * same text.
+ *
+ * @param {string} raw
  */
+export function storedText(raw) {
+  return `${raw.replace(/\r\n?/g, '\n').trimEnd()}\n`
+}
+
+/** One copy of each text, under a short hash of it. */
 function textStore() {
   /** @type {Record<string, string>} */
   const texts = {}
@@ -127,7 +138,7 @@ function textStore() {
     texts,
     /** @param {string} raw */
     add(raw) {
-      const text = `${raw.replace(/\r\n?/g, '\n').trimEnd()}\n`
+      const text = storedText(raw)
       const id = createHash('sha256').update(text).digest('hex').slice(0, 16)
       texts[id] = text
       return id
@@ -135,8 +146,31 @@ function textStore() {
   }
 }
 
+/**
+ * The family of the font a Fontsource package carries, as the package's own
+ * metadata.json names it ("Inter" for @fontsource-variable/inter), so the
+ * Fonts group reads as font names, beside the hand-kept ones. Undefined for
+ * any other package, and for one that names no family.
+ *
+ * @param {string} dir
+ * @param {string} name
+ */
+export function fontFamily(dir, name) {
+  if (!FONTSOURCE.test(name)) return undefined
+  const file = join(dir, 'metadata.json')
+  if (!existsSync(file)) return undefined
+  try {
+    const family = JSON.parse(readFileSync(file, 'utf8')).family
+    return typeof family === 'string' && family.trim() !== ''
+      ? family.trim()
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
 /** A package's own licence texts, LICENSE before NOTICE. @param {string} dir */
-function ownTexts(dir) {
+export function ownTexts(dir) {
   const notice = (/** @type {string} */ name) => /^notice/i.test(name)
   return readdirSync(dir)
     .filter((file) => TEXT_FILE.test(file))
@@ -223,11 +257,13 @@ export function buildNotices({
       manifest.homepage.startsWith('https://')
         ? manifest.homepage
         : undefined
+    const family = fontFamily(dir, name)
     out.push({
       id,
       group:
         native?.group ?? (license.startsWith('OFL') ? 'fonts' : 'libraries'),
-      name,
+      name: family ?? name,
+      ...(family ? { package: name } : {}),
       version: manifest.version,
       license,
       ...(homepage || source ? { url: homepage ?? source } : {}),
