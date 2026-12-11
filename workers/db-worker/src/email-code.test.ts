@@ -198,7 +198,9 @@ describe('the code mails', () => {
     }
     expect(visibleText(html)).toContain('Learn to sing and play.')
     expect(visibleText(html)).not.toContain('never been more fun')
-    expect(visibleText(html)).toContain('© 2026 Mercury Pitch · AGPL-3.0-or-later')
+    expect(visibleText(html)).toContain(
+      '© 2026 Mercury Pitch · AGPL-3.0-or-later',
+    )
   })
 
   // The old look was a 600 px table, 624 px with its padding, so a 375 px

@@ -275,7 +275,9 @@ describe('Licenses and credits: what was changed in a song', () => {
     // Assert
     const credit = q('[data-testid="license-song-line"]')
     const changes = q('[data-testid="license-song-changes"]')
-    expect(credit?.textContent).toBe('An Example Song by An Example Artist, CC BY 4.0.')
+    expect(credit?.textContent).toBe(
+      'An Example Song by An Example Artist, CC BY 4.0.',
+    )
     expect(changes?.textContent).toBe(
       'Split into a vocal and a backing track, mixed down to mono and encoded as AAC.',
     )

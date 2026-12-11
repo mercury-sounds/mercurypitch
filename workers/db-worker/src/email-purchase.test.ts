@@ -144,7 +144,9 @@ describe('the purchase mail', () => {
     expect(visibleText(html)).toContain(
       "You're receiving this because you bought credits on mercurypitch.com.",
     )
-    expect(visibleText(html)).toContain('© 2026 Mercury Pitch · AGPL-3.0-or-later')
+    expect(visibleText(html)).toContain(
+      '© 2026 Mercury Pitch · AGPL-3.0-or-later',
+    )
     expect(new TextEncoder().encode(html).length).toBeLessThan(102 * 1024)
   })
 

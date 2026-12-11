@@ -166,16 +166,17 @@ export function noticesChecks(
       : ['the AGPL text in the list']),
   ]
 
-  const unchanged = /** @type {{ id: string, group?: string, license?: string, changes?: unknown }[]} */ (
-    listed
-  )
-    .filter(
-      (entry) =>
-        entry.group === 'songs' &&
-        String(entry.license ?? '').startsWith('CC-BY') &&
-        (typeof entry.changes !== 'string' || entry.changes.trim() === ''),
+  const unchanged =
+    /** @type {{ id: string, group?: string, license?: string, changes?: unknown }[]} */ (
+      listed
     )
-    .map((entry) => entry.id)
+      .filter(
+        (entry) =>
+          entry.group === 'songs' &&
+          String(entry.license ?? '').startsWith('CC-BY') &&
+          (typeof entry.changes !== 'string' || entry.changes.trim() === ''),
+      )
+      .map((entry) => entry.id)
 
   const probes = Object.entries(texts)
     .map(([id, text]) => [id, typeof text === 'string' ? squash(text) : ''])

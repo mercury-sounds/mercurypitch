@@ -187,7 +187,9 @@ describe('the account notice', () => {
     for (const copy of [html.replace(COPYRIGHT, ''), text]) {
       expect(copy).not.toContain('Mercury Pitch')
     }
-    expect(visibleText(html)).toContain('© 2026 Mercury Pitch · AGPL-3.0-or-later')
+    expect(visibleText(html)).toContain(
+      '© 2026 Mercury Pitch · AGPL-3.0-or-later',
+    )
     expect(visibleText(html)).toContain(
       'You have an account at mercurypitch.com.',
     )

@@ -262,7 +262,10 @@ describe("the app's own notice", () => {
 
 describe('the example songs', () => {
   const manifest = JSON.parse(
-    readFileSync(join(APP, 'native-only/karaoke/examples/manifest.json'), 'utf8'),
+    readFileSync(
+      join(APP, 'native-only/karaoke/examples/manifest.json'),
+      'utf8',
+    ),
   )
 
   it('say what was changed in every song under a CC BY license', () => {
@@ -286,7 +289,9 @@ describe('the example songs', () => {
         'Split into a vocal and a backing track and encoded as AAC.',
     })
     expect(Object.keys(SONG_CHANGES).sort()).toEqual(
-      manifest.songs.map((/** @type {{ slug: string }} */ song) => song.slug).sort(),
+      manifest.songs
+        .map((/** @type {{ slug: string }} */ song) => song.slug)
+        .sort(),
     )
   })
 })
