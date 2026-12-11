@@ -1,0 +1,29 @@
+/* ---------- Licenses and credits (W10), over settings.css ---------- */
+
+/* A line over a text: a song's credit, an MPL-2.0 library's source. A URL
+   in it breaks where it must rather than widen the page. */
+.mp-license__line {
+  overflow-wrap: anywhere;
+}
+
+/* A link in the line is words in a sentence, with a full 44 px target all
+   the same, as the sign-in sheet's fine print sets its own: the padding
+   reaches past the line and the negative margin gives it back. */
+.mp-license__link {
+  display: inline-block;
+  margin: -13px -6px;
+  padding: 13px 6px;
+  color: var(--text-secondary);
+}
+
+/* A license text as its authors wrapped it, in the size of the captions.
+   It grows downward only, so a larger system text size makes it longer,
+   never wider. */
+.mp-license__text {
+  margin: 0;
+  padding: 0 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 13px/18px var(--font-body, sans-serif);
+  color: var(--text-secondary);
+}

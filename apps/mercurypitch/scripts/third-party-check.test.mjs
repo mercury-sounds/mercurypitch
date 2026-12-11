@@ -124,4 +124,59 @@ describe('noticesChecks', () => {
     write({ ...WHOLE, app: { holder: 'Example Holder' } })
     expect(failed()).toEqual([])
   })
+
+  describe('the texts stay out of the JS', () => {
+    const LONG = [
+      'Example License',
+      '',
+      'Copyright (c) 2026 An Example Author',
+      '',
+      'Permission is given to use, copy and change this example, "as is",',
+      'and to pass it on with this notice kept beside it: © the author.',
+    ].join('\n')
+    const LISTED = {
+      ...WHOLE,
+      texts: { t1: LONG },
+    }
+
+    it('passes JS that carries a short licence comment, not a whole text', () => {
+      write(LISTED)
+      file(
+        'assets/index-a1.js',
+        '/*! Copyright (c) 2026 An Example Author */console.log(1)',
+      )
+      file('ort/ort-wasm.mjs', 'export const x=1')
+      expect(failed()).toEqual([])
+    })
+
+    it('fails a chunk that imported the list itself', () => {
+      write(LISTED)
+      file(
+        'assets/licenses-b2.js',
+        `const n=JSON.parse(${JSON.stringify(JSON.stringify(LISTED))});export{n}`,
+      )
+      expect(failed()).toEqual(['no JS file holds a notices text'])
+    })
+
+    it('fails a chunk that imported one text, in any of its spellings', () => {
+      for (const spelled of [
+        // a ?raw import, minified to a template literal
+        `const t=\`${LONG}\``,
+        // an object literal with escaped newlines and quotes
+        `const t=${JSON.stringify(LONG)}`,
+        // and with every non-ASCII letter escaped
+        `const t=${JSON.stringify(LONG).replace('©', '\\u00a9')}`,
+      ]) {
+        write(LISTED)
+        file('assets/text-c3.js', spelled)
+        expect(failed()).toEqual(['no JS file holds a notices text'])
+      }
+    })
+
+    it('leaves a text too short to tell from a comment alone', () => {
+      write(WHOLE)
+      file('assets/index-d4.js', '/* MIT License */')
+      expect(failed()).toEqual([])
+    })
+  })
 })

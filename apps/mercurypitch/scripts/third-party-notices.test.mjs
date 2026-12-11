@@ -282,6 +282,8 @@ describe('buildNotices', () => {
       by: 'An Example Artist',
       url: 'https://example.com/song',
       license: 'CC-BY-4.0',
+      // The screen's song line says the license as the manifest does.
+      licenseName: 'CC BY 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     })
     expect(notices.texts[credit.texts?.[0] ?? '']).toBe(
