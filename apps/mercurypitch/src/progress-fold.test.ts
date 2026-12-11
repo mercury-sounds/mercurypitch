@@ -115,7 +115,7 @@ describe('the native Progress page, in the sources', () => {
     expect(pageImports.filter((entry) => entry.endsWith(':value'))).toEqual([])
   })
 
-  it('names in assert-bundle what a store build must not carry', () => {
+  it('names in assert-bundle what a build without it must not carry', () => {
     const assert = read('../scripts/assert-bundle.mjs')
     for (const marker of [
       'shell-progress',

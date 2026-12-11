@@ -140,7 +140,7 @@ describe('the onboarding, in the sources', () => {
     expect(unguarded).toEqual([])
   })
 
-  it('names in assert-bundle what a store build must not carry', () => {
+  it('names in assert-bundle what a build without it must not carry', () => {
     const assert = read('../scripts/assert-bundle.mjs')
     for (const marker of [
       'mp:native-onboarding',

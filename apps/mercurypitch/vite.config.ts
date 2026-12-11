@@ -239,7 +239,7 @@ export default defineConfig(({ mode, command }) => {
       `[mercurypitch] Songs separated on ${uvrOrigin === '' ? '(no host: this build cannot separate)' : uvrOrigin}`,
     )
     console.log(
-      `[mercurypitch] Portable console and Developer screen: ${portableConsole ? 'in (a test build)' : 'out'}`,
+      `[mercurypitch] Portable console and Developer screen: ${portableConsole ? 'in (not a store binary)' : 'out'}`,
     )
   }
 
