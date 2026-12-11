@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { APP_NOTICE, ENTRIES, EXCLUDED, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, matchesMaven, matchesSpm, } from '../third-party/entries.mjs'
+import { APP_NOTICE, ENTRIES, EXCLUDED, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, SONG_CHANGES, SONG_LICENSES, matchesMaven, matchesSpm, } from '../third-party/entries.mjs'
 
 const APP = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = resolve(APP, '../..')
@@ -238,7 +238,7 @@ describe('every hand-kept entry', () => {
 describe("the app's own notice", () => {
   it('names the app, its holder, its first year and its license, version 3 or later', () => {
     expect(APP_NOTICE).toMatchObject({
-      name: 'MercuryPitch',
+      name: 'Mercury Pitch',
       holder: 'Irchiinnuss',
       years: '2026',
       license: 'AGPL-3.0-or-later',
@@ -256,6 +256,42 @@ describe("the app's own notice", () => {
     expect(resolve(APP, APP_NOTICE.text)).toBe(join(REPO, 'LICENSE'))
     expect(text(APP_NOTICE.text)).toMatch(
       /^\s*GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/,
+    )
+  })
+})
+
+describe('the example songs', () => {
+  const manifest = JSON.parse(
+    readFileSync(
+      join(APP, 'native-only/karaoke/examples/manifest.json'),
+      'utf8',
+    ),
+  )
+
+  it('say what was changed in every song under a CC BY license', () => {
+    const attributed = manifest.songs.filter(
+      (/** @type {{ attribution: { license: string } }} */ song) =>
+        SONG_LICENSES[song.attribution.license]?.spdx.startsWith('CC-BY'),
+    )
+    expect(attributed.length).toBe(manifest.songs.length)
+    for (const song of attributed) {
+      expect(SONG_CHANGES[song.slug], song.slug).toMatch(/^\S.*\.$/)
+    }
+  })
+
+  it('name the mix-down to mono only where the stems are mono', () => {
+    expect(SONG_CHANGES).toEqual({
+      'karaoke-night':
+        'Split into a vocal and a backing track and encoded as AAC.',
+      josephine:
+        'Split into a vocal and a backing track, mixed down to mono and encoded as AAC.',
+      'nothing-in-the-dark':
+        'Split into a vocal and a backing track and encoded as AAC.',
+    })
+    expect(Object.keys(SONG_CHANGES).sort()).toEqual(
+      manifest.songs
+        .map((/** @type {{ slug: string }} */ song) => song.slug)
+        .sort(),
     )
   })
 })

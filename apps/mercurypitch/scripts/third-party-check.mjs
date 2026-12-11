@@ -8,8 +8,9 @@
 // shipped: the file is there and parses, every entry opens a text or (for
 // proprietary software) its terms, every MPL-2.0 entry links its source,
 // every shipped file that an entry in third-party/entries.mjs covers has
-// that entry, the app's own notice is whole (every part, the AGPL version 3
-// or later, and its text in the list) and holds answers, not stand-ins, no
+// that entry, the app's own notice is whole (every part, the app's name,
+// the AGPL version 3 or later, and its text in the list) and holds answers,
+// not stand-ins, every CC BY song says what was changed in it, no
 // JS file holds a text of the list, and every text keeps its
 // words when the screen flows it (src/shell/settings/license-text.ts: a text
 // that would not is drawn as stored, and this keeps that from happening
@@ -38,6 +39,9 @@ const STAND_IN = /^\s*$|<[^>]*>|\{[^}]*\}|\bTODO\b|\bTBD\b|\bplaceholder\b/i
 
 /** The parts of the app's own notice, each a string (third-party/entries.mjs APP_NOTICE). */
 const APP_PARTS = ['name', 'holder', 'years', 'license', 'source', 'text']
+
+/** The app's name, in the two words its documents use. */
+const APP_NAME = 'Mercury Pitch'
 
 /**
  * The app's license. The screen's GNU short notice says version 3 or any
@@ -154,12 +158,25 @@ export function noticesChecks(
     ...APP_PARTS.filter(
       (part) => typeof app[part] !== 'string' || app[part] === '',
     ),
+    ...(app.name === APP_NAME ? [] : [`the name ${APP_NAME}`]),
     ...(app.license === APP_LICENSE ? [] : [`license ${APP_LICENSE}`]),
     ...(typeof appText === 'string' &&
     appText.includes('GNU AFFERO GENERAL PUBLIC LICENSE')
       ? []
       : ['the AGPL text in the list']),
   ]
+
+  const unchanged =
+    /** @type {{ id: string, group?: string, license?: string, changes?: unknown }[]} */ (
+      listed
+    )
+      .filter(
+        (entry) =>
+          entry.group === 'songs' &&
+          String(entry.license ?? '').startsWith('CC-BY') &&
+          (typeof entry.changes !== 'string' || entry.changes.trim() === ''),
+      )
+      .map((entry) => entry.id)
 
   const probes = Object.entries(texts)
     .map(([id, text]) => [id, typeof text === 'string' ? squash(text) : ''])
@@ -204,6 +221,11 @@ export function noticesChecks(
       ok: appMissing.length === 0,
       label: "the app's own notice is whole and opens the AGPL",
       fix: `The app's notice lacks ${[...new Set(appMissing)].join(', ')}. APP_NOTICE in third-party/entries.mjs gives every part, and its \`text\` (the repository's LICENSE) is stored with the list's texts by scripts/third-party-notices.mjs.`,
+    },
+    {
+      ok: unchanged.length === 0,
+      label: 'every CC BY song says what was changed',
+      fix: `${unchanged.join(', ')} ${unchanged.length === 1 ? 'is a CC BY song with' : 'are CC BY songs with'} no note of what was changed. CC BY 4.0 section 3(a)(1)(B) asks that a change be indicated; give the song's slug a note in SONG_CHANGES (third-party/entries.mjs).`,
     },
     {
       ok: reworded.length === 0,

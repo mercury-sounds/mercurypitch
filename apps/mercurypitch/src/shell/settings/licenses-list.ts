@@ -63,6 +63,8 @@ export interface NoticeEntry {
   readonly terms?: string
   /** Shipped on this platform's phones only; on both without it. */
   readonly platform?: 'ios' | 'android'
+  /** What was changed in a song, as CC BY asks to be said. */
+  readonly changes?: string
   /** Ids into the list's `texts`. */
   readonly texts?: readonly string[]
 }

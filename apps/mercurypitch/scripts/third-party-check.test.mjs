@@ -42,7 +42,7 @@ const WHOLE = {
     },
   ],
   app: {
-    name: 'Example App',
+    name: 'Mercury Pitch',
     holder: 'Example Holder',
     years: '2026',
     license: 'AGPL-3.0-or-later',
@@ -171,6 +171,32 @@ describe('noticesChecks', () => {
     expect(failed()).toEqual([
       "the app's own notice is whole and opens the AGPL",
     ])
+  })
+
+  it("fails an app's notice under any name but the app's two words", () => {
+    write({ ...WHOLE, app: { ...WHOLE.app, name: 'MercuryPitch' } })
+    expect(failed()).toEqual([
+      "the app's own notice is whole and opens the AGPL",
+    ])
+  })
+
+  it('fails a CC BY song that does not say what was changed', () => {
+    const song = {
+      id: 'song:1',
+      group: 'songs',
+      name: 'An Example Song',
+      by: 'An Example Artist',
+      license: 'CC-BY-4.0',
+      licenseName: 'CC BY 4.0',
+      texts: ['t1'],
+    }
+    write({ ...WHOLE, entries: [...WHOLE.entries, song] })
+    expect(failed()).toEqual(['every CC BY song says what was changed'])
+    write({
+      ...WHOLE,
+      entries: [...WHOLE.entries, { ...song, changes: 'Split in two.' }],
+    })
+    expect(failed()).toEqual([])
   })
 
   it("fails an app's notice whose license text is not in the list", () => {

@@ -31,6 +31,7 @@ const SKIP = new Set([
   '.gradle',
   'DerivedData',
   'art',
+  '.wrangler',
 ])
 
 /** The files that can state a license: code, manifests and documents. */
@@ -53,7 +54,24 @@ const TEXT = new Set([
 ])
 
 /** Spelled in two parts, so this file does not find itself. */
-const ONLY = ['AGPL-3.0', 'only'].join('-')
+const ONLY = ['AGPL', '3.0', 'only'].join('-')
+
+/**
+ * The AGPL's id with neither suffix: SPDX retired it, and it read as
+ * version 3 only. The id at the end of a sentence counts too.
+ */
+const BARE = new RegExp(`${'AGPL-3\\.0'}(?!-(?:or-later|only))`)
+
+/**
+ * Where else the project names its own license: the documents beside its
+ * source and the mails the workers send.
+ */
+const NAMING = [
+  'README.md',
+  'THIRD-PARTY-NOTICES.md',
+  'docs/THIRD-PARTY-NOTICES.md',
+  'workers',
+]
 
 /** @param {string} path @returns {string[]} */
 function textFiles(path) {
@@ -88,6 +106,21 @@ describe("the app's license", () => {
     // Assert
     expect(files.length).toBeGreaterThan(1000)
     expect(stating).toEqual([])
+  })
+
+  it('is never named by the bare version 3 id where the project names it', () => {
+    // Arrange
+    const files = [...ROOTS, ...NAMING].flatMap((root) =>
+      textFiles(join(REPO, root)),
+    )
+
+    // Act
+    const naming = files
+      .filter((file) => BARE.test(readFileSync(file, 'utf8')))
+      .map((file) => relative(REPO, file))
+
+    // Assert
+    expect(naming).toEqual([])
   })
 
   it('is AGPL-3.0-or-later in the package file of every workspace it bundles', () => {

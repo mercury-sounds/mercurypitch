@@ -27,7 +27,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { APP_NOTICE, ENTRIES, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, SONG_LICENSES, } from '../third-party/entries.mjs'
+import { APP_NOTICE, ENTRIES, GROUPS, NATIVE_PACKAGES, NPM_TEXTS, SONG_CHANGES, SONG_LICENSES, } from '../third-party/entries.mjs'
 
 /** The file's name, at the bundle root. */
 export const NOTICES_FILE = 'third-party-notices.json'
@@ -63,6 +63,7 @@ const FONTSOURCE = /^@fontsource(?:-variable)?\//
  * @property {string} [source]
  * @property {string} [terms]
  * @property {'ios' | 'android'} [platform]
+ * @property {string} [changes]  what was changed in a song (SONG_CHANGES)
  * @property {string[]} [texts]   ids into `texts`
  */
 
@@ -76,6 +77,7 @@ const FONTSOURCE = /^@fontsource(?:-variable)?\//
 
 /**
  * @typedef {object} Song
+ * @property {string} [slug]
  * @property {string} title
  * @property {string} artist
  * @property {{ url?: string, license: string, licenseUrl?: string }} attribution
@@ -192,6 +194,7 @@ export function ownTexts(dir) {
  * @param {typeof NATIVE_PACKAGES} [input.nativePackages]
  * @param {Song[]} [input.songs]
  * @param {Partial<typeof APP_NOTICE>} [input.appNotice]
+ * @param {Record<string, string>} [input.songChanges]
  * @returns {Notices}
  */
 export function buildNotices({
@@ -205,6 +208,7 @@ export function buildNotices({
   nativePackages = NATIVE_PACKAGES,
   songs = [],
   appNotice = APP_NOTICE,
+  songChanges = SONG_CHANGES,
 }) {
   const { texts, add } = textStore()
   /** @param {string} path */
@@ -313,6 +317,7 @@ export function buildNotices({
         `[third-party-notices] "${song.title}" is under ${song.attribution.license}, which SONG_LICENSES in third-party/entries.mjs does not know.`,
       )
     }
+    const changes = song.slug === undefined ? undefined : songChanges[song.slug]
     out.push({
       id: `song:${index + 1}`,
       group: 'songs',
@@ -325,6 +330,7 @@ export function buildNotices({
       ...(song.attribution.licenseUrl
         ? { licenseUrl: song.attribution.licenseUrl }
         : {}),
+      ...(changes ? { changes } : {}),
       texts: [handKept(license.text)],
     })
   })
