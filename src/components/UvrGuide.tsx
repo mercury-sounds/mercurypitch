@@ -18,6 +18,7 @@
 import type { Component } from 'solid-js'
 import { createSignal, For } from 'solid-js'
 import { IconArrowLeft, IconArrowRight, } from '@/components/hidden-features-icons'
+import { IS_NATIVE_BUILD } from '@/lib/native-build'
 import { Headphones, ImportFile, Music, MusicBoard, Playlist, SingMic, StageCurtains, Voice, } from './icons'
 import styles from './UvrGuide.module.css'
 
@@ -257,7 +258,7 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
       ),
     },
     {
-      title: 'Shazam & Sing',
+      title: 'Mercury Sing',
       icon: <SingMic />,
       content: (
         <div class={styles.guideSection}>
@@ -290,17 +291,21 @@ export const UvrGuide: Component<UvrGuideProps> = (props) => {
               </div>
             </div>
           </div>
-          <p class={styles.guideTip}>
-            <strong>Say &ldquo;Shazam sing&rdquo;</strong> with voice control on
-            and the listener opens from anywhere — in the app, or on the Karaoke
-            Night stage. &ldquo;Name that song&rdquo; and &ldquo;what song is
-            this&rdquo; work too.
-          </p>
-          <p class={styles.guideTip}>
-            <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
-            &rarr; Shazam &amp; Sing controls whether new songs are
-            fingerprinted, and whether their stems are denoised first.
-          </p>
+          {/* Each build names its own Settings. No voice phrase opens this
+              view, so neither names one. */}
+          {IS_NATIVE_BUILD ? (
+            <p class={styles.guideTip}>
+              <strong>Getting songs ready is a setting.</strong> More &rarr;
+              Settings &rarr; Karaoke &rarr; Find by singing decides whether new
+              songs are made ready to find.
+            </p>
+          ) : (
+            <p class={styles.guideTip}>
+              <strong>Indexing is a setting.</strong> Settings &rarr; Karaoke
+              &rarr; Mercury Sing controls whether new songs are fingerprinted,
+              and whether their stems are denoised first.
+            </p>
+          )}
         </div>
       ),
     },
