@@ -248,7 +248,7 @@ describe("the app's own notice", () => {
     )
   })
 
-  it("points to the source by its address alone, with no scheme to make it a link", () => {
+  it('points to the source by its address alone, with no scheme to make it a link', () => {
     expect(APP_NOTICE.source).toBe('github.com/mercurypitch/mercurypitch')
   })
 

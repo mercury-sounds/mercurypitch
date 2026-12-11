@@ -219,9 +219,9 @@ describe("Licenses and credits: the app's own notice", () => {
     await settle()
 
     // Assert
-    expect(
-      q('[data-testid="shell-pushed"]')?.getAttribute('aria-label'),
-    ).toBe('GNU Affero General Public License')
+    expect(q('[data-testid="shell-pushed"]')?.getAttribute('aria-label')).toBe(
+      'GNU Affero General Public License',
+    )
     expect(q('[data-testid="license-text"]')?.textContent).toContain(
       'GNU AFFERO GENERAL PUBLIC LICENSE',
     )
