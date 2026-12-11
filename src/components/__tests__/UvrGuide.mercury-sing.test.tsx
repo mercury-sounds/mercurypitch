@@ -54,6 +54,36 @@ function openLastSection(): string {
   return document.body.textContent ?? ''
 }
 
+/** The section's opening paragraph, the one that introduces the feature. */
+function openingParagraph(): HTMLParagraphElement {
+  const found = [...document.querySelectorAll('p')].find((p) =>
+    /from your voice|sing or hum/.test(p.textContent ?? ''),
+  )
+  if (found === undefined) throw new Error('the section has no opening')
+  return found
+}
+
+const opening = (): string =>
+  (openingParagraph().textContent ?? '').replace(/\s+/g, ' ').trim()
+
+/**
+ * The opening names the feature, Mercury Sing, first, and ties it to the
+ * label the singer taps, which stays Sing: each in bold.
+ */
+function expectNamesTheFeatureAndItsLabel(): void {
+  const text = opening()
+  const bold = [...openingParagraph().querySelectorAll('strong')].map(
+    (b) => b.textContent,
+  )
+  expect(bold).toContain('Mercury Sing')
+  expect(bold).toContain('Sing')
+  // Nothing before the first "Mercury Sing" but the tab's own label, in the
+  // sentence that says the two are one.
+  expect(text.slice(0, text.indexOf('Mercury Sing') + 12)).toMatch(
+    /^(The Sing tab is )?Mercury Sing$/,
+  )
+}
+
 const IMPORT_BUDGET_MS = 30_000
 
 afterEach(() => {
@@ -90,9 +120,10 @@ describe('the Mercury Sing section', () => {
       expect(text).toContain(
         'Say “Mercury sing” with voice control on, and a full-screen listener opens from any tab of the app or from the Karaoke Night stage.',
       )
-      expect(text).toContain(
-        'The Sing tab finds a song in your own library from your voice. With indexing on, each song you separate is fingerprinted from its vocal stem, so humming the chorus is enough to pull it back up.',
+      expect(opening()).toBe(
+        'The Sing tab is Mercury Sing: it finds a song in your own library from your voice. With indexing on, each song you separate is fingerprinted from its vocal stem, so humming the chorus is enough to pull it back up.',
       )
+      expectNamesTheFeatureAndItsLabel()
       expect(text).toContain('Tap the microphone')
       expect(text).not.toContain('Press Listen')
       expect(text).toContain('Straight to the mixer')
@@ -112,9 +143,10 @@ describe('the Mercury Sing section', () => {
       expect(text).not.toMatch(/\bsay\b/i)
       expect(text).not.toMatch(/voice control/i)
       expect(text).not.toMatch(/listener/i)
-      expect(text).toContain(
-        "Sing finds one of your songs when you sing or hum it. Open it from the studio's gear, under View. It knows each song you separate here, unless you turn that off in Settings. It also learns each song with notes while Mercury Sing is open in the room.",
+      expect(opening()).toBe(
+        'Mercury Sing finds one of your songs when you sing or hum it. In the studio it’s called Sing, under View in the gear. It knows each song you separate in the studio, unless you turn that off in Settings. It also learns each song with notes while Mercury Sing is open in the Karaoke room.',
       )
+      expectNamesTheFeatureAndItsLabel()
       expect(text).not.toMatch(/vocal stem|Sing tab|indexing|find by singing/i)
       expect(text).toContain('Tap the microphone')
       expect(text).not.toContain('Press Listen')
