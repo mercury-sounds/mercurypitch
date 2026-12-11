@@ -41,6 +41,17 @@ vi.mock('@capacitor/core', async (importOriginal) => {
 /** The largest text, as ORT's notices file is: built only when opened. */
 const LARGE = `Third party notices\n${'An example notice line.\n'.repeat(12_000)}`
 
+/** A license laid out for a terminal: a rule, a clause wrapped at 72. */
+const MPL = [
+  'Example Public License Version 2.0',
+  '==================================',
+  '',
+  '1.1. "Contributor"',
+  '    means each person or legal entity that adds to the example work,',
+  '    changes it, or owns a part of the work that someone else changed.',
+  '',
+].join('\n')
+
 const NOTICES = {
   version: 1,
   entries: [
@@ -143,7 +154,7 @@ const NOTICES = {
   ],
   texts: {
     't-mit': 'MIT License\n\nCopyright (c) An Example Author\n',
-    't-mpl': 'Mozilla Public License Version 2.0\n',
+    't-mpl': MPL,
     't-apache': 'Apache License\nVersion 2.0, January 2004\n',
     't-ofl': 'SIL OPEN FONT LICENSE Version 1.1\n',
     't-cc': 'Attribution 4.0 International\n',
@@ -363,6 +374,28 @@ describe('Licenses and credits', () => {
       LARGE,
     ])
     expect(document.body.textContent).not.toContain('Apache License')
+  })
+
+  it('draws a text flowed for a phone: wrapped lines joined, a rule kept on a line of its own', async () => {
+    await openList()
+    row('npm:example-mpl@2.0.0')?.click()
+    await settle()
+    const text = q('[data-testid="license-text"]')
+    const rules = [...(text?.querySelectorAll('.mp-license__rule') ?? [])]
+
+    expect(text?.textContent).toBe(
+      [
+        'Example Public License Version 2.0',
+        '==================================',
+        '',
+        '1.1. "Contributor"',
+        '    means each person or legal entity that adds to the example work, changes it, or owns a part of the work that someone else changed.',
+        '',
+      ].join('\n'),
+    )
+    expect(rules.map((rule) => rule.textContent)).toEqual([
+      '==================================',
+    ])
   })
 
   it('opens a text for every entry but the ones with terms', async () => {

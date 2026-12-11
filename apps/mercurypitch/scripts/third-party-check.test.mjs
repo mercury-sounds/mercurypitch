@@ -116,6 +116,26 @@ describe('noticesChecks', () => {
     expect(failed({ entries })).toEqual([])
   })
 
+  it('fails a text whose words the screen would change in flowing it', () => {
+    const wrapped = [
+      'Permission is given to use, copy and change this example work, and to',
+      'pass it on with this notice kept beside it, in source or compiled form.',
+      '',
+    ].join('\n')
+    write({ ...WHOLE, texts: { t1: wrapped } })
+    expect(failed()).toEqual([])
+    // A flow that drops a word, as a broken one would.
+    const dropping = (/** @type {string} */ text) => text.replace(' work,', '')
+    expect(failed({ flowed: dropping })).toEqual([
+      'every notices text keeps its words as the screen flows it',
+    ])
+    expect(
+      noticesChecks(dist, { entries: [], flowed: dropping }).find(
+        (check) => !check.ok,
+      )?.fix,
+    ).toMatch(/^t1: /)
+  })
+
   it("fails an owner's part that stands in for an answer", () => {
     write({ ...WHOLE, app: { holder: '<owner>' } })
     expect(failed()).toEqual(["the app's own notice holds only answers"])

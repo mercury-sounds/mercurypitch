@@ -16,9 +16,9 @@
   overflow-wrap: anywhere;
 }
 
-/* A license text as its authors wrapped it, in the size of the captions.
-   It grows downward only, so a larger system text size makes it longer,
-   never wider. */
+/* A license text, its wrapped lines joined (license-text.ts), in the size
+   of the captions. It grows downward only, so a larger system text size
+   makes it longer, never wider. */
 .mp-license__text {
   margin: 0;
   padding: 0 4px;
@@ -26,4 +26,15 @@
   overflow-wrap: anywhere;
   font: 400 13px/18px var(--font-body, sans-serif);
   color: var(--text-secondary);
+}
+
+/* A rule line ("=====") stays on one line, clipped at the screen's edge,
+   rather than wrapping into two or three lines of rule. Aligned to the top
+   of its line: a clipped inline block sits on its bottom edge otherwise. */
+.mp-license__rule {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: pre;
+  vertical-align: top;
 }

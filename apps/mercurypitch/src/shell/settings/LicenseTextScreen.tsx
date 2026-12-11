@@ -8,7 +8,8 @@
 // its license's, an MPL-2.0 library's source, as that license asks) has
 // them as rows under that, in About's own link rows. No link sits inside a
 // sentence: two padded targets on adjacent lines take each other's taps.
-// Then each of the entry's texts, as its authors wrapped it. A text is built
+// Then each of the entry's texts, its wrapped lines joined for a phone
+// (license-text.ts) and its words as stored. A text is built
 // only here, for the entry opened: the largest (ORT's notices) is about
 // 325 KB. The list stays read while this is up, so Back to it reads nothing
 // again.
@@ -16,9 +17,29 @@
 import type { JSX } from 'solid-js'
 import { createMemo, For, onCleanup, Show } from 'solid-js'
 import './licenses.css'
+import { flowText } from './license-text'
 import type { NoticeEntry } from './licenses-list'
 import { entryLinks, noticesRead, openedNotice, releaseNoticesIfClosed, } from './licenses-list'
 import { SettingsGroup, SettingsLinkRow } from './SettingsList'
+
+/**
+ * A text flowed for the screen (license-text.ts): its wrapped paragraphs
+ * joined, so the screen wraps them once, and each rule line in a span of
+ * its own that keeps it on one line and clips it (licenses.css).
+ */
+function FlowedText(props: { text: string }): JSX.Element {
+  return (
+    <For each={flowText(props.text)}>
+      {(piece) =>
+        piece.rule ? (
+          <span class="mp-license__rule">{piece.text}</span>
+        ) : (
+          piece.text
+        )
+      }
+    </For>
+  )
+}
 
 /** "{title} by {artist}, CC BY 4.0.": words only, its pages are rows. */
 function SongCredit(props: { entry: NoticeEntry }): JSX.Element {
@@ -71,7 +92,7 @@ export function LicenseTextScreen(): JSX.Element {
       <For each={texts()}>
         {(text) => (
           <pre class="mp-license__text" data-testid="license-text">
-            {text}
+            <FlowedText text={text} />
           </pre>
         )}
       </For>

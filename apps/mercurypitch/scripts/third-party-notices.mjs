@@ -120,10 +120,17 @@ function repositoryUrl(repository) {
 }
 
 /**
- * One copy of each text, under a short hash of it. Line endings and
- * trailing blank lines are evened out first: two copies of one licence that
- * differ only there are the same text.
+ * A text as the list stores it: line endings and trailing blank lines
+ * evened out, so two copies of one licence that differ only there are the
+ * same text.
+ *
+ * @param {string} raw
  */
+export function storedText(raw) {
+  return `${raw.replace(/\r\n?/g, '\n').trimEnd()}\n`
+}
+
+/** One copy of each text, under a short hash of it. */
 function textStore() {
   /** @type {Record<string, string>} */
   const texts = {}
@@ -131,7 +138,7 @@ function textStore() {
     texts,
     /** @param {string} raw */
     add(raw) {
-      const text = `${raw.replace(/\r\n?/g, '\n').trimEnd()}\n`
+      const text = storedText(raw)
       const id = createHash('sha256').update(text).digest('hex').slice(0, 16)
       texts[id] = text
       return id
@@ -163,7 +170,7 @@ export function fontFamily(dir, name) {
 }
 
 /** A package's own licence texts, LICENSE before NOTICE. @param {string} dir */
-function ownTexts(dir) {
+export function ownTexts(dir) {
   const notice = (/** @type {string} */ name) => /^notice/i.test(name)
   return readdirSync(dir)
     .filter((file) => TEXT_FILE.test(file))

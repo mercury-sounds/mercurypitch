@@ -9,8 +9,11 @@
 // proprietary software) its terms, every MPL-2.0 entry links its source,
 // every shipped file that an entry in third-party/entries.mjs covers has
 // that entry, the owner's parts of the app's notice hold answers, not
-// stand-ins, and no JS file holds a text of the list. Each check is
-// { ok, label, fix }, the shape assert-bundle records.
+// stand-ins, no JS file holds a text of the list, and every text keeps its
+// words when the screen flows it (src/shell/settings/license-text.ts: a text
+// that would not is drawn as stored, and this keeps that from happening
+// unseen). Each check is { ok, label, fix }, the shape assert-bundle
+// records.
 //
 // The last one keeps the list where the screen reads it: Licenses and
 // credits fetches the file when it opens
@@ -24,6 +27,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { flowedText, sameWords } from '../src/shell/settings/license-text.ts'
 import { ENTRIES } from '../third-party/entries.mjs'
 
 const FILE = 'third-party-notices.json'
@@ -72,12 +76,13 @@ function scripts(root, dir = '') {
 
 /**
  * @param {string} root  a bundle root
- * @param {{ entries?: import('../third-party/entries.mjs').Entry[], synced?: boolean }} [options]
+ * @param {{ entries?: import('../third-party/entries.mjs').Entry[], synced?: boolean, flowed?: (text: string) => string }} [options]
+ *   `flowed` is a test seam: the screen's flow otherwise.
  * @returns {Check[]}
  */
 export function noticesChecks(
   root,
-  { entries = ENTRIES, synced = false } = {},
+  { entries = ENTRIES, synced = false, flowed = flowedText } = {},
 ) {
   const path = join(root, FILE)
   /** @type {any} */
@@ -144,6 +149,12 @@ export function noticesChecks(
       : [`${path} (${ids.map(([id]) => id).join(', ')})`]
   })
 
+  const reworded = Object.entries(texts)
+    .filter(
+      ([, text]) => typeof text === 'string' && !sameWords(flowed(text), text),
+    )
+    .map(([id]) => id)
+
   return [
     { ok: true, label: `${FILE} is in the bundle`, fix: '' },
     {
@@ -165,6 +176,11 @@ export function noticesChecks(
       ok: standIns.length === 0,
       label: "the app's own notice holds only answers",
       fix: `The app notice's ${standIns.join(', ')} ${standIns.length === 1 ? 'is' : 'are'} empty or a stand-in. A part the owner has not given stays out of APP_NOTICE in third-party/entries.mjs.`,
+    },
+    {
+      ok: reworded.length === 0,
+      label: 'every notices text keeps its words as the screen flows it',
+      fix: `${reworded.join(', ')}: the flow in src/shell/settings/license-text.ts would change the words of ${reworded.length === 1 ? 'this text' : 'these texts'}, so the screen draws ${reworded.length === 1 ? 'it' : 'them'} as stored, with every line break. Fix the flow; flowLines must only put one space where a break and its spaces were.`,
     },
     {
       ok: held.length === 0,
