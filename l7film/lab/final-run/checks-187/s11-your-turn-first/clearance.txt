@@ -1,0 +1,5 @@
+[heavy] slot 2: node tools/clearance.mjs s11-your-turn
+s11-your-turn: 6692 frames over 111.29 of 111.29 s; 2 failures; 0 still pairs under 12 px; 1 pairs 12 to 13 px; 10 inside their own outline, least 18.0 px; lab/s11-your-turn/CLEARANCE.md
+  FAIL motion "How did that feel?" #26 | "ng" #5 -31.7 px at 64.636 (first -, last -)
+  FAIL motion "How did that feel?" #26 | line in sample < guide #28 -4.2 px at 64.636 (first -, last -)
+  12-13 "easy low note" #10 | path in hill < guide #13 12.8 px at 11.911

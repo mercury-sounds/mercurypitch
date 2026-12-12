@@ -1,0 +1,554 @@
+<!doctype html>
+<!-- tools/clearance.mjs's harness for compositions/s11-your-turn.html: the kit, the fonts, the page. -->
+<html lang="en"><head><meta charset="UTF-8" />
+<script src="/assets/vendor/gsap-3.14.2.min.js"></script>
+<script src="/assets/cues.js"></script>
+<script src="/assets/scenes.js"></script>
+<script src="/assets/merc/roots.js"></script>
+<script src="/assets/lib/lesson.js"></script>
+<script src="/assets/lib/motion.js"></script>
+<script src="/assets/lib/marks.js"></script>
+<script src="/assets/lib/frames.js"></script>
+<script src="/assets/lib/column.js"></script>
+<script src="/assets/lib/slice.js"></script>
+<script src="/assets/lib/chart.js"></script>
+<script src="/assets/lib/bench.js"></script>
+<script src="/assets/lib/range.js"></script>
+<script src="/assets/lib/gauge.js"></script>
+<script src="/assets/lib/bands.js"></script>
+<script src="/assets/lib/mixup.js"></script>
+<script src="/assets/lib/guide.js"></script>
+<script src="/assets/lib/turn.js"></script>
+<script src="/assets/lib/recap.js"></script>
+<script src="/assets/lib/grid.js"></script>
+<script src="/assets/lib/folds.js"></script>
+<script src="/assets/lib/hosts.js"></script>
+<link rel="stylesheet" href="/assets/lib/lesson.css" />
+<style>
+      /* The film's fonts, all SIL Open Font Licence 1.1 (assets/fonts/OFL-*.txt), inlined in the root
+         with root-relative paths (PRODUCTION-PIPELINE trap 1). Written once; tools/gen-root.py reads it. */
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('/assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/Outfit-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter-opsz-wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono-wght.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+      @font-face { font-family: 'Noto Music'; src: url('/assets/fonts/NotoMusic-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+</style></head><body><div id="root">
+    <div id="s11-your-turn-scene" data-composition-id="s11-your-turn" data-start="0" data-duration="111.290" data-width="1920" data-height="1080">
+      <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="/assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+      <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+      <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="/assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+      <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="/assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+      <script>
+        ;(function () {
+          // S11, your turn (STORYBOARD 11a to 11n; HANDOFFS § The guide and the turn, § Framings, § Camera moves, § The
+          // cuts S10 to S11 and S11 to S12; PASSES s11). A plain cut from S10 at F0 (its last frame drawn by the same
+          // makers in the same order); the push to F-turn; the silent glide and its three labels; her two questions, the
+          // rings on the hill's ends and the small hill with its break; the stop line; the two models; the merge into the
+          // viewer's chrome pair; the push to F-sing; `breathe`; the viewer's 8.0 s, F-sing static, nothing counting,
+          // timing or listening; the pull with the guide going; the feel block, the doctor lines and their reading line;
+          // the branches; the guide back with the noticing line; the lines rising onto the matched cut's rows.
+          // Built here (BUILD-NOTES): a soft light gliding a hill, a glint along the small hill, the small hill's parts
+          // lighting, a pair lighting once, the stop line lit as said, and the motions tied to words inside speech.
+          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): the care card has gone by 415.40 (its lines leave from "How"
+          // - 0.44). LEAD-ANSWERS 187, item 2 (critic F-02, problem 4): "How did that feel?" lands on "How": it fades in
+          // from "How" - 0.135, linear over 0.3 s, whole by "How" + 0.165, inside the 1.2 s pull out of F-sing. The board's
+          // rule that no label lands inside a camera move of 2.2 s or less (board-sweep check 4; LEAD-ANSWERS 63 (8)) is
+          // waived for this one label by the lead; the question is HUD type, so it does not ride the pull. So that it does
+          // not stand on the leaving guide's hill (185 found it there, clearance -1.3 px), the viewer's hill fades over the
+          // pull's first 0.6 s, eased out (it took the whole pull); the guide's lines leave with the pull as before; "Your
+          // siren" leaves from its own time over 0.6 s (it took 0.3), so the frame does not stand still in "feel?"; and the tag,
+          // which rides the pull across the question's place, leaves over 0.2 s from its own time (it took 0.3 s, and was
+          // still at a fifth of its ink there as the question came), gone before the question's first frame. 185 kept the
+          // question on "feel?". Item 7 (the small ones, "421 to 422.8"): no motion in the `feel` pause singles out one
+          // capsule: the soft light that passed over them left to right is gone; one light shared by the four rises from
+          // the line's end (FEELL) and all four pulse once together (FEELP).
+          const SID = 's11-your-turn'
+          const D = L.dur(SID)
+          const T0 = L.scene(SID).start                    // film time = T0 + t
+          const at = (cue, edge, off) => L.at(SID, cue, edge, off)
+          const word = (line, which, edge, off) => L.word(SID, line, which, edge, off)
+          const P = L.prog, C = L.C, G = L.GUIDE, R = L.RECAP, TU = L.TURN, LB = G.LABELS, clamp = L.clamp, lerp = L.lerp
+
+          // ---- the clock (the board's time for each in brackets)
+          // S10's, carried (negative here): what stands at the cut
+          const KICK = word('b29', 'on', 'start', -0.12)   // 312.80: the kicker
+          const RT = [word('b31', 'if'), word('b31', 'or'), word('b31', 'if#2'), word('b31', 'if#3'), word('b31', 'if#4'), word('b31', 'if#5'), at('b31', 'end')]
+          // 11a
+          const PUSH1 = word('b34', 0)                     // 340.91: the push F0 to F-turn (1.4 s)
+          const SOUND = word('b34', 'sound,')              // 342.58: the tag's name scales 1.2
+          const AS = word('b34', 'as')                     // 343.51: "as in “sing”"
+          const SING = word('b34', '"sing".')              // 344.08: the tag's sample lights once
+          const ASOUT = word('b34', '"sing".', 'end', 0.33)    // 344.80: "as in “sing”" leaves (to 345.00)
+          const HEADUP = word('b34', 'Start', 'start', -0.81)  // 344.50: the head comes up chrome at the hill's start (0.6 s)
+          const START = word('b34', 'Start')               // 345.31: the head pulses
+          const ON = word('b34', 'on')                     // 345.73: "easy low note" lands at ink-2
+          const EASY = word('b34', 'easy')                 // 346.17: "easy low note" lights to ink (0.15 s)
+          const LOW = word('b34', 'low')                   // 346.63: the head pulses; " low" lights
+          const NOTE = word('b34', 'note,')                // 347.00: "easy low note" scales 1.2 once
+          const GLIDE = word('b34', 'glide', 'start', -0.2)    // 347.62: the silent glide (to 352.20)
+          const ONLY = word('b34', 'only')                 // 348.56: "only as far as is easy"
+          const BACK = word('b34', 'back')                 // 350.95: "back down"
+          const AT = word('b34', 'at')                     // 352.19: "back down" scales 1.2 once
+          const SPEAK = word('b34', 'speaking')            // 352.65: the head pulses at the hill's end
+          const VOL = word('b34', 'volume.')               // 353.15: the head pulses again
+          const HOUT = word('b34', 'volume.', 'start', 0.4)    // 353.55: the head fades (0.2 s)
+          const L2OUT = word('b34', 'volume.', 'start', 0.15)  // 353.30: "only as far as is easy" out up fast ("easy low note" from "speaking")
+          const L3OUT = at('b34', 'end')                   // 353.92: "back down" out up fast
+          // 11b
+          const HAVE = word('o13a', 'have')                // 354.49: the guide's lines light once
+          const HIT = word('o13a', 'hit')                  // 354.91: "hit your notes?", dashed
+          const NOTES = word('o13a', 'notes?')             // 355.21: two hollow rings on the hill's ends
+          const RLIT = word('o13a', 'notes?', 'end', -0.01)    // 355.55: they scale 1.2, the hill lights between them
+          const NO = word('b33', 'No.')                    // 356.04: the question scales 1.2 once
+          const COPY = word('b33', 'Copy')                 // 356.70: "copy the slide, not the notes"
+          const WAY = word('b33', 'way')                   // 357.15: the rings pulse
+          const SLIDES = word('b33', 'slides,')            // 358.00: a light glides the whole hill (to 359.00)
+          const NOT = word('b33', 'not')                   // 359.10: ", not" lights
+          const EXACT = word('b33', 'exact')               // 359.45: the rings dim and leave (to 359.75)
+          const NOTES2 = word('b33', 'notes.')             // 360.00: " the notes" lights
+          const QAOUT = at('b33', 'end', 0.01)             // 360.56: the question and its answer leave (0.3 s)
+          // 11c
+          const MY = word('o13b', 'my')                    // 361.09: "voice flips?" lands at ink-2
+          const VOICEQ = word('o13b', 'voice')             // 361.39: its dashes draw under it (to 361.87)
+          const FLIPS = word('o13b', 'flips')              // 361.87: "voice flips?" lights to ink; the small hill draws (0.8 s)
+          const UPQ = word('o13b', 'up?')                  // 362.79: "voice flips?" scales 1.2 once
+          const JUMP = at('o13b', 'end', -0.19)            // 363.00: the line jumps at its break (to 363.45)
+          const LET = word('b35', 'Let')                   // 363.41: the small hill lights once
+          const CHANGE = word('b35', 'change')             // 364.37: the register line, its second part at ink-2
+          const OF = word('b35', 'of')                     // 364.82: the break lights once
+          const REGW = word('b35', 'register,')            // 365.00: the register line scales once
+          const TRACE = word('b35', 'register,', 'end', 0.01)  // 365.70: the small hill traced again, through its break (0.8 s)
+          const SWITCH = word('b35', 'switch')             // 366.40: its lower part lights once
+          const YOUR = word('b35', 'your')                 // 367.17: its upper part lights once
+          const GEARS = word('b35', 'gears,')              // 368.02: the break lights once
+          const EVERY = word('b35', 'every')               // 369.11: "· every voice has them" lights
+          const VOICE = word('b35', 15)                    // 369.42 ("voice"): the small hill lights once
+          const FOUT = at('b35', 'end')                    // 370.43: the flip's question, small hill and line leave (0.3 s)
+          // 11d
+          const STOP = word('b36', 'Stop')                 // 370.69: the stop line joins the care card; lines 2 and 3 at ink-2
+          const IMMED = word('b36', 'immediately')         // 371.14: the leaf pulses
+          const IF = word('b36', 'if')                     // 372.12: its second line lights
+          const FEELS = word('b36', 'feels')               // 372.79: the card's outline lights once
+          const UNCOMF = word('b36', 'uncomfortable.')     // 373.31: its third line lights; the six rings light once
+          // 11e
+          const LISTEN = word('b37', 'Listen', 'start', -0.2)  // 374.41: the head up amber, parked (0.5 s); the hill lights once
+          const FIRST = word('b37', 'first.')              // 375.13: the head pulses
+          const MODEL_M = at('model-merc')                 // 376.14: the head sweeps Merc's hill, his pair lit behind it
+          const MM_END = at('model-merc', 'end')           // 382.14: the head fades (0.3 s); the pair rests (to 382.74)
+          // 11f
+          const TRY = word('o13c', 'try')                  // 382.94: Tavi's pair draws (to 383.74)
+          const OCTAVE = word('o13c', 'octave')            // 383.79: "Tavi: an octave up"
+          const THEAD = word('o13c', 'up?')                // 384.26: the head up amber at her hill's start (0.3 s)
+          const MODEL_T = at('model-tavi')                 // 384.925: the head sweeps her hill
+          const MT_END = at('model-tavi', 'end')           // 390.925: the head fades; her pair settles (to 391.525)
+          // 11g
+          const NOW = word('b38', 'Now')                   // 391.25: the merge (0.6 s); the labels leave just before it (0.2 s from - 0.15: the pairs pass through them)
+          const VHEAD = word('b38', 'Now', 'start', 0.3)   // 391.55: the head up chrome at the viewer's start (0.3 s)
+          const PUSH2 = word('b38', 0, 'start', 0.6)       // 391.85: the push F-turn to F-sing (1.2 s)
+          const NOTICE_IN = PUSH2 + 1.25                   // 393.10: "notice where it feels easiest", the push landed
+          const RUN = word('b38', 'easiest.', 'start', 0.55)   // 393.55: a light runs the hill once (to 394.30)
+          const BREATHE = word('b38', 'Breathe')           // 394.11: "Your siren", at ink-2
+          const AND = word('b38a', 'And', 'start', -0.1)   // 395.95: "Your siren" lights to ink (0.15 s), on "And"
+          const IN = word('b38', 'in.')                    // 394.58: the viewer's pair lights once
+          // 11h, 11i
+          const BR = at('breathe'), BR_D = at('breathe', 'end') - at('breathe')   // 394.93: the head swells and settles
+          const GLIDEW = word('b38a', 'glide.')            // 396.25: the head lights, chrome to ink
+          const TURN = at('turn'), TEND = at('turn', 'end')    // 397.025 to 405.025: the viewer's 8.0 s
+          // 11j
+          // (LEAD-ANSWERS 187, item 2: over 0.2 s from the same time, gone before the question's first frame; over 0.3 s,
+          // riding the pull, it crossed the question at a fifth of its ink: clearance -31.7 px)
+          const TAGOUT = word('b39', 'How', 'start', -0.34)    // 405.30: the tag leaves (0.2 s)
+          const LOUT = word('b39', 'How', 'start', -0.3)   // 405.34: "notice where it feels easiest" and the listener's line leave (to 405.64)
+          // (LEAD-ANSWERS 185, item 4: from "How" - 0.44, so that its last line and outline are gone by 415.395; it was "How")
+          const CCOUT = word('b39', 'How', 'start', -0.44) // 405.20: the care card leaves by lines, its outline with its last line (to 405.60)
+          // (LEAD-ANSWERS 187, item 2: over 0.6 s, so that something moves until the question lights on "feel?"'s end; over
+          // 0.3 s, with the question whole by "How" + 0.165, the frame stood still for 0.3 s in "feel?")
+          const YOUT = word('b39', 'that')                 // 406.01: "Your siren" leaves (to 406.61), under the question
+          // (LEAD-ANSWERS 187, item 2: on "How", inside the pull, the board's rule waived for this label by the lead; 185
+          // kept it on "feel?", after the pull, over 0.4 s)
+          const QIN = word('b39', 'How', 'start', -0.135)  // 405.50: "How did that feel?", at ink-2, in over 0.3 s (whole by 405.80)
+          const FEELEND = word('b39', 'feel?', 'end')      // 406.73: the question lights to ink (0.15 s) as the word ends
+          const CAPW = [word('b39', 'Easy,'), word('b39', 'workable,'), word('b39', 'effortful,'), word('b39', 'uncomfortable?')]
+          // (LEAD-ANSWERS 185, item 7: the four pulse once together and share one light, 0.1 s into `feel`; the soft
+          // light that passed over them left to right from `feel` - 0.45 singled each out in turn)
+          const FEELP = at('feel', 'start', 0.1)           // 410.65: the four pulse once together (to 411.65)
+          // (LEAD-ANSWERS 185, item 7, "the holds rule still applies": the silence from the line's end to `feel`, 420.725
+          // to 421.025, had the passing light over it; the shared light now rises there, up 0.4 s, held 0.6 s, down 1.1 s
+          // to the pause's end; mholds found 0.7 s still at 420.39 to 421.10 with the light from FEELP)
+          const FEELL = at('b39', 'end')                   // 420.725: one light on all four (to 422.825)
+          // 11k
+          const UNC = word('b42', 'Uncomfortable?')        // 412.57: its capsule fills
+          const THATS1 = word('b42', "That's")             // 413.71: "enough singing for today" lands at ink-2, lit by parts from "enough"
+          const ENOUGH = word('b42', 'enough')             // 413.92: "enough singing for today", lit as said
+          const ENOUGH_P = [ENOUGH, word('b42', 'singing'), word('b42', 'for'), word('b42', 'today:')]
+          const RESTW = word('b42', 'rest')                // 415.51: its capsule's outline lights once
+          const DOCIN = at('b42a', 'start', -0.235)        // 416.60: the doctor lines at ink-2
+          const RUNS = [[word('b42a', 'If'), word('b42a', 'weeks,', 'end')], [word('b42a', 'see'), word('b42a', 'specialist).', 'end')],
+            [word('b42a', 'If#2'), word('b42a', 'hard,', 'end')], [word('b42a', 'get'), word('b42a', 'away.', 'end')]]
+          const UL = [at('rest', 'start', 0.035), at('rest', 'start', 0.485)]  // 433.30, 433.75: the two underlines light once
+          const RESTEND = at('rest', 'end')                // 434.27: the doctor lines and their line leave (0.3 s)
+          // 11l
+          const UNFILL = word('o13d', 'What', 'start', -0.01)  // 434.57: "Uncomfortable" back to its outline (0.3 s)
+          const FELT = word('o13d', 'felt')                // 435.18: the question scales 1.2 once (nothing on a capsule)
+          const KEEP = word('b41', 'Keep')                 // 436.56: "Effortful" fills
+          const OUTL = word('b41', 'gentle:', 'end', 0.03) // 437.60: its outline lights once
+          const RESTB = word('b41', 'rest')                // 437.91: "rest before you sing again", lit as said
+          const RESTB_P = [RESTB, word('b41', 'you'), word('b41', 'again.')]
+          const BEFORE = word('b41', 'before')             // 438.36: its line scales once
+          const EW = at('b41', 'end', -0.18)               // 439.45: the outlines of "Easy" and "Workable" light once, in turn
+          // 11m
+          const EASYF = word('b40', 'Easy')                // 440.05: "Easy" fills
+          const WORKF = word('b40', 'workable?')           // 440.80: "Workable" fills; "Effortful" and its line go (from - 0.1)
+          const DONE = word('b40', 3)                      // 441.62 ("That's"): "one gentle siren, done", lit as said
+          const DONE_P = [word('b40', 'one'), word('b40', 'gentle'), word('b40', 'siren,'), word('b40', 'done.', 'start', -0.1)]
+          const IT = word('b40', 'it:')                    // 442.25: the kicker lights once
+          // 11n
+          const FBOUT = at('b40', 'end', -0.065)           // 444.30: the feel block leaves by lines (to 444.60)
+          const GBACK = FBOUT + 0.3                        // 444.60: the viewer's hill back (0.4 s) once the feel block is gone; its rows from FBOUT, lit
+          const DID = word('b40a', 'did')                  // 444.85: "where did the glide feel easiest?"
+          const GLIDE2 = word('b40a', 'glide')             // 445.10: a soft light runs the hill once (to 446.00)
+          const EASIEST = word('b40a', 'easiest?')         // 446.06: the hill lights once
+          const NOTICE = at('notice'), NOTICE_D = at('notice', 'end') - at('notice')   // 446.78: the light once more, slowly
+          const THATS = word('b40b', 0)                    // 448.50: the question scales 1.2 once
+          const COMF = word('b40b', 'comfortable')         // 449.69: its line scales 1.2 once (long)
+          const NEAR = word('b40b', 'near')                // 448.96: "near your comfortable middle"
+          const YOUR2 = word('b40b', 'your')               // 449.48: the hill lights once (long)
+          const HFADE = D - 0.66                           // 450.70: the hill fades; the lines rise to 24 % onto the cut's rows (0.5 s)
+          const KOUT = D - 0.46                            // 450.90: the kicker out up fast
+
+          const root = document.getElementById(SID + '-scene')
+          // the kit pass (LEAD-ANSWERS 164, 168, 170): disc 19 sat behind the hill's apex and flared on push 1
+          const room = L.room(root, { floor: true, bokehHold: [19] })
+          const world = L.stage(room.mid)
+          const hud = L.stage(room.hud)
+          const dust = L.filmDust(room.near)
+          const cam = L.frameRig(room, { from: 'F0' })
+          cam.to(PUSH1, 1.4, 'F-turn').to(PUSH2, 1.2, 'F-sing').to(TEND, 1.2, 'F-turn')   // L.MOVES: power2.inOut
+          // world type in its composited layer, rastered at 1.5 (F-sing) in both scenes, so nothing changes at the S10 cut; it
+          // moves by the layer's fractional transform while the camera moves and sits on whole pixels at rest (S6's way)
+          const types = L.typeLayer(room, { max: 1.5 })
+          // the turn's makers, in S10's order
+          const gd = L.guide(world, { typeLayer: types })
+          const glider = (parent) => {
+            // a soft light gliding along a hill's pair (S10's): on each line a short bright stretch and a faint halo
+            const g = L.svg('g', { class: 'glide-light', opacity: 0, 'data-clear-skip': '' }, parent)
+            const st = { fill: 'none', 'stroke-linecap': 'round', pathLength: 1, 'data-clear-skip': '' }
+            const halo = [0, 1].map(() => L.svg('path', st, g)), core = [0, 1].map(() => L.svg('path', st, g))
+            return {
+              g,
+              draw({ a = 0, j0 = 2, u = 0, len = 0.14, color = C.amber, from = 0, to = 1 } = {}) {
+                L.show(g, a)
+                if (a <= 0.0005) return
+                const sp = G.hill(j0), p = lerp(from, to, clamp(u))
+                for (const [grp, w, k, op] of [[halo, 12, 1.5, 0.2], [core, 3, 1, 1]]) grp.forEach((el, i) => {
+                  const l = len * k
+                  el.setAttribute('d', sp.offset(i ? -G.PAIR.off : G.PAIR.off, 6))
+                  el.setAttribute('stroke', color); el.setAttribute('stroke-width', w); el.setAttribute('stroke-opacity', op)
+                  el.setAttribute('stroke-dasharray', `${l.toFixed(4)} 3`)
+                  el.setAttribute('stroke-dashoffset', (l / 2 - p).toFixed(4))
+                })
+              },
+            }
+          }
+          const glide = glider(world)
+          // the small hill's lights: a glint along it (through its break), and its lower part, upper part and break lit
+          const SM = G.SMALL
+          const smG = L.svg('g', { class: 'small-lights', opacity: 0, 'data-clear-skip': '' }, world)
+          const smX = { xr: SM.x0 + 100, xt: SM.x0 + 130, xj: SM.x0 + 100 / 3, yj: SM.y1 - (SM.y1 - SM.y0 - SM.jump) / 3 }
+          const smD = {
+            low: `M${SM.x0} ${SM.y1}L${L.f2(smX.xj)} ${L.f2(smX.yj)}`,
+            high: `M${L.f2(smX.xj)} ${L.f2(smX.yj - SM.jump)}L${smX.xr} ${SM.y0}L${smX.xt} ${SM.y0}L${SM.x1} ${SM.y1}`,
+            brk: `M${L.f2(lerp(SM.x0, smX.xj, 0.6))} ${L.f2(lerp(SM.y1, smX.yj, 0.6))}L${L.f2(smX.xj)} ${L.f2(smX.yj)}M${L.f2(smX.xj)} ${L.f2(smX.yj - SM.jump)}L${L.f2(lerp(smX.xj, smX.xr, 0.2))} ${L.f2(lerp(smX.yj - SM.jump, SM.y0, 0.2))}`,
+          }
+          const smLit = {}
+          for (const k of ['low', 'high', 'brk']) smLit[k] = L.svg('path', { d: smD[k], fill: 'none', stroke: C.ink, 'stroke-width': SM.w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-clear-skip': '' }, smG)
+          const glintSt = { fill: 'none', 'stroke-linecap': 'round', pathLength: 1, 'data-clear-skip': '' }
+          const glint = [L.svg('path', { ...glintSt, stroke: C.ink, 'stroke-width': 10, 'stroke-opacity': 0.22 }, smG), L.svg('path', { ...glintSt, stroke: C.ink, 'stroke-width': 4 }, smG)]
+          // two hollow chrome rings on the hill's ends (11b)
+          const ends = LB.rings.map(() => L.noteBead(world, { r: 8, color: C.chrome }))
+          const cc = L.careCard(hud)
+          const listen = L.para(hud, TU.LISTEN.lines, { x: TU.LISTEN.x, y: TU.LISTEN.y, pitch: TU.LISTEN.pitch, size: TU.LISTEN.size })
+          const kicker = L.kicker(hud, TU.KICKER)
+          kicker.layer.div.style.transformOrigin = '120px 110px'          // its pulse on "it:" is about its own start
+          // world labels (in the type layer: the pushes enlarge them)
+          const asIn = L.label(types.g, LB.asIn.text, { x: LB.asIn.x, y: LB.asIn.y, size: LB.asIn.size, fill: C.ink2 })
+          const three = LB.hill.map((o) => L.label(types.g, o.text, { x: o.x, y: o.y, size: o.size, anchor: o.anchor || 'start' }))
+          const q1 = L.beliefRow(types.g, { text: LB.q1.text, x: LB.q1.x, y: LB.q1.y, size: LB.q1.size, underline: 14, q: false, check: false })
+          // the answer stands under its question (LEAD-ANSWERS 164, item 7): on the register line's baseline (352), 62 px
+          // under "hit your notes?"; it leaves before the register line comes
+          const COPY_Y = LB.register.y
+          const copy = L.label(types.g, LB.copy.text, { x: LB.copy.x, y: COPY_Y, size: LB.copy.size })
+          const copyLit = copy.parts(['copy the slide', ', not', ' the notes'])
+          const q2 = L.beliefRow(types.g, { text: LB.q2.text, x: LB.q2.x, y: LB.q2.y, size: LB.q2.size, underline: 14, q: false, check: false })
+          const reg = L.label(types.g, LB.register.parts.join(''), { x: LB.register.x, y: LB.register.y, size: LB.register.size })
+          const regLit = reg.parts(LB.register.parts)
+          const easyLit = three[0].parts(['easy', ' low', ' note'])
+          const notice = L.label(types.g, LB.notice.text, { x: LB.notice.x, y: LB.notice.y, size: LB.notice.size, anchor: 'middle' })
+          // frame-fixed type
+          const yours = L.label(hud, TU.YOURS.text, { x: TU.YOURS.x, y: TU.YOURS.y, size: TU.YOURS.size, family: 'serif' })
+          // the feel block at the critic's sizes (LEAD-ANSWERS 164, item 6): capsules with 56 px type, 96 px high; the line
+          // slot 48 px, its baseline at 504 so 15 px stay clear under the capsules (448) through their pulses (1.08); the
+          // doctor lines where they are.
+          // The kit's feelBlock reads L.TURN.FEEL once, as it is made: it is lent these sizes for that call only
+          const FEEL11 = { ...TU.FEEL, size: 56, h: 96, lineSize: 48, lineY: 504 }
+          const feelKit = TU.FEEL
+          TU.FEEL = FEEL11
+          const fb = L.feelBlock(hud)
+          TU.FEEL = feelKit
+          const lineLit = [
+            L.parts(fb.el.lines[0], ['enough', ' singing', ' for', ' today']),
+            L.parts(fb.el.lines[1], ['rest before', ' you sing', ' again']),
+            L.parts(fb.el.lines[2], ['one', ' gentle', ' siren,', ' done']),
+          ]
+          const nq = TU.NOTICE.lines.map((o) => L.label(hud, o.text, { x: TU.NOTICE.x, y: o.y, size: TU.NOTICE.size, family: 'serif', float: true }))
+          // the hosts at Corners, 300; both pushes and the pull are the camera's (PASSES s11)
+          const merc = L.mercGate(room.top, { sid: SID, pass: 'm-blue', tag: SID + '-m-blue', ...L.HOSTS.corners.merc })
+          const tavi = L.mercGate(room.top, { sid: SID, pass: 'm-orange', tag: SID + '-m-orange', ...L.HOSTS.corners.tavi })
+
+          // the "ng" tag's name on a plate (LEAD-ANSWERS 164, item 8): the rows pass behind it. With the second push it
+          // moves down 70 (world), so at F-sing it stands on its own line under "Your siren" (screen 234 to 288, not 150
+          // to 205), not beside it as one line
+          const tagName = L.plate(types.g, G.TAG.text, { x: G.TAG.x, y: G.TAG.y, size: G.TAG.size })
+          const tagSample = gd.el.sample[0].parentNode
+          const TAG_DY = 70
+          // the parts the kit draws but does not expose
+          const hillParts = (name) => [...gd.el.hills[name][0].parentNode.children]          // rest, rest, halo, halo, lit, lit
+          const mercLit = hillParts('merc').slice(2), taviLit = hillParts('tavi').slice(2)
+          const leaf = [...cc.g.getElementsByTagName('g')].find((g) => (g.getAttribute('transform') || '').startsWith('translate(' + TU.CARE.icon.x + ' ' + TU.CARE.icon.y + ')'))
+          const leafK = TU.CARE.icon.size / 24, leafC = TU.CARE.icon.size / 2
+          const leafAt = (p) => `translate(${L.f2(TU.CARE.icon.x + leafC * (1 - p))} ${L.f2(TU.CARE.icon.y + leafC * (1 - p))}) scale(${(leafK * p).toFixed(4)})`
+          const ringFill = cc.el.rings.map((el) => el.parentNode.children[1])
+          const ringBase = TU.CARE.rings.rest
+          // a hill's pair lights once: its rest lines to full (amber) or to ink (the viewer's chrome)
+          const pairLight = (name, k) => gd.el.hills[name].forEach((el) => {
+            el.setAttribute('stroke-width', L.f2(lerp(G.PAIR.w, G.PAIR.lit, k)))
+            if (name === 'viewer') { el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, k)); el.setAttribute('stroke-opacity', lerp(G.PAIR.viewer, 1, k).toFixed(3)) }
+            else el.setAttribute('stroke-opacity', lerp(G.PAIR.rest, 1, k).toFixed(3))
+          })
+
+          const box = { merc: null, tavi: null }
+          const tl = gsap.timeline({ paused: true })
+          const draw = (t) => {
+            const T = T0 + t
+            cam.apply(t)
+            types.draw(t, cam)
+            dust(T)
+            box.merc = merc(t)
+            box.tavi = tavi(t)
+            const keep = [box.merc, box.tavi].filter(Boolean).map((b) => cam.worldBox(b, t))
+            const px = 1 / cam.scale(t)
+
+            /* the guide: it leaves with the pull and comes back at F-turn with the viewer's hill; its lines rise onto the
+               matched cut's whole pixel rows as the hill fades */
+            const gone = P(t, TEND, 1.2, 'none'), back = P(t, GBACK, 0.4, 'none'), rows = P(t, FBOUT, 0.3, 'none')
+            // (LEAD-ANSWERS 187, item 2: the viewer's hill over the pull's first 0.6 s, eased out, so that it is under 4 % of
+            // its ink by the question's first frame; linear, its last trace ran through "feel?" for four frames)
+            const goneH = P(t, TEND, 0.6, 'power2.out')
+            const toCut = P(t, HFADE, 0.5, 'none')
+            const rect = toCut > 0 ? R.toCut(toCut) : null
+            // the merge: both pairs glide onto the viewer's row (j 8) and give way to its chrome pair as they land
+            const mj = P(t, NOW, 0.6, 'power2.inOut'), merge = P(t, NOW + 0.3, 0.3, 'none'), labOut = P(t, NOW - 0.15, 0.2, 'none'), vin = merge
+            const mT = clamp(t - MODEL_M, 0, 6), tT = clamp(t - MODEL_T, 0, 6), vT = clamp(t - TURN, 0, 6)
+            let head = null
+            if (t >= HEADUP && t < HOUT + 0.2) head = { j0: G.HILLS.merc, ts: G.silent(t, GLIDE), a: G.headA(t, HEADUP, HOUT, { dIn: 0.6, dOut: 0.2 }), scale: L.pulse(t, [START, LOW, SPEAK, VOL], 'bead') }
+            else if (t >= LISTEN && t < MM_END + 0.3) head = { j0: G.HILLS.merc, ts: mT, color: C.amber, lit: Math.max(P(t, MODEL_M, 0.2, 'none'), L.lit(t, FIRST, { long: true })), a: G.headA(t, LISTEN, MM_END, { dIn: 0.5 }), scale: L.pulse(t, [FIRST], 'bead', { long: true }) }
+            else if (t >= THEAD && t < MT_END + 0.3) head = { j0: G.HILLS.tavi, ts: tT, color: C.amber, lit: P(t, MODEL_T, 0.2, 'none'), a: G.headA(t, THEAD, MT_END) }
+            else if (t >= VHEAD && t < TEND) {
+              // the viewer's: parked chrome; it swells once through `breathe`; lights (chrome to ink) on "glide."; sweeps the
+              // pair at the siren's own 6.0 s through `turn`, then rests on the hill's last point and fades, slowly
+              const sw = 0.15 * 0.5 * (1 - Math.cos(2 * Math.PI * P(t, BR, BR_D, 'none')))
+              head = { j0: G.HILLS.viewer, ts: vT, a: G.headA(t, VHEAD, TURN + 6, { dOut: TEND - TURN - 6 }), color: L.mixHex(C.chrome, C.ink, P(t, GLIDEW, 0.3, 'none')),
+                lit: 0.5 * P(t, GLIDEW, 0.75, 'none'), scale: (1 + sw) * lerp(1, 4 / 7.5, P(t, TURN + 6, TEND - TURN - 6, 'none')) }   // it shrinks as it fades (r 7.5 to 4 on screen)
+            }
+            const guideOn = t < TEND + 1.2 || t >= FBOUT
+            const tagA = 1 - P(t, TAGOUT, 0.2, 'none'), tagS = L.pulse(t, [SOUND], 'label'), tagDy = TAG_DY * P(t, PUSH2, 1.2, 'power2.inOut')
+            gd.draw({
+              a: guideOn ? 1 : 0, px, keep, rect,
+              lines: { a: 1 - gone + rows, alpha: rect ? rect.alpha : t >= FBOUT ? lerp(0.3, G.LINE.a, P(t, GBACK + 0.4, 0.6, 'none')) : lerp(G.LINE.a, 0.36, L.lit(t, HAVE)) },
+              hills: {
+                merc: { a: 1 - merge, j0: lerp(G.HILLS.merc, G.HILLS.viewer, mj), lit: t >= MODEL_M && t < MM_END + 0.6 ? mT : null },
+                tavi: { a: t >= TRY ? 1 - merge : 0, j0: lerp(G.HILLS.tavi, G.HILLS.viewer, mj), upto: clamp((t - TRY) * 7.5, 0, 6), lit: t >= MODEL_T && t < MT_END + 0.6 ? tT : null },
+                viewer: { a: vin * (1 - goneH) + back * (1 - toCut) },
+              },
+              head,
+              tag: { a: tagA, scale: tagS },
+              small: { a: P(t, FLIPS, 0.01, 'none') * (1 - P(t, FOUT, 0.3, 'none')), draw: P(t, FLIPS, 0.8, 'power2.inOut') },
+              labels: { merc: P(t, MODEL_M, 0.2, 'none') * (1 - labOut), tavi: P(t, OCTAVE, 0.2, 'none') * (1 - labOut) },
+            })
+            // a model's lit pair rests plain and thin again over 0.6 s after its sound
+            mercLit.forEach((el) => { if (t >= MM_END && t < MM_END + 0.6) L.show(el, 1 - P(t, MM_END, 0.6, 'none')) })
+            taviLit.forEach((el) => { if (t >= MT_END && t < MT_END + 0.6) L.show(el, 1 - P(t, MT_END, 0.6, 'none')) })
+            // a pair lighting once: Merc's between the rings, on "Listen"; the viewer's on "in.",
+            // "easiest?" and "your" (long)
+            if (1 - merge > 0) pairLight('merc', L.lit(t, [RLIT, LISTEN]))
+            pairLight('viewer', Math.max(L.lit(t, [IN, EASIEST]), L.lit(t, YOUR2, { long: true })))
+            // the tag's name on its plate (the kit's own name hidden), and the tag moved down with the second push
+            L.show(gd.el.tagText, 0)
+            tagName.draw({ a: guideOn ? tagA : 0, dy: tagDy, scale: tagS })
+            tagSample.setAttribute('transform', tagDy ? `translate(0 ${L.f2(tagDy)})` : '')
+            // the tag's sample lights once on "sing"
+            const sl = L.lit(t, SING)
+            gd.el.sample.forEach((el) => el.setAttribute('stroke', L.mixHex(C.amber, C.ink, sl)))
+            // the soft lights that glide a hill (one at a time)
+            let gl = { a: 0 }
+            // (amber travels a path only where the board has it: a host sings, or "slides," shows the slide)
+            if (t >= SLIDES && t < SLIDES + 1.0) gl = { a: L.envA(t, SLIDES, 0.2, 0.6, 0.2), j0: G.HILLS.merc, u: P(t, SLIDES, 1.0, 'sine.inOut') }
+            else if (t >= RUN && t < RUN + 0.75) gl = { a: L.envA(t, RUN, 0.15, 0.45, 0.15), j0: G.HILLS.viewer, u: P(t, RUN, 0.75, 'sine.inOut'), color: C.ink }
+            else if (t >= GLIDE2 && t < GLIDE2 + 0.9) gl = { a: L.envA(t, GLIDE2, 0.15, 0.6, 0.15), j0: G.HILLS.viewer, u: P(t, GLIDE2, 0.9, 'sine.inOut'), color: C.ink }
+            else if (t >= NOTICE && t < NOTICE + NOTICE_D) gl = { a: L.envA(t, NOTICE, 0.3, NOTICE_D - 0.6, 0.3), j0: G.HILLS.viewer, u: P(t, NOTICE, NOTICE_D, 'sine.inOut'), color: C.ink }
+            glide.draw(gl)
+
+            /* the small hill (11c): a glint through its break, its parts lit as named */
+            const smA = P(t, FLIPS + 0.8, 0.01, 'none') * (1 - P(t, FOUT, 0.3, 'none'))
+            L.show(smG, smA)
+            if (smA > 0.0005) {
+              const whole = L.lit(t, [LET, VOICE])
+              L.show(smLit.low, Math.max(whole, L.lit(t, SWITCH)))
+              L.show(smLit.high, Math.max(whole, L.lit(t, YOUR)))
+              L.show(smLit.brk, L.lit(t, [OF, GEARS]))
+              // [start, length, from, to] along it (its lower part is 0 to 0.144, the rest its upper part)
+              const seg = [[JUMP, 0.45, -0.06, 0.32], [JUMP + 0.45, 0.8, 0.32, 1.06], [OF, 0.5, 0.06, 0.24], [TRACE, 0.7, -0.06, 1.06], [SWITCH, 0.45, -0.04, 0.15],
+                [YOUR, 0.8, 0.14, 1.06], [GEARS, 0.9, 0.06, 0.24], [VOICE, 0.8, -0.06, 1.06]].find(([s0, d]) => t >= s0 && t < s0 + d)
+              const gj = seg ? { u: P(t, seg[0], seg[1], 'sine.inOut'), from: seg[2], to: seg[3], f: (t - seg[0]) / seg[1] } : null
+              glint.forEach((el, k) => {
+                L.show(el, gj ? Math.min(1, gj.f * 8, (1 - gj.f) * 8) : 0)     // in and out over an eighth of its run, linear
+                if (!gj) return
+                const len = k ? 0.08 : 0.12, p = lerp(gj.from, gj.to, gj.u)
+                el.setAttribute('d', gd.el.small.getAttribute('d'))
+                el.setAttribute('stroke-dasharray', `${len} 3`); el.setAttribute('stroke-dashoffset', (len / 2 - p).toFixed(4))
+              })
+            }
+
+            /* the rings on the hill's ends (11b) */
+            const rA = P(t, NOTES, 0.2, 'none') * (1 - P(t, EXACT, 0.3, 'none'))
+            ends.forEach((b, i) => b.draw(rA > 0.0005 ? { x: LB.rings[i][0], y: LB.rings[i][1], r: 8, a: rA, ring: 1, scale: L.pulse(t, [RLIT, WAY], 'bead') } : null))
+
+            /* the world labels */
+            asIn.draw({ a: P(t, AS, 0.2, 'none') * (1 - P(t, ASOUT, 0.2, 'none')) })
+            // they leave up fast in turn, as the glide's last step is said: from "speaking", 353.30, the line's end
+            three.forEach((l, i) => l.draw({ ...L.fade(t, [ON, ONLY, BACK][i], [SPEAK, L2OUT, L3OUT][i], { upFast: true }), scale: L.pulse(t, [[NOTE], [], [AT]][i], 'label') }))
+            easyLit((j) => P(t, [EASY, LOW, NOTE][j], 0.15, 'none'))          // at ink-2 from "on", each word to ink as said
+            const qa = 1 - P(t, QAOUT, 0.3, 'none')
+            const q1A = P(t, HIT, 0.2, 'none') * qa
+            q1.draw({ a: q1A, line: P(t, HIT, 0.4, 'none'), lit: 1 })
+            L.place(q1.g, { a: q1A, scale: L.pulse(t, [NO], 'label'), ox: LB.q1.x, oy: LB.q1.y })
+            copy.draw({ a: P(t, COPY, 0.2, 'none') * qa })
+            copyLit((j) => (j === 0 ? 1 : P(t, [0, NOT, NOTES2][j], 0.3, 'none')))
+            const fo = 1 - P(t, FOUT, 0.3, 'none')
+            const q2A = P(t, MY, 0.2, 'none') * fo
+            q2.draw({ a: q2A, line: P(t, VOICEQ, FLIPS - VOICEQ, 'none'), lit: P(t, FLIPS, 0.15, 'none') })
+            L.place(q2.g, { a: q2A, scale: L.pulse(t, [UPQ], 'label'), ox: LB.q2.x, oy: LB.q2.y })
+            reg.draw({ a: P(t, CHANGE, 0.2, 'none') * fo, scale: L.pulse(t, [REGW], 'chip') })
+            regLit((j) => (j === 0 ? 1 : P(t, EVERY, 0.3, 'none')))
+            notice.draw({ a: P(t, NOTICE_IN, 0.2, 'none') * (1 - P(t, LOUT, 0.3, 'none')) })
+
+            /* the care card: complete with its stop line (11d); it leaves by lines after the window (11j) */
+            // seven lines (three comfort lines, the rings, three stop lines) in turn, 0.12 s each, from 405.20 to 405.60 (185, 4); the
+            // outline goes with the last
+            const rg = TU.rings(t, RT), leave = (i) => 1 - P(t, CCOUT + (0.28 / 6) * i, 0.12, 'none')
+            cc.draw({ a: t < CCOUT + 0.5 ? 1 : 0, panel: leave(6), comfort: (i) => ({ a: leave(i), lit: 1 }), rings: (i) => ({ a: leave(3), ...rg.ring(i), scale: L.pulse(t, [lerp(IMMED, UNCOMF, i / 5)], 'bead', { long: true }) }),
+              stop: (i) => P(t, STOP, 0.2, 'none') * leave(4 + i), t, echo: rg.echo })
+            const stopLit = [1, P(t, IF, 0.3, 'none'), P(t, UNCOMF, 0.3, 'none')]
+            cc.el.stop.forEach((el, i) => el.setAttribute('fill', L.mixHex(C.ink2, C.ink, stopLit[i])))
+            const pl = L.lit(t, FEELS)
+            cc.el.panel.setAttribute('stroke', L.mixHex(C.chrome, C.ink, pl)); cc.el.panel.setAttribute('stroke-opacity', lerp(0.4, 1, pl).toFixed(3))
+            cc.el.rings.forEach((el) => el.setAttribute('stroke-opacity', ringBase.toFixed(3)))
+            const rl = L.lit(t, UNCOMF)
+            ringFill.forEach((el) => el.setAttribute('fill', L.mixHex(C.chrome, C.ink, rl)))
+            if (leaf) leaf.setAttribute('transform', leafAt(L.pulse(t, [IMMED], 'bead')))
+            const lsA = 1 - P(t, LOUT, 0.3, 'none')
+            listen.draw({ a: lsA, lit: () => 1 })
+            L.place(listen.g, { a: lsA, scale: L.pulse(t, [FIRST], 'chip', { long: true }), ox: TU.LISTEN.x, oy: TU.LISTEN.y })   // "Listen first."
+            yours.draw({ a: P(t, BREATHE, 0.2, 'none') * (1 - P(t, YOUT, 0.6, 'none')), scale: L.pulse(t, [GLIDEW], 'label') })
+            yours.el.setAttribute('fill', L.mixHex(C.ink2, C.ink, P(t, AND, 0.15, 'none')))   // at ink-2 through the breath; ink on "And"
+
+            /* the feel block (11j to 11m) */
+            // it leaves whole, linear over 0.3 s, as the guide's rows come back lit (the hill once it has gone)
+            const fbA = t >= QIN && t < FBOUT + 0.3 ? 1 : 0
+            const qA = P(t, QIN, 0.3, 'none') * (1 - P(t, FBOUT, 0.3, 'none'))   // in over 0.3 s, linear, on "How" (LEAD-ANSWERS 187, item 2)
+            const capA = 1 - P(t, FBOUT, 0.3, 'none')
+            const fill = [P(t, EASYF, 0.3, 'none'), P(t, WORKF, 0.3, 'none'), P(t, KEEP, 0.3, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, UNC, 0.3, 'none') * (1 - P(t, UNFILL, 0.3, 'none'))]
+            const once = [L.lit(t, EW), L.lit(t, EW + 0.05), L.lit(t, OUTL), L.lit(t, RESTW)]
+            const pick = [EASYF, WORKF, KEEP, UNC]
+            // `feel` (LEAD-ANSWERS 185, item 7): the four light together from the line's end, up 0.4 s, held 0.6 s, down
+            // 1.1 s, with no fill, and pulse once together (a pill's long pulse) as the light is full, so that no one
+            // capsule is singled out (the soft light that passed over them in turn, filling each, read as an answer chosen)
+            const feelAll = L.envA(t, FEELL, 0.4, 0.6, 1.1), feelPulse = L.pulse(t, [FEELP], 'pill', { long: true })
+            const lineA = [P(t, THATS1, 0.2, 'none') * (1 - P(t, RESTEND, 0.3, 'none')), P(t, RESTB, 0.2, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, DONE, 0.2, 'none') * (1 - P(t, FBOUT, 0.3, 'none'))]
+            fb.draw({
+              a: fbA, question: qA,
+              capsules: (i) => ({ a: capA * P(t, CAPW[i] - 0.2, 0.2, 'none'), outline: 1, textA: P(t, CAPW[i], 0.2, 'none'), fill: fill[i],
+                lit: Math.max(L.lit(t, CAPW[i]), feelAll, once[i]),
+                scale: lerp(0.94, 1, P(t, CAPW[i] - 0.2, 0.8, 'power1.out')) * feelPulse * (i === 3 ? L.pulse(t, [UNC, RESTW], 'pill', { long: true }) : L.pulse(t, [pick[i]], 'pill')) }),
+              line: (k) => lineA[k],
+              doc: { a: P(t, DOCIN, 0.2, 'none') * (1 - P(t, RESTEND, 0.3, 'none')), lit: (i) => P(t, RUNS[i][0], 0.15, 'none') },
+              reading: TU.reading(t, RUNS),
+            })
+            // (LEAD-ANSWERS 185, item 7: the four pulse about the row's centre, x 960, so that the 24 px gaps grow with
+            // them; about their own centres, two neighbours growing at once closed a gap, "Effortful" touching
+            // "Uncomfortable". The kit's pill takes no shift through the block's draw, so it is set here after it)
+            if (feelPulse !== 1) fb.el.caps.forEach((box, i) => {
+              const pg = box.parentNode, [x0, x1] = fb.geo.capX[i]
+              pg.setAttribute('transform', `translate(${L.f2(((x0 + x1) / 2 - FEEL11.cx) * (feelPulse - 1))} 0) ${pg.getAttribute('transform')}`)
+            })
+            // between two lines the finished line's reading line wipes away, left to right, until the next begins (the kit
+            // fades it in place, too faint to read as motion: a still run of 0.5 to 0.7 s inside his line)
+            fb.el.read.forEach((el, i) => {
+              if (i >= RUNS.length - 1) return
+              const b = RUNS[i][1], nx = RUNS[i + 1][0]
+              if (t < b || t >= nx) return
+              const x0 = parseFloat(el.getAttribute('x1')), xe = parseFloat(el.getAttribute('x2'))
+              L.show(el, 1)
+              el.setAttribute('x1', L.f2(lerp(x0, xe, P(t, b, nx - b, 'none'))))
+            })
+            // the question scales 1.2 once on her "felt" (about its own centre: it is centred), and nothing on a capsule
+            // by alpha alone as they land (a slow settle of SVG type snaps by whole pixels); the first line scales on "today:"
+            if (fbA) {
+              fb.el.question.setAttribute('fill', L.mixHex(C.ink2, C.ink, P(t, FEELEND, 0.15, 'none')))
+              L.place(fb.el.question, { a: qA, scale: L.pulse(t, [FELT], 'label', { long: true }), ox: FEEL11.question.x, oy: FEEL11.question.y })
+              fb.el.lines.forEach((el, k) => L.place(el, { a: lineA[k], scale: L.pulse(t, [[ENOUGH_P[3]], [BEFORE], []][k], 'chip'), ox: parseFloat(el.getAttribute('x')) || 0, oy: FEEL11.lineY }))
+            }
+            // each line of the slot lit part by part as it is said
+            lineLit[0]((j) => P(t, ENOUGH_P[j], 0.15, 'none'))
+            lineLit[1]((j) => P(t, RESTB_P[j], 0.15, 'none'))
+            lineLit[2]((j) => P(t, DONE_P[j], 0.15, 'none'))
+            // in `rest` the two underlines light once, in turn
+            fb.el.under.forEach((el, k) => el.setAttribute('stroke', L.mixHex(C.chrome, C.ink, L.lit(t, UL[k]))))
+
+            /* the noticing line (11n): carried across the matched cut on the same pixels */
+            nq[0].draw({ a: P(t, DID, 0.2, 'none'), scale: L.pulse(t, [EASIEST, THATS], 'label') })
+            nq[1].draw({ a: P(t, NEAR, 0.2, 'none'), scale: L.pulse(t, [COMF], 'chip', { long: true }) })   // 1.08: at 1.2 it would reach the hill (840)
+
+            /* the kicker: standing from S10; it lights once on "it:" and leaves up fast with the hill */
+            kicker.draw(t, KICK, KOUT, { upFast: true })
+            kicker.el.setAttribute('fill', L.mixHex(C.ink2, C.ink, L.lit(t, IT)))
+            // and scales once (long), about its start: its layer placed as its draw places it, with the scale
+            kicker.layer.place({ a: P(t, KICK, 0.2, 'none') * (1 - P(t, KOUT, 0.3, 'none')), dx: -18 * (1 - P(t, KICK, 0.45, 'power2.out')), dy: -16 * P(t, KOUT, 0.3, 'power3.in'), scale: L.pulse(t, [IT], 'chip', { long: true }) })
+            // the world type laid out again after its words show (LEAD-ANSWERS 151, item 6: seek order)
+            types.draw(t, cam, 1.0002)
+            types.draw(t, cam)
+            // ... and, with the camera at rest, the layer placed on whole pixels (S6's code): the composited layer keeps the
+            // sub-pixel phase it was last rastered at, so on whole pixels a frame is the same by any seek order; while the
+            // camera moves, the type layer moves by its own fractional transform
+            const cmT = cam.matrix(t, 'mid'), cmP = cam.matrix(t - 0.05, 'mid')
+            if (Math.abs(cmT.a - cmP.a) < 1e-7 && Math.abs(cmT.e - cmP.e) < 1e-5 && Math.abs(cmT.f - cmP.f) < 1e-5) {
+              const kT = cmT.a / types.max
+              types.div.style.transform = `matrix(${kT.toFixed(6)}, 0, 0, ${kT.toFixed(6)}, ${Math.round(cmT.e)}, ${Math.round(cmT.f)})`
+            }
+          }
+          L.clock(tl, D, draw)
+          L.afterFonts(() => draw(tl.time()))
+          window.__timelines = window.__timelines || {}
+          window.__timelines[SID] = tl
+          window.__clearance = window.__clearance || {}
+          // 11a, 11b, 11c, 11d, 11e, 11f, 11g, 11h, 11i, 11j, 11k, 11l, 11m, 11n
+          const rows = [0, at('o13a'), at('o13b'), at('b36'), at('b37'), at('o13c'), at('b38'), BR, TURN, TEND, at('b42'), at('o13d'), at('b40'), at('b40a'), D]
+          window.__clearance[SID] = { windows: rows.slice(0, -1).map((a, i) => [a, rows[i + 1]]) }
+          window.__sceneProbe = window.__sceneProbe || {}
+          window.__sceneProbe[SID] = { box, gd, cc, fb, listen, kicker, nq, notice, cam, types, glide, ends, q1, q2, copy, reg, asIn, three, yours, tagName }
+        })()
+      </script>
+    </div>
+  </div></body></html>

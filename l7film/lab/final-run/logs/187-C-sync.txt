@@ -1,0 +1,2 @@
+[heavy] slot 1: python3 -I tools/sync-check.py renders/film-final-60.mp4 --film --audio=self --out review/final-film/sync
+sync-check film-final-60: 53 read (light 14: -51.7 to +1.0 ms; sets off 5: -8.9 to +24.9 ms; turn 10: -0.5 to +18.5 ms; move 24: -2.2 to +1.4 ms); 3 over 33 ms, 0 not found

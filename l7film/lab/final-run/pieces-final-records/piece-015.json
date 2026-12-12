@@ -1,0 +1,27 @@
+{
+ "piece": 15,
+ "grid": [
+  1800,
+  15
+ ],
+ "frames": [
+  27000,
+  28799
+ ],
+ "film_s": [
+  450.0,
+  480.0
+ ],
+ "scenes": {
+  "compositions/s11-your-turn.html": "f3514117c1736e3dc169553b568442baf91302d1ed30598e6795d0540b709944",
+  "compositions/s12-recap.html": "f5e26cb407198c3e6ef93a09d2d36885925d51354d012045179b29b4c266f9ee"
+ },
+ "passes": {
+  "assets/merc/m-blue-s11-merc.webm": "b6ceaafa3b4a3ddcd728c6d73c690fd408cb834d4f14b3d7d078722df9652e14",
+  "assets/merc/m-orange-s11-merc.webm": "a15b0e25f43f41d38f72d10e011e8a05c9823c134693e9173a68eebf90c8b410",
+  "assets/merc/m-blue-s12-merc.webm": "e29b511a9f6dba5cd03413e512092104fab01b5e28d0a9d0a4bcd571ff35c034",
+  "assets/merc/m-orange-s12-merc.webm": "c8c5b1d102ec767a911623a7ad9eb8b0ee763061549d9744b653575baa20aed8"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

@@ -1,0 +1,7 @@
+film 26923008 samples, wav 26922960 samples
+  30.0 s: lag +800 samples (16.667 ms), r=0.9999
+ 100.0 s: lag +800 samples (16.667 ms), r=0.9999
+ 200.0 s: lag +800 samples (16.667 ms), r=0.9998
+ 300.0 s: lag +800 samples (16.667 ms), r=0.9999
+ 420.0 s: lag +800 samples (16.667 ms), r=0.9999
+ 540.0 s: lag +800 samples (16.667 ms), r=0.9999

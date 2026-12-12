@@ -41,3 +41,17 @@ for p, ids in nw.items():
         bad += len(inw) > 1 or 'listen' in sts or any(x[1] > 0.25 for x in inw)
         print(f"{p:9s} {cid:5s} {a:8.3f} to {e:8.3f}  blinks {[f'{t:.3f} ({l:.2f} s)' for t, l in inw]}  states {sts}")
 print(f'{bad} lines with a listen, more than one blink, or a blink over 0.25 s')
+# (LEAD-ANSWERS 187, item 1: "each speaker still talks through its line") the speaker's own pass over each line: the
+# states from the line's start to its end; a line whose speaker is not in `sing` all through it is listed
+mute = 0
+for p, ids in nw.items():
+    q = 'm-blue' if p == 'm-orange' else 'm-orange'
+    d = json.load(open(f'{sys.argv[1]}/{q}.json'))
+    for cid in sorted(ids, key=lambda k: C[k]['start']):
+        a, e = C[cid]['start'], C[cid]['end']
+        sts = sorted({c['state'] for c in d['cues'] if a < c['t'] + d['filmStart'] < e}
+                     | {next(c['state'] for c in reversed(d['cues']) if c['t'] + d['filmStart'] <= a + 1e-9)})
+        if sts != ['sing']:
+            mute += 1
+            print(f'speaker {q:9s} {cid:5s} {a:8.3f} to {e:8.3f}  states {sts}')
+print(f'{mute} lines whose speaker is not in `sing` all through them')

@@ -1,0 +1,3 @@
+142 captions (20 sound descriptions), longest line 42 chars, peak 20.0 chars/s at 547.5s, median 13.5
+warning: caption at 151.15s breaks a limit: ['MERC: Yes.'] (0.78s)
+warning: caption at 250.06s breaks a limit: ['MERC: Right.'] (0.73s)

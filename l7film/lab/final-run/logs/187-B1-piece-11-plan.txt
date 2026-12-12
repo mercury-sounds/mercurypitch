@@ -1,0 +1,9 @@
+[INFO] [Compiler] Embedded local font file: assets/fonts/InstrumentSerif-Regular.ttf (68 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/InstrumentSerif-Italic.ttf (70 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/Outfit-wght.ttf (108 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/Inter-opsz-wght.ttf (856 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/JetBrainsMono-wght.ttf (183 KB → data URI)
+[INFO] [Compiler] Embedded local font file: assets/fonts/NotoMusic-Regular.ttf (121 KB → data URI)
+[INFO] Compiled composition metadata {"entryFile":"index.html","staticDuration":560.895,"width":1920,"height":1080,"videoCount":8,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+PLAN {"planDir":"/dev/shm/l7-plan","planProtocol":{"schemaVersion":1,"artifactLayout":"plan-dir-v1","hashSchema":"hyperframes-plan-hash-v1"},"planHash":"46e7ce1b294a8d50c69ff2aec5c1288d3987cb30cbc8650ee6520d36ed44e13e","chunkCount":19,"totalFrames":33654,"fps":60,"width":1920,"height":1080,"format":"mp4","ffmpegVersion":"ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers","producerVersion":"0.0.0-unknown"}
+plan done in 21.6 s

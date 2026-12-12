@@ -1,0 +1,3 @@
+film frame 0: mean luma 25.40, luma spread (std) 21.84; against the root snapshot at 0/60 s: mean |dluma| 1.38, 0.018 % of pixels over 24
+film frame 1: mean luma 25.40, luma spread (std) 21.83; against the root snapshot at 1/60 s: mean |dluma| 1.38, 0.014 % of pixels over 24
+film frame 2: mean luma 25.40, luma spread (std) 21.83; against the root snapshot at 2/60 s: mean |dluma| 1.38, 0.013 % of pixels over 24

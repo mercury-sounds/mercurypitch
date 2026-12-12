@@ -1,0 +1,12 @@
+== renders/film-final-60.mp4
+    I:         -16.0 LUFS
+    Threshold: -26.9 LUFS
+    LRA:         4.3 LU
+    Threshold: -36.9 LUFS
+    Peak:       -2.8 dBFS
+== renders/film-final-60-music-only.mp4
+    I:         -30.6 LUFS
+    Threshold: -51.5 LUFS
+    LRA:        18.7 LU
+    Threshold: -61.5 LUFS
+    Peak:      -11.6 dBFS

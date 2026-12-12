@@ -1,0 +1,14 @@
+frames read 11742 (316.700 to 512.383 s)
+Merc: open eye height left 31 px, right 33 px; unread frames 0
+   one-eyed runs 62, longest 0.083 s; >= 0.3 s: []; >= 0.1 s: []
+   both-shut runs (blinks) 47, longest 0.083 s
+Tavi: open eye height left 37 px, right 40 px; unread frames 0
+   one-eyed runs 30, longest 0.183 s; >= 0.3 s: []; >= 0.1 s: [(395.517, 0.1), (396.8, 0.117), (399.267, 0.183)]
+   both-shut runs (blinks) 82, longest 0.1 s
+frames read 414 (527.100 to 533.983 s)
+Merc: open eye height left 32 px, right 33 px; unread frames 0
+   one-eyed runs 0, longest 0 s; >= 0.3 s: []; >= 0.1 s: []
+   both-shut runs (blinks) 1, longest 0.067 s
+Tavi: open eye height left 37 px, right 39 px; unread frames 0
+   one-eyed runs 0, longest 0 s; >= 0.3 s: []; >= 0.1 s: []
+   both-shut runs (blinks) 2, longest 0.1 s

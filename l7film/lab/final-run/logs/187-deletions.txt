@@ -1,0 +1,6 @@
+03:34:55 renders/pieces/ (19 pieces, their records and perf files, list.txt, picture.mp4, PIECES.md; records kept in lab/final-run/pieces-final-records/) 5149 5484
+03:34:55 $S/l7film-pieces/ (the piece projects p0 to p18 and straddle-6, -8, -16) 5484 5485
+03:34:56 lab/final-run/before-185/ 5485 5722
+03:35:05 renders/film-draft-01.mp4 and renders/film-draft-01-music-only.mp4 5722 6078
+03:35:05 review/film-01-measure/events/frames/ (398 PNG frames), review/film-01-measure/events/*.png (130 event sheets), review/film-01-measure/frame-0.png and frame-last.png; kept: summary.md, events.md, holds-30s.md, the CSVs and the 12 JPEG sheets 6078 6307
+03:35:05 renders/film-draft-02.mp4 and renders/film-draft-02-music-only.mp4 (sha256 in LEDGER.md and logs/187-films-before.sha256) 6307 6671

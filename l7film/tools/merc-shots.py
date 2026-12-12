@@ -1072,34 +1072,85 @@ class Track:
         self.added.append((best, 'idle', why + f' (`listen` to `idle` moved from {orig:.3f})'))
         return True
 
-    def one_blink(self, lo, hi, why):
+    def one_blink(self, lo, hi, why, others=()):
         """(LEAD-ANSWERS 185, item 1) At most one blink starting in [lo, hi): where the state has more
         (idle's double blink at 3.9 and 4.18 s, or two of its blinks), a cue of the state's own, the
         latest that works, restarts its blinks so that one or none is left there. A cue works when it
-        cuts no blink short, cancels no planned blink, leaves the breath where it is, ends no glance
-        early, and puts no eye move within CUT_CLEAR of a cut. True when the window ends with one blink
-        or none."""
-        def count():
-            return sum(1 for k in range(len(self.cues)) for bs, be in self.blinks(k) if lo - 1e-6 <= bs < hi)
+        cuts no blink short, keeps every planned blink, ends no glance early, and puts no eye move within
+        CUT_CLEAR of a cut. Returns (True when the window ends with one blink or none, what the cue cost).
+        (LEAD-ANSWERS 187, item 1) Across the whole span a cue of the state's own restarts blinks that
+        were planned long after it (a listening idle runs for many lines), so, as `recue` does: a planned
+        blink of the state's own after the cue moves to the cue's first blink if that is in the same
+        pause; any other is planned again in its pause (`blink_in`); no window in `others` (the host's
+        other NO_WINK lines) is left with more than one blink, or more than it had; and where no such cue
+        leaves the breath where it is, the one that steps it least, up to BREATH_STEP_CUT, and BOUNCE or
+        more before a cut."""
+        def count(a, b):
+            return sum(1 for k in range(len(self.cues)) for bs, be in self.blinks(k) if a - 1e-6 <= bs < b)
 
         def at_cuts():
             return {(round(a, 3), what) for c in self.cuts for a, b, what, k in self.moves(c - CUT_CLEAR, c + CUT_CLEAR)}
-        if count() <= 1:
-            return True
+
+        def save():
+            return [c[:] for c in self.cues], list(self.kept), [(k, dict(k)) for k in self.kept], list(self.added)
+
+        def load(s):
+            self.cues[:] = [c[:] for c in s[0]]
+            self.kept[:] = s[1]
+            for k, d in s[2]:
+                k.clear()
+                k.update(d)
+            self.added[:] = s[3]
+        if count(lo, hi) <= 1:
+            return True, ''
         cuts0, short0 = at_cuts(), {round(bs, 3) for bs, t, k in self.cut_blinks()}
+        cap = {w: max(1, count(*w)) for w in others}
+        best = None
         r = hi
         while r > lo - RECUE_BACK:
             r -= 0.02
             i, s0, st, s1 = self.at(r)
-            if st not in BLINK_AT or st == 'listen' or r < s0 + 0.05 or self.busy(i, r) or self.jolt(i, r) > 0:
+            if st not in BLINK_AT or st == 'listen' or r < s0 + 0.05:
                 continue
-            self.cues.insert(i + 1, [r, st])
-            ok = count() <= 1 and at_cuts() <= cuts0 and {round(bs, 3) for bs, t, k in self.cut_blinks()} <= short0
-            del self.cues[i + 1]
+            if any(a - 1e-6 <= r <= b + 1e-6 for a, b in self.frozen) or self.glancing(i, r) \
+                    or any(bs - 1e-6 < r < be + 0.02 for bs, be in self.blinks(i)):
+                continue
+            raw = BREATH.get(st, 0.0) * abs(math.sin(2 * math.pi * (r - s0) / BREATH_PERIOD))
+            step = raw if self.jolt(i, r) > 0 else 0.0
+            if step and (raw > BREATH_STEP_CUT + 1e-9 or any(c - BOUNCE < r < c + CUT_CLEAR for c in self.cuts)
+                         or (best is not None and step >= best[0] - 1e-9)):
+                continue
+            before = save()
+            mine = sorted((k for k in self.kept if s0 - 1e-6 <= k['t'] < s1 and k['t'] + BLINK_LEN > r - 0.02), key=lambda k: k['t'])
+            self.add(i, r, why + (f' (the breath steps {step * 100:.1f} %)' if step else ''))
+            first = BLINK_AT[st][0][0]
+            ok = True
+            for k in mine:
+                if k['t'] < r:
+                    ok = False      # the cue would cut it short
+                    break
+                if k['own'] and k['lo'] - 0.03 <= r + first <= k['hi'] + 1e-6:
+                    k['t'], k['how'] = r + first, 'its own, after a cue that leaves one blink in a line'
+                    continue
+                self.kept.remove(k)
+                again, _ = self.blink_in(k['lo'], k['hi'], self.cuts)
+                if again is None:
+                    ok = False
+                    break
+                self.kept.remove(again)
+                k.update(t=again['t'], how=again['how'] + ', planned again after a cue that leaves one blink in a line')
+                self.kept.append(k)
+            ok = ok and count(lo, hi) <= 1 and all(count(*w) <= n for w, n in cap.items()) and at_cuts() <= cuts0 \
+                and {round(bs, 3) for bs, t, k in self.cut_blinks()} <= short0
             if ok:
-                self.add(i, r, why)
-                return True
-        return False
+                best = (step, r, save())
+            load(before)
+            if ok and not step:
+                break
+        if best is None:
+            return False, ''
+        load(best[2])
+        return True, (f', the breath stepping {best[0] * 100:.1f} %' if best[0] else '')
 
     def cut_blinks(self):
         """The blinks a later cue cuts short: (the blink's start, the cue's time, the cue's index)."""
@@ -1290,10 +1341,17 @@ def plan_final(tracks, who_of, span_of):
     one = lambda pid, tr: [(cid, *win(cid)) for cid in NO_WINK.get(pid, ())
                            if sum(1 for k in range(len(tr.cues)) for bs, be in tr.blinks(k)
                                   if win(cid)[0] - 1e-6 <= bs < win(cid)[1]) > 1]
+    # (LEAD-ANSWERS 187, item 1) the lines in time order, each counted when its turn comes: a cue for one
+    # line restarts the blinks after it, so a later line's count is the one the cues before it left, and
+    # no cue for one line leaves another of the host's NO_WINK lines with a second blink
     for pid, tr in tracks.items():
-        for cid, a, e in one(pid, tr):
-            if tr.one_blink(a, e, f'one blink in place of the wink on {cid}'):
-                notes.append((a, pid, f'{cid}: idle\'s second blink from {a:.3f} to {e:.3f} taken off by a cue of its state (185, item 1)'))
+        wins = sorted((*win(cid), cid) for cid in NO_WINK.get(pid, ()))
+        for a, e, cid in wins:
+            if sum(1 for k in range(len(tr.cues)) for bs, be in tr.blinks(k) if a - 1e-6 <= bs < e) <= 1:
+                continue
+            ok, cost = tr.one_blink(a, e, f'one blink in place of the wink on {cid}', [(x, y) for x, y, c in wins if c != cid])
+            if ok:
+                notes.append((a, pid, f'{cid}: idle\'s second blink from {a:.3f} to {e:.3f} taken off by a cue of its state{cost} (185, item 1)'))
     # 3. the cuts again, for what the planned cues brought (a state's later blinks, a state that waits)
     for pid, tr in tracks.items():
         clear_cuts(pid, tr)

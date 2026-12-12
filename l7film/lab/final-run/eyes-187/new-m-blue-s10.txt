@@ -1,0 +1,11 @@
+# eyes: m-blue-s10 in assets/merc (step 1 frame; open eye >= 60 px, second >= 0.3 of it, held >= 0.3 s)
+316.765 to 350.695: 2037 frames: open 2019, shut 17, ONE 1; ONE runs 1 (0 held >= 0.3 s); shut runs (blinks) 7
+   ONE  325.833-325.850 (0.017 s)
+   shut 319.350-319.383 (0.033 s)
+   shut 322.600-322.650 (0.050 s)
+   shut 325.800-325.833 (0.033 s)
+   shut 332.450-332.483 (0.033 s)
+   shut 336.750-336.783 (0.033 s)
+   shut 340.733-340.783 (0.050 s)
+   shut 346.367-346.417 (0.050 s)
+held asymmetric runs in all: 0

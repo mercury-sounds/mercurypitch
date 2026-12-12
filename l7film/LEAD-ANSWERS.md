@@ -2287,3 +2287,52 @@ critic 02 is the stage's last (the owner's rule).
       - draft-01's two films and the frames under `review/film-01-measure/` (keep its .md reports);
       - draft-02's two films. They are superseded by the final and held in the LEDGER by sha256.
       Keep critic F-01's and F-02's folders.
+
+## Calls on Part C's hand-back (`lab/final-run/NOTES.md` rows 187.0 to 187.7), 12 December
+
+188. **The final is accepted.** `renders/film-final-60.mp4` (sha256 `1133e3f4…3637e4f`) and its music-only
+     (`4c59926c…072833fed`) are Lesson 7's delivery. The builder, (builder), is finished and retired.
+   1. **The lead's own checks on the final** (scripts and output in `review/lead-188/`):
+      - ffprobe: both films are 1920x1080 at 60/1, 33,654 frames, 560.900 s, AAC 48 kHz stereo. Both sha256
+        match the hand-back.
+      - The sound's offset, by the lead's own cross-correlation of the whole decoded track against the WAV
+        (4 s windows): +800 samples at 30, 100, 200, 300, 420 and 540 s, in both films (r 0.9998 or more).
+      - Loudness (ebur128, true peak): -16.0 LUFS, LRA 4.3 LU, -2.8 dBTP. The music-only is -30.6 LUFS and
+        -11.6 dBTP.
+      - Holds, read a second way (640 px wide, the other phase of the 0.1 s grid): 0.1 s in all. measure.py
+        at 320 px reads 5.5 s, longest 0.4 s. Both are inside the bar.
+      - Fix A:
+        - At each of the 17 old held-wink spots, both hosts have both eyes open. The one shut pair, Merc at
+          371.70, is a blink: both eyes close together, 371.62 to 371.82.
+        - A frame-by-frame eye scan of the final reads each eye's height from the dark pixels inside the
+          host's outline, so a turned gaze does not fool it.
+          - It does find the winks kept outside the span: Tavi at 64.8, 72.3, 78.4 and 99.1, about 2.6 s
+            each, and Merc at 90.5, 2.65 s.
+          - From 316.7 to 512.4 it finds no one-eyed run of 0.3 s or more on either host. Merc's longest is
+            0.08 s and Tavi's 0.18 s.
+          - On b51 (527.1 to 534.0) it finds none.
+      - Fix B, frames at 414.80, 415.10, 415.30, 415.35, 415.40, 415.45, 415.60 and 416.00:
+        - the hill fades out by 415.30;
+        - the tag is gone by 415.30, and the care card by 415.40;
+        - the question comes in from 415.30, reads at 415.45 (on "How") and is whole at 415.60;
+        - it stays clear of the hill, the tag and "notice where it feels easiest", which leaves below it by
+          415.45.
+      - Join 16 (480.0): the mean change across the join is 0.38 levels, against 0.01 either side, and
+        48.4 dB PSNR. Amplified 16 times, the difference is the encoder re-coding textures and edges, not a
+        shape moving. The lead does not see it at full size. It stays on the look list.
+      - The sync table: 53 rows, median -0.4 ms, -51.7 to +24.9 ms. The same three twinkle notes are over
+        33 ms, and all 53 are inside EBU R37.
+      - Captions: 142 cues, no overlaps, the last ending at 560.612. Chapters: 12, at the scene starts.
+      - DELIVERY.md carries what 187.6 asked for:
+        - 183.3 and the 183.4 erratum;
+        - the sync and delay note, and the music-only wording;
+        - the look and listen lists, with both fixes, b40's breath step and joins 16 and 5.
+      - LEDGER.md holds both drafts' sha256.
+      - The 187.7 deletions are done and logged; both critic folders are kept. 6.6 GB are free.
+   2. **Fix B's three extra changes are accepted:** the tag's 0.2 s exit, the eased hill and "Your siren" over
+      0.6 s. Each was needed for clearance or holds, and none moves a board time.
+   3. **Fix A's side effects are accepted, on the look list:** b40's 0.9 % breath step at 449.37, and the two
+      moved `listen` starts at b50 (513.105) and b52 (534.205).
+   4. **Next:** Lesson 7 goes on `feat/lesson-07-films` (`films/film-branch.sh 7 50.5 "Slides, sirens and your
+      range"`). The poster is the settled title card at 50.5 s: the title, "Find Your Pitch · Lesson 07", and
+      the staff with its notes. Then one message to the owner with all three film branches.

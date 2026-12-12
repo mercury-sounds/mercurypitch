@@ -7540,3 +7540,27 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   1. Verify the final.
   2. `film-branch.sh 7 <poster time on the title card, about 48-50 s> "Slides, sirens and your range"`.
   3. One ping to the owner with all three branches.
+
+## 12 Dec 03:51 UTC: Lesson 7's final made, checked and accepted (call 188); its film branch is being made
+- The builder (builder) handed back Part C at about 03:37. It is finished and retired.
+  - Fix A: no listening wink from 316.765 to 512.330 or on b51.
+  - Fix B: the S11 question lands on "How".
+  - Pieces 10 to 18 were rendered again; then the join, the mux, the measures, the captions, DELIVERY and LEDGER.
+  - The 187.7 deletions are done (drafts 01 and 02, the pieces, `before-185/`, film-01's frames).
+- Final: `l7film/renders/film-final-60.mp4` (sha256 1133e3f4…) and its music-only (4c59926c…), 560.900 s,
+  33,654 frames.
+- The lead's checks (`l7film/review/lead-188/`), all of which pass:
+  - the sound is +800 samples at six times in both films;
+  - -16.0 LUFS, -2.8 dBTP;
+  - holds within the bar;
+  - the hosts' faces at the 17 old wink spots;
+  - a frame-by-frame eye scan finds no held wink in the span or on b51, while it does find the kept winks earlier;
+  - Fix B's frames;
+  - join 16, the sync table, the captions and the chapters;
+  - DELIVERY.md's content.
+- LEAD-ANSWERS 188 accepts the final (backup `$S/l7-LEAD-ANSWERS-pre188.md`).
+- Running: `films/film-branch.sh 7 50.5 "Slides, sirens and your range"`, logging to `films/film-branch-07.log`.
+  - It makes `feat/lesson-07-films`: the master, the 1080p and 720p web copies, and the assets, in LFS.
+  - Its staging folders are `/dev/shm/films-w07` and `films-r07`. Remove them after the branch is verified.
+- Then: one message to the owner with the three branches (L5 87b4e24ea, L6 061bc9301, L7 new) and the look and
+  listen lists.

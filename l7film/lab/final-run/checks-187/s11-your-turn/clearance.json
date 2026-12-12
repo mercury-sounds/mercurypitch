@@ -1,0 +1,221 @@
+{
+ "D": 111.29,
+ "windows": [
+  [
+   0,
+   12.845000000000027
+  ],
+  [
+   12.845000000000027,
+   19.689999999999998
+  ],
+  [
+   19.689999999999998,
+   28.954999999999984
+  ],
+  [
+   28.954999999999984,
+   32.910000000000025
+  ],
+  [
+   32.910000000000025,
+   40.660000000000025
+  ],
+  [
+   40.660000000000025,
+   49.16500000000002
+  ],
+  [
+   49.16500000000002,
+   53.60500000000002
+  ],
+  [
+   53.60500000000002,
+   56.120000000000005
+  ],
+  [
+   56.120000000000005,
+   64.12
+  ],
+  [
+   64.12,
+   72.32999999999998
+  ],
+  [
+   72.32999999999998,
+   93.60500000000002
+  ],
+  [
+   93.60500000000002,
+   99.15500000000003
+  ],
+  [
+   99.15500000000003,
+   104.52500000000003
+  ],
+  [
+   104.52500000000003,
+   111.29
+  ]
+ ],
+ "frames": 6692,
+ "rows": [
+  {
+   "a": "\"easy low note\" #10",
+   "b": "path in hill < guide #13",
+   "min": 12.839,
+   "at": 11.91110246433206,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    12.845000000000027
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "own": [
+  {
+   "a": "\"Sore, hoarse or\" #1",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 0,
+   "w": [
+    0,
+    12.845000000000027
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"unwell today?\" #3",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 0,
+   "w": [
+    0,
+    12.845000000000027
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Just listen along.\" #4",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 0,
+   "w": [
+    0,
+    12.845000000000027
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Stop immediately\" #18",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 29.005050632911377,
+   "w": [
+    28.954999999999984,
+    32.910000000000025
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"if anything feels\" #19",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 29.005050632911377,
+   "w": [
+    28.954999999999984,
+    32.910000000000025
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"uncomfortable.\" #20",
+   "b": "its own outline (rect in care-card #2)",
+   "min": 20,
+   "at": 29.005050632911377,
+   "w": [
+    28.954999999999984,
+    32.910000000000025
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Easy\" #27",
+   "b": "its own outline (rect in pill < feel-block #28)",
+   "min": 18.966,
+   "at": 66.15143610547668,
+   "w": [
+    64.12,
+    72.32999999999998
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Workable\" #29",
+   "b": "its own outline (rect in pill < feel-block #30)",
+   "min": 18.026,
+   "at": 66.93403853955375,
+   "w": [
+    64.12,
+    72.32999999999998
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Effortful\" #31",
+   "b": "its own outline (rect in pill < feel-block #32)",
+   "min": 18.019,
+   "at": 67.8998032454361,
+   "w": [
+    64.12,
+    72.32999999999998
+   ],
+   "own": true,
+   "fail": false
+  },
+  {
+   "a": "\"Uncomfortable\" #33",
+   "b": "its own outline (rect in pill < feel-block #34)",
+   "min": 18.022,
+   "at": 69.18193914807301,
+   "w": [
+    64.12,
+    72.32999999999998
+   ],
+   "own": true,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "still": [],
+ "close": [
+  {
+   "a": "\"easy low note\" #10",
+   "b": "path in hill < guide #13",
+   "min": 12.839,
+   "at": 11.91110246433206,
+   "first": null,
+   "last": null,
+   "w": [
+    0,
+    12.845000000000027
+   ],
+   "motion": false,
+   "arrives": false,
+   "fail": false
+  }
+ ],
+ "errors": []
+}

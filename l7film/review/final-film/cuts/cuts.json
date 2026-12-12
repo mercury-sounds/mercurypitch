@@ -1,0 +1,1489 @@
+[
+ {
+  "from": "s01-cold-open",
+  "to": "s02-title",
+  "t": 48.71,
+  "first": 2923,
+  "n": 1,
+  "last_before": 2922,
+  "t_last": 48.7,
+  "t_first": 48.7167,
+  "hosts": [],
+  "outside": {
+   "mean": 0.057,
+   "share": 0.00023,
+   "max": 218
+  },
+  "outside_baseline": {
+   "mean": 0.046,
+   "share": 0.00024,
+   "max": 217
+  },
+  "outside_after": {
+   "mean": 0.151,
+   "share": 0.00023,
+   "max": 216
+  },
+  "outside_new_cells": 0,
+  "inside": {},
+  "inside_baseline": {},
+  "inside_after": {},
+  "regions": [
+   {
+    "box": [
+     896,
+     544,
+     944,
+     592
+    ],
+    "cells": 6,
+    "new_at_cut": false
+   }
+  ],
+  "note": "",
+  "matched": [
+   {
+    "object": "the hook, its two lines",
+    "box": [
+     567,
+     75,
+     1353,
+     220
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     -0.0,
+     -0.0
+    ],
+    "edge_residual": 0.01,
+    "edge_residual_at_0": 0.01,
+    "edge_next_best": 19.932,
+    "luma_mean_at_0": 0.007,
+    "luma_share_at_0": 0.0,
+    "luma_max_at_0": 10
+   }
+  ]
+ },
+ {
+  "from": "s02-title",
+  "to": "s03-promise",
+  "t": 52.31,
+  "first": 3139,
+  "n": 2,
+  "last_before": 3138,
+  "t_last": 52.3,
+  "t_first": 52.3167,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.031,
+   "share": 0.00017,
+   "max": 213
+  },
+  "outside_baseline": {
+   "mean": 0.035,
+   "share": 0.00018,
+   "max": 204
+  },
+  "outside_after": {
+   "mean": 0.031,
+   "share": 0.00015,
+   "max": 213
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 1.077,
+    "share": 0.00484,
+    "max": 167
+   },
+   "Tavi": {
+    "mean": 1.034,
+    "share": 0.00506,
+    "max": 186
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.753,
+    "share": 0.00299,
+    "max": 168
+   },
+   "Tavi": {
+    "mean": 0.664,
+    "share": 0.00257,
+    "max": 192
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 1.209,
+    "share": 0.00625,
+    "max": 135
+   },
+   "Tavi": {
+    "mean": 1.107,
+    "share": 0.00611,
+    "max": 125
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     464,
+     592,
+     512,
+     640
+    ],
+    "cells": 8,
+    "new_at_cut": false
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s03-promise",
+  "to": "s04-recall",
+  "t": 62.545,
+  "first": 3753,
+  "n": 3,
+  "last_before": 3752,
+  "t_last": 62.5333,
+  "t_first": 62.55,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.006,
+   "share": 0.0,
+   "max": 13
+  },
+  "outside_baseline": {
+   "mean": 0.146,
+   "share": 0.0,
+   "max": 13
+  },
+  "outside_after": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 12
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.461,
+    "share": 0.00046,
+    "max": 59
+   },
+   "Tavi": {
+    "mean": 0.392,
+    "share": 0.0,
+    "max": 23
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.295,
+    "share": 0.00038,
+    "max": 40
+   },
+   "Tavi": {
+    "mean": 0.148,
+    "share": 4e-05,
+    "max": 78
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.364,
+    "share": 0.0005,
+    "max": 95
+   },
+   "Tavi": {
+    "mean": 0.202,
+    "share": 0.00016,
+    "max": 38
+   }
+  },
+  "regions": [],
+  "note": ""
+ },
+ {
+  "from": "s04-recall",
+  "to": "s05-siren",
+  "t": 76.24,
+  "first": 4575,
+  "n": 4,
+  "last_before": 4574,
+  "t_last": 76.2333,
+  "t_first": 76.25,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.131,
+   "share": 0.00116,
+   "max": 203
+  },
+  "outside_baseline": {
+   "mean": 0.053,
+   "share": 0.00064,
+   "max": 148
+  },
+  "outside_after": {
+   "mean": 0.178,
+   "share": 0.00135,
+   "max": 205
+  },
+  "outside_new_cells": 7,
+  "inside": {
+   "Merc": {
+    "mean": 0.377,
+    "share": 8e-05,
+    "max": 42
+   },
+   "Tavi": {
+    "mean": 0.455,
+    "share": 0.00012,
+    "max": 66
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.151,
+    "share": 2e-05,
+    "max": 29
+   },
+   "Tavi": {
+    "mean": 0.373,
+    "share": 0.00016,
+    "max": 36
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.068,
+    "share": 1e-05,
+    "max": 28
+   },
+   "Tavi": {
+    "mean": 0.29,
+    "share": 0.00016,
+    "max": 40
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     1360,
+     288,
+     1408,
+     608
+    ],
+    "cells": 48,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     688,
+     160,
+     720,
+     192
+    ],
+    "cells": 4,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     1024,
+     144,
+     1040,
+     192
+    ],
+    "cells": 3,
+    "new_at_cut": true
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s05-siren",
+  "to": "s06-sounds",
+  "t": 110.1,
+  "first": 6606,
+  "n": 5,
+  "last_before": 6605,
+  "t_last": 110.0833,
+  "t_first": 110.1,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_baseline": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_after": {
+   "mean": 2.308,
+   "share": 0.01682,
+   "max": 65
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.353,
+    "share": 0.00019,
+    "max": 79
+   },
+   "Tavi": {
+    "mean": 0.352,
+    "share": 0.00012,
+    "max": 49
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.158,
+    "share": 0.0001,
+    "max": 48
+   },
+   "Tavi": {
+    "mean": 0.298,
+    "share": 0.00024,
+    "max": 37
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.248,
+    "share": 0.0001,
+    "max": 52
+   },
+   "Tavi": {
+    "mean": 0.342,
+    "share": 0.00028,
+    "max": 81
+   }
+  },
+  "regions": [],
+  "note": ""
+ },
+ {
+  "from": "s06-sounds",
+  "to": "s07-range",
+  "t": 171.125,
+  "first": 10268,
+  "n": 6,
+  "last_before": 10267,
+  "t_last": 171.1167,
+  "t_first": 171.1333,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.411,
+   "share": 0.00074,
+   "max": 53
+  },
+  "outside_baseline": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 16
+  },
+  "outside_after": {
+   "mean": 0.841,
+   "share": 0.01209,
+   "max": 67
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.582,
+    "share": 0.00084,
+    "max": 108
+   },
+   "Tavi": {
+    "mean": 0.505,
+    "share": 6e-05,
+    "max": 57
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.28,
+    "share": 0.0003,
+    "max": 53
+   },
+   "Tavi": {
+    "mean": 0.149,
+    "share": 9e-05,
+    "max": 89
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.349,
+    "share": 0.00032,
+    "max": 50
+   },
+   "Tavi": {
+    "mean": 0.11,
+    "share": 1e-05,
+    "max": 35
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     1200,
+     496,
+     1456,
+     544
+    ],
+    "cells": 18,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     640,
+     720,
+     784,
+     768
+    ],
+    "cells": 16,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1376,
+     400,
+     1520,
+     464
+    ],
+    "cells": 15,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1104,
+     400,
+     1232,
+     464
+    ],
+    "cells": 14,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1008,
+     416,
+     1088,
+     464
+    ],
+    "cells": 11,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1248,
+     400,
+     1312,
+     448
+    ],
+    "cells": 7,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     1040,
+     496,
+     1120,
+     544
+    ],
+    "cells": 7,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     400,
+     672,
+     512,
+     688
+    ],
+    "cells": 7,
+    "new_at_cut": false
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s07-range",
+  "to": "s08-middle",
+  "t": 196.015,
+  "first": 11761,
+  "n": 7,
+  "last_before": 11760,
+  "t_last": 196.0,
+  "t_first": 196.0167,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.148,
+   "share": 0.00052,
+   "max": 197
+  },
+  "outside_baseline": {
+   "mean": 0.012,
+   "share": 0.00011,
+   "max": 140
+  },
+  "outside_after": {
+   "mean": 0.734,
+   "share": 0.00752,
+   "max": 90
+  },
+  "outside_new_cells": 31,
+  "inside": {
+   "Merc": {
+    "mean": 0.373,
+    "share": 0.00013,
+    "max": 85
+   },
+   "Tavi": {
+    "mean": 0.33,
+    "share": 1e-05,
+    "max": 35
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.096,
+    "share": 4e-05,
+    "max": 41
+   },
+   "Tavi": {
+    "mean": 0.044,
+    "share": 0.0,
+    "max": 20
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.189,
+    "share": 9e-05,
+    "max": 37
+   },
+   "Tavi": {
+    "mean": 0.06,
+    "share": 0.0,
+    "max": 23
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     512,
+     336,
+     528,
+     528
+    ],
+    "cells": 12,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     960,
+     400,
+     976,
+     560
+    ],
+    "cells": 10,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     928,
+     416,
+     944,
+     560
+    ],
+    "cells": 9,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     944,
+     672,
+     976,
+     736
+    ],
+    "cells": 7,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     1008,
+     384,
+     1056,
+     400
+    ],
+    "cells": 3,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     944,
+     112,
+     960,
+     128
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   }
+  ],
+  "note": "",
+  "matched": [
+   {
+    "object": "the column at P3",
+    "box": [
+     515,
+     115,
+     940,
+     732
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     0.82,
+     -0.8
+    ],
+    "edge_residual": 0.405,
+    "edge_residual_at_0": 0.405,
+    "edge_next_best": 7.777,
+    "luma_mean_at_0": 0.336,
+    "luma_share_at_0": 0.00093,
+    "luma_max_at_0": 30
+   }
+  ]
+ },
+ {
+  "from": "s08-middle",
+  "to": "s09-types",
+  "t": 262.87,
+  "first": 15773,
+  "n": 8,
+  "last_before": 15772,
+  "t_last": 262.8667,
+  "t_first": 262.8833,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 1.147,
+   "share": 0.01556,
+   "max": 78
+  },
+  "outside_baseline": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_after": {
+   "mean": 1.309,
+   "share": 0.01606,
+   "max": 84
+  },
+  "outside_new_cells": 7,
+  "inside": {
+   "Merc": {
+    "mean": 0.366,
+    "share": 7e-05,
+    "max": 31
+   },
+   "Tavi": {
+    "mean": 0.552,
+    "share": 0.00113,
+    "max": 126
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.014,
+    "share": 0.0,
+    "max": 8
+   },
+   "Tavi": {
+    "mean": 0.012,
+    "share": 0.0,
+    "max": 5
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.145,
+    "share": 3e-05,
+    "max": 30
+   },
+   "Tavi": {
+    "mean": 0.346,
+    "share": 0.00038,
+    "max": 111
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     320,
+     128,
+     1056,
+     256
+    ],
+    "cells": 241,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     320,
+     656,
+     1376,
+     752
+    ],
+    "cells": 154,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     352,
+     336,
+     784,
+     560
+    ],
+    "cells": 119,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     992,
+     400,
+     1104,
+     560
+    ],
+    "cells": 25,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     320,
+     640,
+     464,
+     672
+    ],
+    "cells": 18,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     928,
+     368,
+     944,
+     560
+    ],
+    "cells": 12,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     800,
+     336,
+     816,
+     352
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     848,
+     336,
+     864,
+     352
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s09-types",
+  "to": "s10-sing",
+  "t": 314.915,
+  "first": 18895,
+  "n": 9,
+  "last_before": 18894,
+  "t_last": 314.9,
+  "t_first": 314.9167,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     16,
+     666,
+     183,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1736,
+     666,
+     1903,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.352,
+   "share": 0.00037,
+   "max": 205
+  },
+  "outside_baseline": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_after": {
+   "mean": 1.898,
+   "share": 0.02026,
+   "max": 82
+  },
+  "outside_new_cells": 2,
+  "inside": {
+   "Merc": {
+    "mean": 0.415,
+    "share": 6e-05,
+    "max": 31
+   },
+   "Tavi": {
+    "mean": 0.389,
+    "share": 4e-05,
+    "max": 31
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.221,
+    "share": 0.0001,
+    "max": 33
+   },
+   "Tavi": {
+    "mean": 0.189,
+    "share": 0.0,
+    "max": 22
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.302,
+    "share": 0.00035,
+    "max": 96
+   },
+   "Tavi": {
+    "mean": 0.202,
+    "share": 4e-05,
+    "max": 29
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     928,
+     352,
+     944,
+     560
+    ],
+    "cells": 13,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     976,
+     352,
+     992,
+     512
+    ],
+    "cells": 10,
+    "new_at_cut": true
+   },
+   {
+    "box": [
+     1248,
+     64,
+     1264,
+     80
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s10-sing",
+  "to": "s11-your-turn",
+  "t": 350.695,
+  "first": 21042,
+  "n": 10,
+  "last_before": 21041,
+  "t_last": 350.6833,
+  "t_first": 350.7,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 15
+  },
+  "outside_baseline": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_after": {
+   "mean": 0.004,
+   "share": 0.0,
+   "max": 13
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 0.326,
+    "share": 0.0,
+    "max": 12
+   },
+   "Tavi": {
+    "mean": 0.342,
+    "share": 1e-05,
+    "max": 24
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.111,
+    "share": 1e-05,
+    "max": 24
+   },
+   "Tavi": {
+    "mean": 0.059,
+    "share": 1e-05,
+    "max": 26
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.094,
+    "share": 2e-05,
+    "max": 57
+   },
+   "Tavi": {
+    "mean": 0.097,
+    "share": 6e-05,
+    "max": 47
+   }
+  },
+  "regions": [],
+  "note": ""
+ },
+ {
+  "from": "s11-your-turn",
+  "to": "s12-recap",
+  "t": 461.985,
+  "first": 27720,
+  "n": 11,
+  "last_before": 27719,
+  "t_last": 461.9833,
+  "t_first": 462.0,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     10,
+     628,
+     209,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.681,
+   "share": 0.0,
+   "max": 48
+  },
+  "outside_baseline": {
+   "mean": 0.003,
+   "share": 0.0,
+   "max": 14
+  },
+  "outside_after": {
+   "mean": 0.135,
+   "share": 0.0,
+   "max": 43
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 1.294,
+    "share": 0.00011,
+    "max": 56
+   },
+   "Tavi": {
+    "mean": 0.794,
+    "share": 0.00011,
+    "max": 62
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.011,
+    "share": 0.0,
+    "max": 1
+   },
+   "Tavi": {
+    "mean": 0.011,
+    "share": 0.0,
+    "max": 6
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.096,
+    "share": 3e-05,
+    "max": 37
+   },
+   "Tavi": {
+    "mean": 0.186,
+    "share": 7e-05,
+    "max": 97
+   }
+  },
+  "regions": [],
+  "note": "",
+  "matched": [
+   {
+    "object": "the guide's 25 lines",
+    "box": [
+     835,
+     110,
+     1805,
+     645
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     1.28,
+     -0.06
+    ],
+    "edge_residual": 0.313,
+    "edge_residual_at_0": 0.313,
+    "edge_next_best": 0.376,
+    "luma_mean_at_0": 0.51,
+    "luma_share_at_0": 0.0,
+    "luma_max_at_0": 17
+   },
+   {
+    "object": "the noticing line and its answer",
+    "box": [
+     170,
+     325,
+     760,
+     470
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "centroid_shift": [
+     -0.03,
+     0.01
+    ],
+    "edge_residual": 0.861,
+    "edge_residual_at_0": 0.861,
+    "edge_next_best": 20.778,
+    "luma_mean_at_0": 1.022,
+    "luma_share_at_0": 1e-05,
+    "luma_max_at_0": 48
+   }
+  ]
+ },
+ {
+  "from": "s12-recap",
+  "to": "s13-next",
+  "t": 542.21,
+  "first": 32533,
+  "n": 12,
+  "last_before": 32532,
+  "t_last": 542.2,
+  "t_first": 542.2167,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     1190,
+     628,
+     1389,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 0.074,
+   "share": 0.00093,
+   "max": 173
+  },
+  "outside_baseline": {
+   "mean": 0.068,
+   "share": 0.0009,
+   "max": 169
+  },
+  "outside_after": {
+   "mean": 0.076,
+   "share": 0.00097,
+   "max": 182
+  },
+  "outside_new_cells": 1,
+  "inside": {
+   "Merc": {
+    "mean": 1.209,
+    "share": 0.00424,
+    "max": 152
+   },
+   "Tavi": {
+    "mean": 1.257,
+    "share": 0.00553,
+    "max": 177
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.071,
+    "share": 8e-05,
+    "max": 50
+   },
+   "Tavi": {
+    "mean": 0.029,
+    "share": 0.0,
+    "max": 23
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.176,
+    "share": 0.00023,
+    "max": 59
+   },
+   "Tavi": {
+    "mean": 0.085,
+    "share": 6e-05,
+    "max": 71
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     240,
+     400,
+     416,
+     448
+    ],
+    "cells": 27,
+    "new_at_cut": true
+   }
+  ],
+  "note": ""
+ },
+ {
+  "from": "s13-next",
+  "to": "s14-end",
+  "t": 554.695,
+  "first": 33282,
+  "n": 13,
+  "last_before": 33281,
+  "t_last": 554.6833,
+  "t_first": 554.7,
+  "hosts": [
+   {
+    "name": "Merc",
+    "box": [
+     1190,
+     628,
+     1389,
+     1080
+    ]
+   },
+   {
+    "name": "Tavi",
+    "box": [
+     1700,
+     628,
+     1899,
+     1080
+    ]
+   }
+  ],
+  "outside": {
+   "mean": 1.138,
+   "share": 0.01065,
+   "max": 223
+  },
+  "outside_baseline": {
+   "mean": 1.287,
+   "share": 0.01434,
+   "max": 222
+  },
+  "outside_after": {
+   "mean": 0.967,
+   "share": 0.01052,
+   "max": 219
+  },
+  "outside_new_cells": 0,
+  "inside": {
+   "Merc": {
+    "mean": 1.172,
+    "share": 0.00476,
+    "max": 145
+   },
+   "Tavi": {
+    "mean": 1.173,
+    "share": 0.00486,
+    "max": 135
+   }
+  },
+  "inside_baseline": {
+   "Merc": {
+    "mean": 0.233,
+    "share": 0.00023,
+    "max": 86
+   },
+   "Tavi": {
+    "mean": 0.119,
+    "share": 0.0001,
+    "max": 76
+   }
+  },
+  "inside_after": {
+   "Merc": {
+    "mean": 0.24,
+    "share": 0.00011,
+    "max": 82
+   },
+   "Tavi": {
+    "mean": 0.117,
+    "share": 1e-05,
+    "max": 24
+   }
+  },
+  "regions": [
+   {
+    "box": [
+     272,
+     288,
+     880,
+     608
+    ],
+    "cells": 471,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     400,
+     112,
+     496,
+     160
+    ],
+    "cells": 16,
+    "new_at_cut": false
+   },
+   {
+    "box": [
+     352,
+     128,
+     368,
+     144
+    ],
+    "cells": 1,
+    "new_at_cut": false
+   }
+  ],
+  "note": ""
+ }
+]

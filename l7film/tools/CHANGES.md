@@ -30,6 +30,114 @@ HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 $S/bin/heavy npx --yes hype
 Every heavy run (a render, a Chromium pass, `check`, the Kokoro run) goes through the scratchpad's
 heavy helper on this shared machine, one at a time.
 
+## 2026-12-12 (Lesson 7, the final run, LEAD-ANSWERS 187: critic F-02's calls and Part C, film-final-60; brief `briefs/l7-final-run.md`)
+
+Copies first of every file the round touches: `lab/final-run/before-187/` (`merc-shots.py`, S11 and its lab files, the
+shots, `merc/review/`, `PASSES.md`, `final-report.md`, the 19 piece records and PIECES.md, the 9 chunks the shots
+change, the captions). Every edit carries a comment naming LEAD-ANSWERS 187 and its item. No kit file, `script.json`,
+FACTS, STORYBOARD or HANDOFFS was changed.
+
+- **Item 1 (Fix A), `tools/merc-shots.py`: no listening wink for either host from b29's start (316.765) to b53's end
+  (512.330), and on b51.** `NO_WINK_SPAN` and `span_lines()`: Tavi (m-orange) idles through all 26 of Merc's lines in
+  the span and b51, Merc (m-blue) through o13a, o13b, o13c, o13d and o14 (and o10, o11, as 185 had it); no line
+  straddles the span's edges. Outside it the wink stays. With the span this long, `Track.one_blink` (185's step 2b)
+  found no cue on two lines: b40 (449.85) and b47 (481.74) kept idle's double blink. Why (a read-only probe of every
+  0.02 s step, `dbg187/why.py` in the scratchpad): on b40 the double blink's second half (450.53) is a blink planned
+  in Merc's breath at 450.32, and any cue before it cancels it; the one place a cue moves it within its pause and
+  leaves no blink cut short by the next cue (453.26) steps the idle breath 0.9 %. On b47 the listening idle runs from
+  479.495 to beyond 491.67, a blink planned in the pause after b48, which any cue in it cancels. So `one_blink` now
+  has `recue`'s two allowances, and one guard: (a) a planned blink of the state's own after the cue moves to the cue's
+  first blink when that is in the same pause, and any other planned blink after it is planned again in its pause by
+  `blink_in` (or the cue is not made); (b) where no such cue leaves the breath where it is, the one that steps it
+  least, up to BREATH_STEP_CUT (1.2 %), BOUNCE or more before a cut; (c) no other NO_WINK line of the host is left
+  with more than one blink, or more than it had. Step 2b takes the lines in time order and counts each when its turn
+  comes (a cue restarts the blinks after it). Results (`merc/final-report.md`): b40's cue at 449.37 (its planned
+  blink moved to 450.47, in the same pause; the breath steps 0.9 %, the one step over 0.7 % this round adds), b47's at
+  482.44, its planned blink at 491.67 (the pause after b48) planned again by a second cue at 490.69 (491.79, in
+  the same pause, the breath where it is). Nothing moves before 316.765; outside the
+  span only two `listen` starts move, from the pause blinks now planned beside them: b50's from 512.930 to 513.105
+  (after Tavi's blink at 512.865) and b52's from 534.285 to 534.205. Checks: `lab/final-run/nowink-blinks.py
+  merc/shots` 0 of 34 lines bad (the 185 shots: 18), and (new in it) every line's speaker in `sing` through it;
+  `lab/final-run/wink-count.py` (new): the wink left per host, from the shots (`listen` time, and the other host's
+  lines it covers by 0.2 s or more): Tavi 44 lines and 119.4 s before (the critic's eye tracker: 45 and 110 s), 31
+  and 84.5 s after; Merc 17 and 35.3 s before (critic: 17 and 30 s), 12 and 26.0 s after; none inside the span or on
+  b51. `tools/merc-inputs.py lab/final-run/before-187/merc/shots --touch`: 9 chunks change (m-blue s11 to s14,
+  m-orange s10 to s14), the rest marked current; rendered again by `lab/final-run/run-passes-187.sh`. The queue, 01:11 to
+  02:33 (332, 978, 937, 960, 1,028, 254, 217, 85 and 101 s); roots and joins exit 0 (24 of 24 boundaries join; the one
+  part boundary inside m-blue-s06 that is not byte for byte is Part A's, unchanged); tags check 56 tags, 0 stale, 0
+  problems; on the view root (336 dump links, 0 broken, 0 new) verify 28 files, 66,994 frames, 1 problem, the
+  standing m-blue-s09 frame 12686 of Part A and 185 (coding noise; s09 unchanged); extents, PASSES.md and the sheets
+  exit 0, installed by `cp -p` into `merc/review/` (verify.md, extents.md, extents.json, contact-sheet.png) and
+  `merc/PASSES.md`. The eye measure (`lab/final-run/eyes.py`, every frame; `lab/final-run/eyes-187/`, the old chunks
+  from `before-187/assets-merc/` against the new) over 316.765 to 512.330 and 527.145 to 533.955, held one-eyed runs
+  (0.3 s or more): m-orange-s10 1 to 0, m-orange-s11 3 to 0, m-orange-s12 7 to 0 in the span and 1 to 0 on b51;
+  m-blue-s11 4 (o13a to o13d) to 0, m-blue-s12 1 (494.13 to 495.03) to 0; m-blue-s10, unchanged, 0. Every run left
+  is a blink's edge (one or two frames), but two on Merc at 501.35 (0.15 s) and 502.00 (0.17 s), his hops before
+  b53, where his turn hides an eye, as in the old chunk. Each speaker talks through its line: `nowink-blinks.py` reads every line's speaker
+  in `sing` throughout, and the passes sheet shows Merc's mouth open on b53 at 502.61.
+- **Item 2 (Fix B), `compositions/s11-your-turn.html`: "How did that feel?" on "How".** `QIN` = "How" - 0.135
+  (415.300): the question fades in linear over 0.3 s, whole by 415.600 ("How" is 415.435, 415.45 in the muxed sound);
+  `fbA` turns the block on from QIN; `FEEL` is gone (nothing else read it). The viewer's hill leaves over the pull's
+  first 0.6 s (`goneH`, 414.815 to 415.415, eased `power2.out`, see below; it took the whole 1.2 s pull); the guide's lines keep `gone` (1.2 s). The
+  care card stays gone by 415.395 (CCOUT, 185). The board's rule against a label landing inside a camera move of 2.2 s or
+  less is waived for this one label by the lead (call 187.2). `board-sweep.py` checks the storyboard's own data, not the
+  scene, and STORYBOARD's row still lands the question on "feel?": neither is edited here (the brief), so the board
+  and the scene differ by this one landing, by the lead's call. **One change the call did
+  not name:** with only the hill and the question changed, clearance read 2 failures at 415.331 (`lab/final-run/
+  checks-187/s11-your-turn-first/`): the tag ("ng" -31.7 px, and its sample's line -4.2 px), which is world type and
+  rides the pull across the question's place, was still at a fifth of its ink as the question started (it left from
+  "How" - 0.34 over 0.3 s, to 415.395). It now leaves from the same time over 0.2 s (`tagA`), gone by 415.295, before
+  the question's first frame; its board time (the start of its exit) is kept. My 185 note ("the hill alone ... and
+  clearance passes") was wrong about this. Then: check 0 errors (25 standing warnings), clock-lint silent, the probe 0
+  new errors (the one 404 is 185's too), clearance 0 failures (`lab/final-run/checks-187/s11-your-turn/`). The question is
+  HUD type (`L.feelBlock(hud)`), so it stands in the same place on every frame of the pull: it does not ride the camera
+  and does not smear. **Two more changes the call did not name**, from the 60 fps clip (`lab/final-run/checks-187/
+  s11-your-turn-second/`, `clips-187/s11-your-turn-60-second.mp4`): (1) frame by frame, brightened three times
+  (`pull-frames-sheet.png` there), the hill's last trace at a linear fade (19 to 6 % of its ink) ran through the
+  bottom of "feel?" for frames 3877 to 3881 (415.312 to 415.378) while the question came in; clearance counts
+  neither at those inks, but the eye would. `goneH` now eases `power2.out` over the same 0.6 s (from 414.815, gone by
+  415.415): it is under 4 % by the question's first frame, and no trace of it reaches the question (the crops again,
+  `lab/final-run/checks-187/s11-your-turn/pull-frames-sheet.png`, frames 3874 to 3885). (2) The masked holds rose 0.3
+  s (20.1 against draft-02's 19.9; `dbg187/holddiff.py`, samples 416.19 to 416.39): with the question landing 0.3 s
+  earlier, "Your siren" (YOUT, "that", 406.01) had finished its 0.3 s fade and the frame stood still inside "feel?".
+  Its fade is now 0.6 s from the same time (to 406.61, under the question), so the frame keeps moving through
+  "feel?". Third run (`run-187.sh pre` then `clip`, 02:07 to 02:28): check 0 errors (25 standing warnings),
+  clock-lint silent, the probe exit 0 (the one 404 as before), clearance 0 failures over 6,692 frames (least pair
+  12 to 13 px: 1, as 185), the clip exit 0 with no extract-cache entry added; stills at 415.30 (the fade's first
+  frames, the question faint, the care card leaving), 415.45, 415.60 and 416.00 (`lab/final-run/checks-187/
+  s11-your-turn/stills/`): the question legible from 415.45 and clear of the hill and the tag on every frame;
+  measure.py 1.4 s inside the scene, longest 0.3 s (draft-02's clip 1.9 s, longest 0.4 s); masked holds 19.9 s
+  (draft-02's 19.9): `holddiff.py` against `clips-185/s11-your-turn-60.mp4` shows one sample added by Fix B (416.39)
+  and Fix A's hosts moving the others (+354.39, -404.80, 413.0 and 413.1 swapped, -451.69); contrast 58 of 58 and
+  49 of 49, 0 findings.
+  The seek rule again at S11's four piece starts (`run-seek-187.sh`, after both edits): 4 of 4 at 0 px.
+- **Part C, the pieces (`lab/final-run/render-pieces-187.sh`).** `pieces-stale.py` after the merc queue: pieces 10 to
+  18 differ from their records (10 by m-orange-s10; 11 to 15 by S11 and its two chunks; 15 to 18 by the s12 chunks; 18
+  also by the s13 and s14 chunks), 0 to 9 match (the WAVs' sha256 as draft-02's, so no audio change). Their 9 MP4s
+  removed by literal path, then rendered 02:34 to 03:07: check 0 errors (25 warnings), each piece lint 0 errors,
+  157 to 209 s of frames, peak use 6.2 to 8.4 GiB, no extract-cache entry added; after them every record matches.
+- **Part C, the final (`lab/final-run/finish-final.sh all`, 03:08 to 03:33; `review/final-film/`,
+  `review/final-measure/`).** Joined 33,654 frames; `renders/film-final-60.mp4` and `film-final-60-music-only.mp4`,
+  560.900 s each, sound +800 samples against the WAVs at all six times. Joins: `joincheck.py` most changed 17,402 px
+  (join 5, as draft-02), joins 1 to 10 the same counts as draft-02's; `joins-motion.py` (run by hand into
+  `review/final-film/joins-motion.md`): no repeat or skip; join 16 (480.0) now sits on a near-still stretch (the
+  steps either side 0.004 to 0.015, draft-01's 0.008 to 0.037), so its key-frame step (0.228, draft-01's 0.251) is 35.7 times the steps around it;
+  by PSNR 48.4 dB across it against 57.1 to 60.2 dB either side (join 5: 42.3 against 43.9 to 44.6, as the lead read
+  on draft-02): on the look list. Frame 0 draft-01's to the pixel. Holds 5.5 s, longest 0.4 s (443.60, S11), no
+  final hold; 107 single-frame events, the largest 0.59 %. -16.0 LUFS, LRA 4.3, -2.8 dBTP; music-only -30.6. Sync on
+  the muxed sound: 53 read, median -0.4 ms, -51.7 to +24.9 ms, 3 over 33 ms, every row draft-02's within 0.5 ms.
+  Cuts as draft-02's (the report retitled from "film-draft-01", as 185 did). Sheets copied to `renders/`. sha256 in
+  `lab/final-run/logs/187-films-final.sha256`. Fix B's four times pulled from the film into `review/final-film/fixB/`.
+- **Part C, the deliverables.** Captions and chapters regenerated 01:15 (`tools/captions.py`, `tools/chapters.py`):
+  the same bytes as 11 December's, the clock unchanged; 142 cues, two under the length limit ("MERC: Yes." 0.78 s,
+  "MERC: Right." 0.73 s), as before; they are on the WAVs' clock, 16.7 ms ahead of the films' sound, and were not
+  shifted. `LEDGER.md` (new: the final run's three rounds, the drafts' sha256) and `DELIVERY.md` (new).
+- **Deletions (LEAD-ANSWERS 187.7), 03:34 to 03:35, by literal path, after the final was proved**
+  (`lab/final-run/NOTES.md`, `logs/187-deletions.txt`): `renders/pieces/` (the records and PIECES.md copied first to
+  `lab/final-run/pieces-final-records/`), `$S/l7film-pieces/`, `lab/final-run/before-185/`, draft-01's two films, the
+  PNG frames under `review/film-01-measure/` (its .md, CSVs and JPEG sheets kept), draft-02's two films. 5,149 MB
+  free before, 6,671 after. Critic F-01's and F-02's folders kept.
+
 ## 2026-12-11 (Lesson 7, the final run, LEAD-ANSWERS 185: critic F-01's calls, film-draft-02; brief `briefs/l7-final-run.md`)
 
 Copies first of every file the round touches: `lab/final-run/before-185/` (`before-185.sha256`). Every edit carries a

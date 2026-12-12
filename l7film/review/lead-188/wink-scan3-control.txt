@@ -1,0 +1,7 @@
+frames read 8010 (62.500 to 195.983 s)
+Merc: open eye height left 30 px, right 32 px; unread frames 828
+   one-eyed runs 290, longest 0.133 s; >= 0.3 s: []; >= 0.1 s: [(np.float64(67.317), 0.1), (np.float64(72.9), 0.133), (np.float64(103.833), 0.133), (np.float64(105.717), 0.1), (np.float64(107.8), 0.117), (np.float64(117.25), 0.1), (np.float64(166.917), 0.1)]
+   both-shut runs (blinks) 40, longest 0.1 s
+Tavi: open eye height left 36 px, right 39 px; unread frames 4418
+   one-eyed runs 110, longest 0.217 s; >= 0.3 s: []; >= 0.1 s: [(np.float64(72.683), 0.117), (np.float64(73.633), 0.1), (np.float64(76.35), 0.133), (np.float64(76.983), 0.1), (np.float64(77.333), 0.117), (np.float64(77.5), 0.15), (np.float64(91.017), 0.217), (np.float64(91.533), 0.117), (np.float64(92.633), 0.133), (np.float64(92.783), 0.167), (np.float64(94.017), 0.117), (np.float64(94.567), 0.167), (np.float64(94.933), 0.133), (np.float64(95.1), 0.117), (np.float64(95.883), 0.1), (np.float64(96.017), 0.117), (np.float64(97.483), 0.117), (np.float64(97.867), 0.117), (np.float64(112.167), 0.15)]
+   both-shut runs (blinks) 39, longest 0.1 s

@@ -1,0 +1,20 @@
+piece  0 frames     0- 1799 (0.0 to 30.0 s): matches
+piece  1 frames  1800- 3599 (30.0 to 60.0 s): matches
+piece  2 frames  3600- 5399 (60.0 to 90.0 s): matches
+piece  3 frames  5400- 7199 (90.0 to 120.0 s): matches
+piece  4 frames  7200- 8999 (120.0 to 150.0 s): matches
+piece  5 frames  9000-10499 (150.0 to 175.0 s): matches
+piece  6 frames 10500-12599 (175.0 to 210.0 s): matches
+piece  7 frames 12600-14399 (210.0 to 240.0 s): matches
+piece  8 frames 14400-16199 (240.0 to 270.0 s): matches
+piece  9 frames 16200-17999 (270.0 to 300.0 s): matches
+piece 10 frames 18000-19799 (300.0 to 330.0 s): differs: m-orange-s10-merc.webm
+piece 11 frames 19800-21599 (330.0 to 360.0 s): differs: s11-your-turn.html, m-orange-s10-merc.webm, m-blue-s11-merc.webm, m-orange-s11-merc.webm
+piece 12 frames 21600-23399 (360.0 to 390.0 s): differs: s11-your-turn.html, m-blue-s11-merc.webm, m-orange-s11-merc.webm
+piece 13 frames 23400-25199 (390.0 to 420.0 s): differs: s11-your-turn.html, m-blue-s11-merc.webm, m-orange-s11-merc.webm
+piece 14 frames 25200-26999 (420.0 to 450.0 s): differs: s11-your-turn.html, m-blue-s11-merc.webm, m-orange-s11-merc.webm
+piece 15 frames 27000-28799 (450.0 to 480.0 s): differs: s11-your-turn.html, m-blue-s11-merc.webm, m-orange-s11-merc.webm, m-blue-s12-merc.webm, m-orange-s12-merc.webm
+piece 16 frames 28800-30599 (480.0 to 510.0 s): differs: m-blue-s12-merc.webm, m-orange-s12-merc.webm
+piece 17 frames 30600-32399 (510.0 to 540.0 s): differs: m-blue-s12-merc.webm, m-orange-s12-merc.webm
+piece 18 frames 32400-33653 (540.0 to 560.9 s): differs: m-blue-s12-merc.webm, m-orange-s12-merc.webm, m-blue-s13-merc.webm, m-orange-s13-merc.webm, m-blue-s14-merc.webm, m-orange-s14-merc.webm
+stale: 10 11 12 13 14 15 16 17 18

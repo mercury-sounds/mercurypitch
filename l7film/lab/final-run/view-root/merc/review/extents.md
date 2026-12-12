@@ -9,19 +9,19 @@ The film time of each widest frame is in `extents.json`. HANDOFFS' body box is 0
 
 | Host | Doing | Frames | Seen: left | Seen: right | Seen: up | Seen: below the feet | Body: left | Body: right | Body: up |
 | ---- | ----- | ------ | ---------- | ----------- | -------- | -------------------- | ---------- | ----------- | -------- |
-| Merc | idle | 5981 | 0.287 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
-| Merc | listen | 2119 | 0.287 | 0.291 | 0.632 | 0.048 | 0.233 | 0.251 | 0.600 |
-| Merc | talk, arcs at half | 21384 | 0.362 | 0.362 | 0.663 | 0.053 | 0.344 | 0.344 | 0.627 |
+| Merc | idle | 6547 | 0.287 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
+| Merc | listen | 1562 | 0.287 | 0.291 | 0.632 | 0.048 | 0.233 | 0.251 | 0.600 |
+| Merc | talk, arcs at half | 21384 | 0.363 | 0.363 | 0.663 | 0.053 | 0.344 | 0.344 | 0.627 |
 | Merc | sing, arcs on | 238 | 0.367 | 0.367 | 0.632 | 0.053 | 0.353 | 0.353 | 0.596 |
-| Merc | ride a siren, arcs on | 1503 | 0.287 | 0.380 | 0.632 | 0.048 | 0.247 | 0.367 | 0.596 |
+| Merc | ride a siren, arcs on | 1494 | 0.287 | 0.380 | 0.632 | 0.048 | 0.247 | 0.367 | 0.596 |
 | Merc | sing, no arcs (a breath in, or between sounds) | 2122 | 0.327 | 0.322 | 0.658 | 0.053 | 0.309 | 0.309 | 0.623 |
 | Merc | leap or end-card hop (`celebrate`) | 36 | 0.300 | 0.300 | 0.783 | 0.053 | 0.264 | 0.260 | 0.747 |
 | Merc | hop | 78 | 0.300 | 0.289 | 0.769 | 0.048 | 0.263 | 0.255 | 0.734 |
-| Tavi | idle | 21624 | 0.327 | 0.327 | 0.663 | 0.054 | 0.310 | 0.313 | 0.627 |
-| Tavi | listen | 7162 | 0.296 | 0.287 | 0.636 | 0.053 | 0.256 | 0.238 | 0.600 |
+| Tavi | idle | 23724 | 0.327 | 0.327 | 0.663 | 0.054 | 0.310 | 0.313 | 0.627 |
+| Tavi | listen | 5067 | 0.296 | 0.287 | 0.636 | 0.053 | 0.256 | 0.238 | 0.600 |
 | Tavi | talk, arcs at half | 3727 | 0.362 | 0.362 | 0.636 | 0.053 | 0.340 | 0.340 | 0.605 |
 | Tavi | ride a siren, arcs on | 369 | 0.380 | 0.287 | 0.632 | 0.048 | 0.367 | 0.242 | 0.596 |
-| Tavi | sing, no arcs (a breath in, or between sounds) | 495 | 0.291 | 0.283 | 0.636 | 0.053 | 0.251 | 0.238 | 0.600 |
+| Tavi | sing, no arcs (a breath in, or between sounds) | 490 | 0.291 | 0.283 | 0.636 | 0.053 | 0.251 | 0.238 | 0.600 |
 | Tavi | leap or end-card hop (`celebrate`) | 84 | 0.327 | 0.330 | 0.783 | 0.061 | 0.310 | 0.310 | 0.749 |
 
 ## In screen pixels, at HANDOFFS' places

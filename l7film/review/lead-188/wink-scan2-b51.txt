@@ -1,0 +1,8 @@
+[heavy] slot 1: python3 -I /tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/review/lead-188/wink-scan2.py renders/film-final-60.mp4 527.1 534.0
+frames read 414 (527.100 to 533.983 s)
+Merc: open eye height left 70 px, right 68 px; unread frames 0
+   one-eyed runs 0, longest 0 s; >= 0.3 s: []; >= 0.1 s: []
+   both-shut runs (blinks) 0, longest 0 s
+Tavi: open eye height left 70 px, right 60 px; unread frames 0
+   one-eyed runs 0, longest 0 s; >= 0.3 s: []; >= 0.1 s: []
+   both-shut runs (blinks) 0, longest 0 s
