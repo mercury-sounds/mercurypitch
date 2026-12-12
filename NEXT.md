@@ -7564,3 +7564,24 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - Its staging folders are `/dev/shm/films-w07` and `films-r07`. Remove them after the branch is verified.
 - Then: one message to the owner with the three branches (L5 87b4e24ea, L6 061bc9301, L7 new) and the look and
   listen lists.
+
+## 12 Dec 03:56 UTC: Lesson 7 is on feat/lesson-07-films (46f19f4); all three film branches sent to the owner
+- `film-branch.sh 7 50.5 "Slides, sirens and your range"` (log `films/film-branch-07.log`):
+  - web copies 1080p 85.5 MB and 720p 46.6 MB, 30 fps, moov first, 560.900 s;
+  - SSIM against the master 0.998 (1080p) and 0.982 (720p);
+  - 12 chapters, 142 cues, poster 50.5 s (the settled title card);
+  - pushed with LFS: origin `feat/lesson-07-films` at 46f19f43, the same as the local HEAD.
+- The script's last step, the LFS batch check, hit "credential service temporarily unavailable". The lead re-ran it
+  by hand: GitHub holds all three MP4s (1133e3f4… master, 1c10b8d0… 1080p, 64342135… 720p).
+- The branch tree is 9 files, with the MP4s as LFS pointers. The README's 7 sha256 rows all match the files; it
+  gives `learn/07/v1/` and duration PT9M21S.
+- `/dev/shm/films-w07` and `films-r07` were removed by literal path; `/dev/shm` is empty but for rclone's cache.
+- The one ping went to the owner with the three branches: L5 87b4e24ea, L6 061bc9301, L7 46f19f43. It carried
+  Lesson 7's look and listen lists (DELIVERY.md); Lessons 5 and 6 keep the lists sent with them.
+- Waiting on the owner:
+  - the watch and listen of all three films;
+  - deleting the rejected voice and the duplicate Orange Merc voices;
+  - the coach sign-offs;
+  - task #4 (branch deletes).
+- Nothing is in flight. No agents run. The hourly check-in has nothing more to drive. Stop re-arming it only if the
+  owner says so; it ends quietly when nothing is due.
