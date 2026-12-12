@@ -7633,3 +7633,28 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   owner's TestFlight walk.
 - Sent the owner the 15 onboarding picks (the planning session's audit; I agree with each: 12 Pass, OB-12, OB-17 and
   OB-14 Skip) and the combined APK's link and checks. Waiting for the lock ("recommended" or overrides).
+
+## 12 Dec 12:03 UTC: Xcode 27 branch, three onboarding builders, the owner's questions answered
+- Owner, 12 Dec: "Can we move to latest apple sdk now or? Update to newest if there is one and open Pr for it!" and
+  "we can start all onboarding fixes, ran an agent to implement those ... then OPEN Pr and review it". Read "all" as
+  the 12 recommended picks (OB-12, 17, 14 stay out unless the owner says otherwise); told the owner so.
+- Xcode 27: actions/runner-images#15397 (GA, opened 23 Nov): "Use the `xcode-27` or `xcode-27-xlarge` runner label to
+  select the image." macos-latest (macos-26 20261207) still has Xcode 26.0.1-26.6 only. Branch feat/native-v1-xcode-27
+  (worktree .claude/worktrees/xcode27, sparse without art/): capacitor-app.yml inputs ios-runner (default
+  macos-latest, Beside Cue unchanged) and ios-min-sdk; both iOS jobs run on it and print Xcode + SDK, failing before
+  the build when the SDK is older; mercurypitch-mobile.yml passes xcode-27 and '27'. Proof plan: dispatch Mercury
+  Pitch Mobile on the branch with api-target dev (testflight-upload-from: tags, so a branch archives, no upload).
+- Onboarding builders ((model), xhigh), shared brief briefs/ob-common.md, each pushes its branch and does NOT open the
+  PR (the lead reviews and opens):
+  A feat/native-v1-first-run (worktree ob-first-run, ports 4411-4419): OB-01, 05, 08, 10, 13.
+  B feat/native-v1-alley-and-mic (ob-alley-mic, 4421-4429): OB-03, 04, 06, 09.
+  C feat/native-v1-onboarding-polish (ob-polish, 4431-4439): OB-16, 15, 11.
+  Logs under ob/<name>/logs. Overlap watch: A and B both may touch NativeOnboarding.tsx; 1505 and 1510 touch
+  onboarding and account-copy lines (small).
+- Answered the owner: now-tag passes on their walk (the line lists onboarding, a Sing exercise, an Ear Lab drill, an
+  imported song, Progress, Leagues, sign in and out); now-apple-agreement-2 can be ticked (upload 11:32 UTC). The
+  TestFlight build is main of 8 Dec without the 15 PRs, dev API. Cloud on it: dev servers, Apple sandbox, safe to
+  try (Karaoke room Import, or Settings > Mercury Pitch Cloud if the build shows it); a missing price means
+  asc-sub-status or the RevenueCat iOS offering. Android: sideload the combined debug APK (run 48849459348) first;
+  then the .aab from mercurypitch-android-release (run 48759663774, artifact 16509484275, expires 11 Mar 2027) to
+  Play Internal testing, tester + licence tester, install from Play (uninstall first: different key, takes lost).
