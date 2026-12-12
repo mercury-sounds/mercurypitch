@@ -7596,3 +7596,29 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
 - Keep l5film (its .venv and models/ hold the Kokoro scratch voices), l6film and l7film for possible retakes.
 - Waiting: the owner's files and instructions for the native app's master plan; the owner's watch and listen of
   Lessons 5 to 7.
+
+## 12 Dec 11:09 UTC: Lesson 7's project bundle pushed; native 1.0 handoff read, next steps sent to the owner
+- Owner, 12 Dec: "That lesson 7 files Bundle, is it on git? If not zip it and push it on latest branch ideally so the
+  agent can pick those up". Its text sources were already on feat/lead-notes (l7film/, briefs/l7-*.md), without the
+  fonts. Made one zip anyway: feat/lesson-07-films a2a4e7d adds lesson-07/project/lesson-07-project.zip (Git LFS,
+  6,500,631 bytes, sha256 e220c85a…b0; 2,067 files: the project without media, the 47 briefs, bin/heavy, heavy-pri,
+  light, films/film-branch.sh, and BUNDLE.md, which says what is in it, how to remake what is left out, the Kokoro
+  and wav2vec model sources and sha256s, the nine steps and how to start Lessons 8 and 9). README row and section
+  added. Notes scrubbed with bin/scrub.sed; no addresses, keys or agent ids. LFS object verified held. Committed
+  as the film branches are (Komediruzecki), no attribution. Work folders removed; the zip stays in tmp/l7bundle/.
+- Native 1.0: the owner sent the planning session's handoff (README, CHECKLIST, list-export.json of 11 Dec 17:16
+  UTC, render-list.mjs; in the session's uploads). The live list (claude.ai artifact P8pUa9ojpUKy9zcSnHsbfb) is not
+  readable from this account (no access); do not retry it.
+- Checked on GitHub, 12 Dec ~11:15 UTC: main still b7435e191; PRs 1502 to 1516 all open, mergeable, clean, CI green
+  on their heads, unchanged since 11 Dec 18:22 UTC. feat/native-v1-integration 7b161492c carries all 15; its APK is
+  run 48849459348 (artifact 16559200090, expires 10 Jan). Cloud-off APK: run 48811867584 (feat/native-v1-cloud-off
+  065648e66, 8 commits on 1505's head). W44 (usage counts) has no branch on GitHub. Pairwise test-merges: 1503 x 1504
+  conflict in .github/workflows/capacitor-app.yml; 1502 x 1514, 1507 x 1511, 1511 x 1515 only in the generated
+  docs/agent/INDEX.md (six PRs touch it: 1502, 1507, 1511, 1512, 1514, 1515).
+- Rules from the handoff README apply to native work: merges, tags and production are the owner's; one item, one
+  feat/native-v1-<item> branch, one PR, never stacked; up to three agents; no release dates, plan paths or personal
+  data in commits or PR bodies; product copy: never "calm", no em dashes, US spelling, "Mercury Pitch" /
+  "MercuryPitch" / "Mercury Sing". The planning session on the owner's PC owns the branches and the "Who is on
+  what" table: take an item only when the owner assigns it here.
+- Waiting: the owner's pick of direction (A merge-train upkeep, B queued 1.0 code, C drafts, D onboarding fixes,
+  E 1.1 prep).
