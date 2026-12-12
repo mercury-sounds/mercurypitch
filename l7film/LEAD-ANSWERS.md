@@ -2150,3 +2150,61 @@ critic 02 is the stage's last (the owner's rule).
         Keep its `.md` reports.
      Keep `lab/final-run/before-185/` until the F-02 critic has handed back. Nothing else is deleted
      to make room; if space still runs short, stop and report.
+
+## Calls on the fix round's hand-back (call 185; `lab/final-run/NOTES.md` rows 185.0 to 185.7), 12 December
+
+186. **Draft-02 goes to the F-02 critic, the last round.**
+   1. **The lead's own checks** (frames and crops in `review/lead-186/`):
+      - Both films: 1920x1080, 60/1, 33,654 frames, 560.900 s. AAC LC 48 kHz stereo, 560.895 s.
+        sha256 of the film c5f2344b…, of the music-only 6bbe401f…
+      - The sound is +800 samples against its WAV at all six test times, in both films. Draft-01
+        read +0.
+      - Sync on the muxed sound: 53 events read, median -0.4 ms (draft-01: +18.5), range -51.7 to
+        +24.9 ms.
+        - Three events are over 33 ms: twinkle notes 2, 3 and 5, at -36.5, -43.6 and -51.7 ms. In
+          each, the sound comes after the picture.
+        - All 53 are inside EBU R37 (sound at most 40 ms before the picture, at most 60 ms after).
+      - Loudness: -16.0 LUFS, LRA 4.3, peak -2.8. The music-only is -30.6 LUFS, unchanged.
+      - Holds: 5.5 s inside the film, longest 0.4 s. The worst window is 270 to 300 s, at 1.0 s per
+        30 s (the beads' landings).
+      - What the frames show:
+        - S1: the hatch and the words arrive from 1.6 to 2.0 s. At 1.0 s they are absent, at 1.8 s
+          half in, at 2.2 s whole. The chip lands on "comfortable".
+        - S3: the three labels land on "warm", "start" and "know".
+        - The sirens at 141 and 150 s: the oo line, the trill's dashes and the ng pair each run in
+          a lane of their own, and none is hidden.
+        - Merc's eyes are both open on o10 and o11 (199.5 and 248 s).
+        - S9: the beads land one by one from 278.1 to 280.6 s, each lighting as it lands. Singer
+          A's bar starts after the Tenor and Alto boxes have gone (281.5). The shaded overlaps
+          show at 311.6 s.
+        - S11: the care card is gone before the question.
+        - S12: the practise card is whole at 512.6 s.
+      - Join 5 (150.0 s): the PSNR across the join is 42.3 dB. Neighbouring frame pairs read 42.6 to
+        44.6 dB, so there is no step at the join. The larger changed-pixel count is the encoder's
+        work on the thin strokes, as the builder says.
+   2. **The S11 question stays on "feel?" (415.985), as call 63 set it.** Call 185's item 4 missed
+      call 63, and it is amended.
+      - "How" (415.435) falls in the middle of the 1.2 s pull (414.815 to 416.015), where the
+        camera moves fastest.
+      - The board keeps labels from landing inside short camera moves so that they can be read.
+      - The question lands as the pull settles, on the word that carries it, and it stays through
+        the answers.
+      - If F-02 raises it again, the lead decides in Part C. The owner's polish pass can overrule
+        this.
+   3. **"At most one blink":** the builder's reading stands. The one blink falls inside the span
+      where the listening eye used to be held shut, and normal blinks follow after it.
+   4. **Twinkle notes 2, 3 and 5 stay as they are.** Each is inside R37 after the delay. Moving
+      them would reopen S1 for a gain of under a frame.
+   5. **The end chime's +8.0 dB lift in the 2 to 8 kHz band stays.** The chime is a sting and part
+      of the music-only, like Lesson 6's. Call 185's item 8 named the whoosh stem only.
+   6. **S1's masked 2.0 s hold (14.60 to 16.60) stays,** and F-02 judges it. The film's own hold
+      measure reads 0.3 s for 0 to 30 s.
+   7. **Disk:** draft-01's two films stay as the F-02 critic's comparison. They are deleted, by
+      literal path, with the pieces and `before-185/` once Part C has proved the final.
+   8. **Next:**
+      1. The F-02 critic (`$S/briefs/l7-critic-F-02.md`) checks every item of F-01's report and
+         looks for anything new that broke.
+      2. Then Part C: the final film, built from draft-02's picture plus any small F-02 fixes,
+         which re-render only the affected pieces and get the lead's own checks. There is no
+         third critic.
+      3. Then the film branch.

@@ -1,0 +1,2 @@
+[heavy] slot 2: python3 -I lab/final-run/view-root/tools/merc-sheet.py
+/tmp/claude-0/-home-user-mercurypitch/12ae313e-03fe-590a-b304-88d38ce9e159/scratchpad/l7film/lab/final-run/view-root/merc/review/contact-sheet.png (2242, 3641)

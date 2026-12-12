@@ -1,4 +1,4 @@
-[heavy] slot 1: node tools/seek-order.mjs s11-your-turn 9.3050,9.2050,9.2883 39.3050,39.2050,39.2883 69.3050,69.2050,69.2883 99.3050,99.2050,99.2883
+[heavy] slot 2: node tools/seek-order.mjs s11-your-turn 9.3050,9.2050,9.2883 39.3050,39.2050,39.2883 69.3050,69.2050,69.2883 99.3050,99.2050,99.2883
 s11-your-turn 9.30 direct, and after 9.205, 9.2883: 0 px differ (0 by 16 or more, largest 0)
 s11-your-turn 39.30 direct, and after 39.205, 39.2883: 0 px differ (0 by 16 or more, largest 0)
 s11-your-turn 69.31 direct, and after 69.205, 69.2883: 0 px differ (0 by 16 or more, largest 0)

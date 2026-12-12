@@ -18,10 +18,14 @@
           // the branches; the guide back with the noticing line; the lines rising onto the matched cut's rows.
           // Built here (BUILD-NOTES): a soft light gliding a hill, a glint along the small hill, the small hill's parts
           // lighting, a pair lighting once, the stop line lit as said, and the motions tied to words inside speech.
-          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): "How did that feel?" lands on "How" (415.435), and the care card
-          // has gone by 415.40 (its lines leave from "How" - 0.44). Item 7 (the small ones, "421 to 422.8"): no motion in
-          // the `feel` pause singles out one capsule: the soft light that passed over them left to right is gone, and all
-          // four pulse once together, with one light shared by the four (FEELP).
+          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): the care card has gone by 415.40 (its lines leave from "How"
+          // - 0.44). The call's other half, "How did that feel?" on "How" (415.435), is not made: "How" falls inside the
+          // 1.2 s pull out of F-sing (414.815 to 416.015), and the board lands no label inside a camera move of 2.2 s or
+          // less (board-sweep check 4; LEAD-ANSWERS 63 (8): the title's switch lands after the pull, on "feel?"); landed
+          // there, the question also stood on the leaving guide's hill (clearance -1.3 px at 415.48). It stays on "feel?",
+          // reported to the lead. Item 7 (the small ones, "421 to 422.8"): no motion in the `feel` pause singles out one
+          // capsule: the soft light that passed over them left to right is gone; one light shared by the four rises from
+          // the line's end (FEELL) and all four pulse once together (FEELP).
           const SID = 's11-your-turn'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -120,13 +124,18 @@
           // (LEAD-ANSWERS 185, item 4: from "How" - 0.44, so that its last line and outline are gone by 415.395; it was "How")
           const CCOUT = word('b39', 'How', 'start', -0.44) // 405.20: the care card leaves by lines, its outline with its last line (to 405.60)
           const YOUT = word('b39', 'that')                 // 406.01: "Your siren" leaves (to 406.31), as the question comes
-          // (LEAD-ANSWERS 185, item 4: on "How", the card gone; it was "feel?")
-          const FEEL = word('b39', 'How')                  // 405.64: "How did that feel?", at ink-2 (0.4 s)
+          // (LEAD-ANSWERS 185, item 4: called on "How", but "How" is inside the pull, where no label lands (board-sweep
+          // check 4; LEAD-ANSWERS 63 (8)): kept on "feel?", after the pull, and reported)
+          const FEEL = word('b39', 'feel?')                // 406.31: "How did that feel?", at ink-2 (0.4 s)
           const FEELEND = word('b39', 'feel?', 'end')      // 406.73: the question lights to ink (0.15 s) as the word ends
           const CAPW = [word('b39', 'Easy,'), word('b39', 'workable,'), word('b39', 'effortful,'), word('b39', 'uncomfortable?')]
           // (LEAD-ANSWERS 185, item 7: the four pulse once together and share one light, 0.1 s into `feel`; the soft
           // light that passed over them left to right from `feel` - 0.45 singled each out in turn)
-          const FEELP = at('feel', 'start', 0.1)           // 410.65: the four pulse once together (to 411.65), one light on all four (to 412.25)
+          const FEELP = at('feel', 'start', 0.1)           // 410.65: the four pulse once together (to 411.65)
+          // (LEAD-ANSWERS 185, item 7, "the holds rule still applies": the silence from the line's end to `feel`, 420.725
+          // to 421.025, had the passing light over it; the shared light now rises there, up 0.4 s, held 0.6 s, down 1.1 s
+          // to the pause's end; mholds found 0.7 s still at 420.39 to 421.10 with the light from FEELP)
+          const FEELL = at('b39', 'end')                   // 420.725: one light on all four (to 422.825)
           // 11k
           const UNC = word('b42', 'Uncomfortable?')        // 412.57: its capsule fills
           const THATS1 = word('b42', "That's")             // 413.71: "enough singing for today" lands at ink-2, lit by parts from "enough"
@@ -418,10 +427,10 @@
             const fill = [P(t, EASYF, 0.3, 'none'), P(t, WORKF, 0.3, 'none'), P(t, KEEP, 0.3, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, UNC, 0.3, 'none') * (1 - P(t, UNFILL, 0.3, 'none'))]
             const once = [L.lit(t, EW), L.lit(t, EW + 0.05), L.lit(t, OUTL), L.lit(t, RESTW)]
             const pick = [EASYF, WORKF, KEEP, UNC]
-            // `feel` (LEAD-ANSWERS 185, item 7): the four pulse once together (a pill's long pulse) and light together, up
-            // 0.3 s, held 0.2 s, down 1.1 s, with no fill, so that no one capsule is singled out (the soft light that passed
-            // over them in turn, filling each, read as an answer being chosen)
-            const feelAll = L.envA(t, FEELP, 0.3, 0.2, 1.1), feelPulse = L.pulse(t, [FEELP], 'pill', { long: true })
+            // `feel` (LEAD-ANSWERS 185, item 7): the four light together from the line's end, up 0.4 s, held 0.6 s, down
+            // 1.1 s, with no fill, and pulse once together (a pill's long pulse) as the light is full, so that no one
+            // capsule is singled out (the soft light that passed over them in turn, filling each, read as an answer chosen)
+            const feelAll = L.envA(t, FEELL, 0.4, 0.6, 1.1), feelPulse = L.pulse(t, [FEELP], 'pill', { long: true })
             const lineA = [P(t, THATS1, 0.2, 'none') * (1 - P(t, RESTEND, 0.3, 'none')), P(t, RESTB, 0.2, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, DONE, 0.2, 'none') * (1 - P(t, FBOUT, 0.3, 'none'))]
             fb.draw({
               a: fbA, question: qA,

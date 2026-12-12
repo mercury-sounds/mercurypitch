@@ -1,0 +1,11 @@
+[heavy] slot 2: node tools/clearance.mjs s12-recap
+s12-recap: 4824 frames over 80.22 of 80.22 s; 8 failures; 0 still pairs under 12 px; 1 pairs 12 to 13 px; 15 inside their own outline, least -37.5 px; lab/s12-recap/CLEARANCE.md
+  FAIL outside its own outline "Vocal Range Test" #30 | its own outline (rect #28) -37.5 px at 50.410 
+  FAIL outside its own outline "mercurypitch.com/vocal-range-test" #32 | its own outline (rect #28) -28.5 px at 50.477 
+  FAIL outside its own outline "glide · hold · sing back five notes" #31 | its own outline (rect #28) -26.6 px at 50.444 
+  FAIL outside its own outline "a broad voice-type guide: a label, not a box" #36 | its own outline (rect #28) -24.4 px at 50.594 
+  FAIL outside its own outline "Sore, hoarse or unwell today? Just listen along." #37 | its own outline (rect #28) -15.5 px at 50.694 
+  FAIL outside its own outline "it scores the five notes and the hold" #34 | its own outline (rect #28) -9.1 px at 50.544 
+  FAIL outside its own outline "free, in your browser" #33 | its own outline (rect #28) -7.7 px at 50.510 
+  FAIL outside its own outline "the span: today’s measurement, not a score" #35 | its own outline (rect #28) -4.8 px at 50.577 
+  12-13 "middle" #6 | rect in slice #14 13.0 px at 19.788

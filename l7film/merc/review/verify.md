@@ -18,13 +18,13 @@ other (under 1: each frame is where it should be).
 | m-blue-s05-merc.webm | s05-siren | 1487 to 3520 | 2034 | 2034 | alpha_mode 1, 0 | 9349 | 3 | 6, 1.59, 0.62 | 3.25 | 198 | whole |
 | m-blue-s06-merc.webm | s06-sounds | 3518 to 7182 | 3665 | 3665 | alpha_mode 1, 0 | 9340 | 1 | 6, 1.62, 0.52 | 6.00 | 230 | whole |
 | m-blue-s07-merc.webm | s07-range | 7180 to 8675 | 1496 | 1496 | alpha_mode 1, 0 | 9349 | 1 | 6, 1.64, 0.52 | 2.65 | 193 | whole |
-| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 4015 | 4015 | alpha_mode 1, 0 | 9348 | 2 | 6, 1.62, 0.97 | 6.69 | 211 | whole |
-| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 3125 | 3125 | alpha_mode 1, 0 | 9363 | 1 | 6, 1.61, 1.12 | 5.35 | 231 | decoded frame 12686 looks like rendered frame 12685 |
-| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9344 | 1 | 6, 1.70, 0.54 | 4.12 | 227 | whole |
-| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9351 | 2 | 6, 1.60, 0.70 | 11.37 | 255 | whole |
-| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 8949 | 1 | 6, 1.57, 0.79 | 9.16 | 215 | whole |
-| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16526 | 2 | 6, 1.37, 0.61 | 1.62 | 394 | whole |
-| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16569 | 1 | 6, 1.35, 0.56 | 0.46 | 378 | whole |
+| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 4015 | 4015 | alpha_mode 1, 0 | 9350 | 1 | 6, 1.62, 0.94 | 6.51 | 220 | whole |
+| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 3125 | 3125 | alpha_mode 1, 0 | 9362 | 2 | 6, 1.60, 1.14 | 5.35 | 274 | decoded frame 12686 looks like rendered frame 12685 |
+| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9346 | 1 | 6, 1.68, 0.54 | 4.12 | 273 | whole |
+| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9352 | 2 | 6, 1.60, 0.71 | 11.36 | 281 | whole |
+| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 8954 | 1 | 6, 1.57, 0.79 | 9.16 | 293 | whole |
+| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16530 | 3 | 6, 1.37, 0.61 | 1.62 | 521 | whole |
+| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16569 | 1 | 6, 1.35, 0.56 | 0.46 | 461 | whole |
 | m-orange-s02-merc.webm | s02-title | 0 to 53 | 54 | 54 | alpha_mode 1, 0 | 9136 | 1 | 6, 1.73, 0.37 | 0.21 | 283 | whole |
 | m-orange-s03-merc.webm | s03-promise | 51 to 667 | 617 | 617 | alpha_mode 1, 0 | 9517 | 2 | 6, 1.67, 0.56 | 0.61 | 201 | whole |
 | m-orange-s04-merc.webm | s04-recall | 665 to 1489 | 825 | 825 | alpha_mode 1, 0 | 9522 | 2 | 6, 1.76, 0.62 | 0.82 | 207 | whole |
@@ -33,10 +33,10 @@ other (under 1: each frame is where it should be).
 | m-orange-s07-merc.webm | s07-range | 7180 to 8675 | 1496 | 1496 | alpha_mode 1, 0 | 9490 | 2 | 6, 1.65, 0.56 | 1.50 | 203 | whole |
 | m-orange-s08-merc.webm | s08-middle | 8673 to 12687 | 4015 | 4015 | alpha_mode 1, 0 | 9490 | 2 | 6, 1.62, 0.57 | 4.16 | 214 | whole |
 | m-orange-s09-merc.webm | s09-types | 12685 to 15809 | 3125 | 3125 | alpha_mode 1, 0 | 9484 | 3 | 6, 1.61, 0.85 | 3.33 | 228 | whole |
-| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9429 | 3 | 6, 1.66, 0.91 | 2.11 | 213 | whole |
-| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9483 | 2 | 6, 1.62, 0.79 | 6.95 | 224 | whole |
-| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 9517 | 3 | 6, 1.61, 0.65 | 4.64 | 229 | whole |
-| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16747 | 3 | 6, 1.45, 0.60 | 1.62 | 409 | whole |
-| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16122 | 1 | 6, 1.41, 0.58 | 0.72 | 391 | whole |
+| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 2150 | 2150 | alpha_mode 1, 0 | 9435 | 2 | 6, 1.65, 0.86 | 1.89 | 312 | whole |
+| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 6681 | 6681 | alpha_mode 1, 0 | 9493 | 2 | 6, 1.62, 0.69 | 6.32 | 207 | whole |
+| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 4816 | 4816 | alpha_mode 1, 0 | 9517 | 3 | 6, 1.61, 0.65 | 4.64 | 289 | whole |
+| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 752 | 752 | alpha_mode 1, 0 | 16750 | 3 | 6, 1.45, 0.60 | 1.62 | 546 | whole |
+| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 375 | 375 | alpha_mode 1, 0 | 16122 | 1 | 6, 1.41, 0.58 | 0.72 | 517 | whole |
 
 28 files, 66994 frames: 1 problem.

@@ -1,0 +1,2 @@
+s12-recap at 13.37,26.74,40.11,53.48,66.85: lint 0 errors; layout 0 errors; contrast 72 of 72 pass; 0 findings
+s12-recap at 20.06,33.43,46.80,60.17,73.54: lint 0 errors; layout 0 errors; contrast 85 of 85 pass; 0 findings

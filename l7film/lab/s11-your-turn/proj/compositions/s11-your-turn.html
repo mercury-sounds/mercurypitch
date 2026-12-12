@@ -2,11 +2,11 @@
 <html lang="en">
   <head><meta charset="UTF-8" /></head>
   <body>
-    <div id="s11-your-turn-scene" data-composition-id="s11-your-turn" data-start="0" data-duration="111.290" data-width="1920" data-height="1080">
-      <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
-      <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
-      <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
-      <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="111.313" data-media-start="0.025"></video>
+    <div id="s11-your-turn-scene" data-composition-id="s11-your-turn" data-start="0" data-duration="110.470" data-width="1920" data-height="1080">
+      <video id="s11-your-turn-m-blue" data-merc="m-blue" class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-blue-refl" data-merc="m-blue" data-merc-refl class="clip" muted playsinline src="assets/merc/m-blue-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-orange" data-merc="m-orange" class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
+      <video id="s11-your-turn-m-orange-refl" data-merc="m-orange" data-merc-refl class="clip" muted playsinline src="assets/merc/m-orange-s11-merc.webm" data-start="0.000" data-duration="110.493" data-media-start="0.050"></video>
       <script>
         ;(function () {
           // S11, your turn (STORYBOARD 11a to 11n; HANDOFFS § The guide and the turn, § Framings, § Camera moves, § The
@@ -18,10 +18,6 @@
           // the branches; the guide back with the noticing line; the lines rising onto the matched cut's rows.
           // Built here (BUILD-NOTES): a soft light gliding a hill, a glint along the small hill, the small hill's parts
           // lighting, a pair lighting once, the stop line lit as said, and the motions tied to words inside speech.
-          // LEAD-ANSWERS 185, item 4 (critic F-01, item 5): "How did that feel?" lands on "How" (415.435), and the care card
-          // has gone by 415.40 (its lines leave from "How" - 0.44). Item 7 (the small ones, "421 to 422.8"): no motion in
-          // the `feel` pause singles out one capsule: the soft light that passed over them left to right is gone, and all
-          // four pulse once together, with one light shared by the four (FEELP).
           const SID = 's11-your-turn'
           const D = L.dur(SID)
           const T0 = L.scene(SID).start                    // film time = T0 + t
@@ -117,16 +113,12 @@
           // 11j
           const TAGOUT = word('b39', 'How', 'start', -0.34)    // 405.30: the tag leaves (0.3 s)
           const LOUT = word('b39', 'How', 'start', -0.3)   // 405.34: "notice where it feels easiest" and the listener's line leave (to 405.64)
-          // (LEAD-ANSWERS 185, item 4: from "How" - 0.44, so that its last line and outline are gone by 415.395; it was "How")
-          const CCOUT = word('b39', 'How', 'start', -0.44) // 405.20: the care card leaves by lines, its outline with its last line (to 405.60)
+          const CCOUT = word('b39', 'How')                 // 405.64: the care card leaves by lines, its outline with its last line (to 406.04)
           const YOUT = word('b39', 'that')                 // 406.01: "Your siren" leaves (to 406.31), as the question comes
-          // (LEAD-ANSWERS 185, item 4: on "How", the card gone; it was "feel?")
-          const FEEL = word('b39', 'How')                  // 405.64: "How did that feel?", at ink-2 (0.4 s)
+          const FEEL = word('b39', 'feel?')                // 406.31: "How did that feel?", at ink-2 (0.4 s)
           const FEELEND = word('b39', 'feel?', 'end')      // 406.73: the question lights to ink (0.15 s) as the word ends
           const CAPW = [word('b39', 'Easy,'), word('b39', 'workable,'), word('b39', 'effortful,'), word('b39', 'uncomfortable?')]
-          // (LEAD-ANSWERS 185, item 7: the four pulse once together and share one light, 0.1 s into `feel`; the soft
-          // light that passed over them left to right from `feel` - 0.45 singled each out in turn)
-          const FEELP = at('feel', 'start', 0.1)           // 410.65: the four pulse once together (to 411.65), one light on all four (to 412.25)
+          const FPASS = at('feel', 'start', -0.45)         // 410.10: a soft light passes over the four, left to right (to 412.47)
           // 11k
           const UNC = word('b42', 'Uncomfortable?')        // 412.57: its capsule fills
           const THATS1 = word('b42', "That's")             // 413.71: "enough singing for today" lands at ink-2, lit by parts from "enough"
@@ -168,8 +160,7 @@
           const KOUT = D - 0.46                            // 450.90: the kicker out up fast
 
           const root = document.getElementById(SID + '-scene')
-          // the kit pass (LEAD-ANSWERS 164, 168, 170): disc 19 sat behind the hill's apex and flared on push 1
-          const room = L.room(root, { floor: true, bokehHold: [19] })
+          const room = L.room(root, { floor: true })
           const world = L.stage(room.mid)
           const hud = L.stage(room.hud)
           const dust = L.filmDust(room.near)
@@ -391,7 +382,7 @@
             notice.draw({ a: P(t, NOTICE_IN, 0.2, 'none') * (1 - P(t, LOUT, 0.3, 'none')) })
 
             /* the care card: complete with its stop line (11d); it leaves by lines after the window (11j) */
-            // seven lines (three comfort lines, the rings, three stop lines) in turn, 0.12 s each, from 405.20 to 405.60 (185, 4); the
+            // seven lines (three comfort lines, the rings, three stop lines) in turn, 0.12 s each, from 405.64 to 406.04; the
             // outline goes with the last
             const rg = TU.rings(t, RT), leave = (i) => 1 - P(t, CCOUT + (0.28 / 6) * i, 0.12, 'none')
             cc.draw({ a: t < CCOUT + 0.5 ? 1 : 0, panel: leave(6), comfort: (i) => ({ a: leave(i), lit: 1 }), rings: (i) => ({ a: leave(3), ...rg.ring(i), scale: L.pulse(t, [lerp(IMMED, UNCOMF, i / 5)], 'bead', { long: true }) }),
@@ -418,26 +409,21 @@
             const fill = [P(t, EASYF, 0.3, 'none'), P(t, WORKF, 0.3, 'none'), P(t, KEEP, 0.3, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, UNC, 0.3, 'none') * (1 - P(t, UNFILL, 0.3, 'none'))]
             const once = [L.lit(t, EW), L.lit(t, EW + 0.05), L.lit(t, OUTL), L.lit(t, RESTW)]
             const pick = [EASYF, WORKF, KEEP, UNC]
-            // `feel` (LEAD-ANSWERS 185, item 7): the four pulse once together (a pill's long pulse) and light together, up
-            // 0.3 s, held 0.2 s, down 1.1 s, with no fill, so that no one capsule is singled out (the soft light that passed
-            // over them in turn, filling each, read as an answer being chosen)
-            const feelAll = L.envA(t, FEELP, 0.3, 0.2, 1.1), feelPulse = L.pulse(t, [FEELP], 'pill', { long: true })
+            // `feel`: a soft light 640 px wide passes over the four at 800 px/s, left to right, skipping the gaps between
+            // them; each capsule lights and fills to chrome 18 % by the share of it the light covers, and back. One edge of
+            // the light is always over a capsule, so the change never stops (envelopes in turn left stills on the small ones)
+            const pass = (i) => { const cx = fb.geo.capX, run = (j) => cx.slice(0, j).reduce((s, [a, b]) => s + b - a, 0)
+              const head = 800 * (t - FPASS), a = run(i), b = run(i + 1)
+              return b > a ? clamp((Math.min(head, b) - Math.max(head - 640, a)) / (b - a)) : 0 }
             const lineA = [P(t, THATS1, 0.2, 'none') * (1 - P(t, RESTEND, 0.3, 'none')), P(t, RESTB, 0.2, 'none') * (1 - P(t, WORKF - 0.1, 0.3, 'none')), P(t, DONE, 0.2, 'none') * (1 - P(t, FBOUT, 0.3, 'none'))]
             fb.draw({
               a: fbA, question: qA,
-              capsules: (i) => ({ a: capA * P(t, CAPW[i] - 0.2, 0.2, 'none'), outline: 1, textA: P(t, CAPW[i], 0.2, 'none'), fill: fill[i],
-                lit: Math.max(L.lit(t, CAPW[i]), feelAll, once[i]),
-                scale: lerp(0.94, 1, P(t, CAPW[i] - 0.2, 0.8, 'power1.out')) * feelPulse * (i === 3 ? L.pulse(t, [UNC, RESTW], 'pill', { long: true }) : L.pulse(t, [pick[i]], 'pill')) }),
+              capsules: (i) => ({ a: capA * P(t, CAPW[i] - 0.2, 0.2, 'none'), outline: 1, textA: P(t, CAPW[i], 0.2, 'none'), fill: Math.max(fill[i], pass(i)),
+                lit: Math.max(L.lit(t, CAPW[i]), pass(i), once[i]),
+                scale: lerp(0.94, 1, P(t, CAPW[i] - 0.2, 0.8, 'power1.out')) * (i === 3 ? L.pulse(t, [UNC, RESTW], 'pill', { long: true }) : L.pulse(t, [pick[i]], 'pill')) }),
               line: (k) => lineA[k],
               doc: { a: P(t, DOCIN, 0.2, 'none') * (1 - P(t, RESTEND, 0.3, 'none')), lit: (i) => P(t, RUNS[i][0], 0.15, 'none') },
               reading: TU.reading(t, RUNS),
-            })
-            // (LEAD-ANSWERS 185, item 7: the four pulse about the row's centre, x 960, so that the 24 px gaps grow with
-            // them; about their own centres, two neighbours growing at once closed a gap, "Effortful" touching
-            // "Uncomfortable". The kit's pill takes no shift through the block's draw, so it is set here after it)
-            if (feelPulse !== 1) fb.el.caps.forEach((box, i) => {
-              const pg = box.parentNode, [x0, x1] = fb.geo.capX[i]
-              pg.setAttribute('transform', `translate(${L.f2(((x0 + x1) / 2 - FEEL11.cx) * (feelPulse - 1))} 0) ${pg.getAttribute('transform')}`)
             })
             // between two lines the finished line's reading line wipes away, left to right, until the next begins (the kit
             // fades it in place, too faint to read as motion: a still run of 0.5 to 0.7 s inside his line)

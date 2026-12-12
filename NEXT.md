@@ -7492,3 +7492,30 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
     of `l7film`;
   - in /tmp: the files outside scratch are not mine.
 - L5 is now 4.9 GB and L6 3.9 GB.
+
+## 12 Dec 00:31 UTC: draft-02 made and checked; the F-02 critic (the last round) is running
+- The builder, (builder) ((model), xhigh), handed back at about 00:30 and finished. It is not retired: resume it with
+  SendMessage for Part C. It did all of call 185 except one half-item, the S11 question's landing.
+  - `l7film/renders/film-draft-02.mp4` (sha256 c5f2344b…) and `-music-only.mp4` (6bbe401f…).
+  - Its checks are in `review/film-02/` and `review/film-02-measure/`; its steps are rows 185.0 to 185.7 of
+    `lab/final-run/NOTES.md`.
+- The lead's own checks are in `LEAD-ANSWERS.md` call 186, with frames in `review/lead-186/`:
+  - 560.900 s;
+  - the sound is +800 samples at all six test times;
+  - sync median -0.4 ms (it was +18.5). 3 of 53 events are over 33 ms (twinkle notes 2, 3, 5: -36.5, -43.6,
+    -51.7 ms), and all are inside EBU R37;
+  - -16.0 LUFS, peak -2.8;
+  - holds 5.5 s, longest 0.4 s;
+  - the 185 items look right on the frames;
+  - join 5 shows no step (PSNR 42.3 dB against 42.6 to 44.6 for its neighbours).
+- Call 186.2: the S11 question stays on "feel?" (415.985), as call 63 set it. "How" falls in the middle of the
+  1.2 s camera pull. Call 185 item 4 is amended to match.
+- The critic F-02, (builder) (motion-critic, (model), xhigh), was launched at about 00:32 in the background.
+  - Brief: `$S/briefs/l7-critic-F-02.md`. It is the last round.
+  - When it returns, save its text verbatim to `l7film/review/critic-F-02/REPORT.md` if it could not write the
+    file itself.
+  - Then make the Part C call (no third critic) and resume the builder for Part C.
+- Disk: 6.1 GB free. Draft-01 stays as the critic's comparison. It goes, with the pieces and `before-185/`, after
+  Part C proves the final.
+- Then: the film branch (`film-branch.sh 7 <poster time> "Slides, sirens and your range"`), and one ping to the owner
+  with the three branches.

@@ -46,7 +46,16 @@ fix is made in its scene (or in `merc-shots.py` and `mix.py`).
   call's 0.25. Checks: `lab/final-run/nowink-blinks.py merc/shots` (each line: one blink or none, no `listen`) and the
   eye measure `lab/final-run/eyes.py` (a held one-eyed run is a ONE class of 0.3 s or more; on the old chunks it finds
   the critic's 3 runs in S10, 9 in S11 and 2 for Merc in S8: `eyes-185/old-*.txt`). The 12 chunks the shots change
-  rendered again by `run-passes-185.sh` (16 marked current: `logs/185-merc-inputs.md`).
+  rendered again by `run-passes-185.sh` (16 marked current: `logs/185-merc-inputs.md`). Results: the eye measure
+  finds no held one-eyed run on the new chunks (m-blue-s08 over o10 and o11; m-orange-s10, was 3; m-orange-s11, was
+  9: `eyes-185/new-*.txt`); `nowink-blinks.py` 0 lines bad, and each line's speaker is in `sing` through it; merc-tags
+  56 tags, 0 stale, 0 problems. Verify, extents, PASSES.md and the sheet met the 3 December dumps again in the project
+  (11 false problems; feet()'s IndexError), so they were run on Part A's view root (`lab/final-run/run-view-185.sh`)
+  and installed as in Part A: verify 1 problem, m-blue-s09's frame 12686 as in Part A (coding noise at the test's
+  floor); extents' limits unchanged, with 1,991 fewer of Tavi's and 360 fewer of Merc's frames in `listen`.
+  Interpretation for the lead: "at most one blink" is held inside `listen`'s own window on each line (its start to
+  the earlier of start + 3 s and end + 0.12 s); the idle blinks after that go on as everywhere (o10, 5.8 s long, has a
+  second blink at 201.12, after its window).
 - **Item 2, `s06-sounds.html`: the siren strokes in lanes.** The kit lays the trill's dashes on the oo line and the
   ng's two lines astride it; S6 draws both again after the kit's draw (`ch.el.trill`, `ch.el.ng`), on lanes offset
   from the path (`LANE`, `laneOf`: points moved along each segment's normal, mitred at the corners, cut to the path's
@@ -61,8 +70,14 @@ fix is made in its scene (or in `merc-shots.py` and `mix.py`).
 - **Item 4, landings on their words.** `s03-promise.html`: the three labels on "warm", "start" and "know", lit as
   they land; the kicker now leaves from "know" - 0.25 (KOUT; it left after "know"), so with the three labels up no more
   than 20 words stand (STORYBOARD § Type). `s01-cold-open.html`: the "comfortable middle" chip on "comfortable"
-  (43.37). `s11-your-turn.html`: the question on "How" (415.435; it was "feel?"), the care card's lines leaving from
-  "How" - 0.44 (CCOUT), gone by 415.395.
+  (43.37). `s11-your-turn.html`: the care card's lines leave from "How" - 0.44 (CCOUT), gone by 415.395. **Not made:
+  the question on "How" (415.435).** "How" falls inside the 1.2 s pull out of F-sing (414.815 to 416.015), and the board
+  lands no label inside a camera move of 2.2 s or less (`board-sweep.py` check 4; LEAD-ANSWERS 63 (8): "the title's
+  switch lands after the pull, on 'feel?'"). Landed there in the first check run, it also stood on the leaving guide's
+  hill (clearance: 1 failure, -1.3 px at 415.48: `checks-185/s11-your-turn-first/`). So it stays on "feel?" (415.985),
+  as the coordinator's rule has it (a fix that would break a board time: stop on it and report). If the lead wants
+  it on "How", the hill alone can leave over the pull's first 0.6 s (the guide still hidden from the pull's end) and
+  clearance passes; the landing inside the pull is then the board's to waive.
 - **Item 5, `s09-types.html`:** the six band beads land one by one, each on its note's onset (`ON[i]`, over 0.08 s),
   lit as it lands (they landed together). With the beads on their onsets the silence before the first note
   (277.685 to 278.005) held nothing (mholds: a new 0.4 s hold at 277.57), so a light runs over the band fills there
@@ -76,9 +91,14 @@ fix is made in its scene (or in `merc-shots.py` and `mix.py`).
   14 and 16 s. Frame 0 is unchanged.
 - **Item 7.** (a) `s09-types.html`: Tenor's and Alto's bands, names and beads leave from `band-notes`' end over 0.25 s
   (TAOUT), gone before Singer A's bar draws up on its word. (b) `s12-recap.html`: the practise card's items show as its
-  panel's foot passes each (PFOOT, `rv`), so the outline never stands empty. (c) `s11-your-turn.html`: the soft light
+  panel's foot passes each (PFOOT, `rv`), so the outline never stands empty. Each item is revealed from its foot
+  (its baseline + 0.3 of its size), not its top: revealed from the top, eight showed while still below the panel's
+  foot (clearance, first run: 8 outside their own outline, to -37.5 px; `checks-185/s12-recap-first/`). (c) `s11-your-turn.html`: the soft light
   that passed over the four capsules in turn in the `feel` pause is gone; the four pulse once together (the pill's
-  long pulse, 0.1 s into `feel`) and share one light (`L.envA`, 0.3 / 0.2 / 1.1 s, no fill). The together pulse is about
+  long pulse, 0.1 s into `feel`) and share one light (`L.envA`, no fill). The light rises from the line's end (FEELL,
+  420.725: up 0.4 s, held 0.6 s, down 1.1 s to the pause's end), because the silence before `feel` (420.725 to 421.025)
+  had only the passing light over it ("the holds rule still applies"; with the light from FEELP mholds found 0.7 s
+  still at 420.39 to 421.10, and a 0.5 s run at 422.50 inside the pause). The together pulse is about
   the row's centre (x 960), set after the block's draw: about each capsule's own centre two neighbours growing at once
   closed the 24 px gap ("Effortful" touched "Uncomfortable" in the first probe). (d) The end card's clap grid: Lesson
   6's end card does not label its carried column, so nothing changed; it goes on the owner's look list.
@@ -92,6 +112,29 @@ fix is made in its scene (or in `merc-shots.py` and `mix.py`).
 - **New in `lab/final-run/`:** `run-185.sh` (the changed scenes' checks, as `run-183.sh`), `run-seek-185.sh` (the seek
   rule at the piece starts in the changed scenes), `pieces-stale.py` (which piece records no longer match),
   `finish-film-02.sh` (Part B's `finish-film.sh` for draft-02, with item 9), `quick-probe-185.sh`, `sheet185.py`.
+  Also `run-view-185.sh` (the merc checks on Part A's view root), `mux-lag.py`, `eyes.py`, `nowink-blinks.py`,
+  `whoosh-shelf.py`, `fx-files.py`.
+- **The checks of the changed scenes** (`run-185.sh`; `checks-185/<scene>/`, the first runs kept beside them as
+  `-first` and `-second`): every scene's probe 0 FAIL, clearance 0 failures, contrast all pass, mholds as Part A's
+  but where named here; S1's masked holds (mask `right`, as Part A) 21.8 s, with 14.60 to 16.60 now one 2.0 s hold
+  (the second landings gone, as called) and 41.70 to 43.30 (the chip on "comfortable"); S9 and S11 as above. S6's
+  siren rows in the scene clip move by -2.0 to +3.5 ms but the ng set-off, -17.5 ms (1.05 frames): the head's bright
+  core sits where it did frame by frame (`checks-185/s06-sounds/head-core.txt`), so the tracker reads the new lanes'
+  light, not a moved head; its turns move 0 and +2.5 ms. The root check: 0 errors, 25 warnings (two new, file size:
+  S1 at 325 lines and S3 at 315 cross 300). The seek rule at every changed piece start: 0 px.
+- **Draft-02** (`render-pieces-185.sh`, `finish-film-02.sh`): all 19 pieces rendered again (each holds a changed scene
+  or pass), lint 0 errors each, the extract cache unchanged; joined 33,654 frames; the joins as draft-01's but join 5
+  (150.0 s, S6), 17,402 changed px above y 520 against 13,194, on the siren's three lanes of thin strokes (encoder
+  noise along them; `joins/`). Both films 560.900 s; their sound +800 samples (+16.667 ms) against the WAVs at all six
+  times, the sample count as draft-01's (`review/film-02/mux-lag.txt`); -16.0 LUFS, true peak -2.8 dBTP; the
+  music-only -30.6 LUFS. Frames 0 to 2 against the root as draft-01's, frame 0 the same as draft-01's to the pixel.
+  measure.py: 5.5 s inside (0.3 s per 30 s), longest 0.4 s (draft-01: 6.0 s, 0.5 s). Cuts as draft-01's (the S9 to
+  S10 matched cut 0.35 mean, 2 new cells). Sync on the muxed sound: 53 read, 0 not found, 3 over 33 ms (twinkle notes
+  2, 3 and 5: -36.5, -43.6, -51.7 ms; call 184 had four, with the ng set-off); every row moved by -8.1 to -36.1 ms,
+  median -17.2 (the 16.7 ms delay); the ng set-off +17.8 ms (184's +37.2 less S6's lane reading), the trill set-off
+  +24.9 (184: +28.1), Tavi's turn +15.5 (184: +17.3), twinkle note 5 -51.7 (184: -51.2). `film-cuts.py` titles its
+  report "film-draft-01"; draft-02's (`review/film-02/cuts/cuts.md`) was retitled. Nothing was deleted for room: from
+  21:26 the disk held 6.7 GB or more free, so draft-01's films and its measure frames are kept.
 
 ## 2026-12-11 (Lesson 7, the final run, Part B: the 60 fps film in pieces, film-draft-01; brief `briefs/l7-final-run.md`)
 

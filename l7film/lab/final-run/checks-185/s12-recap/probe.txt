@@ -1,0 +1,2 @@
+[heavy] slot 2: node lab/s08-middle/probe.mjs s12-recap 0,5.01,15.04,25.07,35.1,45.13,50.415,50.615,50.815,51.015,55.15,65.18,75.21,80.2
+[console error] Failed to load resource: the server responded with a status of 404 (Not Found)

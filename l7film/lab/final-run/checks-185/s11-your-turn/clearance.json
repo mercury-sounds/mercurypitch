@@ -74,21 +74,6 @@
    "motion": false,
    "arrives": false,
    "fail": false
-  },
-  {
-   "a": "\"How did that feel?\" #26",
-   "b": "path in hill < guide #27",
-   "min": -1.306,
-   "at": 64.78604462474645,
-   "first": null,
-   "last": null,
-   "w": [
-    64.12,
-    72.32999999999998
-   ],
-   "motion": true,
-   "arrives": false,
-   "fail": true
   }
  ],
  "own": [
@@ -165,8 +150,8 @@
    "fail": false
   },
   {
-   "a": "\"Easy\" #28",
-   "b": "its own outline (rect in pill < feel-block #29)",
+   "a": "\"Easy\" #27",
+   "b": "its own outline (rect in pill < feel-block #28)",
    "min": 18.966,
    "at": 66.15143610547668,
    "w": [
@@ -177,8 +162,8 @@
    "fail": false
   },
   {
-   "a": "\"Workable\" #30",
-   "b": "its own outline (rect in pill < feel-block #31)",
+   "a": "\"Workable\" #29",
+   "b": "its own outline (rect in pill < feel-block #30)",
    "min": 18.026,
    "at": 66.93403853955375,
    "w": [
@@ -189,8 +174,8 @@
    "fail": false
   },
   {
-   "a": "\"Effortful\" #32",
-   "b": "its own outline (rect in pill < feel-block #33)",
+   "a": "\"Effortful\" #31",
+   "b": "its own outline (rect in pill < feel-block #32)",
    "min": 18.019,
    "at": 67.8998032454361,
    "w": [
@@ -201,8 +186,8 @@
    "fail": false
   },
   {
-   "a": "\"Uncomfortable\" #34",
-   "b": "its own outline (rect in pill < feel-block #35)",
+   "a": "\"Uncomfortable\" #33",
+   "b": "its own outline (rect in pill < feel-block #34)",
    "min": 18.022,
    "at": 69.18193914807301,
    "w": [
@@ -213,23 +198,7 @@
    "fail": false
   }
  ],
- "fails": [
-  {
-   "a": "\"How did that feel?\" #26",
-   "b": "path in hill < guide #27",
-   "min": -1.306,
-   "at": 64.78604462474645,
-   "first": null,
-   "last": null,
-   "w": [
-    64.12,
-    72.32999999999998
-   ],
-   "motion": true,
-   "arrives": false,
-   "fail": true
-  }
- ],
+ "fails": [],
  "still": [],
  "close": [
   {

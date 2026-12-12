@@ -19,7 +19,7 @@
   "bup": 0.7471111111111111
  },
  "blue: sing, no arcs (a breath in, or between sounds)": {
-  "frames": 2134,
+  "frames": 2122,
   "at": {
    "left": 52.2,
    "right": 52.15,
@@ -44,8 +44,8 @@
    "right": 54.083,
    "up": 52.267,
    "down": 52.267,
-   "bleft": 324.85,
-   "bright": 309.233,
+   "bleft": 30.55,
+   "bright": 30.55,
    "bup": 52.267
   },
   "left": 0.3622222222222222,
@@ -57,7 +57,7 @@
   "bup": 0.6271111111111111
  },
  "blue: idle": {
-  "frames": 5609,
+  "frames": 5981,
   "at": {
    "left": 457.567,
    "right": 93.083,
@@ -76,7 +76,7 @@
   "bup": 0.6004444444444444
  },
  "blue: listen": {
-  "frames": 2479,
+  "frames": 2119,
   "at": {
    "left": 151.917,
    "right": 77.0,
@@ -116,7 +116,7 @@
  "blue: hop": {
   "frames": 78,
   "at": {
-   "left": 500.983,
+   "left": 500.967,
    "right": 500.983,
    "up": 501.15,
    "down": 500.85,
@@ -124,7 +124,7 @@
    "bright": 500.967,
    "bup": 501.15
   },
-  "left": 0.2981629711111111,
+  "left": 0.30034824,
   "right": 0.28850369555555555,
   "up": 0.7693333333333333,
   "down": 0.04844444444444451,
@@ -152,7 +152,7 @@
   "bup": 0.7493333333333333
  },
  "orange: idle": {
-  "frames": 19618,
+  "frames": 21624,
   "at": {
    "left": 52.267,
    "right": 52.183,
@@ -171,7 +171,7 @@
   "bup": 0.6271111111111111
  },
  "orange: listen": {
-  "frames": 9153,
+  "frames": 7162,
   "at": {
    "left": 53.1,
    "right": 52.517,
@@ -190,11 +190,11 @@
   "bup": 0.6004444444444444
  },
  "orange: sing, no arcs (a breath in, or between sounds)": {
-  "frames": 510,
+  "frames": 495,
   "at": {
    "left": 151.717,
    "right": 553.467,
-   "up": 391.167,
+   "up": 493.633,
    "down": 4.333,
    "bleft": 151.717,
    "bright": 77.85,
@@ -230,12 +230,12 @@
  "orange: ride a siren, arcs on": {
   "frames": 369,
   "at": {
-   "left": 394.967,
+   "left": 394.667,
    "right": 395.483,
    "up": 393.717,
    "down": 393.567,
-   "bleft": 394.717,
-   "bright": 397.75,
+   "bleft": 394.417,
+   "bright": 397.583,
    "bup": 393.717
   },
   "left": 0.38,

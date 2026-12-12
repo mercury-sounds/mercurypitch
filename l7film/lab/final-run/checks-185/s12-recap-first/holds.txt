@@ -1,0 +1,8 @@
+[heavy] slot 2: python3 -I lab/final-run/mholds.py lab/final-run/clips-185/s12-recap-60.mp4 461.985 cues.json all
+clip lab/final-run/clips-185/s12-recap-60.mp4: 60 fps, a sample every 0.100 s, mask all: masked holds 9.7 s of 80.2 s (3.63 s per 30 s)
+    9.50- 10.10 (film  471.49- 472.09)  0.6 s SPEECH b45: down, with no
+   36.20- 36.70 (film  498.19- 498.69)  0.5 s SPEECH b49: comfortable, and how
+   45.20- 45.60 (film  507.19- 507.59)  0.4 s SPEECH b53: today.
+   54.70- 55.10 (film  516.69- 517.09)  0.4 s SPEECH b50: The Vocal
+   78.10- 79.60 (film  540.09- 541.59)  1.5 s pause : 
+  runs of 0.4 s or more inside a line: 1.9 s

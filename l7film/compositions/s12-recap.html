@@ -112,9 +112,12 @@
           const MOVE = word('b53', 'comfortable.')           // 500.61: the rest card moves from its large place to its top-right
                                                              // one, at rest as the panel draws (to PANEL, 0.64 s; call 172, item 2)
           const FELT2 = word('b50', 'Felt')                  // 501.85: the card stands whole, at ink-2 (it lands with its panel: 185, 7)
-          // LEAD-ANSWERS 185, item 7: each item's top (its cap height above its baseline, or the glyph's hill top), where
-          // the panel's foot reveals it over PFOOT.soft px as it comes down (L.practiseCard: from the panel's top + 40)
-          const PFOOT = { soft: 40, top: { felt: 128, practise: 174, title: 227, glyph: 368, tasks: 364, address: 435, free: 502, notes: [570, 612, 654], care: 744 } }
+          // LEAD-ANSWERS 185, item 7: each item's foot (its baseline + 0.3 of its size, below its descenders; the glyph
+          // with the tasks' line, the address with its underline), where the panel's foot, coming down, reveals it over
+          // PFOOT.soft px (L.practiseCard: from the panel's top + 40): each shows only once it stands inside the outline.
+          // Revealed from its top, an item showed while still below the panel's foot (clearance: 8 outside their own
+          // outline, to -37.5 px, at 512.28 to 512.39)
+          const PFOOT = { soft: 24, top: { felt: 159, practise: 211, title: 325, glyph: 401, tasks: 401, address: 485, free: 533, notes: [601, 643, 685], care: 775 } }
           const FELTP = [FELT2, word('b50', 'easy'), word('b50', 'or')]
           const OUTL2 = word('b50', 'Practise', 'start', -0.52)   // 503.80: its outline lights once
           const PRACT = word('b50', 'Practise')              // 504.32

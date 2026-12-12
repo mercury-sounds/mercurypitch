@@ -43,13 +43,13 @@ render at a time through the heavy helper, on a machine other heavy jobs share.
 | m-blue-s05-merc.webm | s05-siren | 1487 to 3520 | 76.233 to 110.133 | 300 (225) | o3 to b11 | 2034 | 198 ms | 6.7 min |
 | m-blue-s06-merc.webm | s06-sounds | 3518 to 7182 | 110.083 to 171.167 | 300 (225) | act2 to b15 | 3665 | 230 ms | 14.1 min |
 | m-blue-s07-merc.webm | s07-range | 7180 to 8675 | 171.117 to 196.050 | 300 (225) | act3 to b17 | 1496 | 193 ms | 4.8 min |
-| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 196.000 to 262.917 | 300 (225) | act4 to b22 | 4015 | 211 ms | 14.2 min |
-| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 262.867 to 314.950 | 300 (225) | act5 to b28 | 3125 | 231 ms | 12.1 min |
-| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 227 ms | 8.1 min |
-| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 255 ms | 28.4 min |
-| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 215 ms | 17.3 min |
-| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 394 ms | 5.0 min |
-| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 378 ms | 2.4 min |
+| m-blue-s08-merc.webm | s08-middle | 8673 to 12687 | 196.000 to 262.917 | 300 (225) | act4 to b22 | 4015 | 220 ms | 14.7 min |
+| m-blue-s09-merc.webm | s09-types | 12685 to 15809 | 262.867 to 314.950 | 300 (225) | act5 to b28 | 3125 | 274 ms | 14.3 min |
+| m-blue-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 273 ms | 9.8 min |
+| m-blue-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 281 ms | 31.3 min |
+| m-blue-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 293 ms | 23.5 min |
+| m-blue-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 521 ms | 6.6 min |
+| m-blue-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 461 ms | 2.9 min |
 | m-orange-s02-merc.webm | s02-title | 0 to 53 | 51.450 to 52.350 | 300 (225) | title to b5 | 54 | 283 ms | 0.3 min |
 | m-orange-s03-merc.webm | s03-promise | 51 to 667 | 52.300 to 62.583 | 300 (225) | b5 to b5 | 617 | 201 ms | 2.1 min |
 | m-orange-s04-merc.webm | s04-recall | 665 to 1489 | 62.533 to 76.283 | 300 (225) | act1 to o3 | 825 | 207 ms | 2.9 min |
@@ -58,13 +58,13 @@ render at a time through the heavy helper, on a machine other heavy jobs share.
 | m-orange-s07-merc.webm | s07-range | 7180 to 8675 | 171.117 to 196.050 | 300 (225) | act3 to b17 | 1496 | 203 ms | 5.1 min |
 | m-orange-s08-merc.webm | s08-middle | 8673 to 12687 | 196.000 to 262.917 | 300 (225) | act4 to b22 | 4015 | 214 ms | 14.3 min |
 | m-orange-s09-merc.webm | s09-types | 12685 to 15809 | 262.867 to 314.950 | 300 (225) | act5 to b28 | 3125 | 228 ms | 11.9 min |
-| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 213 ms | 7.7 min |
-| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 224 ms | 24.9 min |
-| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 229 ms | 18.4 min |
-| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 409 ms | 5.2 min |
-| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 391 ms | 2.5 min |
+| m-orange-s10-merc.webm | s10-sing | 15807 to 17956 | 314.900 to 350.733 | 300 (225) | sing to b34 | 2150 | 312 ms | 11.2 min |
+| m-orange-s11-merc.webm | s11-your-turn | 17954 to 24634 | 350.683 to 462.033 | 300 (225) | b34 to b40b | 6681 | 207 ms | 23.1 min |
+| m-orange-s12-merc.webm | s12-recap | 24632 to 29447 | 461.983 to 542.250 | 300 (225) | recap to card | 4816 | 289 ms | 23.2 min |
+| m-orange-s13-merc.webm | s13-next | 29445 to 30196 | 542.200 to 554.733 | 400 (300) | next to end | 752 | 546 ms | 6.9 min |
+| m-orange-s14-merc.webm | s14-end | 30194 to 30568 | 554.683 to 560.933 | 400 (300) | end to end | 375 | 517 ms | 3.2 min |
 
-Rendered: 66994 frames (the shared frames counted in both chunks) in 4.21 hours of rendering.
+Rendered: 66994 frames (the shared frames counted in both chunks) in 4.63 hours of rendering.
 
 The mouth while a host rides a siren is one for a render (the renderer's `glideMouth`): the closed
 smile of a hum everywhere (the "ng" sirens), but `open` in m-blue-s05 (the siren on "oo").
@@ -202,19 +202,19 @@ The film time of each widest frame is in `extents.json`. HANDOFFS' body box is 0
 
 | Host | Doing | Frames | Seen: left | Seen: right | Seen: up | Seen: below the feet | Body: left | Body: right | Body: up |
 | ---- | ----- | ------ | ---------- | ----------- | -------- | -------------------- | ---------- | ----------- | -------- |
-| Merc | idle | 5609 | 0.287 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
-| Merc | listen | 2479 | 0.287 | 0.291 | 0.632 | 0.048 | 0.233 | 0.251 | 0.600 |
+| Merc | idle | 5981 | 0.287 | 0.291 | 0.636 | 0.048 | 0.238 | 0.251 | 0.600 |
+| Merc | listen | 2119 | 0.287 | 0.291 | 0.632 | 0.048 | 0.233 | 0.251 | 0.600 |
 | Merc | talk, arcs at half | 21384 | 0.362 | 0.362 | 0.663 | 0.053 | 0.344 | 0.344 | 0.627 |
 | Merc | sing, arcs on | 238 | 0.367 | 0.367 | 0.632 | 0.053 | 0.353 | 0.353 | 0.596 |
 | Merc | ride a siren, arcs on | 1503 | 0.287 | 0.380 | 0.632 | 0.048 | 0.247 | 0.367 | 0.596 |
-| Merc | sing, no arcs (a breath in, or between sounds) | 2134 | 0.327 | 0.322 | 0.658 | 0.053 | 0.309 | 0.309 | 0.623 |
+| Merc | sing, no arcs (a breath in, or between sounds) | 2122 | 0.327 | 0.322 | 0.658 | 0.053 | 0.309 | 0.309 | 0.623 |
 | Merc | leap or end-card hop (`celebrate`) | 36 | 0.300 | 0.300 | 0.783 | 0.053 | 0.264 | 0.260 | 0.747 |
-| Merc | hop | 78 | 0.298 | 0.289 | 0.769 | 0.048 | 0.263 | 0.255 | 0.734 |
-| Tavi | idle | 19618 | 0.327 | 0.327 | 0.663 | 0.054 | 0.310 | 0.313 | 0.627 |
-| Tavi | listen | 9153 | 0.296 | 0.287 | 0.636 | 0.053 | 0.256 | 0.238 | 0.600 |
+| Merc | hop | 78 | 0.300 | 0.289 | 0.769 | 0.048 | 0.263 | 0.255 | 0.734 |
+| Tavi | idle | 21624 | 0.327 | 0.327 | 0.663 | 0.054 | 0.310 | 0.313 | 0.627 |
+| Tavi | listen | 7162 | 0.296 | 0.287 | 0.636 | 0.053 | 0.256 | 0.238 | 0.600 |
 | Tavi | talk, arcs at half | 3727 | 0.362 | 0.362 | 0.636 | 0.053 | 0.340 | 0.340 | 0.605 |
 | Tavi | ride a siren, arcs on | 369 | 0.380 | 0.287 | 0.632 | 0.048 | 0.367 | 0.242 | 0.596 |
-| Tavi | sing, no arcs (a breath in, or between sounds) | 510 | 0.291 | 0.283 | 0.636 | 0.053 | 0.251 | 0.238 | 0.600 |
+| Tavi | sing, no arcs (a breath in, or between sounds) | 495 | 0.291 | 0.283 | 0.636 | 0.053 | 0.251 | 0.238 | 0.600 |
 | Tavi | leap or end-card hop (`celebrate`) | 84 | 0.327 | 0.330 | 0.783 | 0.061 | 0.310 | 0.310 | 0.749 |
 
 ### In screen pixels, at HANDOFFS' places

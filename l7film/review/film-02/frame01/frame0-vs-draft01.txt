@@ -1,0 +1,1 @@
+frame 0, draft-02 against draft-01: 0 pixels differ, 0 by more than 8 levels, largest 0

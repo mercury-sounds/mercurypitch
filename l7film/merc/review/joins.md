@@ -13,10 +13,10 @@ obsidian; "root" compares the renderer's root on each frame (the sidecars).
 | m-blue | s05-siren to s06-sounds | 3518 to 3520 | identical | same | 3798 px, 20, 3525 px, 32, 3638 px, 27 |
 | m-blue | s06-sounds to s07-range | 7180 to 7182 | identical | same | 4275 px, 27, 4369 px, 33, 3954 px, 19 |
 | m-blue | s07-range to s08-middle | 8673 to 8675 | identical | same | 4352 px, 17, 4372 px, 18, 4368 px, 19 |
-| m-blue | s08-middle to s09-types | 12685 to 12687 | identical | same | 4048 px, 14, 4049 px, 14, 4166 px, 17 |
-| m-blue | s09-types to s10-sing | 15807 to 15809 | identical | same | 3464 px, 14, 3623 px, 19, 3773 px, 28 |
-| m-blue | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 4058 px, 20, 3627 px, 11, 3690 px, 11 |
-| m-blue | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3486 px, 17, 3497 px, 23, 3372 px, 18 |
+| m-blue | s08-middle to s09-types | 12685 to 12687 | identical | same | 4053 px, 13, 4047 px, 25, 4096 px, 19 |
+| m-blue | s09-types to s10-sing | 15807 to 15809 | identical | same | 3688 px, 16, 3784 px, 14, 3903 px, 23 |
+| m-blue | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 3991 px, 22, 3460 px, 13, 3545 px, 13 |
+| m-blue | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3512 px, 18, 3489 px, 23, 3341 px, 20 |
 | m-blue | s12-recap to s13-next | 29445 to 29447 | sizes differ | same | - |
 | m-blue | s13-next to s14-end | 30194 to 30196 | identical | same | 6218 px, 36, 5775 px, 35, 5805 px, 34 |
 | m-orange | s02-title to s03-promise (chunk k from frame 0: no pre-roll) | 51 to 53 | identical | same | 4139 px, 17, 4496 px, 22, 4762 px, 30 |
@@ -27,10 +27,10 @@ obsidian; "root" compares the renderer's root on each frame (the sidecars).
 | m-orange | s07-range to s08-middle | 8673 to 8675 | identical | same | 3520 px, 18, 3456 px, 18, 3461 px, 18 |
 | m-orange | s08-middle to s09-types | 12685 to 12687 | identical | same | 3554 px, 14, 3797 px, 43, 3737 px, 26 |
 | m-orange | s09-types to s10-sing | 15807 to 15809 | identical | same | 3159 px, 12, 3287 px, 15, 3363 px, 39 |
-| m-orange | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 4253 px, 22, 3836 px, 26, 3825 px, 24 |
-| m-orange | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3541 px, 16, 3563 px, 26, 3488 px, 16 |
+| m-orange | s10-sing to s11-your-turn | 17954 to 17956 | identical | same | 4193 px, 19, 3661 px, 20, 3754 px, 17 |
+| m-orange | s11-your-turn to s12-recap | 24632 to 24634 | identical | same | 3557 px, 16, 3573 px, 26, 3498 px, 16 |
 | m-orange | s12-recap to s13-next | 29445 to 29447 | sizes differ | same | - |
-| m-orange | s13-next to s14-end | 30194 to 30196 | identical | same | 6240 px, 29, 5955 px, 31, 6000 px, 31 |
+| m-orange | s13-next to s14-end | 30194 to 30196 | identical | same | 6555 px, 28, 5933 px, 30, 6003 px, 30 |
 
 ## Inside a chunk rendered in parts
 

@@ -2,11 +2,7 @@
 
 Written by `tools/clearance.mjs` (LEAD-ANSWERS 70, 90): every type box (ink, the board's model) against every stroke, bead and other type box, 6692 frames at 60 fps over 0-12.845 s, 12.845-19.69 s, 19.69-28.955 s, 28.955-32.91 s, 32.91-40.66 s, 40.66-49.165 s, 49.165-53.605 s, 53.605-56.12 s, 56.12-64.12 s, 64.12-72.33 s, 72.33-93.605 s, 93.605-99.155 s, 99.155-104.525 s, 104.525-111.29 s (111.29 of the page's 111.29 s). Minimum 12 px.
 
-**1 failure**: a pair closer than 12 px in the middle of a window than at both of its ends (motion), or ending a window under 12 px when its first sample was 12 px or more, or absent (arrives).
-
-| Type | Against | Least (px) | At (s) | Window (s) | First / last sample (px) | Why |
-| - | - | - | - | - | - | - |
-| "How did that feel?" #26 | path in hill < guide #27 | -1.3 | 64.786 | 64.12-72.33 | - / - | motion |
+**0 failures**: a pair closer than 12 px in the middle of a window than at both of its ends (motion), or ending a window under 12 px when its first sample was 12 px or more, or absent (arrives).
 
 ## Under 12 px through a whole window (a still's clearance: the board's, listed, not failed)
 
@@ -24,10 +20,10 @@ Each one's least margin inside its own outline's inner edge over every frame (ne
 
 | Type or drawing | Outline | Least margin (px) | At (s) |
 | - | - | - | - |
-| "Effortful" #32 | its own outline (rect in pill < feel-block #33) | 18.0 | 67.900 |
-| "Uncomfortable" #34 | its own outline (rect in pill < feel-block #35) | 18.0 | 69.182 |
-| "Workable" #30 | its own outline (rect in pill < feel-block #31) | 18.0 | 66.934 |
-| "Easy" #28 | its own outline (rect in pill < feel-block #29) | 19.0 | 66.151 |
+| "Effortful" #31 | its own outline (rect in pill < feel-block #32) | 18.0 | 67.900 |
+| "Uncomfortable" #33 | its own outline (rect in pill < feel-block #34) | 18.0 | 69.182 |
+| "Workable" #29 | its own outline (rect in pill < feel-block #30) | 18.0 | 66.934 |
+| "Easy" #27 | its own outline (rect in pill < feel-block #28) | 19.0 | 66.151 |
 | "Sore, hoarse or" #1 | its own outline (rect in care-card #2) | 20.0 | 0.000 |
 | "unwell today?" #3 | its own outline (rect in care-card #2) | 20.0 | 0.000 |
 | "Just listen along." #4 | its own outline (rect in care-card #2) | 20.0 | 0.000 |
