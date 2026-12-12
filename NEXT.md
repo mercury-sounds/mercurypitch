@@ -7658,3 +7658,12 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   asc-sub-status or the RevenueCat iOS offering. Android: sideload the combined debug APK (run 48849459348) first;
   then the .aab from mercurypitch-android-release (run 48759663774, artifact 16509484275, expires 11 Mar 2027) to
   Play Internal testing, tester + licence tester, install from Play (uninstall first: different key, takes lost).
+
+## 12 Dec 12:30 UTC: PR 1518 (Xcode 27) open, its branch build green
+- feat/native-v1-xcode-27 at ef76c7acd (gates: pr-prepare 0, pnpm check 0, code-metrics 0; logs native/xcode27-logs).
+  Dispatch run 48973310886 (api-target dev) green: both iOS jobs on image xcode-27-arm64 20261123.0387.2, "Xcode 27.1
+  Build version 27A9275, iOS SDK 27.1"; iOS Release ARCHIVE SUCCEEDED, no upload; iOS BUILD SUCCEEDED; Android green.
+  Xcode 27.1 shows 52 compiler warnings (26.6: 2), all in third-party plugin Swift (social-login, media-session,
+  RevenueCat, @capacitor/app). merge-tree clean against 1503, 1504 and feat/native-v1-integration.
+- PR https://github.com/mercurypitch/mercurypitch/pull/1518 opened, subscribed to its activity. Owner merges; report
+  CI green, never auto-merge. Disk: 6.6 GB free at 12:05; a background alert fires under 2.5 GB.
