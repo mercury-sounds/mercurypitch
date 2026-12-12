@@ -7519,3 +7519,24 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   Part C proves the final.
 - Then: the film branch (`film-branch.sh 7 <poster time> "Slides, sirens and your range"`), and one ping to the owner
   with the three branches.
+
+## 12 Dec 00:59 UTC: critic F-02 returned ONE MORE PASS; call 187; the builder resumed for Part C
+- The worker restarted at about 00:55. The scratchpad survived, and nothing was running then.
+- Critic F-02, (builder), is finished and retired. It could not write files, so the lead saved its
+  report verbatim to `l7film/review/critic-F-02/REPORT.md`. Its crops and measures are in the same folder.
+  - Fixed: the siren lanes, the beads, the hatch at 0-14 s, the landings (bar the question), the 281.4
+    overlap, the practise card, the pills, the whooshes' lift.
+  - Partly: the winks, the shaded overlaps, the landings.
+  - Still present: the sparse frames, the end card's grid.
+  - Measured: holds 0.3 s per 30 s, longest 0.4; -16.0 LUFS, -2.8 dBTP; voice onsets +0.03 s.
+- LEAD-ANSWERS 187 (backup `$S/l7-LEAD-ANSWERS-pre187.md`): no third critic.
+  - Fix A: no listening wink for either host from 316.765 to 512.330, nor on b51.
+  - Fix B: the S11 question lands on "How". Its fade runs 415.30 to 415.60, the hill is out by 415.415, and
+    186.2 is amended.
+  - Kept, for the owner's look list: the sparse frames, the recap matched cut's faint carried lines (24 %
+    ink), the bands drawn as boxes until "the spans overlap" (deliberate), and the small items.
+  - Then Part C, and deletions only once the final is proved (187.7).
+- The builder (builder) was resumed at about 01:05 for Part C. Next for the lead:
+  1. Verify the final.
+  2. `film-branch.sh 7 <poster time on the title card, about 48-50 s> "Slides, sirens and your range"`.
+  3. One ping to the owner with all three branches.

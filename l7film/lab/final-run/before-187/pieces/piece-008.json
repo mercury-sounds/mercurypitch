@@ -1,0 +1,27 @@
+{
+ "piece": 8,
+ "grid": [
+  1800,
+  8
+ ],
+ "frames": [
+  14400,
+  16199
+ ],
+ "film_s": [
+  240.0,
+  270.0
+ ],
+ "scenes": {
+  "compositions/s08-middle.html": "ab64902ee0e2c32118d18e89c8b869b5651ecab03e08f33c916a3705caa197f5",
+  "compositions/s09-types.html": "80de3a863b38fab6cffbfdf2f1ad9eb68948358eb6c32ef7069972973d7655f5"
+ },
+ "passes": {
+  "assets/merc/m-blue-s08-merc.webm": "f77e19d6271f4272aec1d10a6382028ea4594b09bf84f6fef019c8d8e2203c94",
+  "assets/merc/m-orange-s08-merc.webm": "fbc298f3efbf5dc46b035a4e668ae4ede448af03bcc4655e8b8e6fc287c6fe95",
+  "assets/merc/m-blue-s09-merc.webm": "74c21388c98553226b94afea4b3c007af5b2b83e4ccb96eaee3f777f22bd2b49",
+  "assets/merc/m-orange-s09-merc.webm": "9259ef589c5b19d942bfcedc48a88d000fa4931ef92089a0263169bb4926e453"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

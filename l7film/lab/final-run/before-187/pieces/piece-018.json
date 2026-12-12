@@ -1,0 +1,30 @@
+{
+ "piece": 18,
+ "grid": [
+  1800,
+  18
+ ],
+ "frames": [
+  32400,
+  33653
+ ],
+ "film_s": [
+  540.0,
+  560.9
+ ],
+ "scenes": {
+  "compositions/s12-recap.html": "f5e26cb407198c3e6ef93a09d2d36885925d51354d012045179b29b4c266f9ee",
+  "compositions/s13-next.html": "38b29089545c7769430d9ca7a1c7c7c3c445255a83b515fb13e0553fcf257342",
+  "compositions/s14-end.html": "6e38e26cad26ca1cbebfbb59fe0c84e88d9dcd6eb8723e3aa21a65226957af70"
+ },
+ "passes": {
+  "assets/merc/m-blue-s12-merc.webm": "37db2a17ea19280503204c406fd4f7a7b8e3c77fdbe1dca24f9c73d81da80c51",
+  "assets/merc/m-orange-s12-merc.webm": "cfd3a36624ce6e0aa85a8729134f440de9f972109e41718809db10ac4eeb8e15",
+  "assets/merc/m-blue-s13-merc.webm": "fb492343d1ea3c91bc9bded569aecb438f0297e143a11a423af7173dac553f30",
+  "assets/merc/m-orange-s13-merc.webm": "b9cdeb1dcbfd781a36810c61f347f2e43804587b2be84e2e40adc52c0d587c17",
+  "assets/merc/m-blue-s14-merc.webm": "5e24abdb41c1bf2d5c49f15818674067283f20ff38f793d734e232404b08dfc4",
+  "assets/merc/m-orange-s14-merc.webm": "ee279743c8653418769c1e3e6883334743016c9aafae3dfc7abd8b87213d1fe7"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

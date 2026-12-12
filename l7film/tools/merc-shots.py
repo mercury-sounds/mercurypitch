@@ -126,6 +126,7 @@ mouths). What the final path does:
   - (LEAD-ANSWERS 185, item 1) no `listen` wink for Tavi on Merc's lines from b30 to b42a and on b41, nor for
     Merc on o10 and o11 (NO_WINK): `idle`, eyes on the speaker, turned to Merc in S10 (NO_WINK_TURNS),
     with at most one blink where `listen` held its shut eye (plan_final, step 2b; Track.one_blink).
+  - (LEAD-ANSWERS 187, item 1) the same for both hosts from b29's start to b53's end, and on b51 (NO_WINK_SPAN).
 Without `--final` the tool writes today's shots, byte for byte.
 """
 import importlib.util
@@ -416,10 +417,23 @@ LISTEN_END = {'m-orange': {'b31': board(320.73)}} if FINAL else {}
 # the guide (S10: b30, b31, b32), she turns to Merc as each starts (NO_WINK_TURNS), as `listen`'s own look did, and
 # back to the guide where its 3 s cap ended it (b30), at her first look to the card (b31), or not at all (b32, whose
 # own turn to Merc is at its end). Everywhere else `listen` stays: a series trait, on the owner's look list.
+# LEAD-ANSWERS 187, item 1 (critic F-02, problem 1): the span widened to the whole serious stretch, for both hosts:
+# from b29's start (316.765) to b53's end (512.330), and on b51 (527.145 to 533.955), neither host winks while the
+# other speaks. Tavi idles through every Merc line in it (b29 to b49, b53, and b51), Merc through o13a, o13b, o13c,
+# o13d and o14 (and o10, o11, as before); the one-blink rule (step 2b) holds on each, as LEAD-ANSWERS 186.3 reads it.
+# The lines 185 named (b30 to b42a, b41) are all inside the span; their turns stay (NO_WINK_TURNS).
+NO_WINK_SPAN = (C['b29']['start'], C['b53']['end'])
+
+
+def span_lines(who):
+    """(LEAD-ANSWERS 187, item 1) every line `who` speaks inside NO_WINK_SPAN."""
+    return tuple(sorted(k for k, c in C.items() if c['type'] == 'line' and c['who'] == who
+                        and c['start'] >= NO_WINK_SPAN[0] - 1e-9 and c['end'] <= NO_WINK_SPAN[1] + 1e-9))
+
+
 NO_WINK = {
-    'm-orange': tuple(sorted(k for k, c in C.items() if c['type'] == 'line' and c['who'] == 'blue'
-                             and c['start'] >= C['b30']['start'] - 1e-9 and c['end'] <= C['b42a']['end'] + 1e-9)) + ('b41',),
-    'm-blue': ('o10', 'o11'),
+    'm-orange': span_lines('blue') + ('b51',),
+    'm-blue': ('o10', 'o11') + span_lines('orange'),
 } if FINAL else {}
 NO_WINK_TURNS = [(cue('b30'), TURN, TOWARD), (cue('b30', 'start', LISTEN_CAP), TURN, GUIDE_T), (cue('b31'), TURN, TOWARD),
                  (cue('b32'), TURN, TOWARD)] if FINAL else []

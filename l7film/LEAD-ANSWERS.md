@@ -2208,3 +2208,82 @@ critic 02 is the stage's last (the owner's rule).
          which re-render only the affected pieces and get the lead's own checks. There is no
          third critic.
       3. Then the film branch.
+
+## Calls on critic F-02 (`review/critic-F-02/REPORT.md`, ONE MORE PASS, the last round), 12 December
+
+187. **Part C goes ahead with two fixes from F-02. There is no third critic** (the owner's rule: at most two
+     review rounds). The lead checks the fixes. Everything else F-02 raises goes on the owner's look and listen
+     list in DELIVERY.md, with F-02's time, measure and proposed fix.
+   1. **Fix A, no listening wink in the serious stretch (F-02 problem 1).** From b29's start (316.765) to
+      b53's end (512.330), and on b51 (527.145 to 533.955), neither host winks while the other speaks.
+      - This covers Merc on o13a, o13b, o13c, o13d and o14, and Tavi on every Merc line in the span,
+        including b43 to b49, b53 and b51.
+      - Use call 185's mechanism, extended: `NO_WINK` in `merc-shots.py`, the one-blink rule as 186.3 reads it,
+        and the merc-pass re-render of the chunks it changes.
+      - Check:
+        - the eye measure shows 0 held one-eyed runs on either host inside 316.765 to 512.330 and on b51;
+        - `nowink-blinks.py` finds 0 bad lines;
+        - merc-tags show 0 problems;
+        - each speaker still talks through its line.
+      - Report the wink counts left in the film (lines and seconds per host), for the owner's look list. F-02
+        measured Tavi at 45 lines and 110 s, Merc at 17 lines and 30 s, before this fix.
+      - Outside this stretch the trait stays as it is. Its frequency is the owner's call (look list).
+   2. **Fix B, the S11 question lands on "How" (F-02 problem 4; F-01 item 5).** This amends call 186.2.
+      - Two independent critics found it late. The question is the caption of the line being spoken.
+      - The board's rule against a label landing inside a short camera move is waived for this one label.
+      - Make the change as the builder proposed:
+        - the leaving guide's hill fades out over the pull's first 0.6 s (414.815 to 415.415);
+        - the question's fade starts at 415.30 and is whole by 415.60, so it is in on "How" (415.435; the
+          muxed sound has it at 415.45);
+        - the care card stays gone by 415.40.
+      - Check:
+        - S11's clearance is 0 failures;
+        - contrast passes;
+        - holds stay within 0.1 s of draft-02's;
+        - stills at 415.30, 415.45, 415.60 and 416.00 show the question legible and clear of the hill on
+          every frame.
+      - If the question rides the camera's move and smears while it fades, stop and report before
+        rendering.
+   3. **Kept, with reasons (to the owner's look list):**
+      - **Sparse frames (problem 2):** 41 to 43.4, 52.0 to 53.7, 64.4 to 66, 197 to 205, 317 to 406 as one
+        layout, and 415.4 to 416.1. This is a layout and taste change across six beats, with no critic left
+        to check it, so the owner's polish pass decides it.
+      - **The matched cut at `recap` (problem 3, 461.8 to 463.4):** the build follows HANDOFFS, and the
+        guide's 25 lines are carried across. They are carried at 24 % ink (2.0:1), though, so the critic read
+        the frame as empty. Raising the carried lines to about 40 % through the cut would make the carry read,
+        but that changes the kit's `recap.js` across two scenes. The owner decides.
+      - **The bands read as boxes until 310.6 (problem 5):** this is deliberate. The six boxes set up
+        "a label, not a box", and the overlaps land on "the spans overlap" (call 185 item 3).
+      - **The small ones:**
+        - nothing lands from 40.6 to 43.4;
+        - the "ng" pair and the "oo" line sit at even spacing;
+        - "middle" and "the ends" leave at 40.5, before the column at 48.7;
+        - the bracket-only run from 184 to 195;
+        - the end card's mini grid (Lesson 6's end card does the same).
+   4. **The listen list (needs a person):**
+      - the whooshes and the pad on phone speakers;
+      - the voice stem's 17 gates to digital silence in the first 120 s, on headphones;
+      - the wink trait's frequency;
+      - the coach's sign-off on the care, stop and doctor lines.
+   5. **Then Part C as the brief says:**
+      - re-render only the pieces the fixes change, proven from the hashes;
+      - join and prove every join;
+      - mux `renders/film-final-60.mp4` and `film-final-60-music-only.mp4`, both with call 185 item 9's
+        +800 samples, and check the length is 560.900 s;
+      - measure into `review/final-measure/` and `review/final-film/`, with sync on the muxed sound;
+      - the captions and chapters on the final clock (`captions/`);
+      - the contact sheets;
+      - LEDGER.md;
+      - DELIVERY.md.
+   6. **DELIVERY.md also carries:**
+      - the S3 one-frame drop-trace note (183.3) and the erratum (183.4);
+      - the sync note and the audio delay (184, 185 item 9; measured on draft-02 per 186.1);
+      - the music-only's contents, as the bed, the room tone and the stings, with no voice, sung examples or
+        whooshes, as Lesson 6's;
+      - item 3's look list and item 4's listen list.
+   7. **Deletions, by literal path, recorded in NOTES.md, only once the final is proved:**
+      - the pieces and piece projects;
+      - `before-185/`;
+      - draft-01's two films and the frames under `review/film-01-measure/` (keep its .md reports);
+      - draft-02's two films. They are superseded by the final and held in the LEDGER by sha256.
+      Keep critic F-01's and F-02's folders.

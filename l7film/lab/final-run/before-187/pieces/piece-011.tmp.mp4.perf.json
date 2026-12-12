@@ -1,0 +1,18 @@
+{
+  "planHash": "fdc94c36bf81bc45b437842aa372cdff2a7be3de6bd3eb249f06dd94b8077125",
+  "chunkIndex": 11,
+  "startFrame": 19800,
+  "endFrame": 21600,
+  "framesEncoded": 1800,
+  "durationMs": 262238,
+  "planHashMs": 3794,
+  "sessionBootMs": 2871,
+  "captureStageMs": 224027,
+  "encodeStageMs": 31453,
+  "workers": 1,
+  "captureMode": "beginframe",
+  "sha256": "246fe4ad426ade22ce00f8cdc30ade31e97fce7e5ff74be1d65eb1b62867fad3",
+  "outputKind": "file",
+  "producerVersion": "0.0.0-unknown",
+  "ffmpegVersion": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+}

@@ -1,4 +1,4 @@
-"""LEAD-ANSWERS 185, item 1: the blinks each NO_WINK line has where `listen` held its shut eye (the line's
+"""LEAD-ANSWERS 185, item 1 (and 187, item 1): the blinks each NO_WINK line has where `listen` held its shut eye (the line's
 start to 3 s after it, or its end + 0.12 s if sooner), and the states each pass is in while the line runs,
 from a shots folder. Usage: python3 -I lab/final-run/nowink-blinks.py <shots dir>"""
 import json
@@ -23,8 +23,11 @@ def blinks(d):
     return out
 
 
-nw = {'m-orange': [k for k, c in C.items() if c.get('type') == 'line' and c['who'] == 'blue' and c['start'] >= C['b30']['start'] - 1e-9
-                   and c['end'] <= C['b42a']['end'] + 1e-9] + ['b41'], 'm-blue': ['o10', 'o11']}
+# LEAD-ANSWERS 187, item 1: the lines are now both hosts' from b29's start to b53's end, and b51 (merc-shots.py's
+# NO_WINK_SPAN); 185's (b30 to b42a, b41, o10, o11) are among them
+span = lambda who: [k for k, c in C.items() if c.get('type') == 'line' and c['who'] == who and c['start'] >= C['b29']['start'] - 1e-9
+                    and c['end'] <= C['b53']['end'] + 1e-9]
+nw = {'m-orange': span('blue') + ['b51'], 'm-blue': ['o10', 'o11'] + span('orange')}
 bad = 0
 for p, ids in nw.items():
     d = json.load(open(f'{sys.argv[1]}/{p}.json'))

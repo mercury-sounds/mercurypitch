@@ -1,0 +1,79 @@
+o1     tavi    0.60-   4.26 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b1     merc    4.46-   7.84 speaker arcs [56, 0, 0] other [0, 0, 0]
+b2     merc    8.10-  20.59 speaker arcs [0, 0, 0] other [0, 0, 10]  <-- check
+o1a    tavi   23.09-  23.91 speaker arcs [43, 0, 0] other [0, 0, 0]
+b3     merc   28.52-  34.50 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b4     merc   34.75-  44.45 speaker arcs [0, 0, 3] other [0, 0, 10]  <-- check
+o2     tavi   44.65-  47.41 speaker arcs [0, 10, 57] other [0, 0, 0]
+b5     merc   52.31-  62.20 speaker arcs [0, 0, 0] other [0, 19, 0]  <-- check
+b6     merc   64.39-  69.64 speaker arcs [0, 40, 0] other [0, 0, 0]
+b7     merc   71.94-  75.74 speaker arcs [1, 0, 0] other [0, 0, 0]  <-- check
+o3     tavi   76.24-  77.78 speaker arcs [1, 3, 0] other [0, 0, 0]  <-- check
+b8     merc   77.98-  83.48 speaker arcs [0, 18, 0] other [0, 0, 0]  <-- check
+o4     tavi   90.08-  98.52 speaker arcs [17, 1, 16] other [0, 0, 0]  <-- check
+b11    merc   98.72- 109.75 speaker arcs [0, 0, 0] other [0, 15, 3]  <-- check
+o5     tavi  111.95- 115.39 speaker arcs [0, 29, 0] other [0, 0, 0]  <-- check
+b12    merc  115.59- 119.89 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b12a   merc  120.14- 121.53 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b12b   merc  130.43- 131.93 speaker arcs [0, 0, 17] other [0, 0, 0]  <-- check
+b13    merc  132.18- 140.31 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+o6     tavi  146.91- 150.95 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b13a   merc  151.15- 151.71 speaker arcs [0, 14, 0] other [0, 0, 0]  <-- check
+o6a    tavi  151.91- 153.64 speaker arcs [40, 10, 0] other [0, 0, 0]
+b14    merc  153.84- 162.85 speaker arcs [0, 0, 9] other [0, 0, 0]  <-- check
+o7     tavi  163.06- 164.38 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b15    merc  164.59- 170.78 speaker arcs [0, 0, 0] other [0, 168, 0]  <-- check
+o8     tavi  172.97- 175.25 speaker arcs [30, 1, 0] other [0, 0, 0]  <-- check
+b16    merc  175.44- 183.50 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b17    merc  183.75- 195.66 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+o10    tavi  197.87- 203.65 speaker arcs [0, 38, 0] other [0, 0, 0]
+b19    merc  203.84- 218.72 speaker arcs [38, 0, 0] other [0, 0, 35]  <-- check
+o10a   tavi  221.22- 222.01 speaker arcs [0, 0, 37] other [0, 0, 0]
+b20    merc  229.62- 237.12 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b21    merc  237.38- 245.82 speaker arcs [1, 8, 0] other [0, 0, 0]  <-- check
+o11    tavi  246.32- 249.86 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b22    merc  250.06- 262.52 speaker arcs [8, 0, 0] other [0, 35, 0]  <-- check
+o12    tavi  264.72- 267.58 speaker arcs [2, 0, 13] other [0, 0, 0]  <-- check
+b24    merc  267.78- 277.70 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b25    merc  281.31- 285.04 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b26    merc  287.54- 294.04 speaker arcs [0, 0, 0] other [0, 33, 0]  <-- check
+b27    merc  294.29- 301.74 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+o13    tavi  301.94- 306.30 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b28    merc  306.50- 314.56 speaker arcs [0, 25, 13] other [0, 0, 0]  <-- check
+b29    merc  316.76- 322.62 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b30    merc  322.87- 327.35 speaker arcs [0, 0, 0] other [19, 10, 0]  <-- check
+b31    merc  327.60- 346.23 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b32    merc  346.48- 350.19 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b34    merc  350.69- 363.34 speaker arcs [0, 31, 38] other [0, 0, 0]
+o13a   tavi  363.54- 365.80 speaker arcs [0, 0, 16] other [0, 0, 0]  <-- check
+b33    merc  366.00- 370.19 speaker arcs [2, 0, 0] other [11, 19, 0]  <-- check
+o13b   tavi  370.38- 372.38 speaker arcs [10, 0, 8] other [0, 0, 0]  <-- check
+b35    merc  372.58- 379.40 speaker arcs [0, 0, 0] other [19, 0, 4]  <-- check
+b36    merc  379.65- 383.20 speaker arcs [0, 0, 0] other [11, 0, 0]  <-- check
+b37    merc  383.61- 384.75 speaker arcs [0, 0, 29] other [0, 0, 0]  <-- check
+o13c   tavi  391.36- 393.26 speaker arcs [0, 0, 17] other [0, 0, 0]  <-- check
+b38    merc  399.86- 404.30 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b38a   merc  405.40- 406.81 speaker arcs [33, 0, 0] other [0, 0, 0]
+b39    merc  415.42- 420.73 speaker arcs [0, 0, 0] other [9, 0, 16]  <-- check
+b42    merc  423.02- 426.99 speaker arcs [4, 0, 0] other [12, 19, 0]  <-- check
+b42a   merc  427.24- 443.00 speaker arcs [0, 2, 2] other [0, 0, 0]  <-- check
+o13d   tavi  444.30- 446.23 speaker arcs [0, 0, 27] other [0, 0, 0]  <-- check
+b41    merc  446.43- 449.45 speaker arcs [0, 0, 9] other [0, 16, 19]  <-- check
+b40    merc  449.85- 454.97 speaker arcs [0, 0, 25] other [0, 0, 0]  <-- check
+b40a   merc  455.22- 457.56 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b40b   merc  459.25- 461.24 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b43    merc  462.44- 463.20 speaker arcs [0, 0, 0] other [12, 13, 0]  <-- check
+b44    merc  463.45- 465.98 speaker arcs [0, 15, 0] other [0, 0, 0]  <-- check
+b45    merc  468.48- 472.94 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b46    merc  473.19- 479.24 speaker arcs [0, 9, 20] other [0, 0, 9]  <-- check
+b47    merc  481.74- 486.42 speaker arcs [0, 0, 53] other [0, 0, 0]
+b48    merc  486.67- 491.33 speaker arcs [0, 0, 22] other [0, 0, 0]  <-- check
+o14    tavi  493.83- 495.00 speaker arcs [10, 0, 0] other [0, 0, 0]  <-- check
+b49    merc  495.19- 500.65 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b53    merc  502.25- 512.33 speaker arcs [0, 0, 0] other [0, 0, 7]  <-- check
+b50    merc  512.93- 526.89 speaker arcs [0, 34, 0] other [0, 10, 0]
+b51    merc  527.14- 533.96 speaker arcs [0, 0, 0] other [0, 0, 19]  <-- check
+b52    merc  534.21- 540.06 speaker arcs [0, 0, 23] other [0, 0, 0]  <-- check
+b54    merc  542.56- 543.21 speaker arcs [0, 0, 0] other [0, 0, 0]  <-- check
+b55    merc  543.46- 547.33 speaker arcs [0, 0, 27] other [0, 0, 0]  <-- check
+o15    tavi  547.52- 553.39 speaker arcs [16, 23, 32] other [0, 0, 0]

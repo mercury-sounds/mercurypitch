@@ -1,0 +1,27 @@
+{
+ "piece": 10,
+ "grid": [
+  1800,
+  10
+ ],
+ "frames": [
+  18000,
+  19799
+ ],
+ "film_s": [
+  300.0,
+  330.0
+ ],
+ "scenes": {
+  "compositions/s09-types.html": "80de3a863b38fab6cffbfdf2f1ad9eb68948358eb6c32ef7069972973d7655f5",
+  "compositions/s10-sing.html": "bd8ace3e2bf691c4342efa1206043b74635c2d04a01ad60561e6bb50af0599d5"
+ },
+ "passes": {
+  "assets/merc/m-blue-s09-merc.webm": "74c21388c98553226b94afea4b3c007af5b2b83e4ccb96eaee3f777f22bd2b49",
+  "assets/merc/m-orange-s09-merc.webm": "9259ef589c5b19d942bfcedc48a88d000fa4931ef92089a0263169bb4926e453",
+  "assets/merc/m-blue-s10-merc.webm": "f771e4927bd8fbfa620dd6f855748ccda9668db7f9804beecb73f032da5ca717",
+  "assets/merc/m-orange-s10-merc.webm": "aa371750895b57abf8e171961e634b757e894cfe0dfbb277cede2fa3cee59596"
+ },
+ "index.html": "e2ccbb1ae23c7689706a4ae1f8b3d0bf5aeaf155f8eaca38786ca9d021fd35e1",
+ "assets/lib": "d9d0bf0b97656ca276cfd3694b5f84d95b0768493a92ced190394ddb850440cd"
+}

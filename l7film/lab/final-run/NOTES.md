@@ -44,6 +44,26 @@ is deleted for room; `before-185/` stays until the F-02 critic hands back. Draft
 | ---------- | ---------------------- | ------------------- |
 | -          | none: from 21:26 the disk held 6.7 GB or more free (space freed outside this run), so draft-01's two films and its measure frames were kept; draft-02's join and muxes left 6,756 MB free | - |
 
+## LEAD-ANSWERS 187 (critic F-02's calls, Part C), from 00:59 UTC on 12 December
+
+The worker restarted at about 00:55 UTC; nothing of this run was running then. Disk 6,022 MB free at the start.
+
+| Step | What | State |
+| ---- | ---- | ----- |
+| 187.0 | copies of every file the round touches: `before-187/` (`merc-shots.py`, S11, `merc/shots/`, `merc/review/`, `PASSES.md`, `final-report.md`, the 19 piece records and PIECES.md; the chunks the shots change added once known) | done 01:05 |
+| 187.1 | Fix A: NO_WINK widened in `merc-shots.py` (both hosts, b29's start to b53's end, and b51); shots written; `merc-inputs.py before-187/merc/shots --touch`; the changed chunks by `run-passes-187.sh`; merc checks on the view root; eye measure, nowink-blinks, tags, the wink counts per host | todo |
+| 187.2 | Fix B: S11's hill fades over the pull's first 0.6 s, the question from 415.30 to 415.60; stills at 415.30, 415.45, 415.60, 416.00; S11's checks (`run-187.sh`) | todo |
+| 187.3 | the pieces the hashes prove changed (`pieces-stale.py`), rendered by `render-pieces-187.sh` | todo |
+| 187.4 | join, prove the joins, mux `renders/film-final-60.mp4` and its music-only (+800 samples, 560.900 s); the final's measures into `review/final-film/` and `review/final-measure/` (`finish-final.sh`) | todo |
+| 187.5 | captions and chapters on the final clock (`captions/`), the contact sheets, `LEDGER.md`, `DELIVERY.md` | todo |
+| 187.6 | the deletions 187.7 lists, by literal path, once the final is proved (table below) | todo |
+| 187.7 | hand back Part C | todo |
+
+Deletions (187.7), as made:
+
+| When (UTC) | Deleted (literal path) | Free before / after |
+| ---------- | ---------------------- | ------------------- |
+
 ## How to resume
 
 - Part B: each queue script resumes from its state and refuses a second copy (its lock). render-pieces.sh keeps any
