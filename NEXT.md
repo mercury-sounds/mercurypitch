@@ -7585,3 +7585,14 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   - task #4 (branch deletes).
 - Nothing is in flight. No agents run. The hourly check-in has nothing more to drive. Stop re-arming it only if the
   owner says so; it ends quietly when nothing is due.
+
+## 12 Dec 10:44 UTC: Lessons 8 and 9 films are the owner's (own PC); next is the native app's master plan
+- The owner asked to start the Lesson 8 and 9 films, then changed course: "Actually I will do the films on my college
+  pc as it will be faster, we should focus on master plan for native app, i will send you files and what to do".
+- Nothing was started for them: no l8film or l9film, no briefs, no agents. Tasks #39 and #40 removed.
+- Cleanup done on the way (3 Dec rule): removed worktrees modes (feat/phone-polish-2, PR #1473), train
+  (feat/landscape-phone, #1469) and notice (feat/ear-lab-wide, #1467). All three merged, heads matched the PRs, trees
+  clean, no process or current brief used them. Local branches kept. Free disk 6.6 GB to 9.8 GB.
+- Keep l5film (its .venv and models/ hold the Kokoro scratch voices), l6film and l7film for possible retakes.
+- Waiting: the owner's files and instructions for the native app's master plan; the owner's watch and listen of
+  Lessons 5 to 7.
