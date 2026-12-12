@@ -7622,3 +7622,14 @@ MACHINE RULES: one heavy job of the lead's at a time (two builders run too; thre
   what" table: take an item only when the owner assigns it here.
 - Waiting: the owner's pick of direction (A merge-train upkeep, B queued 1.0 code, C drafts, D onboarding fixes,
   E 1.1 prep).
+
+## 12 Dec 11:33 UTC: the iPhone build is on App Store Connect (Apple's agreement cleared)
+- Owner, 12 Dec: "try to run the build for iOS tag again today maybe the agreement cleared by now". Re-ran the failed
+  job of the tag build mp-v0.8.59 (run 48759663774, rerun-failed-jobs, attempt 5): "build / iOS Release" job
+  150612979911 passed 11:23 to 11:33 UTC. Log: ARCHIVE SUCCEEDED, "Upload succeeded" 11:32:37, EXPORT SUCCEEDED;
+  0.8.59 build 1856, main b7435e191 (no open PR in it), dev API. One warning: built with the iOS 26.5 SDK; from April
+  2027 a newer SDK is required. Info.plist sets ITSAppUsesNonExemptEncryption false, so no export compliance prompt.
+  Log copy: native/ios-release-a5.log. List lines: now-apple-agreement-2 is cleared in effect; now-tag waits on the
+  owner's TestFlight walk.
+- Sent the owner the 15 onboarding picks (the planning session's audit; I agree with each: 12 Pass, OB-12, OB-17 and
+  OB-14 Skip) and the combined APK's link and checks. Waiting for the lock ("recommended" or overrides).
